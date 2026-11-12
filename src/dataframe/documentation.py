@@ -234,14 +234,44 @@ COLUMN_META = {
         "unit": "EUR/MWh", "direction": "<= DA price when down-regulation occurs; can be negative in surplus hours",
     },
     "b_imbalance_price": {
-        "label": "Balancing price (P_BAL)",
-        "meaning": "Balancing (regulating power) price P_BAL: the mFRR price in the dominating direction, i.e. the "
-                   "up price in up-regulation hours, the down price in down-regulation hours, the DA price without "
-                   "regulation (verified 2022-2024: 100 % / 100 % / 99.7 %). Taken from Nord Pool's mFRR data, field "
-                   "'ImbalancePrice': in the Nordic single-price system the imbalance settlement price is set this "
-                   "way. From 2025 the hourly mean of the 15-min values",
+        "label": "Imbalance price (P_BAL)",
+        "meaning": "Imbalance price P_BAL: the price a balance responsible party pays or receives for its imbalance, "
+                   "set by Energinet from the mFRR and aFRR balancing prices (until 18 March 2025 mFRR only; verified "
+                   "2022-2024: up price in up-regulation hours, down price in down-regulation hours, DA price without "
+                   "regulation, 100 % / 100 % / 99.7 %). Nord Pool's mFRR data, field 'ImbalancePrice' (= Energinet's "
+                   "imbalance price in 99.99 % of the 15-min periods, March-December 2025). From March 2025 the "
+                   "hourly mean of the 15-min values",
         "unit": "EUR/MWh",
         "direction": "Above DA price when the system is short, below when long; extremes = balancing stress",
+        # shown on the dashboard's variable page: (stage, step, text)
+        "formation": [
+            ("Balancing", "Balancing need",
+             "For every 15-minute market time unit, Energinet determines the balancing need of DK1 and DK2. The "
+             "Nordic mFRR energy activation market (mFRR EAM, since 4 March 2025) activates bids in price order "
+             "across the Nordic bidding zones, as far as cross-zonal capacity allows."),
+            ("Balancing", "mFRR balancing prices",
+             "The Nordic pricing module sets one marginal price for up-regulation and one for down-regulation in each "
+             "bidding zone: the mFRR up and down prices (Nord Pool: Up price, Down price)."),
+            ("Balancing", "aFRR balancing prices",
+             "aFRR is activated automatically within the quarter-hour to restore the frequency. Its energy is priced "
+             "per direction as a volume-weighted average: the aFRR up and down prices."),
+            ("Imbalance settlement", "Dominating direction",
+             "The direction of the mFRR demand in the quarter-hour: up-regulation (system short), down-regulation "
+             "(system long), or none."),
+            ("Imbalance settlement", "Imbalance price",
+             "Since 19 March 2025: in up-regulation the higher of the mFRR and aFRR up prices, in down-regulation the "
+             "lower of the mFRR and aFRR down prices, without a direction the day-ahead price. From 4 to 18 March "
+             "2025 the mFRR price in the dominating direction. Before 4 March 2025 the hourly mFRR price in the "
+             "dominating direction, or the day-ahead price without regulation."),
+            ("Imbalance settlement", "Settlement",
+             "eSett settles each balance responsible party's imbalance per 15-minute imbalance settlement period at "
+             "this one price (single price, single position): a party that is short pays it, a party that is long "
+             "receives it."),
+            ("This thesis", "P_BAL",
+             "Nord Pool republishes Energinet's imbalance price on its mFRR page (field ImbalancePrice). P_BAL is its "
+             "hourly mean. From 4 March to 31 December 2025 the price was set by aFRR in 41 % (DK1) and 43 % (DK2) "
+             "of the quarter-hours, by mFRR in 49 % and 40 %, and by the day-ahead price in 9 % and 15 %."),
+        ],
     },
     "b_dominating_direction": {
         "meaning": "Dominating regulation direction in the hour: Nord Pool 'Up' -> +1, 'Down' -> -1, empty -> 0 "
@@ -414,12 +444,13 @@ LITERATURE = {
     },
     "x_da_bal_spread": {
         "name": "DA-BAL spread",
-        "definition": "S_DA-BAL = P_DA - P_BAL; P_BAL = balancing (regulating power) price by regulation direction "
-                      "(up price / down price / DA price when no regulation)",
-        "interpretation": "Scarcity of balancing resources; computed ex-post (balancing price disclosed with a delay)",
+        "definition": "S_DA-BAL = P_DA - P_BAL; P_BAL = imbalance price (the mFRR price by regulation direction, "
+                      "from 19 March 2025 also the aFRR price; DA price when no regulation)",
+        "interpretation": "Scarcity of balancing resources; computed ex-post (imbalance price disclosed with a delay)",
         "literature_source": "ENTSO-E / Nord Pool (DA); ENTSO-E (BAL)",
-        "deviation": "P_BAL = Nord Pool's mFRR data, field 'ImbalancePrice' (in the Nordic single-price system the "
-                     "imbalance settlement price is the mFRR price of the dominating direction). Verified for "
+        "deviation": "P_BAL = Nord Pool's mFRR data, field 'ImbalancePrice' (the imbalance settlement price: the "
+                     "mFRR price of the dominating direction until 18 March 2025; from 19 March 2025 Energinet also "
+                     "lets the aFRR price set it, see b_imbalance_price). Verified for "
                      "2022-2024 to equal the direction-based regulating price (up hours: = up price 100 %; down "
                      "hours: = down price 100 %; no regulation: = DA price 99.7 %). From March 2025 (mFRR EAM, "
                      "15-min settlement) it is the hourly mean of the 15-min values, which cannot be rebuilt from an "
@@ -428,7 +459,8 @@ LITERATURE = {
     "x_id_bal_spread": {
         "name": "ID-BAL spread",
         "definition": "S_ID-BAL = P_ID - P_BAL (P_ID and P_BAL as above)",
-        "interpretation": "Incentive (opportunity cost) to reduce imbalances in the intraday market",
+        "interpretation": "What a party gains or loses by leaving its position to imbalance settlement instead of "
+                          "closing it in intraday: the incentive to reduce imbalances in the intraday market",
         "literature_source": "Nord Pool FTP (ID); ENTSO-E (BAL)",
         "deviation": "As for the DA-ID and DA-BAL spreads.",
     },

@@ -24,20 +24,23 @@ SECTIONS, in three parts
                        on one time axis, large errors by sign and the spread's mean in
                        them (error_spreads step). The shocks_and_breaks data are in
                        SITE.hypothesis, not shown
-  2 VARX model
-    Overall pipeline   the steps and their key facts; each links to its section
+  2 VAR model
+    Overall pipeline   the stages and their key facts; how the model is rebuilt from
+                       scratch (libraries, tests of the data vs tests of the model)
     Data overview      the model variables and their inputs, in folders by
                        theme: hourly series per zone (every value on hover),
                        source, definition, statistics (no CSV download: the
                        page may go online, and Nord Pool limits redistribution)
-    VARX tests         stationarity, lag selection and residual checks, from the
-                       CSV files of those steps (plots/<name>/...), with their
-                       formulas
-    VARX results       what the hypothesis expects (expected_signs, from main.py),
-                       the main results, the responses over time and the Granger
-                       decisions that change with the lag structure; the rest
-                       (models, method, comparisons, all robustness tables) folded
-                       under Details; from the CSV files of the varx step
+    Data tests         stationarity and its robustness (stationarity step)
+    VAR model          the VAR built step by step with statsmodels (var_step_<n> steps):
+                       the steps, the model, the code line by line, the model
+                       tests, the results and the conclusions of each step
+    First VARX         hidden until shown: the first full estimation, kept for
+                       reference: the model, lag selection, residual checks (their
+                       steps' CSV files), what the hypothesis expects
+                       (expected_signs, from main.py), the main results, the
+                       responses over time and the Granger decisions that change
+                       with the lag structure; the rest folded under Details
   3 Next steps         the open questions (flags.py) and the next stage
 The formulas are drawn by matplotlib's mathtext into data/math/<key>.svg, so
 the page needs no maths library and no internet.
@@ -49,6 +52,7 @@ import json
 import math
 import shutil
 from datetime import datetime
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 import matplotlib
@@ -80,6 +84,20 @@ DECIMALS = 3  # hourly values in the data files
 # the formulas of the page (matplotlib mathtext, a subset of LaTeX)
 EQUATIONS = {
     "varx": r"y_t = c + \sum_{i=1}^{p} A_i\, y_{t-i} + B\, x_t + D\, d_t + u_t",
+    "var": r"y_t = c + \sum_{i=1}^{p} A_i\, y_{t-i} + u_t",
+    "var_exo": r"y_t = c + \sum_{i=1}^{p} A_i\, y_{t-i} + B\, x_t + u_t",
+    "var_dum": r"y_t = c + \sum_{i=1}^{p} A_i\, y_{t-i} + D\, d_t + u_t",
+    "var_dum_exo": r"y_t = c + \sum_{i=1}^{p} A_i\, y_{t-i} + D\, d_t + B\, x_t + u_t",
+    # the step-by-step VAR: the Granger test (Wald) and the impulse responses
+    "var_granger": r"H_0:\ a_{jk,1} = a_{jk,2} = \cdots = a_{jk,p} = 0",
+    "var_wald": r"W = (C\hat{\beta})^{\prime}\,\left[C\,\hat{V}\,C^{\prime}\right]^{-1}(C\hat{\beta})\ \sim\ \chi^2(p)"
+                r"\ \ \mathrm{under}\ H_0",
+    "var_wald_ssr": r"W = (T - Kp - 1)\ \dfrac{SSR_r - SSR_u}{SSR_u}",
+    "var_wald_ssr_exo": r"W = (T - Kp - 1 - m)\ \dfrac{SSR_r - SSR_u}{SSR_u}",
+    "var_strength": r"\mathrm{strength} = \dfrac{W}{p},\qquad E[\,W\,] = p\ \ \mathrm{without\ causality}"
+                    r"\ \ \Rightarrow\ \ \mathrm{strength} \approx 1",
+    "var_irf": r"\Phi_0 = I,\qquad \Phi_h = \sum_{i=1}^{\min(h,\,p)} \Phi_{h-i}\, A_i,\qquad"
+               r"r_{kj}(h) = \Phi_h[k,j]\;\sigma_j\ \pm\ 1.96\ \mathrm{se}",
     "adf": r"\Delta y_t = \alpha + \gamma\, y_{t-1} + \sum_{j=1}^{k} \delta_j\, \Delta y_{t-j} + \varepsilon_t"
            r"\qquad H_0:\ \gamma = 0\ \ \mathrm{(unit\ root)}",
     "kpss": r"\eta = \dfrac{1}{T^2\,\hat{\sigma}^2_{LR}} \sum_{t=1}^{T} S_t^2,\quad S_t = \sum_{s=1}^{t} \hat{e}_s"
@@ -110,8 +128,6 @@ EQUATIONS = {
           r" \Phi_h = \sum_{i=1}^{\mathrm{min}(h,p)} \Phi_{h-i} A_i",
     "cholesky": r"\Sigma_u = P P^{\prime},\qquad \varepsilon_t = P^{-1} u_t,\qquad \Theta_h = \Phi_h P",
     "error": r"e_t = F_t - A_t\qquad F_t:\ \mathrm{day\ ahead\ forecast},\quad A_t:\ \mathrm{actual}",
-    "ram": r"\mathrm{RAM} = F_{\mathrm{max}} + F_{\mathrm{RA}} - F_{\mathrm{RM}} - F_0 - F_{\mathrm{AAC}},\qquad"
-           r" F_0 = F_{\mathrm{ref}} - \mathrm{PTDF}\cdot NP_{\mathrm{ref}}",
     "spreads": r"S^{\mathrm{DA}-\mathrm{ID}}_t = P^{\mathrm{DA}}_t - P^{\mathrm{ID}}_t,\qquad"
                r" S^{\mathrm{ID}-\mathrm{BAL}}_t = P^{\mathrm{ID}}_t - P^{\mathrm{BAL}}_t,\qquad"
                r" S^{\mathrm{DA}-\mathrm{BAL}}_t = P^{\mathrm{DA}}_t - P^{\mathrm{BAL}}_t",
@@ -143,6 +159,13 @@ RESULT_FILES = {
     "granger": "varx/granger.csv", "structures": "varx/robustness_structures.csv",
     "irf_robustness": "varx/irf_robustness.csv", "irf": "varx/impulse_responses.csv",
 }
+# the CSV files of the step-by-step VAR, under plots/<name>/: one folder per step (var_step_0, var_step_1, ...),
+# read together into one table per kind, with the step's name from its folder (var_step_0 -> "Step 0")
+VAR_FILES = {"steps": "var_step_*/variables.csv", "orders": "var_step_*/orders.csv",
+             "checks": "var_step_*/checks.csv", "granger": "var_step_*/granger.csv", "responses": "var_step_*/irf.csv",
+             "sensitivity": "var_step_*/sensitivity.csv", "sensitivity_granger": "var_step_*/sensitivity_granger.csv",
+             "sensitivity_irf": "var_step_*/sensitivity_irf.csv", "controls": "var_step_*/controls.csv",
+             "dummies": "var_step_*/dummies.csv"}
 # the CSV files of the forecast_errors step, under plots/<name>/
 ERROR_FILES = {
     "summary": "forecast_errors/summary.csv", "hour_month": "forecast_errors/hour_month.csv",
@@ -204,6 +227,7 @@ def variables(df: pd.DataFrame, spec: Spec) -> list[dict]:
             "sources": _raw_sources(col, resolver), "availability": meta.get("availability", ""),
             "definition": lit.get("definition", ""), "transformation": meta.get("transformation", ""),
             "deviation": lit.get("deviation", ""), "inputs": DERIVED_FEATURES.get(col, {}).get("inputs", []),
+            "formation": meta.get("formation", []),
             "calendar": col in spec.calendar, "zones": [], "stats": {},
         }
         if not record["calendar"]:
@@ -212,6 +236,7 @@ def variables(df: pd.DataFrame, spec: Spec) -> list[dict]:
                 if varies(s):
                     record["zones"].append(zone)
                     record["stats"][zone] = {"mean": _number(s.mean()), "sd": _number(s.std()),
+                                             "median_abs": _number(s.abs().median()),  # the typical size of a value
                                              "min": _number(s.min()), "max": _number(s.max()),
                                              "missing_pct": round(100 * s.isna().mean(), 2)}
         records.append(record)
@@ -248,11 +273,17 @@ def results(plot_dir: Path, files: dict) -> dict:
     impulse responses per (zone, system, response, shock), event studies per (zone, error, spread, sign)."""
     out = {}
     for key, rel in files.items():
-        path = plot_dir / rel
-        if not path.exists():
+        paths = sorted(plot_dir.glob(rel))  # one file, or one per step of the step-by-step VAR (var_step_*)
+        if not paths:
             out[key] = None
             continue
-        table = pd.read_csv(path)
+        tables = []
+        for path in paths:
+            table = pd.read_csv(path)
+            if path.parent.name.startswith("var_step_"):  # the step-by-step VAR: the step from its folder name
+                table.insert(0, "step", "Step " + path.parent.name.removeprefix("var_step_"))
+            tables.append(table)
+        table = pd.concat(tables, ignore_index=True)
         if key == "acf":
             out[key] = [{"zone": z, "system": s, "equation": e, "r": _series(g["r"])}
                         for (z, s, e), g in table.groupby(["zone", "system", "equation"], sort=False)]
@@ -266,6 +297,12 @@ def results(plot_dir: Path, files: dict) -> dict:
                          "orders": {o.replace("_", " "): {c: _series(g[f"{c}_{o}"]) for c in ("estimate", "lower", "upper")}
                                     for o in orders}}
                         for (z, s, r, k), g in table.groupby(["zone", "system", "response", "shock"], sort=False)]
+        elif key == "responses":  # step-by-step VAR: one array per (zone, step, lag order, impulse, response)
+            out[key] = [{"zone": z, "step": s, "p": int(p), "chosen": bool(c), "impulse": i, "response": r,
+                         "shock": float(g["shock"].iloc[0]),
+                         **{col: _series_with_gaps(g[col]) for col in ("estimate", "lower", "upper")}}
+                        for (z, s, p, c, i, r), g in table.groupby(["zone", "step", "p", "chosen", "impulse", "response"],
+                                                                    sort=False)]
         elif key in ("events", "around"):
             out[key] = [{"zone": z, "error": e, "spread": s, "sign": int(k), "h": g["h"].tolist(),
                          **{c: _series_with_gaps(g[c]) for c in ("mean", "lower", "upper")},
@@ -302,20 +339,26 @@ def write_equations(out: Path) -> dict:
     return paths
 
 
-def pipeline_facts(df: pd.DataFrame, records: list, plot_dir: Path) -> dict:
+def library_versions(names=("statsmodels", "arch", "pandas", "numpy")) -> dict:
+    """{library: installed version}, shown with the step-by-step VAR."""
+    out = {}
+    for lib in names:
+        try:
+            out[lib] = version(lib)
+        except PackageNotFoundError:
+            out[lib] = None
+    return out
+
+
+def pipeline_facts(df: pd.DataFrame, records: list) -> dict:
     """Key facts of the pipeline stages, shown on the overview."""
     hours = int(df["datetime_utc"].nunique())
     sources = sorted({s.split(" — ")[0] for r in records for s in r["sources"] if s and not s.startswith("Calendar")})
-    facts = {
+    return {
         "period": f"{df['datetime_utc'].min():%Y-%m-%d} to {df['datetime_utc'].max():%Y-%m-%d} (UTC)",
         "hours": hours, "zones": zones(df), "sources": sources,
         "counts": {role: sum(1 for r in records if r["role"] == role) for role in ("Endogenous", "Exogenous", "Input")},
     }
-    orders_path = plot_dir / "lag_selection" / "lag_orders.csv"
-    if orders_path.exists():
-        orders = pd.read_csv(orders_path)
-        facts["lag_orders"] = sorted(orders["p"].unique().tolist())
-    return facts
 
 
 # ---------------------------------------------------------------------------
@@ -350,10 +393,10 @@ def run(df: pd.DataFrame, spec: Spec, plot_dir, title: str = "Thesis dashboard",
     site = {
         "title": title, "dataframe": name, "generated": f"{datetime.now():%Y-%m-%d %H:%M}",
         "zones": zones(df), "themes": [t for t, _ in THEMES] + ["Other"],
-        "facts": pipeline_facts(df, records, Path(plot_dir)), "variables": records,
+        "facts": pipeline_facts(df, records), "variables": records,
         "errors": results(Path(plot_dir), ERROR_FILES), "spreads": results(Path(plot_dir), SPREAD_FILES),
         "hypothesis": hypothesis(Path(plot_dir)),
-        "tests": tests(Path(plot_dir)),
+        "tests": tests(Path(plot_dir)), "var": results(Path(plot_dir), VAR_FILES), "libraries": library_versions(),
         "results": results(Path(plot_dir), RESULT_FILES), "expected": expected_signs or {}, "math": write_equations(out),
         "flags": {"points": POINTS, "limitations": LIMITATIONS},
     }

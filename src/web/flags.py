@@ -6,7 +6,9 @@ text: they do not update when the data change.
 
 POINTS        what the first estimation taught (a green "learning" circle) and the question it raises
               (a blue "question" circle at the same place; all questions are also listed on the
-              "Questions and next steps" page)
+              "Questions and next steps" page). A point with learning None has only the question, one
+              with question None only the learning (the learnings of the step-by-step VAR, at the end; their
+              "step" is the step they belong to, and they are shown only while that step is selected).
 LIMITATIONS   the limitations of the data and the model (yellow circles)
 
 at: where the circles go: [selector, enclosing element to mark or None] pairs; the same note can sit in
@@ -27,7 +29,7 @@ POINTS = [
     },
     {
         "title": "Extreme hours",
-        "learning": "Since March 2025 the balancing price reaches extreme values far more often than in the periods "
+        "learning": "Since March 2025 the imbalance price reaches extreme values far more often than in the periods "
                     "studied by Spodniak et al. and Nieminen, so neither a fixed price window nor a short list of "
                     "known events fits 2025 directly. The window of Spodniak et al. (2021), −150 to 400 EUR/MWh, "
                     "would remove 3.5 % of all hours. Checking the 110 hours above 800 or below −900 EUR/MWh (60 in "
@@ -36,7 +38,7 @@ POINTS = [
         "question": "How should the extreme balancing prices enter the model: as they are, removed with the fixed "
                     "window of Spodniak et al., or capped at a high percentile, so that a few hours cannot dominate "
                     "the least-squares estimates?",
-        "at": [["#tests-variance", None]],
+        "at": [["#results-variance", None]],
     },
     {
         "title": "The ordering",
@@ -58,7 +60,7 @@ POINTS = [
                     "and adding lags at one and two weeks changes two Granger decisions.",
         "question": "Should the main model include the lags at one and two weeks, even though they lie outside the "
                     "contiguous lag orders that AIC compares? Or just take it as it is?",
-        "at": [["#tests-weekly", None]],
+        "at": [["#results-weekly", None]],
     },
     {
         "title": "The wind error",
@@ -78,13 +80,14 @@ POINTS = [
                     "replace it.",
         "question": "Should the forecast ramp of the same hour replace the actual ramp of the previous hour as the "
                     "ramping control?",
-        "at": [["#tests-ramp", None]],
+        "at": [["#results-ramp", None]],
     },
     {
         "title": "The market redesigns",
-        "learning": "The balancing price changed character after the mFRR energy activation market started in March "
-                    "2025. Estimating the model before and after the redesign, and with the 15-minute balancing "
-                    "price, would show whether the effects changed with the new market.",
+        "learning": "The imbalance price changed character after the mFRR energy activation market started in March "
+                    "2025, and from 19 March Energinet also lets the aFRR price set it. Estimating the model before "
+                    "and after the redesign, and with the 15-minute imbalance price, would show whether the effects "
+                    "changed with the new market.",
         "question": "Should the sample be split at March 2025, even though only two months come before the redesign, "
                     "or should a single model allow the links to change after March?",
         "at": [["#results-h", ".intro"]],
@@ -114,6 +117,303 @@ POINTS = [
                     "generalized additive model and quantile regression with the current specification?",
         "at": [["img[data-math='varx']", "figure"]],
     },
+    {
+        "title": "Intraday capacity",
+        "learning": None,
+        "question": "Are the Nordic intraday capacities recalculated or cut during the day after a big forecast "
+                    "change, or are they fixed after the ATC extraction? If they are recalculated, intraday trades "
+                    "would not share a big error as easily as assumed on the Hypothesis page.",
+        "at": [["#fx-intraday", None]],
+    },
+    # the step-by-step VAR (learnings only, one set per step; short: the point first, then why)
+    {
+        "title": "Filling the gaps",
+        "learning": "The wind error misses 123 hours, mostly whole days. We fill each gap with a straight line. Cutting "
+                    "the hours out would break the hour-by-hour order the model needs.",
+        "question": None,
+        "step": "Step 0",
+        "at": [["#var-variables-h", None]],
+    },
+    {
+        "title": "Leftover pattern",
+        "learning": "The residuals still follow a pattern, two days and one week back. 25 lags cannot reach that far. "
+                    "Price spikes also make this test fail more easily.",
+        "question": None,
+        "step": "Step 0",
+        "at": [["#var-checks-h", None]],
+    },
+    {
+        "title": "Wind moves balancing",
+        "learning": "Wind errors help predict the ID-BAL spread, not the DA-ID spread. So wind surprises show up in "
+                    "balancing, not in intraday. It takes two lags: ID-BAL reacts to the change in the error.",
+        "question": None,
+        "step": "Step 0",
+        "at": [["#var-granger-h", None]],
+    },
+    {
+        "title": "The strongest links",
+        "learning": "In DK1 the strongest link is wind error → ID-BAL. In DK2 it is ID-BAL → DA-ID. The ID-BAL spread "
+                    "predicts the others best.",
+        "question": None,
+        "step": "Step 0",
+        "at": [["#var-granger", ".card"]],
+    },
+    {
+        "title": "Significant but small",
+        "learning": "With 8,700 hours, even a small effect is significant. The strongest link explains about 1 % of "
+                    "what is left unexplained. Significant means the effect exists, not that it is big.",
+        "question": None,
+        "step": "Step 0",
+        "at": [["#var-granger-guide", None]],
+    },
+    {
+        "title": "How big the wind effect is",
+        "learning": "A usual wind surprise lowers ID-BAL by about 12 EUR/MWh one hour later. That is a third of a "
+                    "normal hour. It fades within a few hours. DA-ID barely moves.",
+        "question": None,
+        "step": "Step 0",
+        "at": [["#var-irf-h", None]],
+    },
+    {
+        "title": "Spikes",
+        "learning": "About 90 hours of price spikes carry most of the ID-BAL variance. Without them the wind link is "
+                    "clearer but smaller. The main result holds.",
+        "question": None,
+        "step": "Step 0",
+        "at": [["#var-sensitivity-h", None]],
+    },
+    # step 1: what changed from step 0, and what it means
+    {
+        "title": "Demand gaps",
+        "learning": "The demand error adds only 10 missing hours. They are filled the same way.",
+        "question": None,
+        "step": "Step 1",
+        "at": [["#var-variables-h", None]],
+    },
+    {
+        "title": "Lag order: same",
+        "learning": "Still 25 lags. HQ now agrees with AIC. With demand in the model, the same hour of the day before "
+                    "matters more.",
+        "question": None,
+        "step": "Step 1",
+        "at": [["#var-lags-h", None]],
+    },
+    {
+        "title": "A weekly pattern appears",
+        "learning": "The leftover pattern now also sits one week back. It comes from the demand error: demand has a "
+                    "weekly rhythm. Lags up to 25 hours cannot catch it.",
+        "question": None,
+        "step": "Step 1",
+        "at": [["#var-checks-h", None]],
+    },
+    {
+        "title": "Demand does not move the spreads",
+        "learning": "Demand errors do not predict either spread. Wind errors still predict ID-BAL as before. So the wind "
+                    "effect of step 0 was not demand in disguise.",
+        "question": None,
+        "step": "Step 1",
+        "at": [["#var-granger-h", None]],
+    },
+    {
+        "title": "The errors predict each other",
+        "learning": "New: the wind and demand errors predict each other, among the strongest links. Possible reasons: "
+                    "shared weather, or how actual demand is measured.",
+        "question": None,
+        "step": "Step 1",
+        "at": [["#var-granger", ".card"]],
+    },
+    {
+        "title": "Below the line",
+        "learning": "Demand → ID-BAL adds 0.3 % to the unexplained part. Significance needs 0.44 %. Wind → ID-BAL "
+                    "still adds about 1 %.",
+        "question": None,
+        "step": "Step 1",
+        "at": [["#var-granger-guide", None]],
+    },
+    {
+        "title": "Demand surprises do little",
+        "learning": "A demand surprise moves ID-BAL by about 3 EUR/MWh at most, in no clear direction. The wind "
+                    "response is unchanged. Balancing prices react to wind surprises, not demand ones.",
+        "question": None,
+        "step": "Step 1",
+        "at": [["#var-irf-h", None]],
+    },
+    {
+        "title": "Fragile demand links",
+        "learning": "The demand links change when the spikes are capped. They rest on a few extreme hours. The wind → "
+                    "ID-BAL link holds either way.",
+        "question": None,
+        "step": "Step 1",
+        "at": [["#var-sensitivity-h", None]],
+    },
+    {
+        "title": "Step 1 confirms step 0",
+        "learning": "The wind results move by 3 % or less. The spreads are explained no better. Adding demand confirms "
+                    "step 0 rather than changing it.",
+        "question": None,
+        "step": "Step 1",
+        "at": [[".var-conclusions[data-step='Step 1'] .var-compare", ".card"]],
+    },
+    # step 2: what changed from step 1, and what it means
+    {
+        "title": "The dummies",
+        "learning": "Step 2 adds 34 dummies: 23 for the hour of the day, 11 for the month. They come from the clock, "
+                    "so they have no gaps.",
+        "question": None,
+        "step": "Step 2",
+        "at": [["#var-variables-h", None]],
+    },
+    {
+        "title": "HQ needs fewer lags",
+        "learning": "AIC still picks 25 lags. HQ drops from 25 to 2 or 3: the lags of the day before were copying the "
+                    "daily pattern, which the dummies now hold.",
+        "question": None,
+        "step": "Step 2",
+        "at": [["#var-lags-h", None]],
+    },
+    {
+        "title": "Less pattern left",
+        "learning": "The leftover pattern shrinks, and shocks fade faster. What is left is mostly weekly: the dummies "
+                    "do not tell weekdays from weekends.",
+        "question": None,
+        "step": "Step 2",
+        "at": [["#var-checks-h", None]],
+    },
+    {
+        "title": "The wind link holds",
+        "learning": "Wind → ID-BAL is as strong as in step 1. So it is not a time-of-day effect.",
+        "question": None,
+        "step": "Step 2",
+        "at": [["#var-granger-h", None]],
+    },
+    {
+        "title": "A calendar link goes",
+        "learning": "The demand error no longer predicts the wind error. In step 1 that link was the shared daily shape "
+                    "of the two errors.",
+        "question": None,
+        "step": "Step 2",
+        "at": [["#var-granger", ".card"]],
+    },
+    {
+        "title": "Still well above the line",
+        "learning": "Wind → ID-BAL still adds about 1 % to the unexplained part. Significance needs 0.44 %.",
+        "question": None,
+        "step": "Step 2",
+        "at": [["#var-granger-guide", None]],
+    },
+    {
+        "title": "Same wind response",
+        "learning": "A usual wind surprise lowers ID-BAL by about 13 EUR/MWh, as in step 1. Demand surprises now push "
+                    "ID-BAL the expected way, but weakly.",
+        "question": None,
+        "step": "Step 2",
+        "at": [["#var-irf-h", None]],
+    },
+    {
+        "title": "Where the calendar sits",
+        "learning": "The demand error has a strong daily shape: every hour differs from midnight. The spreads hardly "
+                    "do, once their own past is in the model.",
+        "question": None,
+        "step": "Step 2",
+        "at": [["#var-dummies-h", None]],
+    },
+    {
+        "title": "Spikes: fewer changes",
+        "learning": "Two conclusions change when the spikes are capped, one fewer than in step 1. The wind → ID-BAL "
+                    "link holds either way.",
+        "question": None,
+        "step": "Step 2",
+        "at": [["#var-sensitivity-h", None]],
+    },
+    {
+        "title": "The calendar was not the wind effect",
+        "learning": "The dummies leave the hypothesis result as it was. They remove part of the link between the two "
+                    "errors and much of the leftover pattern. From here on, every effect is measured beyond the time "
+                    "of day and the month.",
+        "question": None,
+        "step": "Step 2",
+        "at": [[".var-conclusions[data-step='Step 2'] .var-compare", ".card"]],
+    },
+    # step 3: what changed from step 2, and what it means
+    {
+        "title": "The controls",
+        "learning": "Step 3 adds 9 controls in DK1 and 7 in DK2, on top of the dummies: wind ramp, hydro levels and "
+                    "cross-border flows. Cables a zone does not have are left out.",
+        "question": None,
+        "step": "Step 3",
+        "at": [["#var-variables-h", None]],
+    },
+    {
+        "title": "Lag order: same",
+        "learning": "Still 25 lags in both zones. The controls do not change the lag choice.",
+        "question": None,
+        "step": "Step 3",
+        "at": [["#var-lags-h", None]],
+    },
+    {
+        "title": "Pattern still left",
+        "learning": "The leftover pattern is a little larger than in step 2. The controls have no lags, so they cannot "
+                    "remove the weekly pattern.",
+        "question": None,
+        "step": "Step 3",
+        "at": [["#var-checks-h", None]],
+    },
+    {
+        "title": "The wind link halves",
+        "learning": "Wind → ID-BAL is half as strong, but still significant. The wind ramp takes over part of it: the "
+                    "ramp holds the hour-to-hour change in wind, which is what ID-BAL reacts to.",
+        "question": None,
+        "step": "Step 3",
+        "at": [["#var-granger-h", None]],
+    },
+    {
+        "title": "New ranking",
+        "learning": "Links that start from ID-BAL are now the strongest. Wind → ID-BAL drops from first to sixth in "
+                    "DK1.",
+        "question": None,
+        "step": "Step 3",
+        "at": [["#var-granger", ".card"]],
+    },
+    {
+        "title": "Just above the line",
+        "learning": "Wind → ID-BAL now adds about 0.55 % to the unexplained part. Significance needs 0.44 %. It is "
+                    "still there, but small.",
+        "question": None,
+        "step": "Step 3",
+        "at": [["#var-granger-guide", None]],
+    },
+    {
+        "title": "Half the wind response",
+        "learning": "A usual wind surprise now lowers ID-BAL by about 6 EUR/MWh, half of step 2. In DK1 it bounces "
+                    "back the next hour. Demand surprises still do little.",
+        "question": None,
+        "step": "Step 3",
+        "at": [["#var-irf-h", None]],
+    },
+    {
+        "title": "Which controls matter",
+        "learning": "The wind ramp matters for ID-BAL in both zones: rising wind output raises the spread. More export "
+                    "to Germany lowers it. Hydro levels hardly matter hour by hour.",
+        "question": None,
+        "step": "Step 3",
+        "at": [["#var-controls-h", None]],
+    },
+    {
+        "title": "Spikes, again",
+        "learning": "As in step 2, the same two links depend on the spikes. The wind → ID-BAL link holds either way.",
+        "question": None,
+        "step": "Step 3",
+        "at": [["#var-sensitivity-h", None]],
+    },
+    {
+        "title": "Part of the wind effect is the ramp",
+        "learning": "The controls barely improve the fit, but they halve the wind effect, with or without the dummies. "
+                    "Part of what the earlier steps called a wind effect is the ramp. Whether the ramp is a control or "
+                    "part of the surprise is now the key question (question 6).",
+        "question": None,
+        "step": "Step 3",
+        "at": [[".var-conclusions[data-step='Step 3'] .var-compare", ".card"]],
+    },
 ]
 
 LIMITATIONS = [
@@ -139,21 +439,21 @@ LIMITATIONS = [
                 "in both zones, the day after the mFRR energy activation market started, and rises again in "
                 "November and December. Neither the forecast nor the actual demand becomes more variable; they agree "
                 "less. The cause is still open.",
-        "at": [["#tests-variance", None]],
+        "at": [["#results-variance", None]],
     },
     {
         "title": "Leftover autocorrelation",
         "text": "The LM test rejects no residual autocorrelation in every model, in both its forms. Most of the pattern "
                 "sits at lag 1 in the wind-error equation, and more lags do not remove it. The bootstrap keeps it in the "
                 "Granger p-values and response bands, but the coefficients may still be biased.",
-        "at": [["#tests-lm", None]],
+        "at": [["#results-lm", None]],
     },
     {
         "title": "Sample length",
         "text": "The model uses one year of hourly data, against five years in Spodniak et al. A year holds only "
                 "about 26 two-week blocks, which limits how precisely the bootstrap can measure uncertainty, and BIC "
                 "and HQ would need one to three years of data to settle on the order AIC picks.",
-        "at": [["#tests-lags h2", None]],
+        "at": [["#results-lags h2", None]],
     },
     {
         "title": "Many tests",
@@ -202,8 +502,11 @@ LIMITATIONS = [
         "at": [["img[data-math='error']", "figure"]],
     },
     {
-        "title": "Hourly balancing price",
-        "text": "Since March 2025 the balancing price is set for every quarter-hour. The hourly mean mixes "
+        "title": "Imbalance price",
+        "text": "The balancing spreads use the imbalance price, the price a party pays or receives for its imbalance. "
+                "Until 18 March 2025 it was the mFRR price in the dominating direction. From 19 March Energinet also "
+                "lets the aFRR price set it, which happened in about 40 % of the quarter-hours from March to "
+                "December. Since March 2025 the imbalance price is set for every quarter-hour. The hourly mean mixes "
                 "quarter-hours with different regulation states in 68 % of the hours after March, which makes the "
                 "balancing spreads noisy and hard to explain with any model of hourly averages.",
         "at": [["#data-h", ".intro"]],

@@ -12,7 +12,8 @@ Code layout (src/):
                  error_spreads.py (step 2: what the forecast errors do to the price spreads),
                  shocks_and_breaks.py (the shocks of the forecast errors, the breaks, the spreads around a shock)
     VAR_tests/   stationarity.py, lag_selection.py, residual_checks.py
-    models/      VARX.py (the model, Granger causality, impulse responses)
+    models/      VARX.py (the first VARX: the model, Granger causality, impulse responses),
+                 var_step_0.py (the VAR built step by step: one file per step, settings inside the file)
     web/         build.py + assets/ (the dashboard for the supervisors)
     latex_outputs.py  the figures and tables of the LaTeX thesis
     imports/     download scripts for the raw data (not run by main.py)
@@ -30,6 +31,10 @@ For every dataframe, the steps run in this order:
     lag_selection      plots/<name>/lag_selection/
     residual_checks    plots/<name>/residual_checks/      (the VARX with the chosen lag order)
     varx               plots/<name>/varx/                 (the VARX: Granger causality, impulse responses)
+    var_step_0         plots/<name>/var_step_0/           (step 0 of the VAR built step by step)
+    var_step_1         plots/<name>/var_step_1/           (step 1: step 0 + the demand forecast error)
+    var_step_2         plots/<name>/var_step_2/           (step 2: step 1 + the hour and month dummies)
+    var_step_3         plots/<name>/var_step_3/           (step 3: step 2 + the exogenous controls)
     web                web/<name>/index.html              (the dashboard: open it in a browser)
     latex              latex_outputs/<name>/              (the figures and tables used in the LaTeX thesis)
 
@@ -58,7 +63,7 @@ from common import PLOTS_DIR  # noqa: E402
 from dataframe import building, correlation, visualisation  # noqa: E402
 from dataframe.documentation import write_documentation  # noqa: E402
 from hypothesis import error_spreads, forecast_errors, shocks_and_breaks  # noqa: E402
-from models import VARX  # noqa: E402
+from models import VARX, var_step_0, var_step_1, var_step_2, var_step_3  # noqa: E402
 from VAR_tests import lag_selection, residual_checks, stationarity  # noqa: E402
 from web import build as web  # noqa: E402
 
@@ -119,6 +124,10 @@ STEPS = {
     "lag_selection": True,
     "residual_checks": True,
     "varx": True,
+    "var_step_0": True,
+    "var_step_1": True,
+    "var_step_2": True,
+    "var_step_3": True,
     "web": True,
     "latex": True,
 }
@@ -165,6 +174,14 @@ ANALYSES = {
                     "other_orders": {"spread first": [*SPREADS, "c_wind_total_err", "c_load_err"]},
                     "horizon": 48, "window_hours": 336, "draws": 1000, "band": 0.95, "alpha": 0.05, "seed": 2025,
                     "literature_lags": LITERATURE_LAGS, "weekly_lags": WEEKLY_LAGS}),
+    # var_step_<n>: the VAR built up step by step, one file per step (src/models/var_step_<n>.py), each adding one
+    # thing to the step before; the variables and settings are at the top of each file. Step 1 adds the demand
+    # forecast error, step 2 the hour and month dummies, step 3 the controls (ramp, hydro, cross-border flows).
+    # Planned: step 4 + Cholesky ordering and the robust inference of the varx step.
+    "var_step_0": (var_step_0, {}),
+    "var_step_1": (var_step_1, {}),
+    "var_step_2": (var_step_2, {}),
+    "var_step_3": (var_step_3, {}),
     "web": (web, {"title": "Forecast errors and price spreads in DK1 and DK2", "expected_signs": EXPECTED_SIGNS}),
     # descriptive: file name of the descriptive-statistics table of the endogenous variables (appendix; "" = none)
     "latex": (latex_outputs, {"figures": LATEX_FIGURES, "descriptive": "descriptive_statistics.tex"}),

@@ -16,11 +16,12 @@
     <nav class="tabs" aria-label="Sections">
       <a class="part" href="#hypothesis" data-section="hypothesis"><span class="part-num">1</span>Hypothesis</a>
       <div class="part-group">
-        <a class="part" href="#pipeline" data-part="model"><span class="part-num">2</span>VARX model</a>
+        <a class="part" href="#pipeline" data-part="model"><span class="part-num">2</span>VAR model</a>
         <a href="#pipeline" data-section="pipeline">Overall pipeline</a>
         <a href="#data" data-section="data">Data overview</a>
-        <a href="#tests" data-section="tests">VARX tests</a>
-        <a href="#results" data-section="results">VARX results</a>
+        <a href="#tests" data-section="tests">Data tests</a>
+        <a href="#var" data-section="var">Step-by-step VAR</a>
+        <a href="#results" data-section="results" class="first-varx-tab" hidden>First VARX</a>
       </div>
       <a class="part" href="#questions" data-section="questions"><span class="part-num">3</span>Next steps</a>
     </nav>
@@ -97,50 +98,27 @@
       <ol class="fb-steps">
         <li class="fb-step"><span class="step-tag">D-2</span>
           <div><b>Individual grid models (IGMs)</b>
-            <p>Each TSO models its grid for every hour of the delivery day: topology, planned outages and its forecasts
-              of load and generation, wind included. It also sends Nordic RCC its critical network elements and
-              contingencies (CNECs) and its combined dynamic constraints, sets of lines whose summed flow is limited
-              for stability, each with a maximum flow (Fmax).</p></div></li>
+            <p>Each TSO models its grid for the next day, with its own forecasts of load and wind.</p></div></li>
         <li class="fb-step"><span class="step-tag">D-1, morning</span>
-          <div><b>Common grid model (CGM) and PTDFs</b>
-            <p>The TSOs update their models for new outages and forecast changes, which is common. Nordic RCC merges
-              them into the common grid model and computes the power transfer distribution factors (PTDFs): how much a
-              change in each zone's net position loads each element. HVDC links, and radial AC links to other
-              synchronous areas, enter through advanced hybrid coupling (AHC): each gets a virtual bidding zone at its
-              connection point with its own PTDFs, so its flow competes for grid capacity in the auction instead of
-              having capacity reserved for it.</p></div></li>
-        <li class="fb-step"><span class="step-tag">D-1, morning</span>
-          <div><b>Remaining available margins (RAMs)</b>
-            <p>The RAM is the part of each element's capacity given to the market. F<sub>0</sub> is the flow that would
-              be on the element without any cross-zonal exchange, from the flows inside the bidding zones; it is taken
-              from the grid model, linearised with the PTDFs, and is not available for trade. F<sub>AAC</sub> is the
-              flow of capacity already allocated, F<sub>RA</sub> what remedial actions free up, and the flow reliability
-              margin F<sub>RM</sub> is set from the spread of past differences between the flows expected in the
-              capacity calculation and the realised flows. The TSOs validate the result. PTDFs and RAMs together form
-              the flow-based domain.</p>
-            <figure class="math"><img data-math="ram" alt="remaining available margin"></figure></div></li>
-        <li class="fb-step"><span class="step-tag">D-1, 11:00–12:00</span>
+          <div><b>Flow-based domain</b>
+            <p>The TSOs update their models, and Nordic RCC merges them. For each critical line it computes how much
+              each zone's trade loads it (PTDF) and how much capacity is left for trade (RAM): the line's limit minus
+              the flows already there without trade and a reliability margin.</p></div></li>
+        <li class="fb-step"><span class="step-tag">D-1, 12:00</span>
           <div><b>Day-ahead auction (SDAC)</b>
-            <p>The flow-based parameters are published by 11:00. At gate closure at 12:00, the Single Day-Ahead
-              Coupling clears prices and net positions inside the domain, with the Euphemia algorithm. It also respects
-              allocation constraints: ramping limits and loss factors on the HVDC links.</p></div></li>
+            <p>The domain is published by 11:00. At 12:00 the auction clears prices and trade inside it.</p></div></li>
         <li class="fb-step"><span class="step-tag">After the auction</span>
-          <div><b>ATC extraction (ATCE) for intraday</b>
-            <p>The flow already allocated in day-ahead is subtracted from each CNEC's margin, and an optimisation turns
-              what is left of the domain into available transfer capacities (ATCs), border by border, as large as
-              possible on all borders. These go to the Single Intraday Coupling (SIDC), both continuous trading and
-              the intraday auctions (IDAs). Intraday capacities are not flow-based.</p></div></li>
+          <div><b>ATC extraction (ATCE)</b>
+            <p>What day-ahead left of the domain becomes border capacities for intraday: the IDAs and continuous
+              trading.</p></div></li>
         <li class="fb-step"><span class="step-tag">Delivery</span>
           <div><b>Balancing (mFRR EAM)</b>
-            <p>The cross-zonal capacity still free after intraday gate closure is left for the mFRR energy activation
-              market.</p></div></li>
+            <p>The TSO activates mFRR bids to keep the system balanced, using the capacity left after intraday.</p></div></li>
         <li class="fb-step"><span class="step-tag">After delivery</span>
           <div><b>Imbalance settlement (eSett)</b>
-            <p>Each balance responsible party pays or receives the imbalance price for the difference between its
-              position and its metered production and consumption, per 15-minute period. Under the Nordic single price
-              and single position (since November 2021), the price is the mFRR price in the dominating direction, or
-              the day-ahead price without regulation, so an imbalance costs money when it adds to the system imbalance
-              and can earn money when it reduces it. eSett settles on behalf of the TSOs.</p></div></li>
+            <p>Each party pays or receives the imbalance price for its deviation, per 15 minutes. In Denmark it is the
+              balancing price in the dominating direction (mFRR, and since 19 March 2025 also aFRR), or the day-ahead
+              price without one. It is P<sub>BAL</sub> in the spreads.</p></div></li>
       </ol>
       <p class="note">Sources: Nordic RCC, <a href="https://nordic-rcc.net/flow-based/">nordic-rcc.net/flow-based</a>,
         and the supporting document of the Nordic capacity calculation methodology; eSett,
@@ -164,6 +142,98 @@
             <li>Their misses differ between participants and show up in each one's own imbalance.</li>
             <li>They are not observed in this thesis.</li>
           </ul>
+        </div>
+      </div>
+
+      <h3 class="sub-h" id="hypothesis-markets">Transmission of forecast errors through the market sequence</h3>
+      <div class="prose">
+        <p>Cross-zonal capacities are calculated on D-1 from the TSOs' grid models and forecasts. A forecast error
+          within the flow reliability margin (FRM) leaves the flow-based domain valid. A larger error leaves a domain
+          computed for a grid state that does not materialise: too loose in the direction that would relieve the error
+          and too tight in the other. How this passes through the market sequence depends on the bidding zone and on
+          whether the error leaves the system short or long. Flows allocated beyond the physical margin are resolved
+          by the TSO through remedial actions, at its own cost. In intraday the error becomes visible from IDA2 (22:00
+          on D-1) and in continuous trading towards gate closure.</p>
+      </div>
+      <div id="fx-markets" data-zone="DK1">
+        <div class="filters filters-inline" id="fx-zone" role="group" aria-label="Bidding zone"></div>
+        <div class="fx-profile">
+          <div class="fx-z" data-zone="DK1"><b>DK1 · Western Denmark, Continental European synchronous area.</b>
+            Main source of forecast error: wind, onshore and North Sea offshore; in 2025 the day-ahead wind forecast was
+            on average 17 % below actual production. Interconnections: DE (AC); NO2, SE3, NL, GB and DK2 (HVDC).</div>
+          <div class="fx-z" data-zone="DK2"><b>DK2 · Eastern Denmark, Nordic synchronous area.</b>
+            Copenhagen load centre and less wind, so demand forecast errors weigh relatively more. Interconnections: SE4
+            (AC); DE and DK1 (HVDC).</div>
+        </div>
+        <div class="fx-grid" role="table" aria-label="Expected effect of a forecast error at each market stage">
+          <div class="fx-corner" role="columnheader"></div>
+          <div class="fx-head" role="columnheader">Cross-zonal capacity<span>flow-based, calculated on D-1</span></div>
+          <div class="fx-head" role="columnheader">Day-ahead market<span>SDAC, gate closure 12:00 D-1</span></div>
+          <div class="fx-head" id="fx-intraday" role="columnheader">Intraday market<span>SIDC: IDA1–3, continuous</span></div>
+          <div class="fx-head" role="columnheader">Balancing<span>mFRR EAM and aFRR, real time</span></div>
+          <div class="fx-head" role="columnheader">Imbalance settlement<span>eSett, per 15 minutes</span></div>
+
+          <div class="fx-row fx-small" role="rowheader">Small forecast error
+            <span>within the flow reliability margin</span></div>
+          <div class="fx-cell" data-market="Cross-zonal capacity" role="cell">The domain remains valid</div>
+          <div class="fx-cell" data-market="Day-ahead market" role="cell">No measurable effect on prices or
+            allocation</div>
+          <div class="fx-cell" data-market="Intraday market" role="cell">Positions adjusted in continuous trading as
+            forecasts update <b class="fx-price">P<sub>ID</sub> ≈ P<sub>DA</sub></b></div>
+          <div class="fx-cell" data-market="Balancing" role="cell">Few or no activations</div>
+          <div class="fx-cell" data-market="Imbalance settlement" role="cell">Mostly no dominating direction
+            <b class="fx-price">P<sub>BAL</sub> ≈ P<sub>DA</sub></b></div>
+
+          <div class="fx-row fx-short" role="rowheader">Large forecast error, system short
+            <span>wind over-forecast or demand under-forecast</span></div>
+          <div class="fx-cell" data-market="Cross-zonal capacity" role="cell">
+            <div class="fx-z" data-zone="DK1">Domain too loose for imports into DK1, too tight for exports from
+              DK1</div>
+            <div class="fx-z" data-zone="DK2">Domain too loose for imports into DK2, too tight for exports from
+              DK2</div></div>
+          <div class="fx-cell" data-market="Day-ahead market" role="cell">
+            <div class="fx-z" data-zone="DK1">DK1 exports curtailed more than needed; imports allocated beyond the
+              physical margin</div>
+            <div class="fx-z" data-zone="DK2">DK2 exports curtailed more than needed; imports allocated beyond the
+              physical margin</div></div>
+          <div class="fx-cell" data-market="Intraday market" role="cell">
+            <div class="fx-z" data-zone="DK1">DK1 parties buy. Germany is often short at the same time (correlated
+              North Sea wind errors), which limits the relief from imports
+              <b class="fx-price">P<sub>ID</sub> ↑</b></div>
+            <div class="fx-z" data-zone="DK2">DK2 parties buy, mainly from SE4, whose errors are less correlated with
+              Danish weather, unless DK2–SE4 is congested <b class="fx-price">P<sub>ID</sub> ↑, dampened</b></div></div>
+          <div class="fx-cell" data-market="Balancing" role="cell">
+            <div class="fx-z" data-zone="DK1">Up-regulation; with the import side used in intraday, mainly DK1 bids
+              are activated <b class="fx-price">balancing price ↑</b></div>
+            <div class="fx-z" data-zone="DK2">Up-regulation, largely from the Nordic mFRR merit order unless DK2–SE4
+              is congested <b class="fx-price">balancing price ↑</b></div></div>
+          <div class="fx-cell" data-market="Imbalance settlement" role="cell">Dominating direction up: the higher of
+            the mFRR and aFRR up prices <b class="fx-price">P<sub>BAL</sub> &gt; P<sub>DA</sub></b></div>
+
+          <div class="fx-row fx-long" role="rowheader">Large forecast error, system long
+            <span>wind under-forecast or demand over-forecast</span></div>
+          <div class="fx-cell" data-market="Cross-zonal capacity" role="cell">
+            <div class="fx-z" data-zone="DK1">Domain too loose for exports from DK1, too tight for imports into
+              DK1</div>
+            <div class="fx-z" data-zone="DK2">Domain too loose for exports from DK2, too tight for imports into
+              DK2</div></div>
+          <div class="fx-cell" data-market="Day-ahead market" role="cell">
+            <div class="fx-z" data-zone="DK1">DK1 imports curtailed more than needed; exports allocated beyond the
+              physical margin</div>
+            <div class="fx-z" data-zone="DK2">DK2 imports curtailed more than needed; exports allocated beyond the
+              physical margin</div></div>
+          <div class="fx-cell" data-market="Intraday market" role="cell">
+            <div class="fx-z" data-zone="DK1">DK1 parties sell. Germany is often long at the same time, which limits
+              the relief from exports <b class="fx-price">P<sub>ID</sub> ↓</b></div>
+            <div class="fx-z" data-zone="DK2">DK2 parties sell, mainly to SE4, unless DK2–SE4 is congested
+              <b class="fx-price">P<sub>ID</sub> ↓, dampened</b></div></div>
+          <div class="fx-cell" data-market="Balancing" role="cell">
+            <div class="fx-z" data-zone="DK1">Down-regulation, often wind curtailment in DK1
+              <b class="fx-price">balancing price ↓, can be negative</b></div>
+            <div class="fx-z" data-zone="DK2">Down-regulation, largely from the Nordic mFRR merit order unless
+              DK2–SE4 is congested <b class="fx-price">balancing price ↓</b></div></div>
+          <div class="fx-cell" data-market="Imbalance settlement" role="cell">Dominating direction down: the lower of
+            the mFRR and aFRR down prices <b class="fx-price">P<sub>BAL</sub> &lt; P<sub>DA</sub></b></div>
         </div>
       </div>
     </article>
@@ -233,8 +303,9 @@
     <article class="block" id="hypothesis-implications">
       <h2>Step 2 · Forecast errors and price spreads</h2>
       <div class="prose">
-        <p>The price spreads are the differences between the day-ahead (DA), intraday (ID) and balancing (BAL) prices in
-          the same hour. They are the same spreads as in the VARX model in part 2.</p>
+        <p>The price spreads are the differences between the day-ahead (DA), intraday (ID) and imbalance (BAL) prices in
+          the same hour. They are the same spreads as in the VARX model in part 2. The ID-BAL spread is what a party
+          gains or loses by leaving its position to imbalance settlement instead of closing it in intraday.</p>
       </div>
       <figure class="math"><img data-math="spreads" alt="the price spreads"></figure>
       <div class="prose">
@@ -295,10 +366,10 @@
   <!-- OVERALL PIPELINE -->
   <section id="pipeline" class="section" aria-labelledby="pipeline-h" hidden>
     <div class="intro">
-      <div class="part-label">Part 2 · VARX model</div>
+      <div class="part-label">Part 2 · VAR model</div>
       <h1 id="pipeline-h">Overall pipeline</h1>
-      <p>Part 2 tests the hypothesis with a VARX model on hourly data for DK1 and DK2, in three stages: data, tests and
-        results.</p>
+      <p>Part 2 tests the hypothesis with a vector autoregression (VAR) on hourly data, one model per bidding zone
+        (DK1 and DK2). The model is rebuilt from scratch, one step at a time.</p>
     </div>
     <div class="tiles" id="pipeline-tiles"></div>
     <ol class="flow" id="pipeline-flow">
@@ -306,7 +377,7 @@
         <span class="stage-num">1</span>
         <h2>Data</h2>
         <p>Prices, forecasts, production, consumption, hydro and cross-border flows, merged into one hourly
-          table per zone.</p>
+          table per bidding zone.</p>
         <ul class="steps">
           <li><a href="#data">Dataframe</a></li>
           <li><a href="#data">Column documentation</a></li>
@@ -315,56 +386,66 @@
       </li>
       <li class="stage" data-link="#tests">
         <span class="stage-num">2</span>
-        <h2>VARX tests</h2>
-        <p>Stationarity, lag order and residual checks.</p>
+        <h2>Data tests</h2>
+        <p>Tests of the series themselves, independent of the model, so they are run once.</p>
         <ul class="steps">
           <li><a href="#tests/stationarity">Stationarity (ADF, KPSS)</a></li>
           <li><a href="#tests/robustness">Robustness of the stationarity tests</a></li>
-          <li><a href="#tests/lags">Lag selection (AIC)</a></li>
-          <li><a href="#tests/residuals">Residual checks</a></li>
         </ul>
-        <div class="stage-facts" id="stage-tests-facts"></div>
       </li>
-      <li class="stage" data-link="#results">
+      <li class="stage" data-link="#var">
         <span class="stage-num">3</span>
-        <h2>VARX results</h2>
-        <p>Granger causality and impulse responses for six models, one per zone and spread.</p>
+        <h2>Step-by-step VAR</h2>
+        <p>Built step by step. Each step has its own model tests and results.</p>
         <ul class="steps">
-          <li><a href="#results/expected">Expected signs</a></li>
-          <li><a href="#results/answer">Main results</a></li>
-          <li><a href="#results/irf">Responses over time</a></li>
-          <li><a href="#results/robustness">Robustness</a></li>
+          <li><a href="#var/ladder">Steps</a></li>
+          <li><a href="#var/tests">Model tests: lag order, stability, residual autocorrelation</a></li>
+          <li><a href="#var/results">Results: Granger causality, impulse responses</a></li>
         </ul>
+        <div class="stage-facts" id="stage-var-facts"></div>
       </li>
     </ol>
 
-    <article class="block" id="pipeline-varx">
-      <h2>The VARX model</h2>
+    <article class="block" id="pipeline-approach">
+      <h2>Building the model from scratch</h2>
       <div class="prose">
-        <p>A vector autoregression (VAR) models several variables together. Each one has its own equation with its
-          own past and the past of the others, so a surprise in one variable can be followed through the others over
-          the next hours.</p>
-        <p>The X stands for exogenous variables. They enter every equation in the same hour only and have no equation
-          of their own. Here they are the wind ramp of the previous hour, the hydro situation, cross-border flows, and
-          hour and month dummies. They act as controls, since the research question is about the endogenous
-          variables. Only the endogenous variables have lags, so the model is a VARX(p, 0).</p>
+        <p>The first estimation was a full VARX: six models with controls, dummies and a Cholesky ordering. To see what
+          each element does, the model is now rebuilt from the simplest VAR, adding one element per step. The first
+          VARX is kept for reference.</p>
       </div>
-      <figure class="math"><img data-math="varx" alt="y_t = c + sum of A_i y_(t-i) + B x_t + D d_t + u_t"></figure>
-      <p class="prose note">y<sub>t</sub> endogenous variables · x<sub>t</sub> exogenous variables ·
-        d<sub>t</sub> hour and month dummies · u<sub>t</sub> residuals · A<sub>i</sub>, B, D coefficients,
-        estimated by OLS.</p>
-      <div class="prose">
-        <p>Each model has the wind error, the demand error and one spread (K = 3). The three spreads cannot go in the
-          same model, because DA-BAL = DA-ID + ID-BAL exactly. So each zone has three models.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3 class="card-title">Libraries</h3>
+          <ul class="read-list">
+            <li>statsmodels: the VAR (estimation, lag order, model tests, impulse responses) and the ADF and KPSS
+              tests.</li>
+            <li>arch: the Phillips–Perron test.</li>
+            <li>pandas and numpy: the hourly table and the interpolation of gaps.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Tests of the data</h3>
+          <ul class="read-list">
+            <li>Stationarity of each series (ADF, KPSS) and its robustness.</li>
+            <li>They concern the series, not the model, so they are run once.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Tests of the model</h3>
+          <ul class="read-list">
+            <li>Lag order (AIC, BIC, HQ), stability and residual autocorrelation.</li>
+            <li>They depend on the variables and lags of each step, so they are shown with each step.</li>
+          </ul>
+        </div>
       </div>
-      <div class="roles" id="varx-roles"></div>
+      <button type="button" class="link-button first-varx-show">Show the first VARX</button>
     </article>
   </section>
 
   <!-- DATA OVERVIEW -->
   <section id="data" class="section" aria-labelledby="data-h" hidden>
     <div class="intro">
-      <div class="part-label">Part 2 · VARX model</div>
+      <div class="part-label">Part 2 · VAR model</div>
       <h1 id="data-h">Data overview</h1>
       <p>All variables used in the models, hourly for each zone and grouped by theme, with their role (endogenous,
         exogenous or input), source and definition.</p>
@@ -381,10 +462,10 @@
   <!-- VARX TESTS -->
   <section id="tests" class="section" aria-labelledby="tests-h" hidden>
     <div class="intro">
-      <div class="part-label">Part 2 · VARX model</div>
-      <h1 id="tests-h">VARX tests</h1>
-      <p>Before estimation, the series are tested for stationarity, the lag order is chosen and the residuals of the
-        chosen model are checked.</p>
+      <div class="part-label">Part 2 · VAR model</div>
+      <h1 id="tests-h">Data tests</h1>
+      <p>Before any model is estimated, each series is tested for stationarity. These tests concern the data, not the
+        model; the tests of the model are shown with each step of the VAR.</p>
     </div>
     <article class="block" id="tests-summary">
       <h2>Summary</h2>
@@ -394,7 +475,7 @@
     <article class="block" id="tests-stationarity">
       <h2>Stationarity</h2>
       <div class="prose">
-        <p>A VARX needs series that move around a stable mean. A series with a unit root drifts away, and regressions
+        <p>A VAR needs series that move around a stable mean. A series with a unit root drifts away, and regressions
           on it can show relationships that are not there. Two tests are combined. ADF has a unit root as its null
           hypothesis, KPSS has stationarity. A series counts as stationary when ADF rejects and KPSS does not. When
           both reject, the result is a conflict.</p>
@@ -402,8 +483,8 @@
       <figure class="math"><figcaption>ADF (augmented Dickey–Fuller)</figcaption><img data-math="adf" alt="ADF regression"></figure>
       <figure class="math"><figcaption>KPSS (Kwiatkowski–Phillips–Schmidt–Shin)</figcaption><img data-math="kpss" alt="KPSS statistic"></figure>
       <div class="prose">
-        <p>The forecast errors give a conflict because their level moves over the year. The model already has hour and
-          month dummies, so the tests are repeated on what is left after a regression on the same dummies. The usual critical
+        <p>The forecast errors give a conflict because their level moves over the year. From step 2 the model has hour
+          and month dummies, so the tests are repeated on what is left after a regression on the same dummies. The usual critical
           values do not hold after this step, so they are simulated for each series.</p>
       </div>
       <figure class="math"><img data-math="dummies" alt="regression on hour and month dummies"></figure>
@@ -436,7 +517,1026 @@
       <div class="summary" id="stat-robust-summary"></div>
     </article>
 
-    <article class="block" id="tests-lags">
+  </section>
+
+  <!-- VAR MODEL, BUILT STEP BY STEP -->
+  <section id="var" class="section" aria-labelledby="var-h" hidden>
+    <div class="intro">
+      <div class="part-label">Part 2 · VAR model</div>
+      <h1 id="var-h">Step-by-step VAR</h1>
+      <p>The VAR is built from scratch with the VAR class of statsmodels, one step at a time. Each step adds one
+        element to the step before and shows the same model tests, results and conclusions, with one model per
+        bidding zone.</p>
+      <p>statsmodels (version <span data-lib="statsmodels"></span>) is an open-source Python library for statistical
+        models and tests. Its vector autoregression module, statsmodels.tsa.vector_ar, follows "in large part the
+        methods and notation of Lütkepohl (2005)", the standard reference on multiple time series. Documentation:
+        <a href="https://www.statsmodels.org/stable/vector_ar.html">statsmodels.org/stable/vector_ar.html</a>.</p>
+    </div>
+    <nav class="subnav" aria-label="Step-by-step VAR">
+      <a href="#var/ladder">Steps</a>
+      <a href="#var/model">Model</a>
+      <a href="#var/code">Code</a>
+      <a href="#var/tests">Model tests</a>
+      <a href="#var/results">Results</a>
+      <a href="#var/conclusions">Conclusions</a>
+    </nav>
+
+    <article class="block" id="var-ladder">
+      <h2>Steps</h2>
+      <ol class="fb-steps ladder">
+        <li class="fb-step" data-step="Step 0"><span class="step-tag">Step 0</span>
+          <div><b>The three variables, their lags and a constant</b>
+            <p>Wind forecast error, DA-ID spread and ID-BAL spread, each explained by a constant and the past hours
+              of all three. No exogenous variables, no dummies, no ordering.</p></div></li>
+        <li class="fb-step" data-step="Step 1"><span class="step-tag">Step 1</span>
+          <div><b>+ demand forecast error</b>
+            <p>The second forecast error as a fourth variable, as in the reference studies: demand surprises also shift
+              the system imbalance and the flows the day-ahead domain was computed for.</p></div></li>
+        <li class="fb-step" data-step="Step 2"><span class="step-tag">Step 2</span>
+          <div><b>+ hour and month dummies</b>
+            <p>The daily and seasonal pattern taken out first: one 0/1 column per hour of the day and per month, as
+              exogenous variables.</p></div></li>
+        <li class="fb-step" data-step="Step 3"><span class="step-tag">Step 3</span>
+          <div><b>+ exogenous controls</b>
+            <p>Wind ramp of the previous hour, hydro reservoir deviations and cross-border flows, on top of the
+              dummies.</p></div></li>
+        <li class="fb-step" data-step="Step 4"><span class="step-tag">Step 4</span>
+          <div><b>+ Cholesky ordering and robust inference</b>
+            <p>Same-hour effects, heteroskedasticity-robust Granger tests and the block bootstrap: the specification
+              of the first VARX, with both spreads in one model.</p></div></li>
+      </ol>
+    </article>
+
+    <article class="block" id="var-model">
+      <h2>Model</h2>
+      <div class="filters filters-inline" id="var-choice" role="group" aria-label="Step"></div>
+      <div class="prose"><p id="var-adds"></p></div>
+      <div class="card exo-explainer" data-has="exog">
+        <h3 class="card-title">What exogenous variables are</h3>
+        <div id="var-exo-diagram" class="var-figure"></div>
+        <ul class="read-list">
+          <li>Endogenous variables, the four in y<sub>t</sub>, are explained by the model. Each has its own equation,
+            and they move each other over time.</li>
+          <li>Exogenous variables are taken as given. They have no equation: the model does not try to explain them.
+            They only help explain the four. Here they are the hour and month dummies d<sub>t</sub> (from step 2) and
+            the controls x<sub>t</sub> (from step 3).</li>
+          <li>They enter in the same hour, with one coefficient per column in each equation: the matrix D for the
+            dummies, B for the controls. For the ID-BAL spread: ID-BAL<sub>t</sub> = c<sub>4</sub> + (its lags) +
+            δ<sub>4,1</sub> · d<sup>01:00</sup><sub>t</sub> + … + δ<sub>4,34</sub> · d<sup>Dec</sup><sub>t</sub><span
+            data-has="controls"> + b<sub>4,1</sub> · wind ramp<sub>t</sub> + …</span> + u<sub>4,t</sub>.</li>
+          <li>What they do: they take out of the residuals what they explain. The effect of a forecast error is then
+            measured with them held fixed: what the error does beyond the time of day and the month<span
+            data-has="controls">, the ramp, the hydro levels and the flows</span>. So an effect can shrink when one is
+            added, if part of it was theirs.</li>
+          <li>What they do not do: they are not tested for Granger causality (no equation, no lags), and in the
+            impulse responses they stay fixed: a wind surprise does not change them.</li>
+          <li>The assumption: they are set outside the hour-by-hour dynamics of the four, or known before delivery.
+            The calendar is, by construction.<span data-has="controls"> A control that in fact reacts to the spreads
+            can bias its own coefficient and the others.</span></li>
+          <li class="step-only" data-step="Step 2">What they did here: the wind effect stays as it was, most of the
+            leftover pattern at 48 hours goes, and the demand error no longer predicts the wind error.</li>
+          <li class="step-only" data-step="Step 3">What they did here: they add little to the fit (R² of ID-BAL up by
+            about 0.3 points), but they halve the wind effect, because the wind ramp takes over part of it.</li>
+        </ul>
+      </div>
+      <div class="card step-note" data-step="Step 2" hidden>
+        <h3 class="card-title">Why take out the hour and month effects</h3>
+        <ul class="read-list">
+          <li>Every variable has a calendar pattern that surprises nobody. The spreads differ between the night and the
+            evening peak, the forecast errors have their own daily shape, and prices and weather change over the
+            year.</li>
+          <li>The question is about surprises: does an unexpected forecast error move a spread? Two variables that
+            both follow the clock move together even when neither moves the other. Left in, that shared rhythm can
+            look like Granger causality or like an impulse response.</li>
+          <li>The lags can copy part of the daily pattern, since 24 hours back is the same hour yesterday. But then the
+            model may use a forecast error's past to predict the time of day. With the dummies, each hour and month
+            gets its own level directly, and the lags only have to explain the deviations from it.</li>
+          <li>The month dummies take out slow level changes over the year: seasons, fuel prices, hydro. Left in, they
+            look like shocks that take very long to fade.</li>
+          <li>Dummies before controls. A control with its own daily or seasonal pattern, such as the flows or the hydro
+            levels, would otherwise take credit for the calendar. With the calendar out first, each control is judged
+            only on what it adds beyond it.</li>
+        </ul>
+      </div>
+      <div class="card step-note" data-step="Step 2" hidden>
+        <h3 class="card-title">How the dummies work</h3>
+        <table class="stats dummy-table" aria-label="The hour dummies for the first hours of a day">
+          <thead><tr><th class="left">Hour t</th><th>c</th><th>d<sup>01:00</sup></th><th>d<sup>02:00</sup></th>
+            <th>d<sup>03:00</sup></th><th>…</th><th>d<sup>23:00</sup></th></tr></thead>
+          <tbody>
+            <tr><td class="left">00:00</td><td>1</td><td>0</td><td>0</td><td>0</td><td>…</td><td>0</td></tr>
+            <tr><td class="left">01:00</td><td>1</td><td class="on">1</td><td>0</td><td>0</td><td>…</td><td>0</td></tr>
+            <tr><td class="left">02:00</td><td>1</td><td>0</td><td class="on">1</td><td>0</td><td>…</td><td>0</td></tr>
+            <tr><td class="left">03:00</td><td>1</td><td>0</td><td>0</td><td class="on">1</td><td>…</td><td>0</td></tr>
+            <tr><td class="left">⋮</td><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td><td></td><td>⋮</td></tr>
+            <tr><td class="left">23:00</td><td>1</td><td>0</td><td>0</td><td>0</td><td>…</td><td class="on">1</td></tr>
+          </tbody>
+        </table>
+        <ul class="read-list">
+          <li>Each hour has two labels: its hour of the day (0 to 23) and its month (1 to 12), in Copenhagen time. They
+            are labels, not amounts: hour 14 is not twice hour 7.</li>
+          <li>A dummy is a column that is 1 in the hours with one label and 0 in all others. d<sup>03:00</sup> is 1 from
+            03:00 to 03:59 every day.</li>
+          <li>One label of each is left out: 00:00 and January. The constant c stands for them. With all 24 hour
+            columns, they would add up to 1 in every hour, exactly the constant, and the model could not tell them
+            apart. So 23 hour dummies and 11 month dummies, 34 in all.</li>
+          <li>Each equation gets one coefficient per dummy. At 03:00 in March, only d<sup>03:00</sup> and the March
+            dummy are 1, so on top of the lags the equation adds c + δ<sub>03:00</sub> + δ<sub>March</sub>.
+            δ<sub>03:00</sub> is how much higher that hour is than 00:00, δ<sub>March</sub> how much higher March is
+            than January.</li>
+          <li>The two sets add up: the daily shape is the same in every month, moved up or down by the month's
+            level.</li>
+          <li>In the code they are just more exogenous columns: pd.get_dummies makes them, and VAR(data, exog=exog)
+            puts them in every equation.</li>
+        </ul>
+      </div>
+      <div class="card step-note" data-step="Step 3" hidden>
+        <h3 class="card-title">Why the controls</h3>
+        <ul class="read-list">
+          <li>The wind ramp of the previous hour. A fast change in wind output strains the balancing system on its own,
+            beyond the forecast error. The residual checks of the first estimation found it acts on the spreads one
+            hour late.</li>
+          <li>Hydro reservoir levels (Norway, Sweden, Finland), against the normal level for the week. They set the
+            value of water and so the Nordic price level over weeks. The spreads may move with them without any
+            forecast error.</li>
+          <li>Cross-border flows, the day-ahead net export on each of the zone's cables. They show how much of the
+            zone's position is traded out, and so how much room is left to absorb a surprise.</li>
+          <li>Omitted variables. Without these, a spread move caused by one of them could be credited to a forecast
+            error. Step 3 shows whether the results of step 2 survive.</li>
+          <li>They are exogenous: they get no equation of their own and enter in the same hour, without lags. The
+            model takes them as given. Each zone keeps only its own cables: 9 controls in DK1, 7 in DK2.</li>
+          <li>They come after the dummies, so each control is credited only with what it explains beyond the hour of
+            the day and the month.</li>
+        </ul>
+      </div>
+      <div class="card step-note" data-step="Step 1" hidden>
+        <h3 class="card-title">Why the demand forecast error</h3>
+        <ul class="read-list">
+          <li>The literature. The reference studies of the Nordic markets estimate the link between forecast errors and
+            price spreads with the wind and the demand forecast errors together. Step 1 brings the model to that pair
+            of errors, so its results can be compared with theirs.</li>
+          <li>The system imbalance. The imbalance of an hour is the sum of the deviations of generation and
+            consumption from their schedules. Demand is the second large source of these deviations, and its effect on
+            the imbalance has the opposite sign to wind: less demand than forecast leaves the system long, less wind
+            than forecast leaves it short. Both should therefore move the intraday and imbalance prices.</li>
+          <li>The flow-based domain. The TSOs' forecasts of load and of wind generation both enter the base case of the
+            day-ahead capacity calculation. A demand error, like a wind error, moves the actual flows away from the
+            flows the domain was computed for, and so the remaining capacity and the need for intraday trading and
+            balancing.</li>
+          <li>Omitted variables. A variable left out of a VAR that moves both a forecast error and a spread can make
+            the error appear to cause the spread. The two errors share the weather, and the TSO's actual demand is
+            computed from measured generation and exchanges, so errors in measured wind output also enter the demand
+            error. Adding the demand error checks whether the wind results of step 0 survive.</li>
+          <li>The hypothesis. The expected signs cover both errors: less demand than forecast should raise the
+            spreads, as less wind than forecast should lower them. Step 1 is the first step that can test the demand
+            side.</li>
+        </ul>
+      </div>
+      <figure class="math"><img id="var-formula" data-math="var" alt="y_t = c + sum of A_i y_(t-i) + u_t"></figure>
+      <div class="tiles" id="var-size"></div>
+      <h3 class="sub-h">Vectors and matrices</h3>
+      <div class="card mx-card"><div class="mx-row" id="var-shapes"></div></div>
+      <h3 class="sub-h">The equations, written out</h3>
+      <div class="card"><div class="var-equations" id="var-equations"></div></div>
+      <h3 class="sub-h">How one hour is explained</h3>
+      <div class="filters filters-inline" id="var-eq-choice" role="group" aria-label="Equation shown"></div>
+      <div class="card var-figure"><div id="var-lanes"></div><p class="var-eq-line" id="var-eq-line"></p></div>
+      <h3 class="sub-h" id="var-variables-h">The variables</h3>
+      <div class="var-cards" id="var-cards"></div>
+      <h3 class="sub-h">Where each variable is measured</h3>
+      <div class="card var-figure"><div id="var-timeline"></div></div>
+    </article>
+
+    <article class="block" id="var-code">
+      <h2>How the model is coded</h2>
+      <div class="prose">
+        <p><span data-var="step-name"></span> is one file, src/models/<span data-var="step-file"></span>, read from top to
+          bottom; each step is a copy of the step before with one thing added. statsmodels estimates the model and
+          runs the tests, pandas (<span data-lib="pandas"></span>) holds the hourly table and fills the gaps, and numpy
+          (<span data-lib="numpy"></span>) does the matrix algebra. Below is the file in short, with the real function
+          names.</p>
+      </div>
+      <div class="card algo-card" data-step="Step 0|Step 1|Step 2|Step 3">
+        <ol class="algo">
+          <li style="--d:0"><code>for zone in ["DK1", "DK2"]:</code>
+            <span>One model per bidding zone, with the same code.</span></li>
+          <li class="algo-comment" style="--d:1"><code># 1. Data</code></li>
+          <li style="--d:1"><code>hours = df[df["bidding_zone"] == zone].sort_values("datetime_utc")</code>
+            <span>The zone's <span data-var="hours"></span> hours of 2025 in time order, one row per hour.</span></li>
+          <li style="--d:1"><code>data = hours[[<span data-var="var-list"></span>]]</code>
+            <span>The <span data-var="k-word"></span> variables of y<sub>t</sub>, one column each.</span></li>
+          <li style="--d:1" data-has="controls"><code>controls = [col for col in CONTROLS if hours[col].nunique() &gt; 1]</code>
+            <span>The controls of this zone. A cable the zone does not have is zero in every hour, the same as the
+              constant, so it is left out.</span></li>
+          <li style="--d:1" data-has="dummies"><code>dummies = pd.get_dummies(hours[col], prefix=col, drop_first=True)</code>
+            <span>For fe_hour and fe_month_of_sample: one 0/1 column per hour of the day and per month, without 00:00
+              and January, which the constant stands for. 23 + 11 = 34 columns.</span></li>
+          <li style="--d:1"><code>data = data.interpolate(method="linear", limit_area="inside")</code>
+            <span>Fills each gap with a straight line from the last value before it to the first value after
+              it.<span data-has="controls"> The controls are filled the same way.</span><span data-has="dummies"> The
+              dummies come from the clock and have no gaps.</span></span></li>
+          <li style="--d:1"><code>data = data.dropna().reset_index(drop=True)</code>
+            <span>Drops the hours still missing at the start or end of the year and numbers the rows 0, 1, 2, … in
+              hour order.</span></li>
+          <li style="--d:1" data-has="exog"><code>exog = <span data-var="exog-code"></span></code>
+            <span>The <span data-var="exog-k"></span> exogenous columns, <span data-var="exog-text"></span>, in the
+              same hours as y<sub>t</sub>.</span></li>
+          <li class="algo-comment" style="--d:1"><code># 2. Lag order</code></li>
+          <li style="--d:1" data-has="no-exog"><code>model = VAR(data)</code>
+            <span>Sets up y<sub>t</sub> = c + A<sub>1</sub>y<sub>t−1</sub> + … + A<sub>p</sub>y<sub>t−p</sub> +
+              u<sub>t</sub>. Nothing is estimated yet.</span></li>
+          <li style="--d:1" data-has="exog"><code>model = VAR(data, exog=exog)</code>
+            <span>Sets up y<sub>t</sub> = c + A<sub>1</sub>y<sub>t−1</sub> + … + A<sub>p</sub>y<sub>t−p</sub><span
+              data-has="dummies"> + D d<sub>t</sub></span><span data-has="controls"> + B x<sub>t</sub></span> +
+              u<sub>t</sub>. The exogenous columns enter in the same hour, without lags or an equation of their
+              own.</span></li>
+          <li style="--d:1"><code>selection = model.select_order(maxlags=48, trend="c")</code>
+            <span>Estimates the model with 0 to 48 lags, all on the same <span data-var="sel-hours"></span> hours, and
+              scores each lag order with AIC, BIC and HQ: ln det Σ̂<sub>u</sub> plus a penalty per coefficient.
+              trend="c" gives each equation a constant.</span></li>
+          <li style="--d:1"><code>aic_order = selection.selected_orders["aic"]</code>
+            <span>The lag order with the lowest AIC: <span data-var="p"></span>.</span></li>
+          <li class="algo-comment" style="--d:1"><code># 3–6. For the AIC order and for 1, 2 and 24 lags</code></li>
+          <li style="--d:1"><code>for p in [1, 2, 24, aic_order]:</code>
+            <span>The AIC order, and three others to see what the lag order changes.</span></li>
+          <li class="algo-comment" style="--d:2"><code># 3. Estimation</code></li>
+          <li style="--d:2"><code>results = model.fit(p, trend="c")</code>
+            <span>Least squares, one equation at a time: 1 constant + <span data-var="k"></span> × p lags<span
+              data-has="exog"> + the exogenous columns</span> per equation (<span data-var="coef"></span> at
+              <span data-var="p"></span> lags). Every equation has the same
+              regressors, so this equals estimating the <span data-var="k-word"></span> equations together.</span></li>
+          <li class="algo-comment" style="--d:2"><code># 4. Model tests</code></li>
+          <li style="--d:2"><code>results.is_stable()</code>
+            <span>True when every eigenvalue of the companion matrix is below 1 in modulus: a shock fades
+              out.</span></li>
+          <li style="--d:2"><code>results.test_whiteness(nlags=p + 24)</code>
+            <span>Portmanteau test of the residual autocorrelation up to lag p + 24, against a χ² distribution with
+              <span data-var="k2"></span> × 24 = <span data-var="white-df"></span> degrees of freedom.</span></li>
+          <li class="algo-comment" style="--d:2"><code># 5. Granger causality</code></li>
+          <li style="--d:2"><code>for causing, caused in GRANGER_PAIRS:</code>
+            <span>The <span data-var="pairs"></span> ordered pairs of the <span data-var="k-word"></span>
+              variables.</span></li>
+          <li style="--d:3"><code>results.test_causality(caused, causing, kind="wald")</code>
+            <span>Granger causality: are the p lags of causing all zero in the equation of caused? Wald test, χ² with
+              p degrees of freedom.</span></li>
+          <li class="algo-comment" style="--d:2"><code># 6. Impulse responses</code></li>
+          <li style="--d:2"><code>responses = results.irf(48)</code>
+            <span>Φ<sub>0</sub> … Φ<sub>48</sub>: how each variable moves 0 to 48 hours after a residual of 1 in one
+              variable. Φ<sub>0</sub> = I: in the hour of the shock only the shocked variable moves.</span></li>
+          <li style="--d:2"><code>se = responses.stderr(orth=False)</code>
+            <span>Their standard errors. The 95 % band is ±1.96 standard errors.</span></li>
+          <li style="--d:2"><code>shock = np.sqrt(np.diag(results.sigma_u))</code>
+            <span>One residual standard deviation per variable: the size of the shock.</span></li>
+          <li style="--d:2"><code>responses.irfs[h, i, j] * shock[j]</code>
+            <span>The response of variable i, h hours after a shock to variable j.</span></li>
+          <li class="algo-comment" style="--d:1"><code># 7. Sensitivity: extreme hours</code></li>
+          <li style="--d:1"><code>low = data[col].quantile(0.01)</code>
+            <span>For each spread, the value below which 1 % of the hours lie; <code>high</code> the same with
+              0.99.</span></li>
+          <li style="--d:1"><code>capped[col] = data[col].clip(low, high)</code>
+            <span>Caps the spread: an hour below the 1st percentile gets its value, an hour above the 99th the value
+              of the 99th. The hours stay in the data.</span></li>
+          <li style="--d:1"><code>results = VAR(capped<span data-has="exog">, exog=exog</span>).fit(aic_order, trend="c")</code>
+            <span>The same model on the capped data, with the same Granger tests, responses, R² and portmanteau
+              test, next to the data as they are.</span></li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="block" id="var-tests">
+      <h2>Model tests</h2>
+      <h3 class="sub-h" id="var-lags-h">Lag order</h3>
+      <div class="card guide-card">
+        <h3 class="card-title">In plain words</h3>
+        <ul class="read-list">
+          <li>The question: how many past hours should the model use?</li>
+          <li>More hours always fit better, but each one costs coefficients. AIC, BIC and HQ add a penalty for every
+            coefficient to what is left unexplained. The lowest total wins.</li>
+          <li>BIC punishes extra coefficients hardest, AIC least. The model uses AIC.</li>
+          <li>Chart: how far each lag order is from the best one. 0 is the best.</li>
+        </ul>
+      </div>
+      <div class="legend-row" id="var-ic-legend"></div>
+      <div class="card chart-card"><div class="chart chart-short" id="var-ic-chart"></div></div>
+      <h3 class="sub-h" id="var-checks-h">Stability and residual autocorrelation</h3>
+      <div class="card guide-card">
+        <h3 class="card-title">In plain words</h3>
+        <ul class="read-list">
+          <li>Stability: does a surprise die out? The largest modulus says how much of it is passed on each hour.
+            Below 1, it dies out; close to 1, slowly.</li>
+          <li>Residual autocorrelation: are the model's errors still predictable from earlier hours? If yes, the model
+            has missed a pattern.</li>
+          <li>The portmanteau statistic adds up these leftover correlations. Above the critical value, a pattern is
+            left.</li>
+          <li>The model is also fitted with 1, 2 and 24 lags, to see what the number of lags changes.</li>
+        </ul>
+      </div>
+      <div class="card"><div id="var-checks"></div></div>
+    </article>
+
+    <article class="block" id="var-results">
+      <h2>Results</h2>
+      <h3 class="sub-h" id="var-granger-h">Granger causality</h3>
+      <div class="prose">
+        <p>Granger causality asks whether the past of one variable helps to predict another, beyond what the other
+          variables' past already predicts. In the equation of variable j, the p coefficients on the lags of
+          variable k are tested to be all zero together:</p>
+      </div>
+      <figure class="math"><img data-math="var_granger" alt="H0: a_jk,1 = a_jk,2 = ... = a_jk,p = 0"></figure>
+      <div class="prose">
+        <p>The Wald statistic W checks whether these p coefficients are all zero. It measures how far each is from
+          zero against its own uncertainty, and adds these up, allowing for how the estimates move together. With one
+          coefficient it is simply the squared t-statistic. β̂: all the estimated coefficients; C: picks out the p
+          tested ones; V̂: their estimated covariance.</p>
+      </div>
+      <figure class="math"><img data-math="var_wald" alt="W = (C beta)' [C V C']^-1 (C beta), chi-square with p degrees of freedom under H0"></figure>
+      <h3 class="sub-h">One test, written out</h3>
+      <div class="filters filters-inline" id="var-test-choice" role="group" aria-label="Granger test shown"></div>
+      <div class="card var-figure granger-explainer">
+        <p class="test-question" id="var-test-question"></p>
+        <div id="var-test-lanes"></div>
+        <p class="var-eq-line" id="var-test-eq"></p>
+        <p class="test-h0" id="var-test-h0"></p>
+        <div class="test-ssr">
+          <figure class="math"><img id="var-wald-ssr" data-math="var_wald_ssr" alt="W = (T - Kp - 1) (SSR_r - SSR_u) / SSR_u"></figure>
+          <p class="note">SSR<sub>u</sub>: the sum of squared residuals of the equation above, as estimated.
+            SSR<sub>r</sub>: the same equation estimated again without the highlighted lags. So W is the number of
+            hours left after the coefficients (T − Kp − 1<span data-has="exog"> − m, with m the
+            <span data-var="exog-k"></span> exogenous columns</span>) times the share by which the unexplained part
+            rises when the highlighted lags are dropped.</p>
+        </div>
+        <div id="var-test-numbers"></div>
+      </div>
+      <div class="card guide-card" id="var-granger-guide">
+        <h3 class="card-title">In plain words</h3>
+        <ul class="read-list">
+          <li>The question: if we know the past of X, do we predict Y better? The test compares the model with and
+            without the past of X.</li>
+          <li>W: how much worse the prediction of Y gets without the past of X. 0 means no worse. The bigger W, the
+            more the past of X helps.</li>
+          <li>p-value: how likely a W this big would be if the past of X did not help at all. Below 0.05 (in bold), we
+            say X helps predict Y: X "Granger-causes" Y.</li>
+          <li>Strength, W / p: W per lag tested. About 1 means no better than chance. With
+            <span data-var="ex-lags"></span> lags it must be above <span data-var="ex-limit"></span> to be
+            significant.</li>
+          <li>Unexplained part added: how much more of Y stays unexplained without the past of X. It tells how much X
+            helps, not only whether it helps.</li>
+          <li>Significant is not the same as big: with <span data-var="hours-used"></span> hours, even a small help is
+            significant.</li>
+          <li>It is about prediction, not cause.</li>
+        </ul>
+      </div>
+      <div class="legend-row" id="var-granger-legend"></div>
+      <div class="card"><div id="var-granger"></div></div>
+      <h3 class="sub-h" id="var-irf-h">Impulse responses</h3>
+      <div class="prose">
+        <p>An impulse response follows one surprise through the model. In one hour, one variable is pushed away from
+          what its past predicts by one residual standard deviation, the size of a usual surprise, and nothing else
+          changes in that hour. The model then gives how every variable moves in the next 48 hours, compared with the
+          same hours without the surprise.</p>
+        <p>The responses come straight from the estimated coefficients. Φ<sub>h</sub> says how a residual h hours ago
+          still moves the variables now; the response of variable k to a shock in variable j is the matching element
+          of Φ<sub>h</sub> times the size of the shock, σ<sub>j</sub>, the residual standard deviation of j. The
+          standard errors come from the uncertainty of the A<sub>i</sub> (Lütkepohl 2005, section 3.7).</p>
+      </div>
+      <figure class="math"><img data-math="var_irf" alt="Phi_0 = I, Phi_h = sum of Phi_(h-i) A_i, r_kj(h) = Phi_h[k,j] sigma_j +/- 1.96 se"></figure>
+      <div class="card irf-guide">
+        <h3 class="card-title">Reading the charts</h3>
+        <ul class="read-list">
+          <li>Horizontal axis: hours after the shock. Hour 0 is the hour of the shock.</li>
+          <li>Line: how far the variable is from where it would have been without the shock, in its own unit. Below 0
+            means lower than without the shock.</li>
+          <li>Band: the 95 % band, the response ± 1.96 standard errors. In an hour where the whole band lies above or
+            below 0, the response is significant at 5 % in that hour; where the band covers 0, it is not. "Significant
+            in hours 1–42" means the band is clear of 0 in each of hours 1 to 42 and covers 0 after that.</li>
+          <li>Each hour is checked on its own. Even with no effect at all, about 1 hour in 20 (2 or 3 of the 48) would
+            look significant by chance, so a short, isolated stretch far from the shock, such as hours 46–48, is weak
+            evidence.</li>
+          <li>Star: the largest response in hours 1 to 48 of each zone. Hovering over it gives its value and its size
+            against the median absolute value.</li>
+          <li>Dashed lines: plus and minus the median absolute value of the variable in 2025, its size in a normal hour,
+            in the colour of each zone. A response that reaches the dashed lines is as large as a normal hour; one
+            that stays close to 0 is small.</li>
+          <li>DK1 and DK2 are in the same chart, each with its own shock: one residual standard deviation, the usual
+            surprise in that zone.</li>
+          <li>The DA-BAL response is the sum of the DA-ID and ID-BAL responses, so it has no band.</li>
+        </ul>
+        <p class="note">The median absolute value is used, not the standard deviation, because a few extreme hours
+          inflate the standard deviation: for the ID-BAL spread the standard deviation is
+          <span data-var="spread-sd"></span>, and the median absolute value <span data-var="spread-mad"></span>. The
+          median describes a normal hour.</p>
+      </div>
+      <div class="filters filters-inline" id="var-irf-choice" role="group" aria-label="Impulse responses shown"></div>
+      <p class="irf-shock" id="var-irf-shock"></p>
+      <div class="legend-row" id="var-irf-legend"></div>
+      <div class="grid-2" id="var-irf"></div>
+      <div data-has="dummies">
+        <h3 class="sub-h" id="var-dummies-h">Calendar dummies</h3>
+        <div class="card guide-card">
+          <h3 class="card-title">In plain words</h3>
+          <ul class="read-list">
+            <li>Each point: how much higher the variable is in that hour of the day (or month) than at 00:00 (in
+              January), in its own unit, beyond what the past hours predict.</li>
+            <li>00:00 and January sit at 0: the constant stands for them.</li>
+            <li>Filled point: significant at 5 %. Open point: not significant.</li>
+            <li>The lags already hold part of the daily pattern, since 24 hours back is the same hour yesterday. So the
+              points show what is left of the pattern after the lags, not the whole pattern.</li>
+          </ul>
+        </div>
+        <div class="filters filters-inline" id="var-dummies-choice" role="group" aria-label="Equation shown"></div>
+        <div class="legend-row" id="var-dummies-legend"></div>
+        <div class="grid-2" id="var-dummies"></div>
+      </div>
+      <div data-has="controls">
+        <h3 class="sub-h" id="var-controls-h">Controls</h3>
+        <div class="card guide-card">
+          <h3 class="card-title">In plain words</h3>
+          <ul class="read-list">
+            <li>Each number: how much one unit more of a control, in the same hour, moves the spread. Units: EUR/MWh
+              per MW of ramp or flow, per percentage point of reservoir filling.</li>
+            <li>In brackets: the p-value of the test that the effect is zero. In bold: significant at 5 %.</li>
+            <li>A dash: the zone has no such cable.</li>
+          </ul>
+        </div>
+        <div class="card"><div id="var-controls"></div></div>
+      </div>
+      <h3 class="sub-h" id="var-sensitivity-h">Sensitivity: extreme hours</h3>
+      <div class="prose">
+        <p>Least squares squares the residuals, so one extreme hour weighs as much as many normal ones: a residual of
+          1,000 EUR/MWh counts as much as 100 residuals of 100 EUR/MWh. The model is therefore estimated again with
+          the spreads capped.</p>
+        <p>Capping a spread means setting a floor and a ceiling. The floor is its 1st percentile, the value with 1 % of
+          the hours below it; the ceiling is its 99th percentile, with 1 % of the hours above it. Every hour below the
+          floor is set to the floor, every hour above the ceiling to the ceiling, and all other hours stay as they are.
+          So 2 % of the hours change, only the spikes are cut back, and the hourly sequence stays intact. The charts
+          show it for the ID-BAL spread: grey as is, in colour capped.</p>
+      </div>
+      <div class="card"><div id="var-caps"></div></div>
+      <div class="grid-2" id="var-cap-charts"></div>
+      <div class="card"><div id="var-sensitivity"></div></div>
+    </article>
+
+    <article class="block" id="var-conclusions">
+      <h2>Conclusions</h2>
+      <div class="var-conclusions" data-step="Step 0">
+        <div class="summary main-finding">
+          <h3 class="card-title">Main finding</h3>
+          <p>The wind forecast error moves the ID-BAL spread, and almost nothing else. In both
+            bidding zones the past wind forecast error Granger-causes the ID-BAL spread (p &lt; 0.0001). A shock of one
+            residual standard deviation, 155 MW in DK1 and 76 MW in DK2 of less wind than forecast, lowers the ID-BAL
+            spread one hour later by 12.9 EUR/MWh in DK1 and 11.7 EUR/MWh in DK2: about a third and a quarter of the
+            median absolute ID-BAL spread. The effect is short: in DK1 it is significant only in hours 1 and 3. The
+            DA-ID spread hardly moves, at most 0.4 EUR/MWh in DK1 and 0.6 EUR/MWh in DK2, under a tenth of its median
+            absolute value.</p>
+        </div>
+        <!-- the same nine categories for every step, so the steps can be compared -->
+        <div class="findings">
+          <div class="card finding"><div class="finding-head"><span class="finding-num">1</span>
+              <h3 class="card-title">Lag order</h3></div>
+            <p class="finding-lead">AIC picks 25 lags in both zones; BIC picks 2 and HQ 2 or 3.</p>
+            <ul class="read-list">
+              <li>AIC keeps the same hour of the day before; BIC finds the 207 extra coefficients from 2 to 25 lags not
+                worth it.</li>
+              <li>With 1 lag the wind effect on ID-BAL disappears in DK1 (p = 0.72). With 2 lags it appears, with nearly
+                opposite coefficients (−0.067 and +0.072): ID-BAL reacts to the change of the wind error from one hour
+                to the next.</li>
+              <li>From 2 to 25 lags the main results hold; the first-hour ID-BAL response in DK1 grows from −10.6 to
+                −12.9 EUR/MWh.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">2</span>
+              <h3 class="card-title">Stability and residual autocorrelation</h3></div>
+            <p class="finding-lead">Every model is stable, and every model keeps residual autocorrelation.</p>
+            <ul class="read-list">
+              <li>The largest modulus lies between 0.79 and 0.97 over the lag orders and zones: shocks fade, some
+                slowly.</li>
+              <li>The portmanteau test at 25 lags gives 340 in DK1 and 302 in DK2, against a critical value of 251. More
+                lags lower it (2,604 with 1 lag in DK1) but never below.</li>
+              <li>The leftover sits beyond the 25 lags: at 48 hours in the wind-error equation (DK1), and at 3, 6 and 7
+                days back. Spikes and volatile periods also make the test reject more easily.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">3</span>
+              <h3 class="card-title">Extreme hours</h3></div>
+            <p class="finding-lead">About 90 hours of price spikes drive the least-squares estimates of ID-BAL.</p>
+            <ul class="read-list">
+              <li>The ID-BAL spread lies beyond ±500 EUR/MWh in 94 hours in DK1 and 103 in DK2. The top 1 % of hours
+                carry 71 % of its variance in DK1 and 62 % in DK2, and about as much of the squared residuals.</li>
+              <li>With both spreads capped at their 1st and 99th percentiles, wind → ID-BAL gets stronger (Wald per lag
+                from 3.7 to 5.1 in DK1, from 3.2 to 5.0 in DK2) and its first-hour response smaller (from −12.9 to
+                −9.3 EUR/MWh in DK1, from −11.7 to −10.8 in DK2).</li>
+              <li>With the caps, wind → DA-ID becomes significant in DK2 (p = 0.008), not in DK1 (p = 0.28). The link
+                with the wind error is clearer in normal hours; the spikes add large moves the wind error does not
+                explain. The full comparison is in Results, under Sensitivity.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">4</span>
+              <h3 class="card-title">Granger causality</h3></div>
+            <p class="finding-lead">The wind error predicts the ID-BAL spread, not the DA-ID spread.</p>
+            <ul class="read-list">
+              <li>Wind → ID-BAL: p &lt; 0.0001 in both zones from 2 lags on, the strongest link in DK1.</li>
+              <li>Wind → DA-ID: p = 0.40 in DK1 and 0.067 in DK2; significant in DK2 only with 1 or 2 lags.</li>
+              <li>The spreads also predict each other and the wind error: ID-BAL → DA-ID is the strongest link in DK2,
+                and ID-BAL → wind error is significant in both zones (p &lt; 0.0001 and 0.0019).</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">5</span>
+              <h3 class="card-title">Impulse responses</h3></div>
+            <p class="finding-lead">A usual wind surprise lowers ID-BAL by about 12 EUR/MWh one hour later; the effect
+              fades within hours.</p>
+            <ul class="read-list">
+              <li>A shock of 155 MW in DK1 and 76 MW in DK2 lowers ID-BAL by 12.9 and 11.7 EUR/MWh at hour 1: 35 % and
+                27 % of the median absolute ID-BAL spread. In DK1 it is significant only in hours 1 and 3.</li>
+              <li>The DA-ID response stays below 1 EUR/MWh: at most 0.4 in DK1 and 0.6 in DK2.</li>
+              <li>The wind error itself stays above normal for many hours (194 MW one hour after a 155 MW shock in DK1),
+                so the ID-BAL response is the reaction to a run of errors.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">6</span>
+              <h3 class="card-title">Expected signs</h3></div>
+            <p class="finding-lead">The signs match the hypothesis: less wind than forecast lowers the spreads.</p>
+            <ul class="read-list">
+              <li>The hypothesis: less wind than forecast leaves the system short, raises the intraday and imbalance
+                prices, and so lowers DA-ID, ID-BAL and DA-BAL.</li>
+              <li>ID-BAL and DA-BAL fall after a wind shock in both zones, as expected. DA-ID falls as well, but by less
+                than 1 EUR/MWh.</li>
+              <li>The check covers the hours after the shock only: without an ordering, the effect within the same hour
+                is not measured.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">7</span>
+              <h3 class="card-title">Explanatory power</h3></div>
+            <p class="finding-lead">The past explains the wind error and DA-ID well, and ID-BAL hardly at all.</p>
+            <ul class="read-list">
+              <li>Share of the hourly variation explained (R², 25 lags): wind error 90 % in DK1 and 81 % in DK2, DA-ID
+                65 % and 59 %, ID-BAL 6 % and 13 %.</li>
+              <li>The residual standard deviation of ID-BAL is about 150 EUR/MWh, three to four times its median
+                absolute value: most of the ID-BAL spread is new in every hour.</li>
+              <li>A DA-ID shock lasts about a day; an ID-BAL shock is gone within a few hours.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">8</span>
+              <h3 class="card-title">DK1 and DK2</h3></div>
+            <p class="finding-lead">The same structure in both zones, with different sizes.</p>
+            <ul class="read-list">
+              <li>The wind error is larger in DK1 (median absolute 284 against 104 MW), yet the ID-BAL response is about
+                the same in EUR/MWh: per MW of error, DK2 reacts about twice as strongly (0.15 against 0.08 EUR/MWh).</li>
+              <li>The strongest link is wind → ID-BAL in DK1 and ID-BAL → DA-ID in DK2. The feedback from ID-BAL to the
+                wind error is stronger in DK1 (up to 18 MW against 5 MW).</li>
+              <li>ID-BAL is larger and a little more predictable in DK2 (median absolute 44 against 36 EUR/MWh; 13 %
+                against 6 % explained).</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">9</span>
+              <h3 class="card-title">Open issues for the next steps</h3></div>
+            <p class="finding-lead">What the next steps have to answer.</p>
+            <ul class="read-list">
+              <li>The effect within the same hour needs an ordering (step 4).</li>
+              <li>The residual autocorrelation: the hour and month dummies (step 2) and the robust inference
+                (step 4).</li>
+              <li>Whether to cap the spreads, since about 90 hours drive the estimates.</li>
+              <li>The reverse link ID-BAL → wind error: its sign fits wind curtailment at low prices. A question, not a
+                result.</li>
+              <li>Whether the demand error (step 1), the calendar (step 2) or the controls (step 3) take over part of the
+                wind effect.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="var-conclusions" data-step="Step 1" hidden>
+        <div class="summary main-finding">
+          <h3 class="card-title">Main finding</h3>
+          <p>Adding the demand forecast error leaves the wind result unchanged and adds no demand effect on the spreads.
+            Wind → ID-BAL keeps its strength (3.81 in DK1, 3.28 in DK2, p &lt; 0.0001) and its first-hour response
+            (−13.2 and −11.9 EUR/MWh). The demand forecast error does not Granger-cause either spread in either zone (p
+            between 0.11 and 0.74), and a usual demand surprise, 90 MW in DK1 and 61 MW in DK2, moves the ID-BAL spread
+            by at most about 3 EUR/MWh, significant in one hour only. What the demand error does is interact with the
+            wind error: each predicts the other in both zones (p &lt; 0.0001).</p>
+        </div>
+        <div class="findings">
+          <div class="card finding"><div class="finding-head"><span class="finding-num">1</span>
+              <h3 class="card-title">Lag order</h3></div>
+            <p class="finding-lead">AIC picks 25 lags in both zones, as in step 0; HQ now agrees, BIC still picks 2.</p>
+            <ul class="read-list">
+              <li>HQ moves from 2 or 3 lags to 25: with the demand error, the same hour of the day before is worth its
+                extra coefficients for two of the three criteria.</li>
+              <li>Each extra lag now costs 16 coefficients: 101 per equation at 25 lags, 404 in all.</li>
+              <li>With 1 lag the wind effect on ID-BAL disappears again in DK1 (p = 0.79): it still needs two lags to
+                show.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">2</span>
+              <h3 class="card-title">Stability and residual autocorrelation</h3></div>
+            <p class="finding-lead">Every model is stable, and residual autocorrelation is still present, now with a
+              weekly part.</p>
+            <ul class="read-list">
+              <li>The largest modulus lies between 0.79 and 0.98; at 25 lags it is 0.962 in DK1 and 0.983 in DK2, up
+                from 0.947: shocks fade more slowly.</li>
+              <li>The portmanteau test gives 535 in DK1 and 627 in DK2, against a critical value of 430.7 (384 degrees
+                of freedom).</li>
+              <li>The leftover sits at 48 hours and, outside the test, one week back, mostly in the demand-error
+                equation: its residuals correlate 0.12 (DK1) and 0.17 (DK2) with those of the same hour a week
+                earlier.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">3</span>
+              <h3 class="card-title">Extreme hours</h3></div>
+            <p class="finding-lead">The demand links are the ones the spikes change.</p>
+            <ul class="read-list">
+              <li>The caps are those of step 0: 176 hours per spread and zone.</li>
+              <li>With the caps, demand → DA-ID becomes significant in DK1 (p from 0.11 to 0.007), the largest demand →
+                ID-BAL response in DK1 changes sign (−2.8 at hour 12 to +2.8 at hour 1), and wind → DA-ID becomes
+                significant in DK2 (from 0.053 to 0.007).</li>
+              <li>Wind → ID-BAL stays significant; its first-hour response falls from −13.2 to −9.5 EUR/MWh in DK1, as
+                in step 0.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">4</span>
+              <h3 class="card-title">Granger causality</h3></div>
+            <p class="finding-lead">The demand error predicts neither spread; the wind error still predicts ID-BAL.</p>
+            <ul class="read-list">
+              <li>Wind → ID-BAL: p &lt; 0.0001 in both zones, strength 3.81 and 3.28.</li>
+              <li>Demand → DA-ID: p = 0.11 in both zones. Demand → ID-BAL: p = 0.29 (DK1) and 0.74 (DK2); dropping
+                the demand lags adds 0.33 % and 0.23 % to the unexplained part of ID-BAL, below the 0.44 % that
+                significance needs.</li>
+              <li>The two errors predict each other in both zones (p &lt; 0.0001), and in DK1 the ID-BAL spread
+                predicts the demand error (p &lt; 0.0001).</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">5</span>
+              <h3 class="card-title">Impulse responses</h3></div>
+            <p class="finding-lead">A usual demand surprise moves the spreads by a few EUR/MWh at most, mostly not
+              significant.</p>
+            <ul class="read-list">
+              <li>After a demand shock of 90 MW (DK1) and 61 MW (DK2), the largest ID-BAL response is −2.8 EUR/MWh at
+                hour 12 (DK1) and +3.4 at hour 9 (DK2), about 8 % of the median absolute ID-BAL spread, each significant
+                in one hour only.</li>
+              <li>After a wind shock, ID-BAL falls by 13.2 (DK1) and 11.9 EUR/MWh (DK2) at hour 1, as in step 0.</li>
+              <li>A demand surprise lasts: 92 MW one hour after a 90 MW shock in DK1, significant for about a day. In
+                DK1 it is followed by a higher wind error, +21 MW at hour 7.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">6</span>
+              <h3 class="card-title">Expected signs</h3></div>
+            <p class="finding-lead">Wind: as expected. Demand: no clear sign.</p>
+            <ul class="read-list">
+              <li>The hypothesis: less demand than forecast leaves the system long, lowers the intraday and imbalance
+                prices, and so raises the spreads.</li>
+              <li>The first hours go that way (ID-BAL +1.3 in DK1 and +2.5 in DK2 at hour 1) but are not significant,
+                and in DK1 the largest response is negative (−2.8 at hour 12).</li>
+              <li>The wind signs are unchanged: ID-BAL, DA-BAL and DA-ID fall after less wind than forecast.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">7</span>
+              <h3 class="card-title">Explanatory power</h3></div>
+            <p class="finding-lead">The demand error adds almost nothing to explaining the spreads.</p>
+            <ul class="read-list">
+              <li>R² of ID-BAL: 6.0 % in DK1 and 13.5 % in DK2, from 5.7 % and 13.3 % in step 0. DA-ID: 65 % and
+                60 %, about as in step 0.</li>
+              <li>The demand error itself is well predicted by its past and the others': 75 % in DK1 and 83 % in
+                DK2.</li>
+              <li>The wind error stays at 90 % and 82 %.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">8</span>
+              <h3 class="card-title">DK1 and DK2</h3></div>
+            <p class="finding-lead">The demand error matters more in DK1.</p>
+            <ul class="read-list">
+              <li>The demand error is larger in DK1: median absolute 85 against 68 MW, shock 90 against 61 MW.</li>
+              <li>In DK1 the demand error is part of the strongest links (demand → wind 3.72, wind → demand 3.51, ID-BAL
+                → demand 3.15); in DK2 these are weaker (2.52 and 2.46) and ID-BAL → demand is not significant.</li>
+              <li>The strongest link is still wind → ID-BAL in DK1 and ID-BAL → DA-ID in DK2.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">9</span>
+              <h3 class="card-title">Open issues for the next steps</h3></div>
+            <p class="finding-lead">What the next steps have to answer.</p>
+            <ul class="read-list">
+              <li>Why the two errors predict each other: measurement (actual demand is computed from metered generation,
+                wind included) or the shared weather? Their same-hour correlation is small: 0.06 in DK1, −0.08 in
+                DK2.</li>
+              <li>The weekly pattern of the demand error: neither 25 lags nor the hour and month dummies of step 2
+                reach one week back.</li>
+              <li>Whether demand moves the spreads within the same hour, which lags cannot show (step 4).</li>
+              <li>The dummies (step 2) and the controls (step 3).</li>
+            </ul>
+          </div>
+        </div>
+        <h3 class="sub-h">From step 0 to step 1</h3>
+        <div class="card"><div class="var-compare"></div></div>
+        <div class="card">
+          <h3 class="card-title">What changed</h3>
+          <ul class="read-list">
+            <li>The wind results survive. The strength of wind → ID-BAL and its largest response change by 3 % or less
+              in both zones, so the wind effect of step 0 was not a hidden demand effect.</li>
+            <li>The spreads are explained no better: the past of the demand error adds almost nothing for DA-ID or
+              ID-BAL.</li>
+            <li>The main new link is between the two forecast errors, which predict each other strongly in both zones
+              although their same-hour correlation is small.</li>
+            <li>The lag order stays at 25, and HQ now agrees with AIC.</li>
+            <li>Residual autocorrelation is still present and gains a weekly part from the demand error; in DK2 the
+              largest modulus rises from 0.947 to 0.983, so shocks fade more slowly.</li>
+            <li>The extreme hours matter more: with the caps, three conclusions change in step 1 against one in step 0,
+              all of them links that are weak without the caps.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="var-conclusions" data-step="Step 2" hidden>
+        <div class="summary main-finding">
+          <h3 class="card-title">Main finding</h3>
+          <p>Taking out the hour and month effects leaves the wind result as it was and removes a link that was only the
+            calendar. Wind → ID-BAL keeps its strength (3.91 in DK1, 3.34 in DK2, p &lt; 0.0001) and its first-hour
+            response (−13.4 and −12.3 EUR/MWh), so it is not a daily pattern. The demand forecast error no longer
+            predicts the wind forecast error (p = 0.18 and 0.69), one of the strongest links of step 1: both errors
+            follow the clock. The leftover autocorrelation shrinks, and shocks fade faster.</p>
+        </div>
+        <div class="findings">
+          <div class="card finding"><div class="finding-head"><span class="finding-num">1</span>
+              <h3 class="card-title">Lag order</h3></div>
+            <p class="finding-lead">AIC still picks 25 lags; HQ drops back from 25 to 3 (DK1) and 2 (DK2).</p>
+            <ul class="read-list">
+              <li>In step 1 HQ needed the lags of the day before to copy the daily pattern. The dummies now hold it.</li>
+              <li>Each equation has 135 coefficients: 1 constant, 100 lags and 34 dummies.</li>
+              <li>With 1 lag, wind → ID-BAL is again not significant in DK1 (p = 0.87): it still needs two lags.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">2</span>
+              <h3 class="card-title">Stability and residual autocorrelation</h3></div>
+            <p class="finding-lead">Stable, and the leftover pattern shrinks a lot, but it does not go.</p>
+            <ul class="read-list">
+              <li>Portmanteau: 463 in DK1 and 490 in DK2, against 430.7; 535 and 627 in step 1.</li>
+              <li>Shocks fade faster: largest modulus 0.944 and 0.960, from 0.962 and 0.983.</li>
+              <li>What is left is weekly. The demand-error residuals still correlate 0.08 (DK1) and 0.10 (DK2) with the
+                same hour a week earlier. Hour and month dummies do not know the day of the week.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">3</span>
+              <h3 class="card-title">Extreme hours</h3></div>
+            <p class="finding-lead">Two conclusions change with the caps, one fewer than in step 1.</p>
+            <ul class="read-list">
+              <li>With the caps, demand → DA-ID becomes significant in DK1 (p from 0.16 to 0.017) and wind → DA-ID in
+                DK2 (from 0.053 to 0.007).</li>
+              <li>The largest demand → ID-BAL response no longer changes sign with the caps.</li>
+              <li>Wind → ID-BAL stays significant; its first-hour response falls from −13.4 to −9.5 EUR/MWh in DK1.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">4</span>
+              <h3 class="card-title">Granger causality</h3></div>
+            <p class="finding-lead">The wind link is untouched; the link from the demand error to the wind error is
+              gone.</p>
+            <ul class="read-list">
+              <li>Wind → ID-BAL: p &lt; 0.0001 in both zones, strength 3.91 and 3.34.</li>
+              <li>Demand → wind: strength 1.26 (p = 0.18) in DK1 and 0.84 (p = 0.69) in DK2, from 3.72 and 2.52. Wind →
+                demand weakens, to 2.82 and 1.63.</li>
+              <li>Demand still predicts neither spread.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">5</span>
+              <h3 class="card-title">Impulse responses</h3></div>
+            <p class="finding-lead">A wind surprise moves the spreads as in step 1.</p>
+            <ul class="read-list">
+              <li>After a wind shock of 152 MW (DK1) and 75 MW (DK2), ID-BAL falls by 13.4 and 12.3 EUR/MWh at hour
+                1.</li>
+              <li>A demand surprise moves ID-BAL by about 3 EUR/MWh at most: not significant in any hour in DK1, in two
+                hours in DK2.</li>
+              <li>A demand surprise is followed by a smaller wind error: +12 MW at most in DK1, from +21 MW.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">6</span>
+              <h3 class="card-title">Expected signs</h3></div>
+            <p class="finding-lead">Wind: as expected. Demand: now the expected sign, but not significant.</p>
+            <ul class="read-list">
+              <li>ID-BAL, DA-BAL and DA-ID fall after less wind than forecast, in both zones.</li>
+              <li>The largest ID-BAL response to less demand than forecast is now positive in both zones (+3.2 in DK1,
+                +3.8 in DK2), as the hypothesis says. In step 1 it was negative in DK1.</li>
+              <li>It is significant only in hours 9 and 16 in DK2.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">7</span>
+              <h3 class="card-title">Explanatory power</h3></div>
+            <p class="finding-lead">The dummies add little fit: the lags already held most of the daily pattern.</p>
+            <ul class="read-list">
+              <li>R² of ID-BAL: 6.3 % in DK1 and 13.9 % in DK2, from 6.0 % and 13.5 %. DA-ID: about 65 % and 60 %, as
+                before.</li>
+              <li>The demand error gains most: 77 % and 85 %, from 75 % and 83 %.</li>
+              <li>The calendar sits in the demand error: every hour dummy is significant there. In the spread equations
+                almost none is (ID-BAL: 2 of 23 hours in DK1, none in DK2), and the month dummies almost never.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">8</span>
+              <h3 class="card-title">DK1 and DK2</h3></div>
+            <p class="finding-lead">The wind error has a daily shape in DK1, hardly in DK2.</p>
+            <ul class="read-list">
+              <li>Wind error: 21 of the 23 hour dummies are significant in DK1, 8 in DK2.</li>
+              <li>In DK1 the wind error still responds to a demand surprise for about a day, though the Granger test no
+                longer finds the link. In DK2 it responds in one hour only.</li>
+              <li>The strongest link is still wind → ID-BAL in DK1 (3.91) and ID-BAL → DA-ID in DK2 (3.99).</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">9</span>
+              <h3 class="card-title">Open issues for the next steps</h3></div>
+            <p class="finding-lead">What the next steps have to answer.</p>
+            <ul class="read-list">
+              <li>The weekly pattern. Hour and month dummies do not separate weekdays from weekends; hour-of-week dummies
+                would, with 167 columns instead of 23.</li>
+              <li>Wind → demand remains (2.82 in DK1): measurement rather than the calendar?</li>
+              <li>The controls (step 3) and the same-hour effects (step 4).</li>
+            </ul>
+          </div>
+        </div>
+        <h3 class="sub-h">From step 1 to step 2</h3>
+        <div class="card"><div class="var-compare"></div></div>
+        <div class="card">
+          <h3 class="card-title">What changed, and what it means</h3>
+          <ul class="read-list">
+            <li>The wind effect on ID-BAL does not move. It is not the calendar.</li>
+            <li>Demand → wind disappears and wind → demand weakens. Much of the link between the two errors in step 1
+              was their shared daily shape.</li>
+            <li>The leftover pattern shrinks, and HQ needs only 2 or 3 lags. The dummies do what the lags of the day
+              before did. A weekly part remains.</li>
+            <li>The fit barely changes: the lags had already copied most of the pattern.</li>
+            <li>What it means: the calendar was not behind the hypothesis result, but it was behind part of the dynamics
+              between the errors. From here on, every effect is measured beyond the time of day and the month.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="var-conclusions" data-step="Step 3" hidden>
+        <div class="summary main-finding">
+          <h3 class="card-title">Main finding</h3>
+          <p>The controls halve the wind effect, also with the dummies in. Wind → ID-BAL stays significant, but its
+            strength falls by half (3.91 to 1.90 in DK1, 3.34 to 1.88 in DK2), and so does its first-hour response
+            (−13.4 to −6.9 EUR/MWh in DK1). The wind ramp of the previous hour takes over: it is significant in the
+            ID-BAL equation of both zones. The ramp holds the hour-to-hour change of the wind error, which is what
+            ID-BAL reacts to. The controls barely improve the fit.</p>
+        </div>
+        <div class="findings">
+          <div class="card finding"><div class="finding-head"><span class="finding-num">1</span>
+              <h3 class="card-title">Lag order</h3></div>
+            <p class="finding-lead">Still 25 lags; BIC and HQ pick 2 or 3, as in step 2.</p>
+            <ul class="read-list">
+              <li>The controls are in every lag order, so they do not change which one wins.</li>
+              <li>Each equation now has 144 coefficients in DK1 and 142 in DK2.</li>
+              <li>With 1 or 2 lags, wind → ID-BAL is no longer significant in either zone: the ramp holds the change of
+                the error between the two hours before.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">2</span>
+              <h3 class="card-title">Stability and residual autocorrelation</h3></div>
+            <p class="finding-lead">Stable, and the leftover pattern grows a little.</p>
+            <ul class="read-list">
+              <li>Largest modulus at 25 lags: 0.941 in DK1 and 0.959 in DK2, as in step 2.</li>
+              <li>Portmanteau: 487 in DK1 and 505 in DK2, against 430.7; 463 and 490 in step 2.</li>
+              <li>The controls add no lags, so they cannot remove the weekly part.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">3</span>
+              <h3 class="card-title">Extreme hours</h3></div>
+            <p class="finding-lead">The same two links change with the caps as in step 2.</p>
+            <ul class="read-list">
+              <li>With the caps, demand → DA-ID becomes significant in DK1 and wind → DA-ID in DK2.</li>
+              <li>Wind → ID-BAL holds: its first-hour response is −6.9 as is and −5.9 EUR/MWh capped in DK1.</li>
+              <li>So the halving of the wind effect does not come from the spikes.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">4</span>
+              <h3 class="card-title">Granger causality</h3></div>
+            <p class="finding-lead">Wind still predicts ID-BAL, but half as strongly.</p>
+            <ul class="read-list">
+              <li>Wind → ID-BAL: strength 1.90 (p = 0.004) in DK1 and 1.88 (p = 0.005) in DK2.</li>
+              <li>Demand still predicts neither spread; wind → DA-ID stays not significant.</li>
+              <li>The strongest links now start from ID-BAL: to the demand error in DK1 (3.33), to DA-ID in DK2
+                (4.00).</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">5</span>
+              <h3 class="card-title">Impulse responses</h3></div>
+            <p class="finding-lead">A usual wind surprise moves ID-BAL by about half as much as in step 2.</p>
+            <ul class="read-list">
+              <li>In DK1 ID-BAL falls by 6.9 EUR/MWh in hour 1 and rises by 6.1 in hour 2, both significant: the effect
+                reverses at once. In DK2 it falls by 5.3 at hour 7.</li>
+              <li>The wind error itself fades faster: 140 MW one hour after a 147 MW shock in DK1, against 188 MW in step
+                2. The ramp now explains part of its run.</li>
+              <li>Demand surprises still move ID-BAL by about 3 EUR/MWh at most.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">6</span>
+              <h3 class="card-title">Expected signs</h3></div>
+            <p class="finding-lead">Wind → ID-BAL: as expected in the first hour. Wind → DA-ID in DK1: the wrong sign,
+              but tiny.</p>
+            <ul class="read-list">
+              <li>ID-BAL and DA-BAL fall after less wind than forecast, in both zones.</li>
+              <li>In DK1 DA-ID now rises a little (+0.4 EUR/MWh at hour 3); in DK2 it still falls.</li>
+              <li>Demand: still the expected sign, still mostly not significant.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">7</span>
+              <h3 class="card-title">Explanatory power</h3></div>
+            <p class="finding-lead">The controls barely improve the fit.</p>
+            <ul class="read-list">
+              <li>R² of ID-BAL: 6.6 % in DK1 and 14.1 % in DK2, from 6.3 % and 13.9 %.</li>
+              <li>DA-ID: about 66 % and 60 %, as before.</li>
+              <li>The wind error gains a little (91 % and 82 %): the ramp is closely tied to it.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">8</span>
+              <h3 class="card-title">DK1 and DK2</h3></div>
+            <p class="finding-lead">The ramp matters more per MW in DK2.</p>
+            <ul class="read-list">
+              <li>One MW more of ramp raises ID-BAL by 0.05 EUR/MWh in DK1 and 0.12 in DK2.</li>
+              <li>More export to Germany lowers ID-BAL in both zones. In DK2, so does more export to SE4.</li>
+              <li>DK1 uses 9 controls, DK2 7: DK2 has fewer cables.</li>
+            </ul>
+          </div>
+          <div class="card finding"><div class="finding-head"><span class="finding-num">9</span>
+              <h3 class="card-title">Open issues for the next steps</h3></div>
+            <p class="finding-lead">What the next steps have to answer.</p>
+            <ul class="read-list">
+              <li>Is the ramp a control or part of the surprise? The actual ramp holds part of the wind error's change. The
+                forecast ramp would not (question 6).</li>
+              <li>The flows are set in the same day-ahead auction as the day-ahead price, so they are not fully outside the
+                spreads.</li>
+              <li>The hydro levels do almost nothing hour by hour; only the Finnish one is significant, in DK2.</li>
+              <li>The weekly pattern and the same-hour effects (step 4).</li>
+            </ul>
+          </div>
+        </div>
+        <h3 class="sub-h">From step 2 to step 3</h3>
+        <div class="card"><div class="var-compare"></div></div>
+        <div class="card">
+          <h3 class="card-title">What changed, and what it means</h3>
+          <ul class="read-list">
+            <li>The wind effect halves, in strength and in size, in both zones. It stays significant.</li>
+            <li>The short-lag wind effect is gone. In step 0 ID-BAL reacted to the change of the wind error; the ramp now
+              holds that change.</li>
+            <li>The halving is the same as when the controls were added without the dummies (1.85 and 2.01), so it does
+              not depend on the calendar.</li>
+            <li>The fit barely improves: the controls explain almost nothing new about the spreads.</li>
+            <li>What it means: part of what the earlier steps called a wind effect is the ramp. If the ramp is a separate
+              stress on the system, the true wind effect is about half as large as it looked. If the ramp is part of the
+              surprise, step 3 removes too much.</li>
+          </ul>
+        </div>
+      </div>
+      <h3 class="sub-h">Strength of the Granger links</h3>
+      <div class="prose">
+        <p>The Granger tests at the AIC lag order, the strongest first (the mean over DK1 and DK2). The strength of
+            a link is its Wald statistic per tested lag. Without causality W follows χ²(p), whose average is p, so the
+            strength is about 1; with <span data-var="ex-lags"></span> lags it must exceed
+            <span data-var="ex-limit"></span> to be significant at 5 %.</p>
+        </div>
+        <figure class="math"><img data-math="var_strength" alt="strength = W / p; E[W] = p without causality"></figure>
+        <div class="prose">
+          <p>Since W = (T − Kp − 1<span data-has="exog"> − m</span>)(SSR<sub>r</sub> − SSR<sub>u</sub>) / SSR<sub>u</sub>, the strength also measures by how much
+            the unexplained part of the caused variable rises when the causing variable's lags are dropped. That share
+            is in the columns "unexplained part added".</p>
+        </div>
+        <div class="card"><div id="var-ranking"></div></div>
+    </article>
+  </section>
+
+  <!-- FIRST VARX (hidden until shown) -->
+  <section id="results" class="section" aria-labelledby="results-h" hidden>
+    <div class="intro">
+      <div class="part-label">Part 2 · VAR model · for reference</div>
+      <h1 id="results-h">First VARX</h1>
+      <p>The full model estimated before the step-by-step rebuild: six VARX models, one for each bidding zone and
+        spread, each with the wind error, the demand error and one spread, controls, dummies and a Cholesky
+        ordering.</p>
+      <button type="button" class="link-button first-varx-hide">Hide the first VARX</button>
+    </div>
+    <nav class="subnav" aria-label="First VARX">
+      <a href="#results/model">The model</a>
+      <a href="#results/lags">Lag selection</a>
+      <a href="#results/residuals">Residual checks</a>
+      <a href="#results/expected">Expected signs</a>
+      <a href="#results/answer">Main results</a>
+      <a href="#results/irf">Responses over time</a>
+      <a href="#results/robustness">Robustness</a>
+      <a href="#results/detail">Details</a>
+    </nav>
+
+    <article class="block" id="results-model">
+      <h2>The VARX model</h2>
+      <div class="prose">
+        <p>A vector autoregression (VAR) models several variables together. Each one has its own equation with its
+          own past and the past of the others, so a surprise in one variable can be followed through the others over
+          the next hours.</p>
+        <p>The X stands for exogenous variables. They enter every equation in the same hour only and have no equation
+          of their own. Here they are the wind ramp of the previous hour, the hydro situation, cross-border flows, and
+          hour and month dummies. They act as controls, since the research question is about the endogenous
+          variables. Only the endogenous variables have lags, so the model is a VARX(p, 0).</p>
+      </div>
+      <figure class="math"><img data-math="varx" alt="y_t = c + sum of A_i y_(t-i) + B x_t + D d_t + u_t"></figure>
+      <p class="prose note">y<sub>t</sub> endogenous variables · x<sub>t</sub> exogenous variables ·
+        d<sub>t</sub> hour and month dummies · u<sub>t</sub> residuals · A<sub>i</sub>, B, D coefficients,
+        estimated by OLS.</p>
+      <div class="prose">
+        <p>Each model has the wind error, the demand error and one spread (K = 3). The three spreads cannot go in the
+          same model, because DA-BAL = DA-ID + ID-BAL exactly. So each zone has three models.</p>
+      </div>
+      <div class="roles" id="varx-roles"></div>
+    </article>
+    <article class="block" id="results-lags">
       <h2>Lag selection</h2>
       <div class="prose">
         <p>The lag order p is the number of past hours in each equation. Leaving out lags, such as the same hour the day
@@ -457,7 +1557,7 @@
       <div class="summary" id="lag-summary"></div>
     </article>
 
-    <article class="block" id="tests-residuals">
+    <article class="block" id="results-residuals">
       <h2>Residual checks</h2>
       <div class="prose">
         <p>If the model captures the regular patterns, the residual of one hour says nothing about the residuals of the
@@ -469,7 +1569,7 @@
       <div class="card chart-card"><div class="chart" id="acf-chart"></div></div>
       <p class="note">Dotted lines at one and two weeks.</p>
 
-      <h3 class="sub-h" id="tests-lm">The LM test</h3>
+      <h3 class="sub-h" id="results-lm">The LM test</h3>
       <ol class="fb-steps">
         <li class="fb-step"><span class="step-tag">Step 1</span><div><b>Residuals</b>
           <p>The estimated VARX leaves three residuals in every hour, û<sub>t</sub>: one for the wind error, one for the
@@ -504,7 +1604,7 @@
       <div class="legend-row" id="lm-legend"></div>
       <div class="card chart-card"><div class="chart chart-short" id="lm-chart"></div></div>
 
-      <h3 class="sub-h" id="tests-lm-forms">Standard and robust form</h3>
+      <h3 class="sub-h" id="results-lm-forms">Standard and robust form</h3>
       <div class="prose">
         <p>The two forms differ only in how they measure the chance variation in step 3. The standard form takes it
           from one residual variance for the whole year: it compares the residual covariance with and without the past
@@ -528,7 +1628,7 @@
           well.</p>
       </div>
 
-      <h3 class="sub-h" id="tests-lm-why">Why the test rejects</h3>
+      <h3 class="sub-h" id="results-lm-why">Why the test rejects</h3>
       <div class="prose">
         <p>The test is very sensitive here. With <span data-fact="T"></span> hours and <span data-fact="df"></span>
           coefficients, small patterns add up: the robust statistic is <span data-fact="per-df"></span> times its
@@ -549,7 +1649,7 @@
           little. The weekly pattern below does not enter this test, which covers 24 lags.</p>
       </div>
 
-      <h3 class="sub-h" id="tests-lm-next">What it means for the results</h3>
+      <h3 class="sub-h" id="results-lm-next">What it means for the results</h3>
       <div class="prose">
         <p>A pattern left in the residuals has two effects. The usual standard errors become too small, and since the
           model contains lagged values of its own variables, the coefficients can be biased. The first is handled: the
@@ -568,7 +1668,7 @@
             additive model and quantile regression of the next stage can show the first.</li>
         </ul></div>
 
-      <h3 class="sub-h" id="tests-weekly">Weekly pattern</h3>
+      <h3 class="sub-h" id="results-weekly">Weekly pattern</h3>
       <div class="prose">
         <p>The main pattern left is weekly and sits in the demand-error equation. The demand forecast misses the same
           weekdays in the same direction for weeks at a time. Lags around one and two weeks remove it; hour-of-week
@@ -579,11 +1679,11 @@
       <div class="card chart-card"><div class="chart chart-short" id="weekly-chart"></div></div>
       <div class="grid-2">
         <div class="card"><h3 class="card-title">Weekly correlation by quarter</h3><div id="quarter-table"></div></div>
-        <div class="card" id="tests-variance"><h3 class="card-title">Variance and kurtosis</h3><div id="variance-table"></div>
+        <div class="card" id="results-variance"><h3 class="card-title">Variance and kurtosis</h3><div id="variance-table"></div>
           <p class="note">ARCH-LM p &lt; 0.05: the variance changes over time. Normal residuals have kurtosis 3.</p></div>
       </div>
 
-      <h3 class="sub-h" id="tests-stability">Stability</h3>
+      <h3 class="sub-h" id="results-stability">Stability</h3>
       <div class="prose">
         <p>A shock has to die out. This holds when every eigenvalue of the companion matrix is below 1 in absolute
           value.</p>
@@ -591,7 +1691,7 @@
       <figure class="math"><img data-math="stability" alt="stability condition"></figure>
       <div class="tiles" id="stability-tiles"></div>
 
-      <h3 class="sub-h" id="tests-ramp">Lagged wind ramp</h3>
+      <h3 class="sub-h" id="results-ramp">Lagged wind ramp</h3>
       <div class="prose">
         <p>The wind ramp r<sub>t</sub> and the wind forecast error e<sub>t</sub> both contain actual wind production
           W<sub>t</sub>, so in the same hour they are tied by an identity. With r<sub>t</sub> in the model, the
@@ -601,29 +1701,11 @@
       <figure class="math"><img data-math="ramp" alt="wind ramp identity"></figure>
       <div class="summary" id="res-summary"></div>
     </article>
-  </section>
-
-  <!-- VARX RESULTS -->
-  <section id="results" class="section" aria-labelledby="results-h" hidden>
-    <div class="intro">
-      <div class="part-label">Part 2 · VARX model</div>
-      <h1 id="results-h">VARX results</h1>
-      <p>Results of the six VARX models, one for each zone and spread. Each model contains the wind error, the demand
-        error and one spread.</p>
-    </div>
-    <nav class="subnav" aria-label="Results">
-      <a href="#results/expected">Expected signs</a>
-      <a href="#results/answer">Main results</a>
-      <a href="#results/irf">Responses over time</a>
-      <a href="#results/robustness">Robustness</a>
-      <a href="#results/detail">Details</a>
-    </nav>
-
     <article class="block" id="results-expected">
       <h2>Expected signs</h2>
       <div class="prose">
         <p>A forecast error is forecast minus actual. With less wind than forecast the system is short: intraday and
-          balancing prices rise, the balancing price most, so all three spreads should fall. With less demand than
+          imbalance prices rise, the imbalance price most, so all three spreads should fall. With less demand than
           forecast the system is long, and all three should rise.</p>
       </div>
       <div class="card"><div id="expect-table"></div></div>

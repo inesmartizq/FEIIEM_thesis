@@ -1,0 +1,49 @@
+zone,version,impulse,response,shock,peak,h
+DK1,as is,c_wind_total_err,c_wind_total_err,155.16063756925755,194.0961151963376,1
+DK1,as is,c_wind_total_err,x_da_id_spread,155.16063756925755,-0.43979382887854157,8
+DK1,as is,c_wind_total_err,x_id_bal_spread,155.16063756925755,-12.874633050230996,1
+DK1,as is,c_wind_total_err,x_da_bal_spread,155.16063756925755,-13.029373269459802,1
+DK1,as is,x_da_id_spread,c_wind_total_err,10.77195153149073,-6.349284219880501,9
+DK1,as is,x_da_id_spread,x_da_id_spread,10.77195153149073,9.231802705047636,1
+DK1,as is,x_da_id_spread,x_id_bal_spread,10.77195153149073,7.78814600687686,1
+DK1,as is,x_da_id_spread,x_da_bal_spread,10.77195153149073,17.019948711924496,1
+DK1,as is,x_id_bal_spread,c_wind_total_err,149.21733424498564,18.30347001976982,10
+DK1,as is,x_id_bal_spread,x_da_id_spread,149.21733424498564,0.8361764413581579,25
+DK1,as is,x_id_bal_spread,x_id_bal_spread,149.21733424498564,27.9157488859241,1
+DK1,as is,x_id_bal_spread,x_da_bal_spread,149.21733424498564,28.248940881437218,1
+DK1,capped,c_wind_total_err,c_wind_total_err,154.89290655727615,194.19707107144515,1
+DK1,capped,c_wind_total_err,x_da_id_spread,154.89290655727615,-0.37561164032122696,8
+DK1,capped,c_wind_total_err,x_id_bal_spread,154.89290655727615,-9.260852330531565,1
+DK1,capped,c_wind_total_err,x_da_bal_spread,154.89290655727615,-9.473416813639748,1
+DK1,capped,x_da_id_spread,c_wind_total_err,8.708603568738884,-7.549919485698552,7
+DK1,capped,x_da_id_spread,x_da_id_spread,8.708603568738884,7.553996599348326,1
+DK1,capped,x_da_id_spread,x_id_bal_spread,8.708603568738884,3.0170919160966223,1
+DK1,capped,x_da_id_spread,x_da_bal_spread,8.708603568738884,10.571088515444949,1
+DK1,capped,x_id_bal_spread,c_wind_total_err,87.71697098722193,22.311325930191607,5
+DK1,capped,x_id_bal_spread,x_da_id_spread,87.71697098722193,0.5435980258945557,24
+DK1,capped,x_id_bal_spread,x_id_bal_spread,87.71697098722193,25.834240151074507,1
+DK1,capped,x_id_bal_spread,x_da_bal_spread,87.71697098722193,25.976909402978965,1
+DK2,as is,c_wind_total_err,c_wind_total_err,75.71919206480132,86.00307771090891,1
+DK2,as is,c_wind_total_err,x_da_id_spread,75.71919206480132,-0.618061020946123,14
+DK2,as is,c_wind_total_err,x_id_bal_spread,75.71919206480132,-11.699561541137983,1
+DK2,as is,c_wind_total_err,x_da_bal_spread,75.71919206480132,-11.981714264332597,1
+DK2,as is,x_da_id_spread,c_wind_total_err,13.48514049858765,-3.8770001842991473,7
+DK2,as is,x_da_id_spread,x_da_id_spread,13.48514049858765,10.134673781043412,1
+DK2,as is,x_da_id_spread,x_id_bal_spread,13.48514049858765,-4.796349640366753,10
+DK2,as is,x_da_id_spread,x_da_bal_spread,13.48514049858765,14.14786422869413,1
+DK2,as is,x_id_bal_spread,c_wind_total_err,150.61329968136727,5.378602986784915,6
+DK2,as is,x_id_bal_spread,x_da_id_spread,150.61329968136727,1.4213235485640456,3
+DK2,as is,x_id_bal_spread,x_id_bal_spread,150.61329968136727,50.71866058724892,1
+DK2,as is,x_id_bal_spread,x_da_bal_spread,150.61329968136727,51.23267371449666,1
+DK2,capped,c_wind_total_err,c_wind_total_err,75.704200700228,86.09059046222895,1
+DK2,capped,c_wind_total_err,x_da_id_spread,75.704200700228,-0.5583065909349155,15
+DK2,capped,c_wind_total_err,x_id_bal_spread,75.704200700228,-10.767208490015387,1
+DK2,capped,c_wind_total_err,x_da_bal_spread,75.704200700228,-11.013233614732142,1
+DK2,capped,x_da_id_spread,c_wind_total_err,10.431202982647825,-4.694988125399922,7
+DK2,capped,x_da_id_spread,x_da_id_spread,10.431202982647825,8.667146703867665,1
+DK2,capped,x_da_id_spread,x_id_bal_spread,10.431202982647825,-3.830856330300785,11
+DK2,capped,x_da_id_spread,x_da_bal_spread,10.431202982647825,11.070841597869098,1
+DK2,capped,x_id_bal_spread,c_wind_total_err,99.47082453126929,6.5689453566123746,6
+DK2,capped,x_id_bal_spread,x_da_id_spread,99.47082453126929,1.2518451218692943,3
+DK2,capped,x_id_bal_spread,x_id_bal_spread,99.47082453126929,33.66686885519234,1
+DK2,capped,x_id_bal_spread,x_da_bal_spread,99.47082453126929,34.13413767498572,1

@@ -1,0 +1,2 @@
+endogenous,exogenous,dummies
+"c_wind_total_err, c_load_err, x_da_id_spread, x_id_bal_spread","c_wind_total_actual_mw_change_1_lag_1, c_reservoir_deviation_pct_no, c_reservoir_deviation_pct_se, c_reservoir_deviation_pct_fi, da_flow_ger_net_export_mw, da_flow_nl_net_export_mw, da_flow_no2_net_export_mw, da_flow_se3_net_export_mw, da_flow_se4_net_export_mw, da_flow_dk1_net_export_mw, da_flow_dk2_net_export_mw","fe_hour, fe_month_of_sample"

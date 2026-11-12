@@ -417,12 +417,14 @@ MARKET_SPREADS = [("da", "id"), ("id", "bal"), ("da", "bal")]
 #         so the DA-ID spread is 0 there ("no need for trade adjustment").
 #         Applied inside the spread only. An hour missing from the intraday
 #         data altogether stays NaN (missing data, not "no trades").
-#   BAL = balancing price: the mFRR price in the dominating direction, i.e. the
-#         up price in up-regulation hours, the down price in down-regulation
-#         hours, the DA price without regulation (verified 2022-2024: 100 % /
-#         100 % / 99.7 %); Nord Pool's 'ImbalancePrice' field, as the Nordic
-#         single imbalance price is set this way. From 2025 the hourly mean of
-#         the 15-min values.
+#   BAL = imbalance price, Nord Pool's 'ImbalancePrice' field (= Energinet's
+#         imbalance price). Until 18 March 2025 the mFRR price in the
+#         dominating direction, i.e. the up price in up-regulation hours, the
+#         down price in down-regulation hours, the DA price without regulation
+#         (verified 2022-2024: 100 % / 100 % / 99.7 %). From 19 March 2025 the
+#         higher of the mFRR and aFRR up prices (up), the lower of the mFRR and
+#         aFRR down prices (down), the DA price without a direction. From March
+#         2025 the hourly mean of the 15-min values.
 # key -> (input columns, price as used in the spread, description)
 SPREAD_PRICES = {
     "da": (["da_price"], lambda df: df["da_price"], "da_price"),

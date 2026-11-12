@@ -1,0 +1,81 @@
+zone,version,impulse,response,shock,peak,h
+DK1,as is,c_wind_total_err,c_wind_total_err,154.55528940752373,192.62006633823958,1
+DK1,as is,c_wind_total_err,c_load_err,154.55528940752373,-6.893313885026511,26
+DK1,as is,c_wind_total_err,x_da_id_spread,154.55528940752373,-0.4388230357971214,8
+DK1,as is,c_wind_total_err,x_id_bal_spread,154.55528940752373,-13.245008487033944,1
+DK1,as is,c_wind_total_err,x_da_bal_spread,154.55528940752373,-13.381367850744502,1
+DK1,as is,c_load_err,c_wind_total_err,89.9401976964202,20.675007240006813,7
+DK1,as is,c_load_err,c_load_err,89.9401976964202,91.56478133715189,1
+DK1,as is,c_load_err,x_da_id_spread,89.9401976964202,-0.3791059859950871,7
+DK1,as is,c_load_err,x_id_bal_spread,89.9401976964202,-2.7525944316502153,12
+DK1,as is,c_load_err,x_da_bal_spread,89.9401976964202,-2.891270796641125,12
+DK1,as is,x_da_id_spread,c_wind_total_err,10.766362198633948,-6.855151677826462,7
+DK1,as is,x_da_id_spread,c_load_err,10.766362198633948,-2.647395588107384,16
+DK1,as is,x_da_id_spread,x_da_id_spread,10.766362198633948,9.231081506497453,1
+DK1,as is,x_da_id_spread,x_id_bal_spread,10.766362198633948,7.919875038605383,1
+DK1,as is,x_da_id_spread,x_da_bal_spread,10.766362198633948,17.150956545102837,1
+DK1,as is,x_id_bal_spread,c_wind_total_err,149.1889712717315,18.573244321701022,10
+DK1,as is,x_id_bal_spread,c_load_err,149.1889712717315,5.982283013418625,1
+DK1,as is,x_id_bal_spread,x_da_id_spread,149.1889712717315,0.8532947184848343,25
+DK1,as is,x_id_bal_spread,x_id_bal_spread,149.1889712717315,27.89052599585334,1
+DK1,as is,x_id_bal_spread,x_da_bal_spread,149.1889712717315,28.24900579066342,1
+DK1,capped,c_wind_total_err,c_wind_total_err,154.28997684060363,192.74070611665584,1
+DK1,capped,c_wind_total_err,c_load_err,154.28997684060363,-6.784772242462415,26
+DK1,capped,c_wind_total_err,x_da_id_spread,154.28997684060363,-0.3688576557370631,8
+DK1,capped,c_wind_total_err,x_id_bal_spread,154.28997684060363,-9.496100550722453,1
+DK1,capped,c_wind_total_err,x_da_bal_spread,154.28997684060363,-9.695638263397374,1
+DK1,capped,c_load_err,c_wind_total_err,89.93240661260383,21.306196319242193,7
+DK1,capped,c_load_err,c_load_err,89.93240661260383,91.63918802614637,1
+DK1,capped,c_load_err,x_da_id_spread,89.93240661260383,-0.31819540014741404,7
+DK1,capped,c_load_err,x_id_bal_spread,89.93240661260383,2.7648203143975225,1
+DK1,capped,c_load_err,x_da_bal_spread,89.93240661260383,2.96437126790789,1
+DK1,capped,x_da_id_spread,c_wind_total_err,8.698301884613258,-8.499081365040741,7
+DK1,capped,x_da_id_spread,c_load_err,8.698301884613258,-2.442779823228068,12
+DK1,capped,x_da_id_spread,x_da_id_spread,8.698301884613258,7.5497104764410095,1
+DK1,capped,x_da_id_spread,x_id_bal_spread,8.698301884613258,3.0272042529599017,1
+DK1,capped,x_da_id_spread,x_da_bal_spread,8.698301884613258,10.576914729400912,1
+DK1,capped,x_id_bal_spread,c_wind_total_err,87.69201589046631,21.88754357450328,5
+DK1,capped,x_id_bal_spread,c_load_err,87.69201589046631,6.6239363629361065,1
+DK1,capped,x_id_bal_spread,x_da_id_spread,87.69201589046631,0.5485183103207989,24
+DK1,capped,x_id_bal_spread,x_id_bal_spread,87.69201589046631,25.948032745700043,1
+DK1,capped,x_id_bal_spread,x_da_bal_spread,87.69201589046631,26.118031108039,1
+DK2,as is,c_wind_total_err,c_wind_total_err,75.5534137314396,85.49865637504523,1
+DK2,as is,c_wind_total_err,c_load_err,75.5534137314396,-4.640475244406942,27
+DK2,as is,c_wind_total_err,x_da_id_spread,75.5534137314396,-0.6447630825828828,14
+DK2,as is,c_wind_total_err,x_id_bal_spread,75.5534137314396,-11.870204930560053,1
+DK2,as is,c_wind_total_err,x_da_bal_spread,75.5534137314396,-12.163719869442659,1
+DK2,as is,c_load_err,c_wind_total_err,60.76670099852025,-5.739524759970854,26
+DK2,as is,c_load_err,c_load_err,60.76670099852025,64.21731876956179,1
+DK2,as is,c_load_err,x_da_id_spread,60.76670099852025,0.3577193198036803,20
+DK2,as is,c_load_err,x_id_bal_spread,60.76670099852025,3.4102467255986806,9
+DK2,as is,c_load_err,x_da_bal_spread,60.76670099852025,3.4557006167360753,9
+DK2,as is,x_da_id_spread,c_wind_total_err,13.478338544035688,-3.755136082835472,7
+DK2,as is,x_da_id_spread,c_load_err,13.478338544035688,-3.212448661476175,5
+DK2,as is,x_da_id_spread,x_da_id_spread,13.478338544035688,10.136476753733902,1
+DK2,as is,x_da_id_spread,x_id_bal_spread,13.478338544035688,-4.728815537578542,10
+DK2,as is,x_da_id_spread,x_da_bal_spread,13.478338544035688,14.050127234261973,1
+DK2,as is,x_id_bal_spread,c_wind_total_err,150.65527153968077,5.228882859422868,6
+DK2,as is,x_id_bal_spread,c_load_err,150.65527153968077,2.827380785824973,2
+DK2,as is,x_id_bal_spread,x_da_id_spread,150.65527153968077,1.4294592905404122,3
+DK2,as is,x_id_bal_spread,x_id_bal_spread,150.65527153968077,50.86202215618616,1
+DK2,as is,x_id_bal_spread,x_da_bal_spread,150.65527153968077,51.39283520906339,1
+DK2,capped,c_wind_total_err,c_wind_total_err,75.54224387817379,85.58896280383806,1
+DK2,capped,c_wind_total_err,c_load_err,75.54224387817379,4.556376483532504,19
+DK2,capped,c_wind_total_err,x_da_id_spread,75.54224387817379,-0.5756844633037955,15
+DK2,capped,c_wind_total_err,x_id_bal_spread,75.54224387817379,-10.850728362528448,1
+DK2,capped,c_wind_total_err,x_da_bal_spread,75.54224387817379,-11.102708691432746,1
+DK2,capped,c_load_err,c_wind_total_err,60.69215311010395,-5.729257729520954,26
+DK2,capped,c_load_err,c_load_err,60.69215311010395,64.1707640596565,1
+DK2,capped,c_load_err,x_da_id_spread,60.69215311010395,0.32288052749706564,29
+DK2,capped,c_load_err,x_id_bal_spread,60.69215311010395,2.2806636271898646,1
+DK2,capped,c_load_err,x_da_bal_spread,60.69215311010395,2.354576858617527,1
+DK2,capped,x_da_id_spread,c_wind_total_err,10.426230599029044,-4.662002093260574,7
+DK2,capped,x_da_id_spread,c_load_err,10.426230599029044,3.018613300343144,17
+DK2,capped,x_da_id_spread,x_da_id_spread,10.426230599029044,8.664085222946335,1
+DK2,capped,x_da_id_spread,x_id_bal_spread,10.426230599029044,-3.795376225681423,11
+DK2,capped,x_da_id_spread,x_da_bal_spread,10.426230599029044,10.989382405654348,1
+DK2,capped,x_id_bal_spread,c_wind_total_err,99.49310736911677,6.375425841240281,6
+DK2,capped,x_id_bal_spread,c_load_err,99.49310736911677,3.776576756939734,1
+DK2,capped,x_id_bal_spread,x_da_id_spread,99.49310736911677,1.2428285944690438,3
+DK2,capped,x_id_bal_spread,x_id_bal_spread,99.49310736911677,33.80648225080758,1
+DK2,capped,x_id_bal_spread,x_da_bal_spread,99.49310736911677,34.277784725617174,1

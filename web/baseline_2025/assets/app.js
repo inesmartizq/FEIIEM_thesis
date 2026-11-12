@@ -4,8 +4,8 @@
    variable, data/series/<id>.js. Labels enter the page as text, never as HTML. */
 
 const SITE = window.SITE;
-const SECTIONS = ["hypothesis", "pipeline", "data", "tests", "results", "questions"];  // part 1, part 2 (the VARX), part 3
-const PART_2 = ["pipeline", "data", "tests", "results"];
+const SECTIONS = ["hypothesis", "pipeline", "data", "tests", "var", "results", "questions"];  // part 1, part 2, part 3
+const PART_2 = ["pipeline", "data", "tests", "var", "results"];  // results: the first VARX, hidden until shown
 const ROLES = [["Endogenous", "endogenous"], ["Exogenous", "exogenous"], ["Input", "inputs"]];
 const RANGES = [["Year", null], ["Quarter", 91], ["Month", 30], ["Week", 7]];
 const HOUR_MS = 3600000;
@@ -89,6 +89,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
   if (state.section === "hypothesis") renderHypothesis();
   if (state.section === "data") renderChart();
   if (state.section === "tests") renderTests();
+  if (state.section === "var") renderVar();
   if (state.section === "results") renderResults();
 });
 
@@ -98,9 +99,27 @@ $("#site-title").textContent = SITE.title;
 $("#site-sub").textContent = `${SITE.dataframe} · ${SITE.zones.join(", ")} · ${SITE.facts.period}`;
 $("#footer").textContent = `Built ${SITE.generated} from ${SITE.dataframe}.`;
 
+/* the first VARX: hidden until shown (the choice is kept in this browser); opening one of its links shows it */
+let firstVarx = false;
+try { firstVarx = localStorage.getItem("first-varx") === "1"; } catch { /* storage blocked: start hidden */ }
+
+function setFirstVarx(on) {
+  firstVarx = on;
+  try { localStorage.setItem("first-varx", on ? "1" : "0"); } catch { /* not kept */ }
+  $(".first-varx-tab").hidden = !on;
+}
+setFirstVarx(firstVarx);
+for (const b of document.querySelectorAll(".first-varx-show")) {
+  b.addEventListener("click", () => { setFirstVarx(true); location.hash = "#results"; });
+}
+for (const b of document.querySelectorAll(".first-varx-hide")) {
+  b.addEventListener("click", () => { setFirstVarx(false); location.hash = "#var"; });
+}
+
 function route() {
   const [section, sub] = (location.hash.slice(1) || "hypothesis").split("/");
   const current = SECTIONS.includes(section) ? section : "hypothesis";
+  if (current === "results" && !firstVarx) setFirstVarx(true);
   if (current !== state.section) {
     for (const s of SECTIONS) $("#" + s).hidden = s !== current;
     for (const a of document.querySelectorAll(".tabs a")) {  // a section tab, or the part it belongs to
@@ -111,11 +130,12 @@ function route() {
     state.section = current;
     if (current === "hypothesis") renderHypothesis();  // charts are drawn once their section is visible
     if (current === "tests") renderTests();
+    if (current === "var") renderVar();
     if (current === "results") renderResults();
     if (current === "questions") renderQuestions();
   }
   if (current === "data") openVariable(decodeURIComponent(sub || "") || state.variable);
-  if (["hypothesis", "tests", "results"].includes(current) && sub) {
+  if (["hypothesis", "tests", "var", "results"].includes(current) && sub) {
     const target = document.getElementById(`${current}-${sub}`);
     const fold = target?.closest("details");
     if (fold) fold.open = true;  // a block folded under Details
@@ -128,9 +148,10 @@ window.addEventListener("hashchange", route);
 /* ---------- flags: the notes in flags.py as coloured numbered circles, the text on hover ---------- */
 const FLAG_KINDS = { learning: "Learning", question: "Question", limitation: "Limitation" };
 const POINTS = SITE.flags?.points || [];
-const FLAGS = [  // learning and question n share a place; limitations are numbered on their own
-  ...POINTS.flatMap((p, i) => [{ kind: "learning", n: i + 1, title: p.title, text: p.learning, at: p.at },
-    { kind: "question", n: i + 1, title: p.title, text: p.question, at: p.at }]),
+const FLAGS = [  // learning and question n share a place; limitations are numbered on their own; step: the
+  // step of the step-by-step VAR a learning belongs to (shown only with that step)
+  ...POINTS.flatMap((p, i) => [p.learning && { kind: "learning", n: i + 1, title: p.title, text: p.learning, at: p.at, step: p.step },
+    p.question && { kind: "question", n: i + 1, title: p.title, text: p.question, at: p.at }].filter(Boolean)),
   ...(SITE.flags?.limitations || []).map((f, i) => ({ kind: "limitation", n: i + 1, ...f })),
 ];
 const flagTip = el("div", { class: "flag-tip", role: "tooltip", hidden: "" });
@@ -167,10 +188,12 @@ function placeFlags() {  // every note's circle on its elements (once), in the o
       if (row?.querySelector(`.flag[data-flag="${i}"]`)) continue;
       if (!row) target.append(row = el("span", { class: "flag-row" }));
       target.classList.add("flagged");
-      row.append(el("button", { class: `flag flag-${f.kind}`, type: "button", "data-flag": String(i), text: String(f.n),
-        "aria-label": `${FLAG_KINDS[f.kind]} ${f.n}: ${f.title}`,
+      const button = el("button", { class: `flag flag-${f.kind}`, type: "button", "data-flag": String(i), text: String(f.n),
+        "aria-label": `${FLAG_KINDS[f.kind]} ${f.n}: ${f.title}`, ...(f.step ? { "data-step": f.step } : {}),
         onmouseenter: e => showFlag(e.currentTarget), onfocus: e => showFlag(e.currentTarget),
-        onclick: e => showFlag(e.currentTarget), onmouseleave: hideFlag, onblur: hideFlag }));
+        onclick: e => showFlag(e.currentTarget), onmouseleave: hideFlag, onblur: hideFlag });
+      button.hidden = Boolean(f.step) && f.step !== varState.step;
+      row.append(button);
     }
   });
 }
@@ -193,37 +216,38 @@ if (FLAGS.length) {
 
 /* ---------- part 3: the open questions, each linked to where it applies ---------- */
 function renderQuestions() {
-  $("#question-list").replaceChildren(...POINTS.map((p, i) => el("li", { class: "card question-item" },
+  $("#question-list").replaceChildren(...POINTS.flatMap((p, i) => !p.question ? [] : el("li", { class: "card question-item" },
     el("div", { class: "question-head" }, el("span", { class: "flag-num flag-question", text: String(i + 1) }),
       el("h3", { text: p.title })),
     el("p", { class: "question-text", text: p.question }),
-    el("p", { class: "question-context", text: p.learning }),
+    p.learning ? el("p", { class: "question-context", text: p.learning }) : null,
     el("button", { type: "button", class: "link-button", text: "Show on the page", onclick: () => showOnPage(p.at) }))));
 }
 
 /* ---------- overall pipeline ---------- */
 function renderPipeline() {
   const f = SITE.facts;
-  const calendar = SITE.variables.filter(v => v.calendar).length;
+  const step = VAR.steps?.at(-1);  // the latest step of the VAR built step by step
+  const picks = step ? SITE.zones.map(z => VAR.orders.find(r => r.zone === z && r.step === step.step)?.aic_pick) : [];
+  const split = text => (text ? text.split(", ") : []);
   const tiles = [
     ["Period", f.period.replace(" (UTC)", ""), "hourly, UTC"],
     ["Hours × zones", `${f.hours.toLocaleString("en-GB")} × ${f.zones.length}`, f.zones.join(" and ")],
-    ["Model variables", String(f.counts.Endogenous + f.counts.Exogenous),
-      `${f.counts.Endogenous} endogenous, ${f.counts.Exogenous - calendar} exogenous, ${calendar} dummy sets`],
-    ["Inputs", String(f.counts.Input), "source columns used to build them"],
+    ["Inputs", String(f.counts.Input), "source columns used to build the variables"],
     ["Sources", f.sources.join(", "), "public data"],
   ];
-  if (f.lag_orders) tiles.push(["Lag order", `${f.lag_orders.join(", ")} hours`, "AIC, all models"]);
+  if (step) {
+    tiles.push(["Model variables", String(split(step.endogenous).length + split(step.exogenous).length),
+      `${step.step}: ${split(step.endogenous).length} endogenous, ${split(step.exogenous).length} exogenous`],
+      ["Lag order", `${unique(picks).join(", ")} hours`, `AIC, ${step.step}, ${SITE.zones.join(" and ")}`]);
+    $("#stage-var-facts").replaceChildren(`Estimated: ${listText(VAR.steps.map(s => s.step))}. Lag order: `,
+      el("b", { text: `${unique(picks).join(", ")} hours` }));
+  }
   const box = $("#pipeline-tiles");
   box.replaceChildren(...tiles.map(([label, value, note]) => el("div", { class: "tile" },
     el("div", { class: "tile-label", text: label }),
     el("div", { class: value.length > 14 ? "tile-value long" : "tile-value", text: value }),
     el("div", { class: "tile-note", text: note }))));
-  if (f.lag_orders) {
-    $("#stage-tests-facts").replaceChildren("Lag order: ", el("b", { text: `${f.lag_orders.join(", ")} hours` }));
-  }
-  for (const img of document.querySelectorAll("#pipeline img[data-math]")) img.src = SITE.math[img.dataset.math] || "";
-  renderRoles();  // what is a VARX: the endogenous and exogenous variables
   for (const stage of document.querySelectorAll(".stage")) {
     stage.addEventListener("click", event => {
       if (!event.target.closest("a")) location.hash = stage.dataset.link;
@@ -376,6 +400,12 @@ function renderVariable(v) {
     cards.push(el("div", { class: "card" }, el("h3", { class: "card-title", text: `Statistics (${v.unit || "value"})` }), table));
   }
   parts.push(el("div", { class: "details" }, ...cards));
+  if (v.formation.length) {  // how the value is formed, step by step (from the documentation)
+    parts.push(el("div", { class: "card" }, el("h3", { class: "card-title", text: "Price formation" }),
+      el("ol", { class: "fb-steps formation" }, ...v.formation.map(([stage, step, text]) =>
+        el("li", { class: "fb-step" }, el("span", { class: "step-tag", text: stage }),
+          el("div", {}, el("b", { text: step }), el("p", { text })))))));
+  }
   panel.replaceChildren(...parts);
 }
 
@@ -591,7 +621,7 @@ function renderFilters() {  // every section that shows one model has its own mo
   if (!all.length) return;
   testState.system = testState.system || all[0].system;
   const pick = (key, value) => { testState[key] = value; renderFilters(); renderLags(); renderResiduals(); };
-  for (const box of document.querySelectorAll("#tests .model-choice")) {
+  for (const box of document.querySelectorAll("#results .model-choice")) {
     box.replaceChildren(
       el("span", { class: "filters-label", text: "Model" }),
       seg(SITE.zones.map(z => [z, z]), testState.zone, v => pick("zone", v), "Zone"),
@@ -782,10 +812,9 @@ function renderResiduals() {
     + (f.modulus < 1 ? `All models are stable (largest modulus ${f.modulus.toFixed(3)}).` : "Some models are not stable."));
 }
 
-function renderTestOverview() {  // the summary at the top: every test with its result, each a link to its section
-  const { levels, after, robustness, checks, variance } = TESTS;
+function renderTestOverview() {  // the summary at the top: every test of the data with its result, and where the model tests are
+  const { levels, after, robustness } = TESTS;
   const stationary = rows => `${rows.filter(r => r.decision === "STATIONARY").length} of ${rows.length}`;
-  const f = checks && residualFacts(checks);
   const groups = [
     ["Stationarity", [
       ["stationarity", "ADF and KPSS", levels && `${stationary(levels)} stationary as they are`
@@ -796,33 +825,21 @@ function renderTestOverview() {  // the summary at the top: every test with its 
           return stable.length === rows.length ? `same decisions in all ${others.length} checks ${when}`
             : `${stable.length} of ${rows.length} hold in all checks ${when}`;
         }).join("; ").replace(/^./, c => c.toUpperCase())]]],
-    ["Lag selection", [
-      ["lags", "Lag order", models().length
-        && `AIC: ${orderRange("p")} lags (BIC ${orderRange("BIC")}, HQ ${orderRange("HQ")})`]]],
-    ["Residual checks", [
-      ["residuals", "Autocorrelation", f && `LM rejects in ${f.rejects} of ${checks.length} models; within a day at most `
-        + `${f.maxDay.toFixed(3)} (band ±${checks[0].band.toFixed(3)})`],
-      ["weekly", "Weekly pattern", f && `Up to ${f.week}`],
-      ["variance", "Variance and kurtosis", variance && `Variance changes in `
-        + `${variance.filter(r => r.arch_p < 0.05).length} of ${variance.length} equations; kurtosis up to `
-        + Math.max(...variance.map(r => r.kurtosis)).toFixed(1)],
-      ["stability", "Stability", f && (f.modulus < 1 ? `All ${checks.length} models stable (largest modulus `
-        + `${f.modulus.toFixed(3)})` : "Some models not stable")]]],
+    ["Tests of the model", [  // not here: with each step of the VAR
+      ["#var/tests", "Lag order, stability, residual autocorrelation", "Shown with each step of the VAR model"]]],
   ];
   $("#test-overview").replaceChildren(...groups.map(([title, tests], i) => el("div", { class: "card" },
     el("div", { class: "overview-head" }, el("span", { class: "stage-num", text: String(i + 1) }), el("h3", { text: title })),
-    el("ul", { class: "steps" }, ...tests.map(([id, name, result]) => el("li", {}, el("a", { href: `#tests/${id}` },
-      el("span", { class: "check-name", text: name }),
-      el("span", { class: "check-result", text: result || "No results yet" }))))))));
+    el("ul", { class: "steps" }, ...tests.map(([id, name, result]) => el("li", {},
+      el("a", { href: id.startsWith("#") ? id : `#tests/${id}` },
+        el("span", { class: "check-name", text: name }),
+        el("span", { class: "check-result", text: result || "No results yet" }))))))));
 }
 
 function renderTests() {
-  for (const img of document.querySelectorAll("img[data-math]")) img.src = SITE.math[img.dataset.math] || "";
+  for (const img of document.querySelectorAll("#tests img[data-math]")) img.src = SITE.math[img.dataset.math] || "";
   renderTestOverview();
   renderStationarity();
-  renderFilters();
-  renderLags();
-  renderResiduals();
 }
 
 /* ---------- VARX results ---------- */
@@ -1453,8 +1470,12 @@ function renderAnswer(ms) {  // every link from a forecast error to a spread: it
   $("#answer-summary").replaceChildren(el("b", { text: "Summary" }), el("ul", { class: "analysis" }, ...items));
 }
 
-function renderResults() {
+function renderResults() {  // the first VARX: its model, its model tests, its results
   for (const img of document.querySelectorAll("#results img[data-math]")) img.src = SITE.math[img.dataset.math] || "";
+  renderRoles();
+  renderFilters();
+  renderLags();
+  renderResiduals();
   const ms = resultModels();
   if (!ms.length) {
     for (const id of ["#answer-granger", "#model-panel", "#granger-maps", "#structures-table"]) missing($(id), "varx");
@@ -1547,6 +1568,12 @@ function renderErrorFilters() {  // every section that shows one zone has its ow
       seg(unique(rows.map(r => r.zone)).map(z => [z, z]), hypState.zone, v => pick("zone", v), "Zone"),
       el("span", { class: "filters-label", text: "Forecast error" }),
       seg(unique(rows.map(r => r.error)).map(e => [e, label(e)]), hypState.error, v => pick("error", v), "Forecast error"));
+  }
+  const markets = $("#fx-markets");  // the market-sequence grid: bidding zone only
+  if (markets) {
+    $("#fx-zone").replaceChildren(el("span", { class: "filters-label", text: "Bidding zone" }),
+      seg(unique(rows.map(r => r.zone)).map(z => [z, z]), hypState.zone, v => pick("zone", v), "Bidding zone"));
+    markets.dataset.zone = hypState.zone;
   }
 }
 
@@ -1979,6 +2006,771 @@ function renderHypothesis() {
   renderErrorSources();
   renderZoneCompare();
   renderStep1();
+}
+
+/* ---------- the VAR, built step by step (var_step_<n> steps) ---------- */
+const VAR = SITE.var || {};
+const varState = { step: null, eq: "x_id_bal_spread", impulse: null, irfP: null, test: null, dumEq: "x_id_bal_spread" };
+
+/* the model variables: one colour each (the colour follows the variable on the whole page), their formula and sign,
+   and their place in the market sequence (stations: 0 day-ahead, 1 intraday, 2 delivery, 3 imbalance settlement) */
+const VAR_INFO = {
+  c_wind_total_err: { color: "--series-1", formula: ["forecast − actual"], span: [0, 2], below: true,
+    up: "less wind than forecast",
+    meaning: "The day-ahead forecast of wind generation (onshore and offshore) minus the actual generation.",
+    signs: ["less wind than forecast: the system is short", "more wind than forecast: the system is long"] },
+  c_load_err: { color: "--series-4", text: "--series-4-text", ink: "#0b0b0b", formula: ["forecast − actual"], span: [0, 2],
+    below: true, up: "less demand than forecast",
+    meaning: "The day-ahead forecast of total demand minus the actual total load.",
+    signs: ["less demand than forecast: the system is long", "more demand than forecast: the system is short"] },
+  x_da_id_spread: { color: "--series-2", formula: [["P", "DA"], " − ", ["P", "ID"]], span: [0, 1],
+    up: "the day-ahead price rises against the intraday price",
+    meaning: "The day-ahead price minus the hourly volume-weighted intraday price.",
+    signs: ["day-ahead price above the intraday price", "intraday price above the day-ahead price"] },
+  x_id_bal_spread: { color: "--series-3", formula: [["P", "ID"], " − ", ["P", "BAL"]], span: [1, 3],
+    up: "the intraday price rises against the imbalance price",
+    meaning: "The intraday price minus the imbalance price.",
+    signs: ["intraday price above the imbalance price", "imbalance price above the intraday price"] },
+  x_da_bal_spread: { color: "--text-muted", formula: [["P", "DA"], " − ", ["P", "BAL"]], span: [0, 3] },
+};
+const varColor = id => token(VAR_INFO[id]?.color || "--text-secondary");
+const varInk = id => token(VAR_INFO[id]?.text || VAR_INFO[id]?.color || "--text-secondary");  // a variable's colour for text
+const varStyle = id => `--c:${varColor(id)};--t:${varInk(id)};--ink:${VAR_INFO[id]?.ink || "#fff"}`;
+const typicalSize = (id, zone) => SITE.variables.find(v => v.id === id)?.stats?.[zone]?.median_abs;
+
+function renderVarComparison(endo, steps) {  // the step shown against the step before it, both zones: the same
+  // results side by side, in the step's own conclusions (.var-compare)
+  const i = steps.findIndex(s => s.step === varState.step);
+  for (const box of document.querySelectorAll(".var-compare")) {
+    if (i < 1 || box.closest("[data-step]")?.dataset.step !== varState.step) continue;
+    const before = steps[i - 1].step, now = varState.step, zones = SITE.zones;
+    const dash = "new";  // a result the step before does not have
+    const at = (key, step, z, f) => (VAR[key] || []).find(r => r.step === step && r.zone === z && f(r));
+    const isError = id => id in SITE.expected;
+    const errors = endo.filter(isError), spreads = endo.filter(id => !isError(id));
+    const chosen = (step, z) => at("checks", step, z, r => r.chosen);
+    const line = (name, value) => el("tr", {}, el("td", { class: "left" }, ...name),
+      ...zones.map(z => el("td", {}, value(before, z), " → ", value(now, z))));
+    const lines = [
+      line(["Exogenous columns (dummies + controls)"], (s, z) => String(chosen(s, z) ? chosen(s, z).k_exog ?? 0 : dash)),
+      line(["Lag order (AIC)"], (s, z) => String(chosen(s, z)?.p ?? dash)),
+      line(["Lag order (BIC / HQ)"], (s, z) => {
+        const o = at("orders", s, z, () => true);
+        return o ? `${o.bic_pick} / ${o.hq_pick}` : dash;
+      }),
+      line(["Largest modulus (stable below 1)"], (s, z) => chosen(s, z)?.modulus.toFixed(3) ?? dash),
+      line(["Portmanteau statistic / critical value (5 %)"], (s, z) => {
+        const c = chosen(s, z);
+        return c ? `${fmt(c.white_stat)} / ${fmt(c.white_crit)}` : dash;
+      }),
+      ...errors.flatMap(e => spreads.map(sp => line([varName(e), " → ", varName(sp), ": Granger strength (p-value)"], (s, z) => {
+        const g = at("granger", s, z, r => r.chosen && r.causing === e && r.caused === sp);
+        if (!g) return dash;
+        const text = `${(g.stat / g.df).toFixed(2)} (${fmtP(g.p_value)})`;
+        return g.p_value < 0.05 ? el("b", { text }) : text;
+      }))),
+      ...errors.flatMap(e => spreads.map(sp => line([varName(e), " → ", varName(sp), ": largest response"], (s, z) => {
+        const r = at("sensitivity_irf", s, z, x => x.version === "as is" && x.impulse === e && x.response === sp);
+        return r ? `${r.peak > 0 ? "+" : "−"}${fmt(Math.abs(r.peak))}` : dash;
+      }))),
+      ...spreads.map(sp => line([varName(sp), ": explained by the model (R²)"], (s, z) => {
+        const r = at("sensitivity", s, z, x => x.version === "as is");
+        return r && r[`r2_${sp}`] != null ? `${(100 * r[`r2_${sp}`]).toFixed(1)} %` : dash;
+      })),
+    ];
+    box.replaceChildren(el("table", { class: "stats compare-steps" },
+      el("thead", {}, el("tr", {}, el("th", { class: "left", text: "Result" }),
+        ...zones.map(z => el("th", {}, zoneDot(z), `${z}: ${before} → ${now}`)))),
+      el("tbody", {}, ...lines)));
+  }
+}
+
+function stepRows(rows) {  // the rows of the step shown, both bidding zones
+  return (rows || []).filter(r => r.step === varState.step);
+}
+
+function inZones(fn) {  // one value if it is the same in every zone, else "25 (DK1) and 24 (DK2)"
+  const values = SITE.zones.map(fn);
+  return values.every(v => v === values[0]) ? values[0] : listText(values.map((v, i) => `${v} (${SITE.zones[i]})`));
+}
+
+function zoneDot(zone) {
+  return el("span", { class: "var-dot", style: `background:${zoneColor(zone)}` });
+}
+
+function renderVar() {
+  const steps = VAR.steps || [];
+  for (const li of document.querySelectorAll("#var-ladder .fb-step")) {  // estimated steps, and the ones to come
+    li.classList.toggle("planned", !steps.some(s => s.step === li.dataset.step));
+  }
+  if (!steps.length) { missing($("#var-checks"), "var_step_0"); return; }
+  if (!steps.some(s => s.step === varState.step)) varState.step = steps.at(-1).step;
+  const pick = (key, value) => { varState[key] = value; renderVar(); };
+  $("#var-choice").hidden = steps.length < 2;  // the step, once there is more than one
+  $("#var-choice").replaceChildren(el("span", { class: "filters-label", text: "Step" }),
+    seg(steps.map(s => [s.step, s.step]), varState.step, v => pick("step", v), "Step"));
+  const step = steps.find(s => s.step === varState.step);
+  const endo = step.endogenous.split(", ");
+  const exo = step.exogenous ? step.exogenous.split(", ") : [];  // the controls x_t
+  const dum = step.dummies ? step.dummies.split(", ") : [];      // the calendar columns of the dummies d_t
+  // which parts the step has: [data-has] elements are shown only when all their keys hold
+  const has = { controls: exo.length > 0, dummies: dum.length > 0, exog: exo.length + dum.length > 0 };
+  has["no-exog"] = !has.exog;
+  for (const node of document.querySelectorAll("#var [data-has]")) {
+    node.hidden = !node.dataset.has.split(" ").every(k => has[k]);
+  }
+  // the formulas: + D d_t once the step has dummies, + B x_t once it has controls
+  $("#var-formula").dataset.math = `var${has.dummies ? "_dum" : ""}${has.controls ? "_exo" : ""}`;
+  $("#var-wald-ssr").dataset.math = has.exog ? "var_wald_ssr_exo" : "var_wald_ssr";
+  for (const img of document.querySelectorAll("#var img[data-math]")) img.src = SITE.math[img.dataset.math] || "";
+  const adds = $(`#var-ladder .fb-step[data-step="${step.step}"] b`)?.textContent;  // what the step adds, from the ladder
+  $("#var-adds").textContent = `${step.step}${adds ? `: ${adds}` : ""}. Endogenous variables: ${listText(endo.map(label))}. `
+    + (dum.length ? "Calendar dummies: hour of the day and month. " : "")
+    + (exo.length ? `Controls: ${listText(exo.map(label))}.` : dum.length ? "" : "No exogenous variables.");
+
+  const checks = stepRows(VAR.checks);
+  const chosen = zone => checks.find(r => r.zone === zone && r.chosen);  // the AIC lag order of a zone
+  const ps = unique(SITE.zones.map(z => chosen(z)?.p));
+  const p = ps.length === 1 && ps[0] != null ? ps[0] : null;  // the AIC order when it is the same in every zone
+  const maxLag = stepRows(VAR.orders).filter(r => r.zone === SITE.zones[0]).length - 1;
+  const n = x => x == null ? "–" : x.toLocaleString("en-GB");
+  const facts = { p: inZones(z => String(chosen(z)?.p ?? "p")), hours: inZones(z => n(chosen(z) && chosen(z).T + chosen(z).p)),
+    "sel-hours": inZones(z => n(chosen(z) && chosen(z).T + chosen(z).p - maxLag)),
+    coef: inZones(z => (chosen(z) ? String(1 + endo.length * chosen(z).p + (chosen(z).k_exog ?? exo.length)) : "–")),
+    "step-name": step.step, "step-file": `var_step_${step.step.replace("Step ", "")}.py`,
+    "var-list": endo.map(id => `"${id}"`).join(", "), "k-word": ["one", "two", "three", "four", "five", "six"][endo.length - 1],
+    k: String(endo.length), k2: String(endo.length ** 2), "white-df": String(endo.length ** 2 * 24),
+    pairs: String(endo.length * (endo.length - 1)),
+    "hours-used": inZones(z => n(chosen(z)?.T)),
+    "exog-code": has.dummies && has.controls ? "both[list(dummies.columns) + controls]"
+      : has.dummies ? "both[dummies.columns]" : "both[controls]",
+    "exog-text": has.dummies && has.controls ? "the dummies dₜ and the controls xₜ, side by side"
+      : has.dummies ? "the dummies dₜ" : "the controls xₜ",
+    "exog-k": inZones(z => String(chosen(z)?.k_exog ?? exo.length)),
+    "spread-sd": listText(SITE.zones.map(z =>
+      `${fmt(SITE.variables.find(v => v.id === "x_id_bal_spread")?.stats?.[z]?.sd)} EUR/MWh in ${z}`)),
+    "spread-mad": listText(SITE.zones.map(z => `${fmt(typicalSize("x_id_bal_spread", z))} EUR/MWh in ${z}`)) };
+  // the example of the Granger guide: wind forecast error → ID-BAL spread in the first zone, at the AIC order
+  const example = stepRows(VAR.granger).find(r => r.zone === SITE.zones[0] && r.chosen && r.causing === "c_wind_total_err"
+    && r.caused === "x_id_bal_spread");
+  Object.assign(facts, example ? { "ex-zone": SITE.zones[0], "ex-lags": String(example.df), "ex-w": fmt(example.stat),
+    "ex-wp": (example.stat / example.df).toFixed(2), "ex-p": fmtP(example.p_value), "ex-crit": fmt(example.crit),
+    "ex-limit": (example.crit / example.df).toFixed(2) } : {});
+  for (const s of document.querySelectorAll("#var [data-var]")) s.textContent = facts[s.dataset.var] ?? "–";
+  for (const card of document.querySelectorAll("#var .algo-card")) card.hidden = !card.dataset.step.split("|").includes(varState.step);
+
+  for (const s of document.querySelectorAll("[data-lib]")) s.textContent = SITE.libraries?.[s.dataset.lib] || "–";
+  if (!endo.includes(varState.eq)) varState.eq = endo.at(-1);
+  $("#var-eq-choice").replaceChildren(el("span", { class: "filters-label", text: "Equation" }),
+    seg(endo.map(id => [id, label(id)]), varState.eq, v => pick("eq", v), "Equation"));
+  renderVarExoDiagram(endo, exo, dum);
+  for (const li of document.querySelectorAll("#var .step-only")) li.hidden = li.dataset.step !== varState.step;
+  renderVarCards(endo);
+  renderVarTimeline(endo);
+  renderVarLanes(endo, exo, dum, p);
+  renderVarModel(endo, exo, dum, p, chosen);
+  renderVarOrders();
+  // per zone and lag order, as labelled status pills: Stable (green) or Not stable (red); in the last column for
+  // the portmanteau test (the tooltip says what it tests)
+  const pill = (ok, title) => el("span", { class: `decision ${ok ? "good" : "critical"}`, text: ok ? "Stable" : "Not stable",
+    ...(title ? { title } : {}) });
+  const rows = SITE.zones.flatMap(z => checks.filter(r => r.zone === z));
+  $("#var-checks").replaceChildren(table(
+    ["Bidding zone", "Lags", "Hours used", "Stability", "Largest modulus (stable below 1)",
+      `Portmanteau (${checks[0]?.white_df} df)`, "Critical value (5 %)", "p-value", "Residual autocorrelation"],
+    rows.map(r => [el("span", { class: "irf-zone" }, zoneDot(r.zone), r.zone), r.chosen ? `${r.p} (AIC)` : String(r.p),
+      r.T.toLocaleString("en-GB"), pill(r.stable), r.modulus.toFixed(3), r.white_stat.toFixed(0),
+      r.white_crit.toFixed(0), fmtP(r.white_p),
+      pill(r.white_p >= 0.05, r.white_p >= 0.05 ? "Portmanteau test: no autocorrelation left in the residuals"
+        : "Portmanteau test: autocorrelation is left in the residuals (p < 0.05)")])));
+  renderVarGranger(endo);
+  renderVarTest(endo, exo, dum, checks);
+  renderVarResponses(endo, checks);
+  renderVarDummies(endo, dum);
+  renderVarControls(endo, exo);
+  renderVarSensitivity(endo);
+  renderVarRanking(endo, exo, checks);
+  for (const box of document.querySelectorAll(".var-conclusions, #var .step-note")) box.hidden = box.dataset.step !== varState.step;
+  for (const flag of document.querySelectorAll(".flag[data-step]")) flag.hidden = flag.dataset.step !== varState.step;
+  renderVarComparison(endo, steps);
+}
+
+function withSub(text, sub, sup) {  // "text" with a subscript (and a superscript), as nodes
+  return [document.createTextNode(text), el("sub", { text: sub }), sup ? el("sup", { text: sup }) : null];
+}
+
+function renderVarModel(endo, exo, dum, p, chosen) {  // the size of the model (both zones), its vectors and
+  // matrices, its equations; p: the AIC lag order when it is the same in every zone, else null
+  const K = endo.length;
+  const m = z => chosen(z)?.k_controls ?? exo.length;  // the controls a zone uses
+  const nd = z => chosen(z)?.k_dummies ?? 0;            // the dummy columns (34)
+  const perEq = z => (chosen(z) ? 1 + K * chosen(z).p + (chosen(z).k_exog ?? m(z)) : null);
+  const same = SITE.zones.length > 1 ? `, ${p == null ? "per zone" : `the same in ${listText(SITE.zones)}`}` : "";
+  $("#var-size").replaceChildren(...[
+    ["Variables", String(K), "K, one equation each"],
+    ["Lags", inZones(z => String(chosen(z)?.p ?? "–")), `p, chosen by AIC${same}`],
+    ["Coefficients", inZones(z => String(perEq(z) == null ? "–" : perEq(z) * K)),
+      `${inZones(z => String(perEq(z) ?? "–"))} per equation: 1 constant + K × p lags`
+      + (dum.length ? ` + ${inZones(z => String(nd(z)))} dummies` : "")
+      + (exo.length ? ` + ${inZones(z => String(m(z)))} controls` : "")],
+    ["Hours", inZones(z => chosen(z)?.T.toLocaleString("en-GB") ?? "–"), "T, used in the estimation"],
+  ].map(([name, value, note]) => el("div", { class: "tile" }, el("div", { class: "tile-label", text: name }),
+    el("div", { class: "tile-value", text: value }), el("div", { class: "tile-note", text: note }))));
+
+  const vec = (cells, caption) => el("div", { class: "mx-block" },
+    el("div", { class: "mx" }, ...cells.map(c => el("div", { class: "mx-cell" }, ...c))),
+    el("div", { class: "mx-cap" }, ...caption));
+  const short = id => label(id).replace(/ (forecast error|spread)$/, "");  // "Wind", "DA-ID", ...
+  const named = (id, sub) => [el("span", { class: "eq-var", style: `color:${varInk(id)}` }, ...withSub(label(id), sub))];
+  const grid = el("div", { class: "mx mx-grid", style: `grid-template-columns: repeat(${K}, auto)` },
+    ...endo.flatMap((_, r) => endo.map((x, c) => el("div", { class: "mx-cell", style: `color:${varInk(x)}` },
+      ...withSub("a", `${r + 1}${c + 1},i`)))));
+  $("#var-shapes").replaceChildren(
+    vec(endo.map(id => named(id, "t")), [...withSub("y", "t"), ` · ${K} × 1 · the variables in hour t`]),
+    el("div", { class: "mx-op", text: "=" }),
+    vec(endo.map((_, j) => withSub("c", String(j + 1))), [`c · ${K} × 1 · constants`]),
+    el("div", { class: "mx-op", text: "+" }),
+    el("div", { class: "mx-op mx-sum" }, ...withSub("Σ", "i=1", p == null ? "p" : String(p))),
+    el("div", { class: "mx-block" }, grid, el("div", { class: "mx-cap" }, ...withSub("A", "i"),
+      ` · ${K} × ${K} · row: equation (${endo.map(short).join(", ")}), column: variable i hours earlier`)),
+    vec(endo.map(id => named(id, "t−i")), [...withSub("y", "t−i"), ` · ${K} × 1 · the variables i hours earlier`]),
+    ...(dum.length ? [el("div", { class: "mx-op", text: "+" }),
+      vec([["01:00"], ["02:00"], ["⋮"], ["23:00"], ["February"], ["⋮"], ["December"]],
+        [...withSub("D d", "t"), ` · ${inZones(z => String(nd(z)))} dummies, each 0 or 1: the hour of the day and the month`])]
+      : []),
+    ...(exo.length ? [el("div", { class: "mx-op", text: "+" }),
+      vec(exo.map(id => withSub(label(id).replace(/^Hydro deviation, (\w+).*$/, "Hydro, $1")
+        .replace(/^Cross-border flow, /, "Flow, ").replace(/, previous hour$/, ""), "t")),
+      [...withSub("B x", "t"), ` · the controls, ${inZones(z => String(m(z)))} used (only the zone's own cables)`])] : []),
+    el("div", { class: "mx-op", text: "+" }),
+    vec(endo.map((_, j) => withSub("u", `${j + 1},t`)), [...withSub("u", "t"), ` · ${K} × 1 · residuals`]));
+
+  $("#var-equations").replaceChildren(...endo.map((_, j) => el("div", { class: "eq" },
+    ...equationNodes(endo, exo, dum, j, p))));
+}
+
+function equationNodes(endo, exo, dum, j, p, focus = null) {  // equation j written out with the variables' names,
+  // each in its colour; focus: the index of a variable whose term is highlighted (a Granger test)
+  const named = (id, sub) => el("span", { class: "eq-var", style: `color:${varInk(id)}` }, ...withSub(label(id), sub));
+  const term = (x, k) => [...withSub("a", `${j + 1}${k + 1},i`), " · ", named(x, "t−i")].filter(n => n != null);
+  return [el("b", {}, named(endo[j], "t")), " = ", ...withSub("c", String(j + 1)), " + ",
+    ...withSub("Σ", "i=1", p == null ? "p" : String(p)), " [ ",
+    ...endo.flatMap((x, k) => [k ? " + " : "",
+      ...(k === focus ? [el("span", { class: "eq-focus", style: `--c:${varColor(x)}` }, ...term(x, k))] : term(x, k))]),
+    " ]", ...(dum.length ? [" + ", ...withSub("Σ", "k"), " ", ...withSub("δ", `${j + 1}k`), " · ", ...withSub("dummy", "k,t")] : []),
+    ...(exo.length ? [" + ", ...withSub("Σ", "m"), " ", ...withSub("b", `${j + 1}m`), " · ", ...withSub("control", "m,t")] : []),
+    " + ", ...withSub("u", `${j + 1},t`)].filter(x => x != null);
+}
+
+function svgSym(x, y, base, sub, cls) {  // "P" with a subscript ("DA") as SVG text, centred at x
+  return svg("text", { x, y, class: cls }, svg("tspan", { text: base }), svg("tspan", { dy: 4, class: "sub", text: sub }));
+}
+
+function renderVarExoDiagram(endo, exo, dum) {  // who explains whom: the exogenous variables (dummies, controls)
+  // explain the four variables (endogenous) in the same hour; the four explain each other through their past;
+  // nothing explains the exogenous variables
+  if (!exo.length && !dum.length) return;
+  const groups = [  // the dummies, then the controls in three kinds
+    ["Hour of the day", "23 dummies: 01:00 to 23:00", dum.filter(id => id === "fe_hour")],
+    ["Month", "11 dummies: February to December", dum.filter(id => id === "fe_month_of_sample")],
+    ["Wind ramp", "the hour before", exo.filter(id => id.includes("change"))],
+    ["Hydro levels", "Norway, Sweden, Finland", exo.filter(id => id.includes("reservoir"))],
+    ["Cross-border flows", "the zone's own cables", exo.filter(id => id.includes("flow"))],
+  ].filter(g => g[2].length);
+  const symbols = [dum.length ? "D dₜ" : null, exo.length ? "B xₜ" : null].filter(Boolean).join(" + ");
+  const title = dum.length && exo.length ? "Exogenous: dummies dₜ and controls xₜ"
+    : dum.length ? "Exogenous: the dummies dₜ" : "Exogenous: the controls xₜ";
+  const W = 900, H = 60 + Math.max(groups.length, endo.length) * 46 + 50;
+  const rowY = k => 48 + k * 46, LX = 60, RX = 560, BW = 220, BH = 34;
+  const chip = (x, y, text, sub, style, cls) => svg("g", { class: `exo-chip ${cls}`, style },
+    svg("rect", { x, y, width: BW, height: BH, rx: 8 }),
+    svg("text", { x: x + 12, y: y + (sub ? 15 : 22), class: "exo-name", text }),
+    sub ? svg("text", { x: x + 12, y: y + 28, class: "exo-sub", text: sub }) : null);
+  const midL = rowY((groups.length - 1) / 2) + BH / 2, midR = rowY((endo.length - 1) / 2) + BH / 2;
+  const top = rowY(0) - 26, bottom = rowY(Math.max(groups.length, endo.length) - 1) + BH;
+  $("#var-exo-diagram").replaceChildren(svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img",
+    "aria-label": "The exogenous variables explain the four variables in the same hour; the four explain each other over time" },
+    svg("defs", {}, svg("marker", { id: "exo-head", viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "8",
+      markerHeight: "8", orient: "auto" }, svg("path", { d: "M0,0 L10,5 L0,10 z", class: "exo-head" }))),
+    svg("text", { x: LX, y: top, class: "exo-title", text: title }),
+    svg("text", { x: RX, y: top, class: "exo-title", text: "Endogenous: the variables yₜ" }),
+    ...groups.map(([name, sub], k) => chip(LX, rowY(k), name, sub, "", "control")),
+    ...endo.map((id, k) => chip(RX, rowY(k), label(id), null, varStyle(id), "endo")),
+    // the exogenous variables → the four, in the same hour
+    svg("path", { class: "exo-arrow", d: `M${LX + BW + 12},${midL} C${LX + BW + 120},${midL} ${RX - 120},${midR} ${RX - 12},${midR}`,
+      "marker-end": "url(#exo-head)" }),
+    svg("text", { x: (LX + BW + RX) / 2, y: Math.min(midL, midR) - 16, class: "exo-label", text: `${symbols}, in the same hour` }),
+    svg("text", { x: (LX + BW + RX) / 2, y: Math.max(midL, midR) + 26, class: "exo-label",
+      text: "one coefficient per column and equation" }),
+    // the four → each other, through their past hours
+    svg("path", { class: "exo-arrow", d: `M${RX + BW + 8},${rowY(0) + 10} C${RX + BW + 70},${rowY(0)} ${RX + BW + 70},${bottom} ${RX + BW + 8},${bottom - 10}`,
+      "marker-end": "url(#exo-head)" }),
+    svg("text", { x: RX + BW + 82, y: (rowY(0) + bottom) / 2, class: "exo-label",
+      transform: `rotate(90 ${RX + BW + 82} ${(rowY(0) + bottom) / 2})`, text: "Aᵢ yₜ₋ᵢ: their past hours" }),
+    // nothing goes back to the exogenous variables
+    svg("path", { class: "exo-arrow back", d: `M${RX - 12},${bottom + 22} H${LX + BW + 12}`, "marker-end": "url(#exo-head)" }),
+    svg("text", { x: (LX + BW + RX) / 2, y: bottom + 42, class: "exo-label",
+      text: "✗ no equation for them: the model does not explain them" })));
+}
+
+function renderVarCards(endo) {  // one card per model variable: its place in y_t, formula, sign and typical size
+  $("#var-cards").replaceChildren(...endo.map((id, j) => {
+    const v = SITE.variables.find(x => x.id === id) || {}, info = VAR_INFO[id] || {};
+    const unit = (v.unit || "").split(" (")[0];
+    const stat = key => SITE.zones.map(z => el("td", { text: fmt(v.stats?.[z]?.[key]) }));
+    return el("div", { class: "var-card", style: varStyle(id) },
+      el("div", { class: "var-card-head" }, el("span", { class: "var-sym" }, ...withSub("y", `${j + 1},t`)),
+        el("span", { class: "var-name", text: label(id) })),
+      el("div", { class: "var-formula" },
+        ...(info.formula || [v.definition || ""]).flatMap(x => Array.isArray(x) ? withSub(...x) : [x])),
+      info.meaning ? el("p", { class: "var-meaning", text: info.meaning }) : null,
+      ...(info.signs || []).map((text, k) => el("div", { class: "var-sign" },
+        el("span", { class: "var-sign-tag", text: k ? "< 0" : "> 0" }), text)),
+      el("table", { class: "var-stats" },
+        el("thead", {}, el("tr", {}, el("th", { text: unit }), ...SITE.zones.map(z => el("th", {}, zoneDot(z), z)))),
+        el("tbody", {}, el("tr", {}, el("th", { text: "Median absolute value" }), ...stat("median_abs")),
+          el("tr", {}, el("th", { text: "Standard deviation" }), ...stat("sd")))));
+  }));
+}
+
+function renderVarTimeline(endo) {  // the market sequence: each spread between two prices, each forecast error
+  // between the day-ahead forecast and the delivery hour
+  const X = [100, 340, 570, 800], LINE = 120;
+  const stations = [["Day-ahead auction", "D−1, 12:00", "DA"], ["Intraday trading", "IDA1–3 and continuous", "ID"],
+    ["Delivery hour", "actual wind and demand", null], ["Imbalance settlement", "after delivery", "BAL"]];
+  const errors = endo.filter(id => VAR_INFO[id]?.below), spreads = endo.filter(id => VAR_INFO[id] && !VAR_INFO[id].below);
+  const both = ["x_da_id_spread", "x_id_bal_spread"].every(id => endo.includes(id));
+  const bracket = (id, y, up, text, dashed) => {
+    const [a, b] = VAR_INFO[id].span, leg = up ? 12 : -12;
+    return svg("g", { class: `tl-bracket${dashed ? " dashed" : ""}`, style: varStyle(id) },
+      svg("title", { text: label(id) }),
+      svg("path", { d: `M${X[a] + 8},${y + leg} V${y} H${X[b] - 8} V${y + leg}` }),
+      svg("text", { x: (X[a] + X[b]) / 2, y: up ? y - 8 : y + 18, text }));
+  };
+  const H = LINE + 64 + errors.length * 36;
+  $("#var-timeline").replaceChildren(svg("svg", { viewBox: `0 0 900 ${H}`, role: "img",
+    "aria-label": "The market sequence and where each model variable is measured" },
+    svg("path", { class: "tl-line", d: `M${X[0] - 60},${LINE} H${X[3] + 70}` }),
+    svg("path", { class: "tl-head", d: `M${X[3] + 70},${LINE - 6} l10,6 l-10,6 z` }),
+    ...(both ? [bracket("x_da_bal_spread", 30, true, "DA-BAL = DA-ID + ID-BAL (not a model variable)", true)] : []),
+    ...spreads.map(id => bracket(id, 74, true, label(id))),
+    ...stations.flatMap(([name, sub, price], k) => [
+      svg("circle", { class: "tl-dot", cx: X[k], cy: LINE, r: 6 }),
+      price ? svgSym(X[k], LINE - 14, "P", price, "tl-price") : null,
+      svg("text", { class: "tl-name", x: X[k], y: LINE + 26, text: name }),
+      svg("text", { class: "tl-sub", x: X[k], y: LINE + 43, text: sub })]),
+    ...errors.map((id, k) => bracket(id, LINE + 76 + k * 36, false, `${label(id)}: forecast − actual`))));
+}
+
+function renderVarLanes(endo, exo, dum, p) {  // the equation chosen on the page, as lanes and written out
+  const j = Math.max(0, endo.indexOf(varState.eq));
+  $("#var-lanes").replaceChildren(lanesSvg(endo, exo, dum, p, j));
+  $("#var-eq-line").replaceChildren(...equationNodes(endo, exo, dum, j, p));
+}
+
+function lanesSvg(endo, exo, dum, p, j, focus = null) {  // how hour t of equation j is explained, in the order of
+  // the equation: y_j,t = c_j + the lags of every variable (one coefficient each, one matrix A_i per hour back,
+  // from 1 hour back to p) [+ D d_t] [+ B x_t] + u_j,t; focus: the index of a variable whose lags are highlighted
+  // (the others faded), as in a Granger test
+  const K = endo.length;
+  const lags = p == null ? [1, 2, 3] : p <= 5 ? Array.from({ length: p }, (_, k) => k + 1) : [1, 2, 3, null, p];
+  const faded = r => (focus != null && r !== focus ? " ln-faded" : "");
+  const tested = r => (focus != null && r === focus ? " ln-tested" : "");
+  const L = 170, CW = 76, CELL = [60, 30], RH = 44, TOP = 14;
+  const tx = L, start = tx + CELL[0] + 78, x0 = tx + CELL[0] + 170;  // the hour explained, the fan, the lags
+  const colX = c => x0 + c * CW, rowY = r => TOP + r * RH, mid = r => rowY(r) + CELL[1] / 2;
+  // the terms after the last lag, on one line: "+ D d_t + B x_t + u_j,t" (the ones the step has)
+  const extras = [dum.length ? ["+ D d", "t"] : null, exo.length ? ["+ B x", "t"] : null, ["+ u", `${j + 1},t`]].filter(Boolean);
+  const end = colX(lags.length - 1) + CELL[0], W = end + 40 + 62 * extras.length, H = TOP + K * RH + 58;
+  const curves = endo.flatMap((id, r) => lags.map((lag, c) => lag == null ? null : svg("path", { class: `ln-curve${faded(r)}`,
+    style: `stroke:${varColor(id)}`, d: `M${start},${mid(j)} C${start + 50},${mid(j)} ${x0 - 40},${mid(r)} ${colX(c)},${mid(r)}` })));
+  const cells = endo.flatMap((id, r) => [
+    svg("text", { class: `ln-name${r === j ? "" : faded(r)}`, x: L - 14, y: mid(r) + 4, style: `fill:${varInk(id)}`, text: label(id) }),
+    ...lags.map((lag, c) => lag == null
+      ? svg("text", { class: `ln-dots${faded(r)}`, x: colX(c) + CELL[0] / 2, y: mid(r) + 5, text: "⋯" })
+      : svg("g", { class: `ln-cell${faded(r)}${tested(r)}`, style: `--c:${varColor(id)}` },
+        svg("title", { text: `${label(endo[j])} in hour t ← ${label(id)} in hour t−${lag}: coefficient a${j + 1}${r + 1},${lag}` }),
+        svg("rect", { x: colX(c), y: rowY(r), width: CELL[0], height: CELL[1], rx: 7 }),
+        svgSym(colX(c) + CELL[0] / 2, mid(r) + 4, "a", `${j + 1}${r + 1},${lag}`, "ln-sym"))),
+    svg("g", { class: `ln-target${r === j ? " on" : ""}`, style: varStyle(id) },
+      svg("rect", { x: tx, y: rowY(r), width: CELL[0], height: CELL[1], rx: 7 }),
+      svgSym(tx + CELL[0] / 2, mid(r) + 4, "y", `${r + 1},t`, "ln-sym"))]);
+  const axis = TOP + K * RH + 4;
+  const note = focus == null ? `the past ${p ?? "p"} hours: one ${K} × ${K} matrix Aᵢ per hour back, row ${j + 1} used here`
+    : `tested: the ${p ?? "p"} coefficients of the ${lowerFirst(label(endo[focus]))}, all zero together?`;
+  // "= c_j +" after the hour explained, "+ u_j,t" after the last lag: the equation read from left to right
+  const equals = svg("text", { class: "ln-extra", x: tx + CELL[0] + 10, y: mid(j) + 5 },
+    svg("tspan", { text: "= c" }), svg("tspan", { dy: 4, class: "sub", text: String(j + 1) }), svg("tspan", { dy: -4, text: " +" }));
+  return svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img",
+    "aria-label": `How the ${label(endo[j])} in hour t is explained by the past hours` },
+    ...curves, ...cells, equals,
+    svg("text", { class: "ln-extra", x: end + 12, y: mid(j) + 5 }, ...extras.flatMap(([base, sub], k) => [
+      svg("tspan", { ...(k ? { dy: -4 } : {}), text: `${k ? " " : ""}${base}` }), svg("tspan", { dy: 4, class: "sub", text: sub })])),
+    svg("text", { class: "ln-axis", x: tx + CELL[0] / 2, y: axis + 12, text: "t" }),
+    ...lags.map((lag, c) => svg("text", { class: "ln-axis", x: colX(c) + CELL[0] / 2, y: axis + 12,
+      text: lag == null ? "⋯" : `t−${lag}` })),
+    svg("path", { class: "ln-brace", d: `M${colX(0)},${axis + 22} v6 H${end} v-6` }),
+    svg("text", { class: "ln-axis", x: tx + CELL[0] / 2, y: axis + 44, text: "the hour explained" }),
+    svg("text", { class: "ln-axis", x: (colX(0) + end) / 2, y: axis + 44, text: note }));
+}
+
+function renderVarTest(endo, exo, dum, checks) {  // one Granger test written out: the equation of the caused variable with
+  // the causing variable's lags highlighted, the null hypothesis with its indices, and the numbers in each zone
+  const isError = id => id in SITE.expected;
+  const pairs = endo.flatMap(a => endo.filter(b => b !== a).map(b => [a, b])).sort((x, y) => isError(y[0]) - isError(x[0]));
+  if (!pairs.some(([a, b]) => a === varState.test?.[0] && b === varState.test?.[1])) {
+    varState.test = pairs.find(([a, b]) => isError(a) && b === "x_id_bal_spread") || pairs[0];
+  }
+  const short = id => label(id).replace(/ (forecast error|spread)$/, "");
+  $("#var-test-choice").replaceChildren(el("span", { class: "filters-label", text: "Test" }),
+    seg(pairs.map(([a, b]) => [`${a}|${b}`, `${short(a)} → ${short(b)}`]), varState.test.join("|"),
+      v => { varState.test = v.split("|"); renderVarTest(endo, exo, dum, checks); }, "Granger test"));
+  const [causing, caused] = varState.test, k = endo.indexOf(causing), j = endo.indexOf(caused);
+  const ps = unique(checks.filter(r => r.chosen).map(r => r.p)), p = ps.length === 1 ? ps[0] : null;
+  const colored = (id, text) => el("span", { class: "eq-var", style: `color:${varInk(id)}` }, text);
+
+  $("#var-test-question").replaceChildren("Does the past of the ", colored(causing, lowerFirst(label(causing))),
+    " help to predict the ", colored(caused, lowerFirst(label(caused))),
+    ", once the past of all the variables is in its equation?");
+  $("#var-test-lanes").replaceChildren(lanesSvg(endo, exo, dum, p, j, k));
+  $("#var-test-eq").replaceChildren(...equationNodes(endo, exo, dum, j, p, k));
+  const a = i => el("span", { class: "eq-var", style: `color:${varInk(causing)}` }, ...withSub("a", `${j + 1}${k + 1},${i}`));
+  $("#var-test-h0").replaceChildren(...withSub("H", "0").filter(Boolean), ":  ", a(1), " = ", a(2), " = … = ", a(p ?? "p"), " = 0",
+    el("span", { class: "note", text: `   the ${p ?? "p"} coefficients of the ${lowerFirst(label(causing))} in the `
+      + `${lowerFirst(label(caused))} equation` }));
+
+  // the numbers in each zone, at the AIC lag order: W, its share form and the verdict
+  const rows = SITE.zones.map(z => {
+    const g = stepRows(VAR.granger).find(r => r.zone === z && r.chosen && r.causing === causing && r.caused === caused);
+    const c = checks.find(r => r.zone === z && r.chosen);
+    if (!g || !c) return [z, "–", "–", "–", "–", "–", "–", "–"];
+    const left = c.T - (endo.length * c.p + 1 + (c.k_exog ?? exo.length));  // hours left after the coefficients
+    const sig = g.p_value < 0.05;
+    return [el("span", { class: "irf-zone" }, zoneDot(z), z), fmt(g.stat), String(g.df), (g.stat / g.df).toFixed(2),
+      fmt(g.crit), fmtP(g.p_value), `${(100 * g.stat / left).toFixed(2)} %`,
+      el("span", { class: `decision ${sig ? "sig" : "neutral"}`, text: sig ? "significant" : "not significant" })];
+  });
+  $("#var-test-numbers").replaceChildren(table(["Bidding zone", "W", "Lags p", "Strength W / p", "Critical value (5 %)",
+    "p-value", "Unexplained part added", "At 5 %"], rows));
+}
+
+function varName(id) {  // a model variable's name with its colour dot
+  return el("span", { class: "var-dot-name" }, el("span", { class: "var-dot", style: `background:${varColor(id)}` }),
+    label(id));
+}
+
+function renderVarRanking(endo, exo, checks) {  // the Granger links at the AIC order in both zones, the strongest
+  // first: the strength W / p (about 1 without causality), averaged over the zones for the order, its p-value, and
+  // the share by which the unexplained part rises without the lags, W / (T - Kp - 1)
+  const zones = SITE.zones;
+  const at = (zone, [a, b]) => (VAR.granger || []).find(r => r.step === varState.step && r.zone === zone && r.chosen
+    && r.causing === a && r.caused === b);
+  const strength = (zone, pair) => { const r = at(zone, pair); return r ? r.stat / r.df : 0; };
+  const mean = pair => zones.reduce((sum, z) => sum + strength(z, pair), 0) / zones.length;
+  const isError = id => id in SITE.expected;
+  const pairs = endo.flatMap(a => endo.filter(b => b !== a).map(b => [a, b])).sort((x, y) => mean(y) - mean(x));
+  const cells = (zone, pair) => {
+    const r = at(zone, pair), c = checks.find(x => x.zone === zone && x.chosen);
+    if (!r || !c) return ["–", "–", "–"].map(text => el("td", { text }));
+    const p = fmtP(r.p_value), left = c.T - (endo.length * c.p + 1 + (c.k_exog ?? exo.length));
+    return [el("td", { text: (r.stat / r.df).toFixed(2) }), el("td", {}, r.p_value < 0.05 ? el("b", { text: p }) : p),
+      el("td", { text: `${(100 * r.stat / left).toFixed(2)} %` })];
+  };
+  const hypothesis = ([a, b]) => isError(a) && !isError(b);
+  $("#var-ranking").replaceChildren(el("table", { class: "stats ranking" },
+    el("thead", {},
+      el("tr", {}, el("th", { rowspan: "2" }), el("th", { class: "left", rowspan: "2", text: "From" }),
+        el("th", { class: "left", rowspan: "2", text: "To" }),
+        ...zones.map(z => el("th", { class: "group", colspan: "3" }, zoneDot(z), z))),
+      el("tr", {}, ...zones.flatMap(() => ["Strength W / p", "p-value", "Unexplained part added"].map(text => el("th", { text }))))),
+    el("tbody", {}, ...pairs.map((pair, k) => el("tr", { class: hypothesis(pair) ? "hyp" : "" },
+      el("td", { text: String(k + 1) }), el("td", { class: "left" }, varName(pair[0])),
+      el("td", { class: "left" }, varName(pair[1]), hypothesis(pair) ? el("span", { class: "hyp-tag", text: "hypothesis" }) : null),
+      ...zones.flatMap(z => cells(z, pair)))))));
+}
+
+function renderVarDummies(endo, dum) {  // the coefficients of the dummies at the AIC order, both zones, for the chosen
+  // equation: per hour of the day and per month, how much higher the variable is than at 00:00 (in January), beyond
+  // what the past hours predict; filled marker = significant at 5 %, open = not; 00:00 and January at 0
+  if (!dum.length) return;
+  const rows = stepRows(VAR.dummies);
+  if (!rows.length) { missing($("#var-dummies"), "var_step_2"); return; }
+  if (!endo.includes(varState.dumEq)) varState.dumEq = endo.at(-1);
+  $("#var-dummies-choice").replaceChildren(el("span", { class: "filters-label", text: "Equation" }),
+    seg(endo.map(id => [id, label(id)]), varState.dumEq, v => { varState.dumEq = v; renderVarDummies(endo, dum); }, "Equation"));
+  const unit = (SITE.variables.find(v => v.id === varState.dumEq)?.unit || "").split(" (")[0];
+  const digits = unit === "MW" ? "+,.0f" : "+.2f";
+  const zones = SITE.zones;
+  legend($("#var-dummies-legend"), [...zones.map(z => [z, zoneColor(z)]),
+    ["significant at 5 %", token("--text-secondary"), "dot"], ["not significant", token("--text-secondary"), "ring"]]);
+  const hour = v => `${String(v).padStart(2, "0")}:00`;
+  const panels = [  // calendar column, title, value → name, ticks, axis title
+    ["fe_hour", "Hour of the day", hour, [0, 3, 6, 9, 12, 15, 18, 21], "Difference from 00:00"],
+    ["fe_month_of_sample", "Month", v => MONTHS[v - 1], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "Difference from January"],
+  ].filter(([col]) => dum.includes(col));
+  $("#var-dummies").replaceChildren(...panels.map(([, title]) => el("div", { class: "card chart-card" },
+    el("h3", { class: "card-title", text: title }), el("div", { class: "chart chart-short" }))));
+  panels.forEach(([col, , name, ticks, axis], i) => {
+    const traces = zones.map(z => {
+      const r = rows.filter(x => x.zone === z && x.equation === varState.dumEq && x.calendar === col)
+        .sort((a, b) => a.value - b.value);
+      const color = zoneColor(z), sig = x => x.p_value != null && x.p_value < 0.05;
+      return { type: "scatter", mode: "lines+markers", name: z, x: r.map(x => x.value), y: r.map(x => x.coefficient),
+        line: { color, width: 2 },
+        marker: { size: 9, color: r.map(x => (sig(x) ? color : token("--surface-1"))), line: { color, width: 2 } },
+        customdata: r.map(x => [name(x.value), x.p_value == null ? "reference" : `p = ${fmtP(x.p_value)}`]),
+        hovertemplate: `%{customdata[0]}: %{y:${digits}} ${unit} (%{customdata[1]})<extra>${z}</extra>` };
+    });
+    Plotly.react($("#var-dummies").children[i].querySelector(".chart"), traces, {
+      ...baseLayout(), showlegend: false, hovermode: "closest", margin: { l: 60, r: 12, t: 6, b: 44 },
+      xaxis: { ...axisStyle(""), tickvals: ticks, ticktext: ticks.map(name) },
+      yaxis: { ...axisStyle(`${axis} (${unit})`), zeroline: true, zerolinecolor: token("--text-muted") } }, PLOT_CONFIG);
+  });
+}
+
+function renderVarControls(endo, exo) {  // the coefficients of the controls in the spread equations, both zones:
+  // what one unit more of a control in the same hour does to each spread, with its p-value
+  if (!exo.length) return;
+  const rows = stepRows(VAR.controls), zones = SITE.zones;
+  const spreads = endo.filter(id => !(id in SITE.expected));
+  const cell = (z, control, equation) => {
+    const r = rows.find(x => x.zone === z && x.control === control && x.equation === equation);
+    if (!r) return el("td", { text: "–" });
+    const text = `${r.coefficient > 0 ? "+" : "−"}${Math.abs(r.coefficient).toPrecision(2)} (${fmtP(r.p_value)})`;
+    return el("td", {}, r.p_value < 0.05 ? el("b", { text }) : text);
+  };
+  $("#var-controls").replaceChildren(el("table", { class: "stats controls-table" },
+    el("thead", {},
+      el("tr", {}, el("th", { class: "left", rowspan: "2", text: "Control" }),
+        ...zones.map(z => el("th", { class: "group", colspan: String(spreads.length) }, zoneDot(z), z))),
+      el("tr", {}, ...zones.flatMap(() => spreads.map(s => el("th", {}, varName(s)))))),
+    el("tbody", {}, ...exo.map(control => el("tr", {}, el("td", { class: "left", text: label(control) }),
+      ...zones.flatMap(z => spreads.map(s => cell(z, control, s))))))));
+}
+
+function renderVarSensitivity(endo) {  // the main results with the data as they are → with the spreads capped at
+  // their 1st and 99th percentiles (var_step_0, section 7), per zone, and whether the conclusion changes
+  const rows = stepRows(VAR.sensitivity), granger = stepRows(VAR.sensitivity_granger);
+  const peaks = stepRows(VAR.sensitivity_irf), zones = SITE.zones;
+  if (!rows.length) { missing($("#var-sensitivity"), "var_step_0"); return; }
+  const isError = id => id in SITE.expected, errors = endo.filter(isError), spreads = endo.filter(id => !isError(id));
+  const unit = id => (SITE.variables.find(v => v.id === id)?.unit || "").split(" (")[0];
+  const pct = x => `${Math.round(100 * x)} %`;
+  const row = (z, v) => rows.find(r => r.zone === z && r.version === v) || {};
+  const verdict = changed => el("span", { class: `decision ${changed.length ? "warning" : "neutral"}`,
+    text: changed.length ? `Yes, in ${listText(changed)}` : "No" });
+  // one line: the result as is → capped in each zone, and the zones where the conclusion changes
+  const line = (name, value, changes) => el("tr", {}, el("td", { class: "left" }, ...name),
+    ...zones.map(z => el("td", {}, value(z, "as is"), " → ", value(z, "capped"))), el("td", { class: "left" }, verdict(changes)));
+  const significant = p => p < 0.05;
+  const lines = [
+    ...errors.flatMap(e => spreads.map(s => {  // Granger: significant or not
+      const p = (z, v) => granger.find(r => r.zone === z && r.version === v && r.causing === e && r.caused === s)?.p_value;
+      const show = (z, v) => (significant(p(z, v)) ? el("b", { text: fmtP(p(z, v)) }) : fmtP(p(z, v)));
+      return line([varName(e), " → ", varName(s), ": Granger p-value"], show,
+        zones.filter(z => significant(p(z, "as is")) !== significant(p(z, "capped"))));
+    })),
+    ...errors.flatMap(e => spreads.map(s => {  // the largest response: its sign
+      const peak = (z, v) => peaks.find(r => r.zone === z && r.version === v && r.impulse === e && r.response === s)?.peak;
+      const show = (z, v) => `${peak(z, v) > 0 ? "+" : "−"}${fmt(Math.abs(peak(z, v)))}`;
+      return line([varName(e), " → ", varName(s), `: largest response (${unit(s)})`], show,
+        zones.filter(z => Math.sign(peak(z, "as is")) !== Math.sign(peak(z, "capped"))));
+    })),
+    ...spreads.map(s => line([varName(s), ": explained by the model (R²)"], (z, v) => pct(row(z, v)[`r2_${s}`]), [])),
+    line(["Residual autocorrelation (portmanteau)"], (z, v) => (significant(row(z, v).white_p) ? "present" : "none"),
+      zones.filter(z => significant(row(z, "as is").white_p) !== significant(row(z, "capped").white_p))),
+  ];
+  $("#var-sensitivity").replaceChildren(
+    el("table", { class: "stats sensitivity" },
+      el("thead", {}, el("tr", {}, el("th", { class: "left", text: "Result" }),
+        ...zones.map(z => el("th", {}, zoneDot(z), `${z}: as is → capped`)), el("th", { class: "left", text: "Conclusion changes?" }))),
+      el("tbody", {}, ...lines)));
+
+  // the caps: floor and ceiling of each spread, the hours they change, the variance in the top 1 % of hours
+  const n = z => {  // the hours of the zone's sample (the hours used plus the first p, only used as lags)
+    const c = stepRows(VAR.checks).find(r => r.zone === z && r.chosen);
+    return c ? (c.T + c.p).toLocaleString("en-GB") : "–";
+  };
+  $("#var-caps").replaceChildren(table(["Spread", "Bidding zone", "Floor: 1st percentile", "Ceiling: 99th percentile",
+    "Hours changed", "Variance in the top 1 % of hours: as is → capped"],
+  spreads.flatMap(s => zones.map(z => {
+    const c = row(z, "capped");
+    return [varName(s), el("span", { class: "irf-zone" }, zoneDot(z), z), `${fmt(c[`low_${s}`])} ${unit(s)}`,
+      `${fmt(c[`high_${s}`])} ${unit(s)}`, `${c[`changed_${s}`]} of ${n(z)}`,
+      `${pct(row(z, "as is")[`top1_${s}`])} → ${pct(c[`top1_${s}`])}`];
+  }))));
+  renderVarCapCharts(spreads.includes("x_id_bal_spread") ? "x_id_bal_spread" : spreads.at(-1), row);
+}
+
+function renderVarCapCharts(id, row) {  // one spread, hour by hour, as is (grey) and capped (zone colour), with the
+  // floor and the ceiling; one chart per zone
+  const box = $("#var-cap-charts");
+  loadSeries(id).then(() => {
+    const s = window.SITE_SERIES[id], x = times(id), unit = (SITE.variables.find(v => v.id === id)?.unit || "").split(" (")[0];
+    box.replaceChildren(...SITE.zones.map(z => el("div", { class: "card chart-card" },
+      el("h3", { class: "card-title cap-title" }, zoneDot(z), `${label(id)}, ${z}`), el("div", { class: "chart chart-short" }))));
+    SITE.zones.forEach((z, i) => {
+      const low = row(z, "capped")[`low_${id}`], high = row(z, "capped")[`high_${id}`], values = s.values[z];
+      const capped = values.map(v => (v == null ? null : Math.min(Math.max(v, low), high)));
+      Plotly.react(box.children[i].querySelector(".chart"), [
+        { type: "scatter", mode: "lines", name: "as is", x, y: values, line: { color: token("--axis"), width: 1 },
+          hovertemplate: `as is: %{y:.0f} ${unit}<extra></extra>` },
+        { type: "scatter", mode: "lines", name: "capped", x, y: capped, line: { color: zoneColor(z), width: 1 },
+          hovertemplate: `capped: %{y:.0f} ${unit}<extra></extra>` }], {
+        ...baseLayout(), showlegend: false, hovermode: "x unified", margin: { l: 56, r: 12, t: 6, b: 36 },
+        shapes: [low, high].map(y => ({ type: "line", xref: "paper", x0: 0, x1: 1, y0: y, y1: y,
+          line: { color: token("--text-secondary"), width: 1.2, dash: "dash" } })),
+        annotations: [[high, "ceiling"], [low, "floor"]].map(([y, text]) => ({ xref: "paper", x: 1, y, text: `${text} ${fmt(y)}`,
+          showarrow: false, xanchor: "right", yanchor: y > 0 ? "bottom" : "top", font: { size: 11, color: token("--text-secondary") } })),
+        xaxis: axisStyle(""), yaxis: axisStyle(unit) }, PLOT_CONFIG);
+    });
+  }).catch(() => missing(box, "web"));
+}
+
+function hourRanges(hours) {  // [1, 2, 3, 7] -> "1–3 and 7"; a long list is cut after three runs
+  const runs = [];
+  for (const h of hours) {
+    const last = runs.at(-1);
+    if (last && h === last[1] + 1) last[1] = h; else runs.push([h, h]);
+  }
+  const text = runs.slice(0, 3).map(([a, b]) => (a === b ? String(a) : `${a}–${b}`));
+  return runs.length > 3 ? `${text.join(", ")}, …` : listText(text);
+}
+
+function renderVarOrders() {  // AIC, BIC and HQ by lag order, each minus its minimum, both zones (DK1 solid, DK2
+  // dotted); the order each picks
+  const all = stepRows(VAR.orders).filter(r => r.p >= 1);
+  const ics = [["aic", "AIC", "--series-1"], ["bic", "BIC", "--series-2"], ["hq", "HQ", "--series-3"]];
+  const dash = ["solid", "dot", "dash"];
+  const pickOf = (z, k) => all.find(r => r.zone === z)?.[`${k}_pick`];
+  legend($("#var-ic-legend"), [...ics.map(([k, text, c]) => [`${text}: ${inZones(z => String(pickOf(z, k)))} lags`, token(c)]),
+    ...SITE.zones.map((z, i) => [z, token("--text-secondary"), ["line", "dotted", "dashed"][i]])]);
+  let top = 0;
+  const traces = SITE.zones.flatMap((z, i) => ics.flatMap(([k, text, c]) => {
+    const rows = all.filter(r => r.zone === z), min = Math.min(...rows.map(r => r[k]));
+    const best = rows.find(r => r.p === r[`${k}_pick`]);
+    top = Math.max(top, ...rows.filter(r => r.p >= 3).map(r => r[k] - min));  // the view starts at 3 lags
+    return [{ type: "scatter", mode: "lines", x: rows.map(r => r.p), y: rows.map(r => r[k] - min),
+      line: { color: token(c), width: 2, dash: dash[i] }, hovertemplate: `${text} ${z}: %{y:.4f}<extra></extra>` },
+    { type: "scatter", mode: "markers", x: [best.p], y: [0], marker: { color: token(c), size: 10 }, hoverinfo: "skip" }];
+  }));
+  Plotly.react($("#var-ic-chart"), traces, { ...baseLayout(), hovermode: "x unified",
+    xaxis: { ...axisStyle("Lag order p (hours)"), dtick: 6, range: [0.5, Math.max(...all.map(r => r.p)) + 0.5] },
+    yaxis: { ...axisStyle("Criterion minus its minimum"), range: [-0.05 * top, 1.1 * top] } }, PLOT_CONFIG);
+}
+
+function renderVarGranger(endo) {  // Wald p-values per ordered pair, lag order and zone; forecast errors first
+  const rows = stepRows(VAR.granger), zones = SITE.zones;
+  const ps = unique(rows.map(r => r.p)).sort((a, b) => a - b);
+  const aics = unique(rows.filter(r => r.chosen).map(r => r.p));
+  const isError = id => id in SITE.expected;
+  const pairs = endo.flatMap(a => endo.filter(b => b !== a).map(b => [a, b]))
+    .sort((x, y) => isError(y[0]) - isError(x[0]));
+  const lags = p => `${p} ${p === 1 ? "lag" : "lags"}${aics.length === 1 && p === aics[0] ? " (AIC)" : ""}`;
+  const hypothesis = ([a, b]) => isError(a) && !isError(b);  // the hypothesis: a forecast error moves a spread
+  const cell = (p, z, a, b) => {
+    const r = rows.find(x => x.p === p && x.zone === z && x.causing === a && x.caused === b);
+    return el("td", {}, !r ? "–" : r.p_value < 0.05 ? el("b", { text: fmtP(r.p_value) }) : fmtP(r.p_value));
+  };
+  const t = el("table", { class: "stats granger-zones" },
+    el("thead", {},
+      el("tr", {}, el("th", { class: "left", rowspan: "2", text: "From" }), el("th", { class: "left", rowspan: "2", text: "To" }),
+        ...ps.map(p => el("th", { class: "group", colspan: String(zones.length), text: lags(p) }))),
+      el("tr", {}, ...ps.flatMap(() => zones.map(z => el("th", {}, zoneDot(z), z))))),
+    el("tbody", {}, ...pairs.map(([a, b]) => el("tr", { class: hypothesis([a, b]) ? "hyp" : "" },
+      el("td", { class: "left" }, varName(a)),
+      el("td", { class: "left" }, varName(b), hypothesis([a, b]) ? el("span", { class: "hyp-tag", text: "hypothesis" }) : null),
+      ...ps.flatMap(p => zones.map(z => cell(p, z, a, b)))))));
+  $("#var-granger").replaceChildren(t);
+  legend($("#var-granger-legend"), [["Hypothesis: a forecast error moves a spread", rgba(token("--accent"), 0.3), "bar"],
+    ["p-values in bold: significant at 5 %", "transparent", "none"]]);
+}
+
+function renderVarResponses(endo, checks) {  // every variable's response to a shock in the chosen variable, at the
+  // chosen lag order, DK1 and DK2 in one chart (each zone with its own usual surprise): whether it is significant,
+  // how large it is against a normal hour, and what it means
+  const orders = unique(checks.map(r => r.p)).sort((a, b) => a - b);
+  const aics = unique(checks.filter(r => r.chosen).map(r => r.p)), aic = aics.length === 1 ? aics[0] : null;
+  if (!endo.includes(varState.impulse)) varState.impulse = endo.find(id => id in SITE.expected) || endo[0];
+  if (!orders.includes(varState.irfP)) varState.irfP = aic ?? orders.at(-1);
+  const pick = (key, value) => { varState[key] = value; renderVarResponses(endo, checks); };
+  $("#var-irf-choice").replaceChildren(
+    el("span", { class: "filters-label", text: "Shock to" }),
+    seg(endo.map(id => [id, label(id)]), varState.impulse, v => pick("impulse", v), "Shock to"),
+    el("span", { class: "filters-label", text: "Lags" }),
+    seg(orders.map(p => [p, p === aic ? `${p} (AIC)` : String(p)]), varState.irfP, v => pick("irfP", v), "Lags"));
+  const all = (VAR.responses || []).filter(r => r.step === varState.step && r.p === varState.irfP
+    && r.impulse === varState.impulse);
+  const zones = SITE.zones.filter(z => all.some(r => r.zone === z));
+  if (!zones.length) { missing($("#var-irf"), "var_step_0"); return; }
+  const responses = unique(all.map(r => r.response));
+  const of = (zone, response) => all.find(r => r.zone === zone && r.response === response);
+  const unit = id => (SITE.variables.find(v => v.id === id)?.unit || "").split(" (")[0];
+  const signed = (x, u) => `${x > 0 ? "+" : "−"}${fmt(Math.abs(x))} ${u}`;
+
+  // the shock: one residual standard deviation of the chosen variable in each zone, in one hour
+  const info = VAR_INFO[varState.impulse] || {}, u0 = unit(varState.impulse);
+  $("#var-irf-shock").replaceChildren(el("span", { class: "var-dot", style: `background:${varColor(varState.impulse)}` }),
+    `Shock: the ${lowerFirst(label(varState.impulse))} is `
+    + listText(zones.map(z => `${fmt(of(z, responses[0]).shock)} ${u0} in ${z}`))
+    + ` higher than its past predicts, in one hour` + (info.up ? ` (${info.up})` : "")
+    + `. This is one residual standard deviation in each zone, the usual surprise there, with ${varState.irfP} lags. `
+    + "Nothing else changes in that hour.");
+  legend($("#var-irf-legend"), [...zones.map(z => [z, zoneColor(z)]), ["95 % band", rgba(token("--text-secondary"), 0.2), "bar"],
+    ["± median absolute value of the variable in each zone, 2025", token("--text-muted"), "dashed"],
+    ["largest response, hours 1 to 48", token("--text-secondary"), "star"]]);
+
+  const summary = (zone, response) => {  // peak (after hour 0), significant hours, size against a normal hour
+    const r = of(zone, response), after = r.estimate.slice(1);
+    const k = 1 + after.reduce((b, v, i) => (Math.abs(v) > Math.abs(after[b]) ? i : b), 0);
+    const sig = r.estimate.map((_, h) => h).filter(h => h >= 1 && r.lower[h] != null && (r.lower[h] > 0 || r.upper[h] < 0));
+    return { k, peak: r.estimate[k], sig, band: r.lower.some(v => v != null), typical: typicalSize(response, zone) };
+  };
+  const cards = responses.map(response => {
+    const u = unit(response);
+    const rows = zones.map(z => {
+      const s = summary(z, response);
+      const significance = !s.band ? el("span", { class: "decision neutral", text: "no band: sum of two responses" })
+        : s.sig.length ? el("span", { class: "decision sig", text: `significant in hour${s.sig.length > 1 ? "s" : ""} ${hourRanges(s.sig)}` })
+          : el("span", { class: "decision neutral", text: "not significant in any hour" });
+      return el("div", { class: "irf-pills" }, el("span", { class: "irf-zone" }, zoneDot(z), z), significance);
+    });
+    const meaning = "Largest effect: " + zones.map(z => {
+      const s = summary(z, response);
+      return `in ${z}, ${fmt(Math.abs(s.peak))} ${u} ${s.peak < 0 ? "lower" : "higher"} ${s.k} hour${s.k > 1 ? "s" : ""} after the shock`;
+    }).join("; ") + ", compared with no shock.";
+    return el("div", { class: "card chart-card irf-card" },
+      el("div", { class: "irf-head" }, el("h3", { class: "card-title" }, varName(response)), ...rows,
+        el("p", { class: "irf-meaning", text: meaning })),
+      el("div", { class: "chart chart-short" }));
+  });
+  $("#var-irf").replaceChildren(...cards);
+  responses.forEach((response, i) => {
+    const traces = [], shapes = [], values = [];
+    for (const z of zones) {
+      const r = of(z, response), h = r.estimate.map((_, k) => k), color = zoneColor(z);
+      const band = r.lower.some(v => v != null), typical = typicalSize(response, z);
+      if (band) traces.push({ type: "scatter", mode: "lines", x: [...h, ...h.slice().reverse()],
+        y: [...r.upper, ...r.lower.slice().reverse()], fill: "toself", fillcolor: rgba(color, 0.15),
+        line: { width: 0 }, hoverinfo: "skip", showlegend: false });
+      traces.push({ type: "scatter", mode: "lines", name: z, x: h, y: r.estimate, line: { color, width: 2 },
+        hovertemplate: `%{y:.2f} ${unit(response)}<extra>${z}</extra>` });
+      const s = summary(z, response);  // the largest response in hours 1 to 48, as a star on the line
+      const pct = s.typical ? `, ${Math.round(100 * Math.abs(s.peak) / s.typical)} % of the median` : "";
+      traces.push({ type: "scatter", mode: "markers", x: [s.k], y: [s.peak], showlegend: false,
+        marker: { symbol: "star", size: 15, color, line: { color: token("--surface-1"), width: 1 } },
+        hovertemplate: `largest: ${signed(s.peak, unit(response))} at hour ${s.k}${pct}<extra>${z}</extra>` });
+      if (typical) shapes.push(...[typical, -typical].map(y => ({ type: "line", xref: "paper", x0: 0, x1: 1, y0: y, y1: y,
+        line: { color: rgba(color, 0.55), width: 1.2, dash: "dash" } })));
+      values.push(...r.estimate, ...(band ? [...r.lower, ...r.upper] : []), ...(typical ? [typical, -typical] : []));
+    }
+    const lo = Math.min(...values.filter(v => v != null)), hi = Math.max(...values.filter(v => v != null));
+    Plotly.react(cards[i].querySelector(".chart"), traces, {
+      ...baseLayout(), hovermode: "x unified", showlegend: false, margin: { l: 56, r: 12, t: 6, b: 44 }, shapes,
+      xaxis: { ...axisStyle("Hours after the shock"), dtick: 12 },
+      yaxis: { ...axisStyle(unit(response)), zeroline: true, zerolinecolor: token("--text-muted"),
+        range: [lo - 0.08 * (hi - lo), hi + 0.08 * (hi - lo)] } }, PLOT_CONFIG);
+  });
 }
 
 /* ---------- start ---------- */

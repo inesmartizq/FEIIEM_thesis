@@ -1,0 +1,25 @@
+zone,version,causing,caused,stat,df,p_value
+DK1,as is,c_wind_total_err,x_da_id_spread,26.21788961276071,25,0.3960450671555279
+DK1,as is,c_wind_total_err,x_id_bal_spread,92.7810621689597,25,1.0010951039564325e-09
+DK1,as is,x_da_id_spread,c_wind_total_err,35.57660896324484,25,0.07827420839427213
+DK1,as is,x_da_id_spread,x_id_bal_spread,53.510865382706925,25,0.0007686238152343324
+DK1,as is,x_id_bal_spread,c_wind_total_err,64.06926366367243,25,2.8104873630470226e-05
+DK1,as is,x_id_bal_spread,x_da_id_spread,67.0397767165647,25,1.0487913707574667e-05
+DK1,capped,c_wind_total_err,x_da_id_spread,28.700701573673754,25,0.27662068155868597
+DK1,capped,c_wind_total_err,x_id_bal_spread,126.68157125744771,25,1.4448429301308007e-15
+DK1,capped,x_da_id_spread,c_wind_total_err,38.78681354616734,25,0.03869201795645757
+DK1,capped,x_da_id_spread,x_id_bal_spread,44.396094411477385,25,0.00978965636008242
+DK1,capped,x_id_bal_spread,c_wind_total_err,90.07271340449444,25,2.7838914175957455e-09
+DK1,capped,x_id_bal_spread,x_da_id_spread,51.530272778916306,25,0.0013740772384723953
+DK2,as is,c_wind_total_err,x_da_id_spread,36.31901767585914,25,0.06689678342301227
+DK2,as is,c_wind_total_err,x_id_bal_spread,80.2406851380518,25,1.0460854220478214e-07
+DK2,as is,x_da_id_spread,c_wind_total_err,19.26519187467075,25,0.7842308102632256
+DK2,as is,x_da_id_spread,x_id_bal_spread,46.17021307380933,25,0.006132325301754115
+DK2,as is,x_id_bal_spread,c_wind_total_err,50.395285308198275,25,0.001904382147862177
+DK2,as is,x_id_bal_spread,x_da_id_spread,100.33999926640409,25,5.498856186490914e-11
+DK2,capped,c_wind_total_err,x_da_id_spread,45.22564282613045,25,0.007880853556788596
+DK2,capped,c_wind_total_err,x_id_bal_spread,125.11579246633077,25,2.7470348829852673e-15
+DK2,capped,x_da_id_spread,c_wind_total_err,21.53404659219674,25,0.6624858827748517
+DK2,capped,x_da_id_spread,x_id_bal_spread,58.38917458389419,25,0.00017365449467228848
+DK2,capped,x_id_bal_spread,c_wind_total_err,51.113953111202946,25,0.0015497078212310755
+DK2,capped,x_id_bal_spread,x_da_id_spread,84.44975768261175,25,2.254278446928834e-08
