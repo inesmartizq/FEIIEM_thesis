@@ -1,13 +1,16 @@
 "use strict";
-/* Dashboard logic: routing between the sections, the pipeline tiles, and the data
-   overview (folders, variable panel, chart). Data come from data/site.js and, per
-   variable, data/series/<id>.js. Labels enter the page as text, never as HTML. */
+/* Dashboard logic: routing between the sections, the data overview (folders,
+   variable panel, chart) and the VAR built step by step. Data come from data/site.js
+   and, per variable, data/series/<id>.js. Labels enter the page as text, never as HTML. */
 
 const SITE = window.SITE;
-const SECTIONS = ["hypothesis", "pipeline", "data", "tests", "var", "results", "questions"];  // part 1, part 2, part 3
-const PART_2 = ["pipeline", "data", "tests", "var", "results"];  // results: the first VARX, hidden until shown
+const SECTIONS = ["hypothesis", "data", "var", "trust", "choice", "newmodel", "applied", "results", "questions"];  // part 1, part 2, part 3
+const PART_2 = ["data", "var", "trust", "choice", "newmodel", "applied", "results"];  // results: the first VARX, hidden until shown
+// pages that are not shown, and where their links lead now: the stationarity tests are part of step 0; the findings
+// across steps are set aside with steps 1 to 3 (their section stays in index.html)
+const MOVED = { pipeline: ["var", ""], tests: ["var", "stationarity-h"], findings: ["trust", ""] };
 const ROLES = [["Endogenous", "endogenous"], ["Exogenous", "exogenous"], ["Input", "inputs"]];
-const RANGES = [["Year", null], ["Quarter", 91], ["Month", 30], ["Week", 7]];
+const RANGES = [["All", null], ["Year", 365], ["Quarter", 91], ["Month", 30], ["Week", 7]];  // the time window of the Data overview chart
 const HOUR_MS = 3600000;
 const state = { section: null, variable: null, zones: new Set(), rangeDays: null };
 const timeCache = {};
@@ -26,6 +29,10 @@ function el(tag, attrs = {}, ...children) {
   for (const child of children) if (child != null) node.append(child);
   return node;
 }
+
+// the build time as a version on the files the page loads itself, so that no older cached copy is used
+const VERSION = encodeURIComponent(SITE.generated || "");
+const versioned = path => (path ? `${path}?v=${VERSION}` : "");
 
 function token(name) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -88,8 +95,12 @@ function listText(items, word = "and") {  // ["a", "b", "c"] -> "a, b and c"
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
   if (state.section === "hypothesis") renderHypothesis();
   if (state.section === "data") renderChart();
-  if (state.section === "tests") renderTests();
   if (state.section === "var") renderVar();
+  if (state.section === "trust") renderTrust();
+  if (state.section === "choice") renderChoice();
+  if (state.section === "newmodel") renderNewModel();
+  if (state.section === "applied") renderApplied();
+  if (state.section === "findings") renderFindings();
   if (state.section === "results") renderResults();
 });
 
@@ -118,6 +129,12 @@ for (const b of document.querySelectorAll(".first-varx-hide")) {
 
 function route() {
   const [section, sub] = (location.hash.slice(1) || "hypothesis").split("/");
+  if (MOVED[section]) {  // an old link: open the page that has its content now
+    const [to, at] = MOVED[section];
+    if (section === "tests") varState.step = (VAR.steps || [])[0]?.step ?? varState.step;
+    history.replaceState(null, "", `#${to}${at ? `/${at}` : ""}`);
+    return route();
+  }
   const current = SECTIONS.includes(section) ? section : "hypothesis";
   if (current === "results" && !firstVarx) setFirstVarx(true);
   if (current !== state.section) {
@@ -129,13 +146,17 @@ function route() {
     window.scrollTo(0, 0);
     state.section = current;
     if (current === "hypothesis") renderHypothesis();  // charts are drawn once their section is visible
-    if (current === "tests") renderTests();
     if (current === "var") renderVar();
+    if (current === "trust") renderTrust();
+    if (current === "choice") renderChoice();
+    if (current === "newmodel") renderNewModel();
+    if (current === "applied") renderApplied();
+    if (current === "findings") renderFindings();
     if (current === "results") renderResults();
     if (current === "questions") renderQuestions();
   }
   if (current === "data") openVariable(decodeURIComponent(sub || "") || state.variable);
-  if (["hypothesis", "tests", "var", "results"].includes(current) && sub) {
+  if (["hypothesis", "var", "trust", "choice", "newmodel", "applied", "results", "questions"].includes(current) && sub) {
     const target = document.getElementById(`${current}-${sub}`);
     const fold = target?.closest("details");
     if (fold) fold.open = true;  // a block folded under Details
@@ -151,7 +172,7 @@ const POINTS = SITE.flags?.points || [];
 const FLAGS = [  // learning and question n share a place; limitations are numbered on their own; step: the
   // step of the step-by-step VAR a learning belongs to (shown only with that step)
   ...POINTS.flatMap((p, i) => [p.learning && { kind: "learning", n: i + 1, title: p.title, text: p.learning, at: p.at, step: p.step },
-    p.question && { kind: "question", n: i + 1, title: p.title, text: p.question, at: p.at }].filter(Boolean)),
+    p.question && { kind: "question", n: i + 1, title: p.title, text: p.question, at: p.at, step: p.step }].filter(Boolean)),
   ...(SITE.flags?.limitations || []).map((f, i) => ({ kind: "limitation", n: i + 1, ...f })),
 ];
 const flagTip = el("div", { class: "flag-tip", role: "tooltip", hidden: "" });
@@ -198,11 +219,13 @@ function placeFlags() {  // every note's circle on its elements (once), in the o
   });
 }
 
-function showOnPage(at) {  // go to the first place a note sits, and bring it into view
+function showOnPage(at, step) {  // go to the first place a note sits (in its step), and bring it into view
   const target = at.map(flagTarget).find(Boolean);
   if (!target) return;
+  if (step) varState.step = step;
   history.pushState(null, "", `#${target.closest(".section").id}`);
   route();
+  if (step && state.section === "var") renderVar();
   target.scrollIntoView({ block: "center" });
 }
 
@@ -218,41 +241,11 @@ if (FLAGS.length) {
 function renderQuestions() {
   $("#question-list").replaceChildren(...POINTS.flatMap((p, i) => !p.question ? [] : el("li", { class: "card question-item" },
     el("div", { class: "question-head" }, el("span", { class: "flag-num flag-question", text: String(i + 1) }),
-      el("h3", { text: p.title })),
+      el("h3", { text: p.title }),
+      p.status ? el("span", { class: `status-chip status-${p.status[0]}`, text: p.status[1] }) : null),  // where it stands
     el("p", { class: "question-text", text: p.question }),
     p.learning ? el("p", { class: "question-context", text: p.learning }) : null,
-    el("button", { type: "button", class: "link-button", text: "Show on the page", onclick: () => showOnPage(p.at) }))));
-}
-
-/* ---------- overall pipeline ---------- */
-function renderPipeline() {
-  const f = SITE.facts;
-  const step = VAR.steps?.at(-1);  // the latest step of the VAR built step by step
-  const picks = step ? SITE.zones.map(z => VAR.orders.find(r => r.zone === z && r.step === step.step)?.aic_pick) : [];
-  const split = text => (text ? text.split(", ") : []);
-  const tiles = [
-    ["Period", f.period.replace(" (UTC)", ""), "hourly, UTC"],
-    ["Hours × zones", `${f.hours.toLocaleString("en-GB")} × ${f.zones.length}`, f.zones.join(" and ")],
-    ["Inputs", String(f.counts.Input), "source columns used to build the variables"],
-    ["Sources", f.sources.join(", "), "public data"],
-  ];
-  if (step) {
-    tiles.push(["Model variables", String(split(step.endogenous).length + split(step.exogenous).length),
-      `${step.step}: ${split(step.endogenous).length} endogenous, ${split(step.exogenous).length} exogenous`],
-      ["Lag order", `${unique(picks).join(", ")} hours`, `AIC, ${step.step}, ${SITE.zones.join(" and ")}`]);
-    $("#stage-var-facts").replaceChildren(`Estimated: ${listText(VAR.steps.map(s => s.step))}. Lag order: `,
-      el("b", { text: `${unique(picks).join(", ")} hours` }));
-  }
-  const box = $("#pipeline-tiles");
-  box.replaceChildren(...tiles.map(([label, value, note]) => el("div", { class: "tile" },
-    el("div", { class: "tile-label", text: label }),
-    el("div", { class: value.length > 14 ? "tile-value long" : "tile-value", text: value }),
-    el("div", { class: "tile-note", text: note }))));
-  for (const stage of document.querySelectorAll(".stage")) {
-    stage.addEventListener("click", event => {
-      if (!event.target.closest("a")) location.hash = stage.dataset.link;
-    });
-  }
+    el("button", { type: "button", class: "link-button", text: "Show on the page", onclick: () => showOnPage(p.at, p.step) }))));
 }
 
 /* ---------- data overview: folders ---------- */
@@ -287,20 +280,38 @@ function buildTree() {
 function loadSeries(id) {
   if (window.SITE_SERIES && window.SITE_SERIES[id]) return Promise.resolve();
   return new Promise((resolve, reject) => {
-    const script = el("script", { src: `data/series/${encodeURIComponent(id)}.js` });
+    const script = el("script", { src: versioned(`data/series/${encodeURIComponent(id)}.js`) });
     script.onload = resolve;
     script.onerror = () => reject(new Error(`could not load data/series/${id}.js`));
     document.head.append(script);
   });
 }
 
-function times(id) {
-  if (!timeCache[id]) {
-    const s = window.SITE_SERIES[id];
+function times(id, s = window.SITE_SERIES[id], key = id) {
+  if (!timeCache[key]) {
     const n = Object.values(s.values)[0].length;
-    timeCache[id] = Array.from({ length: n }, (_, i) => stamp(s.t0_ms + i * s.step_ms));
+    timeCache[key] = Array.from({ length: n }, (_, i) => stamp(s.t0_ms + i * s.step_ms));
   }
-  return timeCache[id];
+  return timeCache[key];
+}
+
+// the Data overview shows every hour of a longer dataframe when the build names one (SITE.overview, e.g. 2025 to
+// March 2026); the other pages keep SITE_SERIES, the sample their results were estimated on
+const OVERVIEW = SITE.overview || null;
+function loadOverview(id) {
+  if (!OVERVIEW) return loadSeries(id);
+  if (window.SITE_OVERVIEW && window.SITE_OVERVIEW[id]) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const script = el("script", { src: versioned(`data/overview/${encodeURIComponent(id)}.js`) });
+    script.onload = resolve;
+    script.onerror = () => reject(new Error(`could not load data/overview/${id}.js`));
+    document.head.append(script);
+  });
+}
+const overviewSeries = id => (OVERVIEW ? window.SITE_OVERVIEW?.[id] : window.SITE_SERIES?.[id]);
+const overviewStats = (v, zone) => (OVERVIEW && v.overview_stats?.[zone]) || v.stats[zone];
+function longDate(iso) {  // "2026-03-18" -> "18 March 2026"
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
 
 function currentVariable() {
@@ -313,10 +324,13 @@ async function openVariable(id) {
   state.variable = v.id;
   if (changed) state.zones = new Set(v.zones);
   buildTree();
+  if (OVERVIEW) $("#data-period").textContent = `Every hour from ${longDate(OVERVIEW.period.slice(0, 10))} to `
+    + `${longDate(OVERVIEW.period.slice(14, 24))} (${OVERVIEW.hours.toLocaleString("en-GB")} hours per zone, the `
+    + `dataframe ${OVERVIEW.dataframe}). The step-by-step VAR and the hypothesis page use 2025 only.`;
   renderVariable(v);
   if (v.zones.length) {
     try {
-      await loadSeries(v.id);
+      await loadOverview(v.id);
       if (state.variable === v.id) renderChart();
     } catch (error) {
       $("#chart").replaceChildren(el("p", { class: "note", text: error.message }));
@@ -393,7 +407,7 @@ function renderVariable(v) {
     const table = el("table", { class: "stats" },
       el("thead", {}, el("tr", {}, ...["Zone", "Mean", "Std. dev.", "Min", "Max", "Missing"].map(h => el("th", { text: h })))),
       el("tbody", {}, ...v.zones.map(zone => {
-        const s = v.stats[zone];
+        const s = overviewStats(v, zone);
         return el("tr", {}, el("td", { text: zone }), el("td", { text: fmt(s.mean) }), el("td", { text: fmt(s.sd) }),
           el("td", { text: fmt(s.min) }), el("td", { text: fmt(s.max) }), el("td", { text: `${s.missing_pct}%` }));
       })));
@@ -412,9 +426,9 @@ function renderVariable(v) {
 function renderChart() {
   const v = currentVariable();
   const box = $("#chart");
-  if (!v || !box || !v.zones.length || !window.SITE_SERIES || !window.SITE_SERIES[v.id]) return;
-  const s = window.SITE_SERIES[v.id];
-  const x = times(v.id);
+  const s = v && overviewSeries(v.id);
+  if (!v || !box || !v.zones.length || !s) return;
+  const x = times(v.id, s, `overview:${v.id}`);
   const unit = (v.unit || "").split(" (")[0];
   const traces = v.zones.filter(zone => state.zones.has(zone)).map(zone => ({
     type: "scatter", mode: "lines", name: zone, x, y: s.values[zone],
@@ -442,7 +456,7 @@ const DECISIONS = {  // decision -> [status token, short code]
 const SYMBOLS = ["circle", "square", "diamond", "triangle-up", "x", "star", "hexagon"];
 const GLYPHS = ["●", "■", "◆", "▲", "✕", "★", "⬢"];
 const CRITERIA = [["aic", "AIC (used)", "--series-1"], ["hq", "HQ", "--series-3"], ["bic", "BIC", "--series-2"]];
-const testState = { zone: SITE.zones[0], system: null, robust: "levels" };
+const testState = { zone: SITE.zones[0], system: null, robust: "after" };  // robust: the checks shown, after the dummies first
 const LAG_FLOOR = -0.05;  // lower end of the lag-selection y axis, so the points at 0 show in full
 
 function decisionChip(decision, short = false) {
@@ -537,9 +551,21 @@ function robustnessChecks(rows) {  // the baseline column, the checks next to it
   return { base, others, stable: rows.filter(r => others.every(c => r[c] === r[base])) };
 }
 
-function checkName(c) {  // a robustness column as a heading: "KPSS bw 48" -> "KPSS bandwidth 48 h"
-  return ["Levels", "After dummies"].includes(c) ? "Baseline" : c.startsWith("KPSS bw ") ? `KPSS bandwidth ${c.slice(8)} h`
-    : c.startsWith("alpha ") ? `α = ${c.slice(6).replace("%", " %")}` : c.startsWith("Window ") ? `From ${c.slice(7)}` : c;
+// the settings the decisions are made with: the KPSS bandwidth chosen by the data and alpha 5 % (main.py runs the
+// stationarity step at alpha 0.05); every other robustness column changes one of the two
+const isBase = c => ["Levels", "After dummies"].includes(c);
+
+function checkHead(c) {  // a robustness column as a heading: the setting it changes, and the one it keeps
+  const [main, sub] = isBase(c) ? ["Used in the model", "data's bandwidth · α = 5 %"]
+    : c.startsWith("KPSS bw ") ? [`Bandwidth ${c.slice(8)} h`, "α = 5 % kept"]
+      : c.startsWith("alpha ") ? [`α = ${c.slice(6).replace("%", " %")}`, "data's bandwidth kept"]
+        : c.startsWith("Window ") ? [`From ${c.slice(7)}`, "settings used"] : [c, ""];
+  return el("span", { class: "check-head" }, el("b", { text: main }), sub ? el("span", { text: sub }) : null);
+}
+
+function checkName(c) {  // the same column in a sentence
+  return isBase(c) ? "the settings used" : c.startsWith("KPSS bw ") ? `a bandwidth of ${c.slice(8)} hours`
+    : c.startsWith("alpha ") ? `α = ${c.slice(6).replace("%", " %")}` : c.startsWith("Window ") ? `the window from ${c.slice(7)}` : c;
 }
 
 const DECISION_VERBS = {  // a decision in a sentence: [one series, several]
@@ -548,25 +574,36 @@ const DECISION_VERBS = {  // a decision in a sentence: [one series, several]
   "BANDWIDTH-SENSITIVE": ["is bandwidth-sensitive", "are bandwidth-sensitive"],
 };
 
-function robustnessSummary(rows, intro) {  // which decisions hold under every check, and where the others change
+function robustnessSummary(rows, when) {  // what the settings used give, and what changes when one setting is changed;
+  // when: "as they are" or "after the dummies"
   const { base, others, stable } = robustnessChecks(rows);
   const verb = (d, many = false) => (DECISION_VERBS[d] || [d.toLowerCase(), d.toLowerCase()])[many ? 1 : 0];
   const named = list => listText(unique(list.map(r => r.series)).map(s => {  // the zone is named when not every zone agrees
     const zs = list.filter(r => r.series === s).map(r => r.zone);
     return lowerFirst(label(s)) + (zs.length === SITE.zones.length ? "" : ` (${listText(zs)})`);
   }));
-  const parts = [stable.length === rows.length ? `${intro}, no decision changes in any of the ${others.length} checks.`
-    : `${intro}, ${stable.length} of ${rows.length} decisions hold in all ${others.length} checks.`];
+  const n = rows.filter(r => r[base] === "STATIONARY").length;
+  const parts = [`With the settings the model uses, ${n === rows.length ? `all ${n}` : `${n} of the ${rows.length}`} tests `
+    + `(series × zone) say stationary ${when}.`];
+  if (stable.length === rows.length) parts.push(" Changing one setting at a time does not change a single decision.");
+  else {
+    const changes = rows.filter(r => !stable.includes(r)).flatMap(r => others.filter(c => r[c] !== r[base]).map(c =>
+      `the ${lowerFirst(label(r.series))} (${r.zone}) ${verb(r[c])} at ${checkName(c)}`));
+    parts.push(` Changing one setting at a time, ${stable.length} of the ${rows.length} decisions stay the same. The`
+      + ` exceptions: ${listText(changes)}.`);
+  }
   for (const d of unique(stable.map(r => r[base]))) {
     const same = stable.filter(r => r[base] === d);
-    parts.push(` The ${named(same)} ${verb(d, unique(same.map(r => r.series)).length > 1)} in every check.`);
+    parts.push(` In every column, the ${named(same)} ${verb(d, unique(same.map(r => r.series)).length > 1)}.`);
   }
-  const changes = rows.filter(r => !stable.includes(r)).flatMap(r => others.filter(c => r[c] !== r[base]).map(c =>
-    `the ${lowerFirst(label(r.series))} (${r.zone}) ${verb(r[c])} at ${checkName(c)}`));
-  if (changes.length) {
-    parts.push(` Otherwise ${listText(changes)}.`);
-    const n = rows.filter(r => r[base] === "STATIONARY").length;
-    if (n === rows.length) parts.push(` With the settings of the tests themselves, all ${n} are stationary.`);
+  // what it means for the model
+  const conflicts = rows.filter(r => r[base] === "CONFLICT");
+  const unitRoot = rows.some(r => [base, ...others].some(c => r[c] === "UNIT ROOT"));
+  if (conflicts.length && conflicts.every(r => stable.includes(r))) {
+    parts.push(" So the conflict of the forecast errors is not something the test settings create: it is in the data.");
+  } else if (n === rows.length && !unitRoot) {
+    parts.push(" What this means: the decisions that move do so only at settings the model does not use, and none of them"
+      + " turns into a unit root, so the series can enter the model as they are.");
   }
   return parts.join("");
 }
@@ -578,42 +615,58 @@ function renderStationarityRobustness(levels, robustness, robustnessAfter) {  //
   $("#robust-view").replaceChildren(seg(views.map(([key, text]) => [key, text]), testState.robust,
     v => { testState.robust = v; renderStationarityRobustness(levels, robustness, robustnessAfter); }, "Tests shown"));
   const checks = Object.keys(rows[0]).filter(k => !["zone", "series"].includes(k));
-  $("#stat-robust").replaceChildren(table(["Zone", "Series", ...checks.map(checkName)],
-    rows.map(r => [r.zone, label(r.series), ...checks.map(c => decisionChip(r[c]))])));
+  const used = c => (isBase(c) ? "used" : "");
+  $("#stat-robust").replaceChildren(el("table", { class: "stats robust-table" },
+    el("thead", {}, el("tr", {}, el("th", { text: "Zone" }), el("th", { class: "left", text: "Series" }),
+      ...checks.map(c => el("th", { class: used(c) }, checkHead(c))))),
+    el("tbody", {}, ...rows.map(r => el("tr", {}, el("td", {}, el("span", { class: "irf-zone" }, zoneDot(r.zone), r.zone)),
+      el("td", { class: "left", text: label(r.series) }), ...checks.map(c => el("td", { class: used(c) }, decisionChip(r[c]))))))));
   const lags = levels.map(r => r.kpss_lags);
   const levelChecks = Object.keys(robustness[0]);
   $("#robust-auto").textContent = `here ${Math.min(...lags) === Math.max(...lags) ? Math.min(...lags)
-    : `${Math.min(...lags)}–${Math.max(...lags)}`} hours`;
-  $("#robust-bws").textContent = listText(levelChecks.filter(c => c.startsWith("KPSS bw ")).map(c => c.slice(8)));
-  $("#robust-alphas").textContent = listText(levelChecks.filter(c => c.startsWith("alpha ")).map(c => c.slice(6).replace("%", " %")));
-  $("#stat-robust-summary").replaceChildren(el("b", { text: "Summary. " }), [robustnessSummary(robustness, "As they are"),
-    robustnessAfter && robustnessSummary(robustnessAfter, "After the hour and month dummies, as in the model")]
-    .filter(Boolean).join(" "));
+    : `${Math.min(...lags)}–${Math.max(...lags)}`} hours, depending on the series`;
+  $("#robust-bws").textContent = listText(levelChecks.filter(c => c.startsWith("KPSS bw ")).map(c => c.slice(8)), "or");
+  $("#robust-alphas").textContent = listText(levelChecks.filter(c => c.startsWith("alpha ")).map(c => c.slice(6).replace("%", " %")), "or");
+  const shown = testState.robust === "after" ? robustnessSummary(robustnessAfter, "after the dummies")
+    : robustnessSummary(robustness, "as they are");
+  $("#stat-robust-summary").replaceChildren(el("b", { text: testState.robust === "after" ? "After the dummies. " : "As they are. " }), shown);
 }
 
-function renderStationarity() {
+function renderStationarity() {  // the tests of the series as they are (step 0) and after the hour and month dummies
+  // (step 2): each chart is drawn only while its step shows it, since a hidden chart has no width
   const { levels, after, robustness } = TESTS;
-  if (!levels) { missing($("#stat-levels"), "stationarity"); return; }
+  const shown = node => node && !node.closest("[hidden]");
+  if (!levels) { missing($("#stat-levels"), "stationarity"); missing($("#stat-after"), "stationarity"); return; }
   const endo = SITE.variables.filter(v => v.role === "Endogenous");
-  legend($("#stat-legend"), [...SITE.zones.map(z => [z, zoneColor(z), "dot"]),
-    ...endo.map((v, i) => [`${GLYPHS[i % GLYPHS.length]} ${v.label}`, "transparent", "none"])]);
+  const keys = [...SITE.zones.map(z => [z, zoneColor(z), "dot"]),
+    ...endo.map((v, i) => [`${GLYPHS[i % GLYPHS.length]} ${v.label}`, "transparent", "none"])];
   const points = [...levels.map(r => ratios(r, "levels")), ...(after || []).map(r => ratios(r, "after"))];
-  Plotly.react($("#stat-levels"), stationarityPoints(levels, "levels"), quadrantLayout(points), PLOT_CONFIG);
-  if (after) Plotly.react($("#stat-after"), stationarityPoints(after, "after"), quadrantLayout(points), PLOT_CONFIG);
-  else missing($("#stat-after"), "stationarity");
-
-  if (robustness) renderStationarityRobustness(levels, robustness, TESTS.robustness_after);
-  else missing($("#stat-robust"), "stationarity");
-
   const count = (rows, d) => rows.filter(r => r.decision === d).length;
-  const conflicts = unique(levels.filter(r => r.decision === "CONFLICT").map(r => lowerFirst(label(r.series))));
-  const parts = [`${count(levels, "STATIONARY")} of ${levels.length} series are stationary as they are.`];
-  if (conflicts.length) parts.push(` The ${listText(conflicts)} `
-    + `${conflicts.length > 1 ? "give" : "gives"} a conflict.`);
-  if (after) parts.push(count(after, "STATIONARY") === after.length
-    ? ` After the hour and month dummies all ${after.length} are stationary, so every series enters the model in levels.`
-    : ` After the hour and month dummies ${count(after, "STATIONARY")} of ${after.length} are stationary.`);
-  $("#stat-summary").replaceChildren(el("b", { text: "Summary. " }), parts.join(""));
+  const series = (rows, d) => unique(rows.filter(r => r.decision === d).map(r => r.series));
+  const named = (rows, d) => listText(series(rows, d).map(s => lowerFirst(label(s))));
+  const verb = (rows, d, one, many) => (series(rows, d).length > 1 ? many : one);
+
+  if (shown($("#stat-levels"))) {
+    legend($("#stat-legend"), keys);
+    Plotly.react($("#stat-levels"), stationarityPoints(levels, "levels"), quadrantLayout(points), PLOT_CONFIG);
+    const parts = [`${count(levels, "STATIONARY")} of the ${levels.length} tests (series × zone) say stationary.`];
+    if (count(levels, "STATIONARY")) parts.push(` That is the ${named(levels, "STATIONARY")}.`);
+    if (count(levels, "CONFLICT")) parts.push(` The ${named(levels, "CONFLICT")} ${verb(levels, "CONFLICT", "gives", "give")}`
+      + " a conflict: ADF rejects a unit root, but KPSS rejects a stable average.");
+    if (count(levels, "UNIT ROOT")) parts.push(` The ${named(levels, "UNIT ROOT")} ${verb(levels, "UNIT ROOT", "has", "have")} a unit root.`);
+    $("#stat-summary").replaceChildren(el("b", { text: "Result. " }), parts.join(""));
+  }
+  if (shown($("#stat-after"))) {
+    if (!after) { missing($("#stat-after"), "stationarity"); return; }
+    legend($("#stat-legend-after"), keys);
+    Plotly.react($("#stat-after"), stationarityPoints(after, "after"), quadrantLayout(points), PLOT_CONFIG);
+    $("#stat-after-summary").replaceChildren(el("b", { text: "Result. " }), count(after, "STATIONARY") === after.length
+      ? `Once the hour and month averages are taken out, all ${after.length} tests say stationary, the forecast errors `
+        + "included. So every series can enter the model as it is, without differencing."
+      : `Once the hour and month averages are taken out, ${count(after, "STATIONARY")} of the ${after.length} tests say stationary.`);
+    if (robustness) renderStationarityRobustness(levels, robustness, TESTS.robustness_after);
+    else missing($("#stat-robust"), "stationarity");
+  }
 }
 
 function renderFilters() {  // every section that shows one model has its own model choice (one shared state)
@@ -810,36 +863,6 @@ function renderResiduals() {
       : `Within a day the residual correlations reach the white-noise band (${day}). `)
     + `The largest correlation left is weekly, ${f.week}. `
     + (f.modulus < 1 ? `All models are stable (largest modulus ${f.modulus.toFixed(3)}).` : "Some models are not stable."));
-}
-
-function renderTestOverview() {  // the summary at the top: every test of the data with its result, and where the model tests are
-  const { levels, after, robustness } = TESTS;
-  const stationary = rows => `${rows.filter(r => r.decision === "STATIONARY").length} of ${rows.length}`;
-  const groups = [
-    ["Stationarity", [
-      ["stationarity", "ADF and KPSS", levels && `${stationary(levels)} stationary as they are`
-        + (after ? `, ${stationary(after)} after the dummies` : "")],
-      ["robustness", "Robustness", robustness && [[robustness, "as they are"], [TESTS.robustness_after, "after the dummies"]]
-        .filter(([rows]) => rows).map(([rows, when]) => {
-          const { stable, others } = robustnessChecks(rows);
-          return stable.length === rows.length ? `same decisions in all ${others.length} checks ${when}`
-            : `${stable.length} of ${rows.length} hold in all checks ${when}`;
-        }).join("; ").replace(/^./, c => c.toUpperCase())]]],
-    ["Tests of the model", [  // not here: with each step of the VAR
-      ["#var/tests", "Lag order, stability, residual autocorrelation", "Shown with each step of the VAR model"]]],
-  ];
-  $("#test-overview").replaceChildren(...groups.map(([title, tests], i) => el("div", { class: "card" },
-    el("div", { class: "overview-head" }, el("span", { class: "stage-num", text: String(i + 1) }), el("h3", { text: title })),
-    el("ul", { class: "steps" }, ...tests.map(([id, name, result]) => el("li", {},
-      el("a", { href: id.startsWith("#") ? id : `#tests/${id}` },
-        el("span", { class: "check-name", text: name }),
-        el("span", { class: "check-result", text: result || "No results yet" }))))))));
-}
-
-function renderTests() {
-  for (const img of document.querySelectorAll("#tests img[data-math]")) img.src = SITE.math[img.dataset.math] || "";
-  renderTestOverview();
-  renderStationarity();
 }
 
 /* ---------- VARX results ---------- */
@@ -1471,7 +1494,7 @@ function renderAnswer(ms) {  // every link from a forecast error to a spread: it
 }
 
 function renderResults() {  // the first VARX: its model, its model tests, its results
-  for (const img of document.querySelectorAll("#results img[data-math]")) img.src = SITE.math[img.dataset.math] || "";
+  for (const img of document.querySelectorAll("#results img[data-math]")) img.src = versioned(SITE.math[img.dataset.math]);
   renderRoles();
   renderFilters();
   renderLags();
@@ -1996,7 +2019,7 @@ async function renderStep1() {  // the charts of one zone and error
 }
 
 function renderHypothesis() {
-  for (const img of document.querySelectorAll("#hypothesis img[data-math]")) img.src = SITE.math[img.dataset.math] || "";
+  for (const img of document.querySelectorAll("#hypothesis img[data-math]")) img.src = versioned(SITE.math[img.dataset.math]);
   if (!ERR.summary) {
     for (const id of ["#error-sources", "#zone-compare", "#error-tiles", "#over-time"]) missing($(id), "forecast_errors");
     return;
@@ -2010,6 +2033,11 @@ function renderHypothesis() {
 
 /* ---------- the VAR, built step by step (var_step_<n> steps) ---------- */
 const VAR = SITE.var || {};
+// the steps shown: step 0 only, until the tests are revised (testing the tests). Steps 1 to 3 are estimated and
+// kept: their results stay in site.js, their texts in index.html (data-step, data-only) and their notes in
+// flags.py. Add a step here to show it again
+const SHOWN_STEPS = ["Step 0"];
+VAR.steps = (VAR.steps || []).filter(s => SHOWN_STEPS.includes(s.step));
 const varState = { step: null, eq: "x_id_bal_spread", impulse: null, irfP: null, test: null, dumEq: "x_id_bal_spread" };
 
 /* the model variables: one colour each (the colour follows the variable on the whole page), their formula and sign,
@@ -2038,50 +2066,78 @@ const varInk = id => token(VAR_INFO[id]?.text || VAR_INFO[id]?.color || "--text-
 const varStyle = id => `--c:${varColor(id)};--t:${varInk(id)};--ink:${VAR_INFO[id]?.ink || "#fff"}`;
 const typicalSize = (id, zone) => SITE.variables.find(v => v.id === id)?.stats?.[zone]?.median_abs;
 
-function renderVarComparison(endo, steps) {  // the step shown against the step before it, both zones: the same
-  // results side by side, in the step's own conclusions (.var-compare)
+function renderVarComparison(endo, steps) {  // the step shown against the step before it, both zones, in the step's
+  // own conclusions (.var-compare): one small table per kind of result, every cell "before → now"
   const i = steps.findIndex(s => s.step === varState.step);
   for (const box of document.querySelectorAll(".var-compare")) {
     if (i < 1 || box.closest("[data-step]")?.dataset.step !== varState.step) continue;
     const before = steps[i - 1].step, now = varState.step, zones = SITE.zones;
-    const dash = "new";  // a result the step before does not have
     const at = (key, step, z, f) => (VAR[key] || []).find(r => r.step === step && r.zone === z && f(r));
     const isError = id => id in SITE.expected;
     const errors = endo.filter(isError), spreads = endo.filter(id => !isError(id));
     const chosen = (step, z) => at("checks", step, z, r => r.chosen);
-    const line = (name, value) => el("tr", {}, el("td", { class: "left" }, ...name),
-      ...zones.map(z => el("td", {}, value(before, z), " → ", value(now, z))));
-    const lines = [
-      line(["Exogenous columns (dummies + controls)"], (s, z) => String(chosen(s, z) ? chosen(s, z).k_exog ?? 0 : dash)),
-      line(["Lag order (AIC)"], (s, z) => String(chosen(s, z)?.p ?? dash)),
-      line(["Lag order (BIC / HQ)"], (s, z) => {
+    const side = (s, z, value, strong) => {  // one side of a cell; "new" when the step before does not have the result
+      const v = value(s, z);
+      if (v == null) return el("span", { class: "compare-new", text: "new" });
+      return strong?.(s, z) ? el("b", { text: v }) : document.createTextNode(v);
+    };
+    const change = (z, value, strong) => el("td", {}, side(before, z, value, strong), el("span", { class: "compare-arrow", text: " → " }),
+      side(now, z, value, strong));
+    const zoneTh = (z, span = 1) => el("th", span > 1 ? { class: "group", colspan: String(span) } : {}, zoneDot(z), z);
+    const block = (title, note, table) => el("div", { class: "compare-block" }, el("h4", { class: "compare-title", text: title }),
+      note ? el("p", { class: "note compare-sub", text: note }) : null, table);
+    const simple = (first, rows) => el("table", { class: "stats compare-steps" },  // rows: [name nodes, value(step, zone)]
+      el("thead", {}, el("tr", {}, el("th", { class: "left", text: first }), ...zones.map(z => zoneTh(z)))),
+      el("tbody", {}, ...rows.map(([name, value, strong]) => el("tr", {}, el("td", { class: "left" }, ...name),
+        ...zones.map(z => change(z, value, strong))))));
+
+    const model = simple("Result", [
+      [["Exogenous columns (dummies + controls)"], (s, z) => (chosen(s, z) ? String(chosen(s, z).k_exog ?? 0) : null)],
+      [["Lags chosen by AIC"], (s, z) => (chosen(s, z) ? String(chosen(s, z).p) : null)],
+      [["Lags chosen by BIC / HQ"], (s, z) => {
         const o = at("orders", s, z, () => true);
-        return o ? `${o.bic_pick} / ${o.hq_pick}` : dash;
-      }),
-      line(["Largest modulus (stable below 1)"], (s, z) => chosen(s, z)?.modulus.toFixed(3) ?? dash),
-      line(["Portmanteau statistic / critical value (5 %)"], (s, z) => {
+        return o ? `${o.bic_pick} / ${o.hq_pick}` : null;
+      }],
+      [["Largest modulus (stable below 1)"], (s, z) => chosen(s, z)?.modulus.toFixed(3) ?? null],
+      [["Portmanteau statistic / critical value (5 %)"], (s, z) => {
         const c = chosen(s, z);
-        return c ? `${fmt(c.white_stat)} / ${fmt(c.white_crit)}` : dash;
-      }),
-      ...errors.flatMap(e => spreads.map(sp => line([varName(e), " → ", varName(sp), ": Granger strength (p-value)"], (s, z) => {
-        const g = at("granger", s, z, r => r.chosen && r.causing === e && r.caused === sp);
-        if (!g) return dash;
-        const text = `${(g.stat / g.df).toFixed(2)} (${fmtP(g.p_value)})`;
-        return g.p_value < 0.05 ? el("b", { text }) : text;
-      }))),
-      ...errors.flatMap(e => spreads.map(sp => line([varName(e), " → ", varName(sp), ": largest response"], (s, z) => {
-        const r = at("sensitivity_irf", s, z, x => x.version === "as is" && x.impulse === e && x.response === sp);
-        return r ? `${r.peak > 0 ? "+" : "−"}${fmt(Math.abs(r.peak))}` : dash;
-      }))),
-      ...spreads.map(sp => line([varName(sp), ": explained by the model (R²)"], (s, z) => {
-        const r = at("sensitivity", s, z, x => x.version === "as is");
-        return r && r[`r2_${sp}`] != null ? `${(100 * r[`r2_${sp}`]).toFixed(1)} %` : dash;
-      })),
-    ];
-    box.replaceChildren(el("table", { class: "stats compare-steps" },
-      el("thead", {}, el("tr", {}, el("th", { class: "left", text: "Result" }),
-        ...zones.map(z => el("th", {}, zoneDot(z), `${z}: ${before} → ${now}`)))),
-      el("tbody", {}, ...lines)));
+        return c ? `${fmt(c.white_stat)} / ${fmt(c.white_crit)}` : null;
+      }],
+    ]);
+
+    const test = (s, z, e, sp) => at("granger", s, z, r => r.chosen && r.causing === e && r.caused === sp);
+    const granger = el("table", { class: "stats compare-steps compare-granger" },
+      el("thead", {},
+        el("tr", {}, el("th", { class: "left", rowspan: "2", text: "From" }), el("th", { class: "left", rowspan: "2", text: "To" }),
+          ...zones.map(z => zoneTh(z, 2))),
+        el("tr", {}, ...zones.flatMap(() => [el("th", { text: "Strength W / p" }), el("th", { text: "p-value" })]))),
+      el("tbody", {}, ...errors.flatMap(e => spreads.map(sp => el("tr", {},
+        el("td", { class: "left" }, varName(e)), el("td", { class: "left" }, varName(sp)),
+        ...zones.flatMap(z => {
+          const sig = (s, zz) => (test(s, zz, e, sp)?.p_value ?? 1) < 0.05;
+          return [change(z, (s, zz) => { const g = test(s, zz, e, sp); return g ? (g.stat / g.df).toFixed(2) : null; }, sig),
+            change(z, (s, zz) => { const g = test(s, zz, e, sp); return g ? fmtP(g.p_value) : null; }, sig)];
+        }))))));
+
+    const unit = (SITE.variables.find(v => v.id === spreads[0])?.unit || "").split(" (")[0];
+    const responses = simple("From → To", errors.flatMap(e => spreads.map(sp => [[varName(e), " → ", varName(sp)], (s, z) => {
+      const r = at("sensitivity_irf", s, z, x => x.version === "as is" && x.impulse === e && x.response === sp);
+      return r ? `${r.peak > 0 ? "+" : "−"}${fmt(Math.abs(r.peak))}` : null;
+    }])));
+    const fit = simple("Spread", spreads.map(sp => [[varName(sp)], (s, z) => {
+      const r = at("sensitivity", s, z, x => x.version === "as is");
+      return r && r[`r2_${sp}`] != null ? `${(100 * r[`r2_${sp}`]).toFixed(1)} %` : null;
+    }]));
+
+    box.replaceChildren(
+      el("p", { class: "note compare-lead", text: `Every cell reads ${lowerFirst(before)} → ${lowerFirst(now)}. "new" means the `
+        + `result did not exist in ${lowerFirst(before)}. Bold: significant at 5 %.` }),
+      block("The model and its tests", null, model),
+      block("Granger causality: does the forecast error help predict the spread?",
+        "Strength is W per tested lag: about 1 by chance alone, higher when the past of the forecast error helps.", granger),
+      el("div", { class: "grid-2 compare-pair" },
+        block(`Largest response to a typical shock (${unit})`, "The biggest move in the 48 hours after the shock.", responses),
+        block("Share of the spread explained (R²)", "How much of the hourly variation the model accounts for.", fit)));
   }
 }
 
@@ -2100,33 +2156,42 @@ function zoneDot(zone) {
 
 function renderVar() {
   const steps = VAR.steps || [];
-  for (const li of document.querySelectorAll("#var-ladder .fb-step")) {  // estimated steps, and the ones to come
-    li.classList.toggle("planned", !steps.some(s => s.step === li.dataset.step));
+  for (const li of document.querySelectorAll("#var-ladder .fb-step[data-step]")) {  // only the steps shown
+    li.hidden = !steps.some(s => s.step === li.dataset.step);
   }
   if (!steps.length) { missing($("#var-checks"), "var_step_0"); return; }
-  if (!steps.some(s => s.step === varState.step)) varState.step = steps.at(-1).step;
+  if (!steps.some(s => s.step === varState.step)) varState.step = steps[0].step;  // the page builds up from step 0
   const pick = (key, value) => { varState[key] = value; renderVar(); };
-  $("#var-choice").hidden = steps.length < 2;  // the step, once there is more than one
-  $("#var-choice").replaceChildren(el("span", { class: "filters-label", text: "Step" }),
-    seg(steps.map(s => [s.step, s.step]), varState.step, v => pick("step", v), "Step"));
+  $("#var-choice").hidden = !steps.length;  // the steps, with testing the tests after step 0
+  $("#var-choice").replaceChildren(...stepChoice(varState.step));
   const step = steps.find(s => s.step === varState.step);
   const endo = step.endogenous.split(", ");
   const exo = step.exogenous ? step.exogenous.split(", ") : [];  // the controls x_t
   const dum = step.dummies ? step.dummies.split(", ") : [];      // the calendar columns of the dummies d_t
-  // which parts the step has: [data-has] elements are shown only when all their keys hold
+  // which parts the step has: [data-has] elements are shown only when all their keys hold. Each idea is explained
+  // once, in the step that introduces it: [data-only] elements are shown only in the steps they list, [data-except]
+  // elements in all the others (a pointer back to where the idea is explained)
   const has = { controls: exo.length > 0, dummies: dum.length > 0, exog: exo.length + dum.length > 0 };
   has["no-exog"] = !has.exog;
-  for (const node of document.querySelectorAll("#var [data-has]")) {
-    node.hidden = !node.dataset.has.split(" ").every(k => has[k]);
+  const listed = list => (list || "").split("|").includes(varState.step);
+  for (const node of document.querySelectorAll("#var [data-has], #var [data-only], #var [data-except]")) {
+    const d = node.dataset;
+    node.hidden = !((!d.has || d.has.split(" ").every(k => has[k])) && (!d.only || listed(d.only))
+      && (!d.except || !listed(d.except)));
   }
+  // the code after step 0: only the lines the step adds or changes keep their explanation, highlighted
+  for (const algo of document.querySelectorAll("#var .algo")) algo.classList.toggle("compact", varState.step !== steps[0].step);
+  for (const li of document.querySelectorAll("#var .algo li[data-new]")) li.classList.toggle("is-new", listed(li.dataset.new));
   // the formulas: + D d_t once the step has dummies, + B x_t once it has controls
   $("#var-formula").dataset.math = `var${has.dummies ? "_dum" : ""}${has.controls ? "_exo" : ""}`;
   $("#var-wald-ssr").dataset.math = has.exog ? "var_wald_ssr_exo" : "var_wald_ssr";
-  for (const img of document.querySelectorAll("#var img[data-math]")) img.src = SITE.math[img.dataset.math] || "";
+  for (const img of document.querySelectorAll("#var img[data-math]")) img.src = versioned(SITE.math[img.dataset.math]);
   const adds = $(`#var-ladder .fb-step[data-step="${step.step}"] b`)?.textContent;  // what the step adds, from the ladder
-  $("#var-adds").textContent = `${step.step}${adds ? `: ${adds}` : ""}. Endogenous variables: ${listText(endo.map(label))}. `
-    + (dum.length ? "Calendar dummies: hour of the day and month. " : "")
-    + (exo.length ? `Controls: ${listText(exo.map(label))}.` : dum.length ? "" : "No exogenous variables.");
+  const given = [...(dum.length ? ["the hour and month dummies"] : []), ...exo.map(id => lowerFirst(label(id)))];
+  $("#var-adds").textContent = `${step.step}${adds ? `: ${adds}` : ""}. `
+    + (given.length ? `Explained by the model (endogenous): ${listText(endo.map(id => lowerFirst(label(id))))}. `
+      + `Taken as given (exogenous): ${listText(given)}.`
+      : `In the model: ${listText(endo.map(id => lowerFirst(label(id))))}.`);
 
   const checks = stepRows(VAR.checks);
   const chosen = zone => checks.find(r => r.zone === zone && r.chosen);  // the AIC lag order of a zone
@@ -2185,6 +2250,7 @@ function renderVar() {
         : "Portmanteau test: autocorrelation is left in the residuals (p < 0.05)")])));
   renderVarGranger(endo);
   renderVarTest(endo, exo, dum, checks);
+  renderVarWaldChart();
   renderVarResponses(endo, checks);
   renderVarDummies(endo, dum);
   renderVarControls(endo, exo);
@@ -2193,6 +2259,748 @@ function renderVar() {
   for (const box of document.querySelectorAll(".var-conclusions, #var .step-note")) box.hidden = box.dataset.step !== varState.step;
   for (const flag of document.querySelectorAll(".flag[data-step]")) flag.hidden = flag.dataset.step !== varState.step;
   renderVarComparison(endo, steps);
+  renderStationarity();  // the stationarity tests: step 0 as they are, step 2 after the dummies
+}
+
+// the step selector of the step-by-step VAR, with the pages after step 0 (testing the tests, then choosing the
+// model) between step 0 and step 1. A step opens the VAR page at that step; a page opens that page
+const PAUSE = "Testing the tests";
+
+function stepChoice(current) {
+  const steps = (VAR.steps || []).map(s => s.step);
+  const items = steps.flatMap((s, i) => (i === 0
+    ? [[s, s], [PAUSE, PAUSE], [NEXT_PAGE, NEXT_PAGE], [NEW_MODEL, NEW_MODEL], [APPLIED_PAGE, APPLIED_PAGE]] : [[s, s]]));
+  const group = seg(items, current, value => {
+    if (value === PAUSE) { location.hash = "#trust"; return; }
+    if (value === NEXT_PAGE) { location.hash = "#choice"; return; }
+    if (value === NEW_MODEL) { location.hash = "#newmodel"; return; }
+    if (value === APPLIED_PAGE) { location.hash = "#applied"; return; }
+    varState.step = value;
+    if (state.section === "var") renderVar();
+    else location.hash = "#var/model";
+  }, "Step");
+  for (const b of group.children) if ([PAUSE, NEXT_PAGE, NEW_MODEL, APPLIED_PAGE].includes(b.textContent)) b.classList.add("seg-pause");
+  return [el("span", { class: "filters-label", text: "Step" }), group];
+}
+
+// a link to the step where an idea is explained ("see step 0"): switch to that step, then go to the place. From
+// another page (testing the tests), the link itself opens the VAR page, already at that step
+document.addEventListener("click", event => {
+  const link = event.target.closest("a[data-goto-step]");
+  if (!link) return;
+  varState.step = link.dataset.gotoStep;
+  if (state.section !== "var") return;
+  event.preventDefault();
+  renderVar();
+  const href = link.getAttribute("href");
+  history.replaceState(null, "", href);
+  document.getElementById(href.slice(1).replace("/", "-"))?.scrollIntoView({ block: "start" });
+});
+
+/* ---------- testing the tests: whether the step 0 tests are valid for our data ---------- */
+// s_1% of a normal distribution: the share of the sum of squared deviations in the top 1 % of hours,
+// 2 [c φ(c) + 1 − Φ(c)] with c = Φ⁻¹(0.995) = 2.576
+const NORMAL_TOP1 = 0.08449;
+const HOURS_PER_MONTH = 730;
+
+function renderTrust() {
+  for (const img of document.querySelectorAll("#trust img[data-math]")) img.src = versioned(SITE.math[img.dataset.math]);
+  const first = (VAR.steps || [])[0];
+  if (!first) { missing($("#trust-capping-table"), "var_step_0"); return; }
+  $("#trust-choice").replaceChildren(...stepChoice(PAUSE));
+  const s0 = first.step, zones = SITE.zones, endo = first.endogenous.split(", ");
+  const WIND = "c_wind_total_err", ID_BAL = "x_id_bal_spread";
+  const find = (key, f) => (VAR[key] || []).find(r => r.step === s0 && f(r));
+  const chosen = z => find("checks", r => r.zone === z && r.chosen);
+  const test = (z, a, b, p) => find("granger", r => r.zone === z && r.causing === a && r.caused === b
+    && (p == null ? r.chosen : r.p === p));
+  const short = id => label(id).replace(/ (forecast error|spread)$/, "");
+  const link = (a, b) => `${short(a)} → ${short(b)}`;
+
+  // section 2: W = (T − Kp − 1) Δ, so the smallest significant Δ is χ²₀.₉₅(p) / (T − Kp − 1), falling with T.
+  // The first zone at the AIC lag order; one month = 730 hours
+  const z0 = zones[0], c = chosen(z0), coef = endo.length * c.p + 1, crit = test(z0, WIND, ID_BAL).crit;
+  const delta = (a, b) => 100 * test(z0, a, b).stat / (c.T - coef);  // in %
+  const need = m => 100 * crit / (m * HOURS_PER_MONTH - coef);
+  const crossing = (a, b) => (crit / (delta(a, b) / 100) + coef) / HOURS_PER_MONTH;  // in months
+  const months = Array.from({ length: 189 }, (_, i) => 1 + i / 4);
+  const links = [[WIND, ID_BAL, token("--series-3")]];
+  legend($("#trust-bar-legend"), [["Smallest significant Δ (5 %)", token("--text-primary"), "line"],
+    ...links.map(([a, b, col]) => [`${link(a, b)}: Δ = ${delta(a, b).toFixed(2)} %`, col, "dashed"])]);
+  Plotly.react($("#trust-bar"), [
+    { type: "scatter", mode: "lines", x: months, y: months.map(need), line: { color: token("--text-primary"), width: 2 },
+      hovertemplate: "%{x:.1f} months: Δ > %{y:.2f} %<extra></extra>" },
+    ...links.map(([a, b, col]) => ({ type: "scatter", mode: "lines", x: [months[0], months.at(-1)],
+      y: [delta(a, b), delta(a, b)], line: { color: col, width: 2, dash: "dash" },
+      hovertemplate: `${link(a, b)}: Δ = %{y:.2f} %<extra></extra>` })),
+    { type: "scatter", mode: "markers+text", x: links.map(([a, b]) => crossing(a, b)), y: links.map(([a, b]) => delta(a, b)),
+      marker: { size: 8, color: links.map(l => l[2]), line: { color: token("--surface-1"), width: 1.5 } },
+      text: links.map(([a, b]) => `${crossing(a, b).toFixed(1)} months`), textposition: "top right",
+      textfont: { size: 11, color: token("--text-secondary") }, hoverinfo: "skip" }], {
+    ...baseLayout(), hovermode: "closest", margin: { l: 60, r: 16, t: 10, b: 44 },
+    xaxis: { ...axisStyle("Months of hourly data"), range: [0.5, 48.5], tickvals: [1, 6, 12, 24, 36, 48] },
+    yaxis: { ...axisStyle("Relative increase in SSR"), range: [0, 6], ticksuffix: " %" },
+    shapes: [{ type: "line", x0: 12, x1: 12, yref: "paper", y0: 0, y1: 1,
+      line: { color: token("--text-muted"), width: 1.2, dash: "dot" } }],
+    annotations: [{ x: 12, y: 1, yref: "paper", text: "2025 sample", showarrow: false, xanchor: "left", yanchor: "top",
+      xshift: 4, font: { size: 11, color: token("--text-muted") } },
+    { x: 48, y: need(48), text: `48 months: ${need(48).toFixed(2)} %`, showarrow: false, xanchor: "right",
+      yanchor: "bottom", yshift: 4, font: { size: 11, color: token("--text-secondary") } }] }, PLOT_CONFIG);
+
+  // section 4: s_1% of the ID-BAL spread, as observed and capped, against a normal distribution
+  const sens = (z, v) => find("sensitivity", r => r.zone === z && r.version === v);
+  const versions = [["as is", "As observed"], ["capped", "Capped at the 1st and 99th percentiles"]];
+  legend($("#trust-tail-legend"), [...zones.map(z => [z, zoneColor(z), "bar"]),
+    [`Normal distribution: ${(100 * NORMAL_TOP1).toFixed(1)} %`, token("--text-secondary"), "dashed"]]);
+  Plotly.react($("#trust-tail"), zones.map(z => {
+    const y = versions.map(([v]) => 100 * (sens(z, v)?.[`top1_${ID_BAL}`] ?? NaN));
+    return { type: "bar", name: z, x: versions.map(v => v[1]), y, marker: { color: zoneColor(z) },
+      text: y.map(v => `${Math.round(v)} %`), textposition: "outside", cliponaxis: false,
+      textfont: { size: 12, color: token("--text-secondary") }, hovertemplate: `${z}, %{x}: %{y:.1f} %<extra></extra>` };
+  }), { ...baseLayout(), barmode: "group", bargap: 0.45, hovermode: "closest", margin: { l: 60, r: 16, t: 18, b: 36 },
+    xaxis: { ...axisStyle(""), type: "category" }, yaxis: { ...axisStyle("Share of the total squared deviation"), range: [0, 85], ticksuffix: " %" },
+    shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: 100 * NORMAL_TOP1, y1: 100 * NORMAL_TOP1,
+      line: { color: token("--text-secondary"), width: 1.5, dash: "dash" } }] }, PLOT_CONFIG);
+
+  // section 4 (capping): the step 0 results as observed → capped, per zone
+  const sg = (z, v, a, b) => find("sensitivity_granger", r => r.zone === z && r.version === v && r.causing === a && r.caused === b);
+  const irf = (z, v, a, b) => find("sensitivity_irf", r => r.zone === z && r.version === v && r.impulse === a && r.response === b);
+  const perLag = (a, b) => (z, v) => { const g = sg(z, v, a, b); return g ? (g.stat / g.df).toFixed(2) : "–"; };
+  const pct = x => (x == null ? "–" : `${(100 * x).toFixed(1)} %`);
+  const signed = x => (x == null ? "–" : `${x < 0 ? "−" : "+"}${Math.abs(x).toFixed(1)}`);
+  const rows = [
+    [`${link(WIND, ID_BAL)}: W / p`, perLag(WIND, ID_BAL)],
+    [`${link(WIND, ID_BAL)}: largest response to a one-s.d. wind shock (EUR/MWh)`, (z, v) => signed(irf(z, v, WIND, ID_BAL)?.peak)],
+    ["R² of the ID-BAL equation", (z, v) => pct(sens(z, v)?.[`r2_${ID_BAL}`])],
+    ["s₁% of ID-BAL", (z, v) => pct(sens(z, v)?.[`top1_${ID_BAL}`])],
+    [`Portmanteau Q (5 % critical value ${Math.round(c.white_crit)})`, (z, v) => fmt(sens(z, v)?.white_stat)],
+  ];
+  $("#trust-capping-table").replaceChildren(el("table", { class: "stats trust-table" },
+    el("thead", {}, el("tr", {}, el("th", { class: "left", text: "Statistic" }),
+      ...zones.map(z => el("th", {}, zoneDot(z), `${z}: observed → capped`)))),
+    el("tbody", {}, ...rows.map(([name, value]) => el("tr", {}, el("td", { class: "left", text: name }),
+      ...zones.map(z => el("td", { text: `${value(z, "as is")} → ${value(z, "capped")}` })))))));
+}
+
+/* ---------- choosing the model: is the loop open? (open_loop step, SITE.loop; Madsen 2008, ch. 5, 6, 8, 9) ---------- */
+const LOOP = SITE.loop || {};
+const NEXT_PAGE = "Choosing the model";
+const NEW_MODEL = "The new model";
+const mainSample = () => (LOOP.filters || [])[0]?.sample;  // the analysis year as far as the data reach
+const LOOP_WIND = "c_wind_total_err", LOOP_SPREADS = ["x_da_id_spread", "x_id_bal_spread"];
+const choiceState = { sample: null, series: LOOP_WIND, pair: null, weekly: "x_id_bal_spread" };
+
+const shortName = id => label(id).replace(/ (forecast error|spread)$/, "");
+const inSample = r => r.sample === choiceState.sample;
+const whiteBand = n => 2 / Math.sqrt(n);
+const pText = p => (p == null ? "–" : p < 0.001 ? "< 0.001" : p.toFixed(3));
+const signed3 = x => (x == null ? "–" : `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x).toFixed(3)}`);
+const pctText = x => `${(100 * x).toFixed(1)} %`;
+const intText = x => Math.round(x).toLocaleString("en-GB");
+const bandShape = (b, x0, x1, xref = "x", yref = "y") => ({ type: "rect", xref, yref, x0, x1, y0: -b, y1: b,
+  fillcolor: token("--grid"), opacity: 0.55, line: { width: 0 }, layer: "below" });
+
+function renderChoice() {
+  for (const img of document.querySelectorAll("#choice img[data-math]")) img.src = versioned(SITE.math[img.dataset.math]);
+  $("#choice-steps").replaceChildren(...stepChoice(NEXT_PAGE));
+  drawStartScheme();
+  drawLoopDiagram();
+  drawPrewhitenDiagram();
+  if (!LOOP.loop) {
+    for (const id of ["#choice-filter-table", "#choice-loop-table", "#choice-hour-table", "#choice-options-table"]) {
+      missing($(id), "open_loop");
+    }
+    return;
+  }
+  // sections 1 to 3 use all the data (1 January 2025 to the end of the data); section 4 chooses the sample of the model
+  const samples = [...new Set(LOOP.filters.map(r => r.sample))];
+  choiceState.sample = (LOOP.calendar || []).find(r => r.role === "All data")?.sample || samples[samples.length - 1];
+  renderChoiceAcf();
+  renderChoiceFilters();
+  renderChoiceCcf();
+  renderChoiceLoop();
+  renderChoiceHour();
+  renderChoiceEvents();
+  renderChoiceWeekly();
+  renderChoiceOptions();
+  renderChoiceSegments();
+}
+
+// section 1: the autocorrelation function of one series, both zones, after the calendar means and as observed
+function renderChoiceAcf() {
+  const series = [LOOP_WIND, ...LOOP_SPREADS];
+  $("#choice-acf-pick").replaceChildren(seg(series.map(s => [s, label(s)]), choiceState.series,
+    v => { choiceState.series = v; renderChoiceAcf(); }, "Series"));
+  const rows = (LOOP.autocorrelation || []).filter(r => inSample(r) && r.series === choiceState.series);
+  const n = (LOOP.calendar || []).find(r => inSample(r) && r.series === choiceState.series)?.hours || 1;
+  const traces = SITE.zones.flatMap(z => ["observed", "calendar removed"].map(v => {
+    const r = rows.find(x => x.zone === z && x.version === v);
+    return r && { type: "scatter", mode: "lines", x: r.k.slice(1), y: r.r.slice(1),
+      line: { color: zoneColor(z), width: v === "observed" ? 1.3 : 2.2, dash: v === "observed" ? "dot" : "solid" },
+      hovertemplate: `${z}, ${v}<br>lag %{x} h: %{y:.3f}<extra></extra>` };
+  })).filter(Boolean);
+  legend($("#choice-acf-legend"), [...SITE.zones.map(z => [`${z}, calendar means removed`, zoneColor(z), "line"]),
+    ["as observed", token("--text-muted"), "dashed"], ["±2/√N", token("--grid"), "bar"]]);
+  Plotly.react($("#choice-acf"), traces, {
+    ...baseLayout(), shapes: [bandShape(whiteBand(n), 0, 169)],
+    xaxis: { ...axisStyle("Lag (hours)"), dtick: 24, range: [0, 169], zeroline: false },
+    yaxis: { ...axisStyle("Autocorrelation"), range: [-0.15, 1], zeroline: true },
+  }, { ...PLOT_CONFIG, displayModeBar: false });
+}
+
+// section 2: the pre-whitening filter of the wind error and its residual check, AIC (used) and BIC
+function renderChoiceFilters() {
+  const rows = (LOOP.filters || []).filter(inSample);
+  const f2 = x => x.toFixed(2), f3 = x => (Math.abs(x) < 0.0005 ? "0.000" : signed3(x).replace("+", ""));
+  const seasonal = s => s.replace("2 days", "1 and 2 days back").replace("1 day", "1 day back")
+    .replace("1 week", "1 week back");
+  const FILTERS = [  // [prefix in filters.csv, name, specification, number of parameters]
+    ["used", "Seasonal, BIC (used)", r => seasonal(r.used_filter), r => r.used_params],
+    ["aic", "Plain, AIC", r => `AR(${r.order_aic})`, r => r.order_aic + 1],
+    ["bic", "Plain, BIC", r => `AR(${r.order_bic})`, r => r.order_bic + 1],
+  ];
+  const line = (r, [ic, name, spec, params], i) => [i ? "" : r.zone,
+    el("div", {}, el("b", { text: name }), el("div", { class: "option-sample", text: `${spec(r)} · ${params(r)} parameters` })),
+    `${f2(r.acf_lag1_before)} → ${f3(r[`${ic}_acf_lag1`])}`, `${f2(r.acf_lag24_before)} → ${f3(r[`${ic}_acf_lag24`])}`,
+    pctText(r[`${ic}_share_outside`]), pText(r[`${ic}_q_p`]),
+    ...LOOP_SPREADS.map(sp => `${f2(r[`bartlett_raw_${sp}`])} → ${f2(r[`${ic}_bracket_${sp}`])}`),
+    ...LOOP_SPREADS.map(sp => pText(r[`${ic}_loop_p_${sp}`]))];
+  const target = ["", "A good filter gives", "→ 0", "→ 0", "about 5 %", "> 0.05", "→ 1", "→ 1", "–", "–"];
+  const t = table(["Zone", "Filter", "Lag 1 h: before → after", "Lag 24 h: before → after",
+    "Outside ±2/√N, lags 1–168", "Portmanteau test p", "Wind and DA-ID", "Wind and ID-BAL", "DA-ID", "ID-BAL"],
+  [target, ...rows.flatMap(r => FILTERS.map((f, i) => line(r, f, i)))]);
+  t.classList.add("trust-table", "filter-table");
+  const groups = [["", 2], ["1. Is the filtered wind error white noise?", 4], ["2. Is the band valid? Bracket", 2],
+    ["3. Loop test p (section 3)", 2]];
+  t.tHead.prepend(el("tr", { class: "group-row" },
+    ...groups.map(([text, span]) => el("th", { colspan: String(span), class: text ? "group" : "", text }))));
+  t.querySelectorAll("tbody tr").forEach((tr, i) => {
+    if (i === 0) tr.classList.add("target");
+    else if ((i - 1) % FILTERS.length === 0) tr.classList.add("current");
+  });
+  $("#choice-filter-table").replaceChildren(t,
+    el("p", { class: "note", text: "Lag 1 h and lag 24 h: the autocorrelation of the wind error before the filter → "
+      + "of its residual α after it. Bracket: 1 + 2 Σ ρ_X(h) ρ_Y(h) over 200 lags (Theorem 9.6), for the raw series → "
+      + "the pre-whitened ones. Loop test: the test of section 3 (lags −1 to −48) with each filter; above 0.05, no "
+      + "feedback is found. Days and week back: the seasonal lags of the equation above." }));
+}
+
+// section 3: the cross-correlation of the wind error with one spread, raw and pre-whitened, and the tested lags
+function renderChoiceCcf() {
+  const pairs = SITE.zones.flatMap(z => LOOP_SPREADS.map(s => [z, s]));
+  if (!choiceState.pair) choiceState.pair = `${SITE.zones[0]}|x_da_id_spread`;
+  $("#choice-ccf-pick").replaceChildren(seg(pairs.map(([z, s]) => [`${z}|${s}`, `${z} · ${shortName(s)}`]), choiceState.pair,
+    v => { choiceState.pair = v; renderChoiceCcf(); }, "Zone and spread"));
+  const [z, s] = choiceState.pair.split("|");
+  const get = v => (LOOP.crosscorrelation || []).find(r => inSample(r) && r.zone === z && r.spread === s && r.version === v);
+  const raw = get("raw"), white = get("pre-whitened");
+  const n = (LOOP.loop || []).find(r => inSample(r) && r.zone === z && r.spread === s && r.version === "pre-whitened")?.n || 1;
+  if (!raw || !white) return;
+  // both versions as bars at each lag: the raw one wide and grey behind, the pre-whitened one narrow and coloured in front
+  legend($("#choice-ccf-legend"), [["Raw (after the calendar means)", token("--text-muted"), "bar"],
+    ["Pre-whitened", varColor(s), "bar"], ["±2/√N", token("--grid"), "bar"]]);
+  const side = (x, anchor, text) => ({ xref: "x", yref: "paper", x, y: 1.02, xanchor: anchor, yanchor: "bottom",
+    showarrow: false, text, font: { size: 12, color: token("--text-secondary") } });
+  Plotly.react($("#choice-ccf"), [
+    { type: "bar", x: raw.k, y: raw.r, width: 0.85, marker: { color: token("--text-muted"), opacity: 0.45 },
+      hovertemplate: "lag %{x} h: %{y:.3f}<extra>raw</extra>" },
+    { type: "bar", x: white.k, y: white.r, width: 0.45, marker: { color: varColor(s) },
+      hovertemplate: "lag %{x} h: %{y:.3f}<extra>pre-whitened</extra>" }],
+  { ...baseLayout(), barmode: "overlay", margin: { ...baseLayout().margin, t: 30 },
+    shapes: [{ type: "rect", xref: "x", yref: "paper", x0: -48.5, x1: -0.5, y0: 0, y1: 1, fillcolor: token("--surface-2"),
+      opacity: 0.8, line: { width: 0 }, layer: "below" }, bandShape(whiteBand(n), -48.5, 48.5)],
+    annotations: [side(-1.5, "right", "← the spread before the wind error: tested, zero in an open loop"),
+      side(0.5, "left", "the spread after the wind error: the impulse response →")],
+    xaxis: { ...axisStyle("Lag k (hours): the spread k hours after the wind error"), dtick: 12, range: [-49, 49], zeroline: false },
+    yaxis: { ...axisStyle("Cross-correlation"), zeroline: true } }, { ...PLOT_CONFIG, displayModeBar: false });
+}
+
+// section 3: the loop test of every zone and spread (the table)
+function renderChoiceLoop() {
+  const pairs = SITE.zones.flatMap(z => LOOP_SPREADS.map(s => [z, s]));
+  const find = (z, s, v) => (LOOP.loop || []).find(r => inSample(r) && r.zone === z && r.spread === s && r.version === v);
+  const t = table(["Zone", "Spread", "Raw: Q (lags −1 to −48)", "p", "Pre-whitened: Q", "p", "Lags outside ±2/√N",
+    "Pre-whitened, capped: p", "r at lag 0"],
+  pairs.map(([z, s]) => {
+    const raw = find(z, s, "raw"), white = find(z, s, "pre-whitened"), cap = find(z, s, "pre-whitened, capped");
+    return [z, label(s), raw.q_negative.toFixed(1), pText(raw.p_negative), white.q_negative.toFixed(1), pText(white.p_negative),
+      white.outside_negative ? String(white.outside_negative).split(" ").join(", ") : "none", pText(cap.p_negative),
+      signed3(white.r0)];
+  }));
+  t.classList.add("trust-table");
+  $("#choice-loop-table").replaceChildren(t, el("p", { class: "note",
+    text: "Q is approximately χ²(48) in an open loop; its 5 % critical value is 65.2. Capped: the spread capped at its "
+      + "1st and 99th percentiles before filtering." }));
+}
+
+// section 3: the same-hour correlation, in all hours and split by the sign of the day-ahead price
+function renderChoiceHour() {
+  const rows = (LOOP.same_hour || []).filter(inSample);
+  const groups = ["All hours", "Day-ahead price above zero", "Day-ahead price at or below zero"];
+  const get = (z, g, s) => rows.find(r => r.zone === z && r.group === g && r.spread === s);
+  const t = table(["Zone", "Hours", "Number", "Share", "±2/√n", "r at lag 0: ID-BAL", "r at lag 0: DA-ID"],
+    SITE.zones.flatMap(z => groups.map((g, i) => {
+      const bal = get(z, g, "x_id_bal_spread"), daid = get(z, g, "x_da_id_spread");
+      return bal ? [i ? "" : z, g, intText(bal.hours), pctText(bal.share), `±${whiteBand(bal.hours).toFixed(3)}`,
+        signed3(bal.r0), signed3(daid?.r0)] : null;
+    }).filter(Boolean)));
+  t.classList.add("trust-table");
+  $("#choice-hour-table").replaceChildren(t);
+}
+
+// section 4: the market changes, the weekly standard deviation of a spread, and the candidate samples
+const EVENT_SHORT = { "mFRR energy activation market": "mFRR EAM", "aFRR in the imbalance price": "aFRR",
+  "mFRR deadband of ±25 MW": "mFRR deadband", "15-minute day-ahead market": "15-min day-ahead" };
+const SEGMENT_RULES = { "Before the new balancing market": "hourly mFRR; imbalance price from mFRR",
+  "The first two weeks": "mFRR energy activation market", "Segment A": "+ aFRR in the imbalance price",
+  "Segment B": "+ mFRR deadband of ±25 MW", "Segment C": "+ 15-minute day-ahead products" };
+const segmentRows = () => (LOOP.options || []).filter(r => r.zone === SITE.zones[0] && r.sample.startsWith("Segment "));
+const dayText = iso => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+function renderChoiceEvents() {
+  const t = table(["From", "Change", "What changed"], (LOOP.market_events || []).map(e => [dayText(e.date), e.event, e.description]));
+  t.classList.add("trust-table");
+  $("#choice-events").replaceChildren(t);
+}
+
+function renderChoiceWeekly() {
+  $("#choice-weekly-pick").replaceChildren(seg([...LOOP_SPREADS].reverse().map(s => [s, label(s)]), choiceState.weekly,
+    v => { choiceState.weekly = v; renderChoiceWeekly(); }, "Spread"));
+  const rows = (LOOP.weekly || []).filter(r => r.spread === choiceState.weekly);
+  const localDay = iso => new Date(iso).toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" });
+  const lastWeek = rows.map(r => r.week).sort().at(-1);
+  const dataEnd = new Date(new Date(`${lastWeek}T12:00:00Z`).getTime() + 7 * 864e5).toISOString().slice(0, 10);
+  const traces = SITE.zones.map(z => {
+    const rs = rows.filter(r => r.zone === z);
+    return { type: "scatter", mode: "lines", x: rs.map(r => r.week), y: rs.map(r => r.sd), line: { color: zoneColor(z), width: 2, shape: "hv" },
+      hovertemplate: `${z}, week of %{x|%e %b %Y}: %{y:.0f} EUR/MWh<extra></extra>` };
+  });
+  const breaks = (SITE.hypothesis?.breaks || []).filter(b => b.column === choiceState.weekly && b.kind === "var");
+  for (const z of SITE.zones) {
+    const rs = rows.filter(r => r.zone === z), at = breaks.filter(b => b.zone === z).map(b => localDay(b.date));
+    if (!at.length) continue;
+    traces.push({ type: "scatter", mode: "markers", x: at, y: at.map(d => [...rs].reverse().find(r => r.week <= d)?.sd),
+      marker: { symbol: "diamond", size: 11, color: zoneColor(z), line: { color: token("--surface-1"), width: 1.5 } },
+      hovertemplate: `${z}: variance break, %{x|%e %B %Y}<extra></extra>` });
+  }
+  const events = LOOP.market_events || [];
+  const segments = segmentRows().map(r => [r.sample.slice(-1), r.first, r.after < dataEnd ? r.after : dataEnd]);
+  const shapes = [...segments.map(([, a, b], i) => ({ type: "rect", xref: "x", yref: "paper", x0: a, x1: b, y0: 0, y1: 1,
+      fillcolor: token("--accent-wash"), opacity: i % 2 ? 0.55 : 0.95, line: { width: 0 }, layer: "below" })),
+    ...events.map(e => ({ type: "line", xref: "x", yref: "paper", x0: e.date, x1: e.date, y0: 0, y1: 1,
+      line: { color: token("--text-muted"), width: 1.2, dash: "dash" } }))];
+  const mid = (a, b) => new Date((new Date(a).getTime() + new Date(b).getTime()) / 2).toISOString().slice(0, 10);
+  const annotations = [...events.map((e, i) => ({ xref: "x", yref: "paper", x: e.date, y: 1, yanchor: "bottom",
+      xanchor: i === 0 ? "right" : i === 1 ? "left" : "center", showarrow: false, text: EVENT_SHORT[e.event] || e.event,
+      font: { size: 11, color: token("--text-muted") } })),
+    ...segments.map(([name, a, b]) => ({ xref: "x", yref: "paper", x: mid(a, b), y: 0.96, yanchor: "top", showarrow: false,
+      text: `<b>${name}</b>`, font: { size: 13, color: token("--accent") } }))];
+  legend($("#choice-weekly-legend"), [...SITE.zones.map(z => [z, zoneColor(z), "line"]),
+    ["Variance break", token("--text-secondary"), "dot"], ["Segments of the analysis year", token("--accent-wash"), "bar"]]);
+  Plotly.react($("#choice-weekly"), traces, { ...baseLayout(), shapes, annotations, margin: { l: 64, r: 16, t: 24, b: 40 },
+    xaxis: { ...axisStyle(""), type: "date", tickformat: "%b %Y", dtick: "M2", range: ["2024-12-30", dataEnd] },
+    yaxis: { ...axisStyle("Standard deviation (EUR/MWh)"), rangemode: "tozero" } }, { ...PLOT_CONFIG, displayModeBar: false });
+}
+
+const SAMPLE_OPTIONS = [  // [name, samples (options.csv), what it assumes, basis in Madsen (2008), role]
+  ["Segment A only", ["Segment A"], "No rule change inside, but only spring, and too few hours for the later comparisons",
+    "One stationary process (Theorem 8.1)", "Too short; no winter"],
+  ["Segments A and B together", ["A and B"], "One process across the mFRR deadband of 2 June; spring and summer only",
+    "Theorem 8.1", "Replaced by option 3"],
+  ["The analysis year, split at the rule changes", ["Segment A", "Segment B", "Segment C"],
+    "Each segment has its own calendar means, noise and variance; the response is shared only where the F-test allows it",
+    "Feasible GLS (5.6.4); weighted least squares (ch. 3); F-test for a lower order (6.100)", "Chosen"],
+  ["The analysis year with intervention terms", ["Analysis year"],
+    "One response for the whole year, with step changes in the mean at the rule changes", "Intervention models (8.9)",
+    "Not used: it assumes the response does not change"],
+  ["Coefficients that change over time", ["Analysis year"],
+    "No fixed boundaries; the data show when the response changes, also at changes without a known date",
+    "Recursive least squares with forgetting (11.1.1); time-varying parameters (11.5)", "Later: a check of where changes happen"],
+  ["All the data, with the earlier hours as two more segments", ["Before the new balancing market", "The first two weeks"],
+    "As option 3, plus the old balancing market, where the imbalance price equals the day-ahead price in about half "
+    + "the hours, and two weeks of transition without aFRR in the imbalance price",
+    "As option 3", "Not used for the model: another price formation, and too few hours of transition; sections 1 to 3 "
+    + "use all the data"],
+];
+
+function renderChoiceOptions() {
+  const get = (z, s) => (LOOP.options || []).find(r => r.zone === z && r.sample === s);
+  const t = table(["Option", "Hours", ...SITE.zones.map(z => `ID-BAL st. dev., ${z}`), "What it assumes", "Basis in Madsen", "Role"],
+    SAMPLE_OPTIONS.map(([name, samples, assumes, basis, role], i) => [
+      el("div", {}, el("b", { text: `${i + 1}. ${name}` }),
+        el("div", { class: "option-sample", text: samples.map(s => get(SITE.zones[0], s)?.period || s).join(" · ") })),
+      samples.map(s => intText(get(SITE.zones[0], s)?.hours ?? 0)).join(" / "),
+      ...SITE.zones.map(z => samples.map(s => intText(get(z, s)?.id_bal_sd ?? 0)).join(" / ")), assumes, basis, role]));
+  t.classList.add("trust-table", "option-table");
+  t.querySelectorAll("tbody tr")[2]?.classList.add("current");
+  $("#choice-options-table").replaceChildren(t, el("p", { class: "note", text: "Hours and standard deviations in "
+    + "EUR/MWh, for the analysis year 19 March 2025 to 18 March 2026 and the periods around it; with several periods, "
+    + "one value per period." }));
+}
+
+// section 4: the periods between the rule changes, the F-tests across the segments, and the estimates per segment
+function renderChoiceSegments() {
+  const z0 = SITE.zones[0], get = (z, s) => (LOOP.options || []).find(r => r.zone === z && r.sample === s);
+  const periods = ["Before the new balancing market", "The first two weeks", "Segment A", "Segment B", "Segment C"];
+  const byZone = (s, f) => SITE.zones.map(z => f(get(z, s)));
+  const overview = table(["Period", "Rules", "Hours", ...SITE.zones.map(z => `St. dev., ${z}`),
+    ...SITE.zones.map(z => `Median abs. dev., ${z}`), ...SITE.zones.map(z => `No regulation, ${z}`)],
+  periods.filter(s => get(z0, s)?.hours).map(s => [
+    el("div", {}, el("b", { text: s }), el("div", { class: "option-sample", text: get(z0, s).period })), SEGMENT_RULES[s] || "",
+    intText(get(z0, s).hours), ...byZone(s, r => intText(r.id_bal_sd)), ...byZone(s, r => r.id_bal_mad.toFixed(1)),
+    ...byZone(s, r => pctText(r.no_regulation))]));
+  overview.classList.add("trust-table", "option-table");
+  $("#choice-segment-overview").replaceChildren(el("h3", { class: "card-title", text: "ID-BAL between the rule changes (EUR/MWh)" }),
+    overview, el("p", { class: "note", text: "Median abs. dev.: the median absolute deviation from the median, which the "
+      + "extreme hours do not move. No regulation: the share of hours whose imbalance price equals the day-ahead price." }));
+
+  const tests = LOOP.segment_tests || [], segs = LOOP.segments || [];
+  if (!tests.length) { missing($("#choice-segment-tests"), "open_loop"); return; }
+  const test = (z, s, v, set) => tests.find(r => r.zone === z && r.spread === s && r.version === v && r.segments === set);
+  const pairs = SITE.zones.flatMap(z => LOOP_SPREADS.map(s => [z, s]));
+  const all = [...new Set(tests.map(r => r.segments))][0];
+  const t1 = table(["Zone", "Spread", `F (${all})`, "df", "p", "p, A against B", "p, B against C", "p, capped", "Decision"],
+    pairs.map(([z, s]) => {
+      const r = test(z, s, "as observed", all), ab = test(z, s, "as observed", "A, B"), bc = test(z, s, "as observed", "B, C");
+      const cap = test(z, s, "capped", all);
+      return r ? [z, label(s), r.F.toFixed(2), `${r.df1}, ${intText(r.df2)}`, pText(r.p), ab ? pText(ab.p) : "–",
+        bc ? pText(bc.p) : "–", cap ? pText(cap.p) : "–", r.p < 0.05 ? "One response per segment" : "Pooled"] : null;
+    }).filter(Boolean));
+  t1.classList.add("trust-table");
+  $("#choice-segment-tests").replaceChildren(el("h3", { class: "card-title", text: "Is the response the same in every segment?" }),
+    t1, el("p", { class: "note", text: "F-test for a lower model order (eq. 6.100) on the data filtered with each segment's "
+      + "noise model and weighted by 1/σ̂ of the segment. Capped: the spread capped at its 1st and 99th percentiles in "
+      + "each segment. Decision at the 5 % level, on the data as observed." }));
+
+  const w = (r, k) => {  // per 100 MW, two decimals below 1 (DA-ID), one above (ID-BAL)
+    const x = 100 * r[`w${k}`], se = 100 * r[`se${k}`], d = Math.abs(x) < 1 && se < 1 ? 2 : 1;
+    const v = Number(x.toFixed(d));
+    return `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)} ± ${se.toFixed(d)}`;
+  };
+  const t2 = table(["Zone", "Spread", "Segment", "Hours", "Noise AR order", "Residual st. dev.", "Residual check, p",
+    "ω₀: same hour", "ω₁: 1 hour later", "ω₂: 2 hours later"],
+  pairs.flatMap(([z, s]) => {
+    const rows = segs.filter(r => r.zone === z && r.spread === s && r.version === "as observed");
+    const pooled = test(z, s, "as observed", all);
+    return [...rows.map((r, i) => [i ? "" : z, i ? "" : label(s), el("div", {}, el("b", { text: r.segment }),
+      el("div", { class: "option-sample", text: r.period })), intText(r.hours), String(r.noise_order), r.sigma.toFixed(1),
+    pText(r.q24_p), w(r, 0), w(r, 1), w(r, 2)]),
+    ...(pooled ? [["", "", el("b", { text: "Pooled" }), intText(pooled.hours), "", "", "", w(pooled, 0), w(pooled, 1), w(pooled, 2)]] : [])];
+  }));
+  t2.classList.add("trust-table", "segment-table");
+  $("#choice-segment-estimates").replaceChildren(el("h3", { class: "card-title", text: "The response in each segment" }), t2,
+    el("p", { class: "note", text: "ω in EUR/MWh per 100 MW of wind forecast error, ± one standard error; b = 0, r = 0, "
+      + "s = 2 (provisional). Residual check: the portmanteau test on 24 lags of the residuals. Pooled: one shared "
+      + "response, each segment with its own calendar means and noise." }));
+}
+
+/* ---------- the new model: the theory of the transfer-function model (Madsen 2008, ch. 6 and 8) ---------- */
+function renderNewModel() {
+  for (const img of document.querySelectorAll("#newmodel img[data-math]")) img.src = versioned(SITE.math[img.dataset.math]);
+  $("#newmodel-steps").replaceChildren(...stepChoice(NEW_MODEL));
+  drawTfDiagram();
+  drawResponseShapes();
+  drawTfLanes();
+  drawBoxJenkinsCycle();
+}
+
+/* the diagrams of the page (inline SVG, colours from the variables' tokens) */
+function svgArrow(x1, y1, x2, y2, cls = "", color = null) {  // a straight arrow with its head at (x2, y2)
+  const a = Math.atan2(y2 - y1, x2 - x1), L = 9, W = 4.5;
+  const bx = x2 - L * Math.cos(a), by = y2 - L * Math.sin(a);
+  return svg("g", { class: `cl-arrow ${cls}`, ...(color ? { style: `color:${color}` } : {}) },
+    svg("path", { d: `M${x1},${y1} L${bx},${by}` }),
+    svg("path", { class: "cl-head", d: `M${x2},${y2} L${bx - W * Math.sin(a)},${by + W * Math.cos(a)} L${bx + W * Math.sin(a)},${by - W * Math.cos(a)} Z` }));
+}
+
+function svgPathArrow(points, cls = "", color = null) {  // an arrow along straight segments [[x, y], ...]
+  const [px, py] = points.at(-2), [x2, y2] = points.at(-1);
+  const a = Math.atan2(y2 - py, x2 - px), L = 9, W = 4.5, bx = x2 - L * Math.cos(a), by = y2 - L * Math.sin(a);
+  const d = points.slice(0, -1).map(([x, y], i) => `${i ? "L" : "M"}${x},${y}`).join(" ") + ` L${bx},${by}`;
+  return svg("g", { class: `cl-arrow ${cls}`, ...(color ? { style: `color:${color}` } : {}) }, svg("path", { d }),
+    svg("path", { class: "cl-head", d: `M${x2},${y2} L${bx - W * Math.sin(a)},${by + W * Math.cos(a)} L${bx + W * Math.sin(a)},${by - W * Math.cos(a)} Z` }));
+}
+
+function svgParts(x, y, parts, cls = "", attrs = {}) {  // text with real subscripts: parts = [[base, sub], ...]
+  const kids = [];
+  parts.forEach(([base, low], i) => {
+    kids.push(svg("tspan", { ...(i && parts[i - 1][1] ? { dy: -4 } : {}), text: base }));
+    if (low) kids.push(svg("tspan", { dy: 4, class: "sub", text: low }));
+  });
+  return svg("text", { x, y, class: cls, ...attrs }, ...kids);
+}
+
+function clBox(x, y, w, h, lines, { color = null, plain = false, title = null } = {}) {  // a box with centred lines;
+  // a line is [text, class] or [[[base, sub], ...], class]
+  const step = 18, top = y + h / 2 - ((lines.length - 1) * step) / 2 + 5;
+  return svg("g", { class: `cl-box${plain ? " plain" : ""}`, ...(color ? { style: `--c:${color}` } : {}) },
+    title ? svg("title", { text: title }) : null,
+    svg("rect", { x, y, width: w, height: h, rx: 9 }),
+    ...lines.map(([text, cls], i) => (typeof text === "string"
+      ? svg("text", { x: x + w / 2, y: top + i * step, class: cls || "", text })
+      : svgParts(x + w / 2, top + i * step, text, cls || ""))));
+}
+
+function clFrac(cx, cy, num, den) {  // a fraction centred at (cx, cy): numerator, line, denominator
+  const w = Math.max(num.length, den.length) * 8.5 + 6;
+  return svg("g", { class: "cl-frac" }, svg("text", { class: "cl-sym", x: cx, y: cy - 6, text: num }),
+    svg("line", { x1: cx - w / 2, x2: cx + w / 2, y1: cy, y2: cy }), svg("text", { class: "cl-sym", x: cx, y: cy + 17, text: den }));
+}
+
+function clSum(cx, cy) {
+  return svg("g", { class: "cl-sum" }, svg("circle", { cx, cy, r: 13 }), svg("text", { x: cx, y: cy + 5.5, text: "+" }));
+}
+
+function svgFigure(box, w, h, labelText, ...children) {
+  $(box).replaceChildren(svg("svg", { viewBox: `0 0 ${w} ${h}`, role: "img", "aria-label": labelText }, ...children));
+}
+
+function drawStartScheme() {  // section 0: the question, the model classes of Madsen (2008, section 1.3), and the checks
+  const wind = varColor(LOOP_WIND), spread = varColor("x_id_bal_spread"), accent = token("--accent");
+  const models = [  // [name, chapter, what it describes, role here (two lines), highlighted]
+    ["Static regression", "chapter 3", "same hour, no dynamics", ["not enough:", "ignores the dynamics"]],
+    ["ARMA", "chapter 5", "one series, its own past", ["used for the noise N", "and the filter"]],
+    ["Transfer function", "chapter 8", "input → output", ["chosen if the loop", "is open (third check)"], true],
+    ["VAR / VARMA", "chapter 9", "all variables together", ["step 0; needed if the", "loop is closed"]],
+    ["State space, adaptive", "chapters 10 and 11", "changing parameters", ["extension, for the", "rule changes of 2025"]]];
+  const checks = [  // [question, answer, where]
+    ["Are the series stationary?", "Yes: no differencing", "section 1"],
+    ["Does the input have memory?", "Yes: pre-whiten first", "section 2"],
+    ["Does the spread feed back?", "No: the loop is open", "section 3"],
+    ["Is the relation stable?", "Not fully: three segments", "section 4"]];
+  const MW = 164, MG = 10, M0 = 20, CW = 200, CG = 12, C0 = 32, cx = i => C0 + i * (CW + CG) + CW / 2;
+  svgFigure("#choice-start-scheme", 900, 500,
+    "From the question to the model: what the study wants to find, the models of the book, and the checks that decide",
+    // 1: the question as an input-output system (Madsen Figure 1.5, eq. 1.16)
+    svg("text", { class: "cl-title", x: 10, y: 20, text: "A · What the study wants to find" }),
+    clBox(40, 44, 190, 56, [["Wind forecast error", "cl-name"], [[["X", "t"]], "cl-sym"]], { color: wind }),
+    svgArrow(230, 72, 318, 72),
+    clBox(320, 44, 220, 56, [["Its effect on the spread", "cl-name"], [[["h(B) = h", "0"], [" + h", "1"], ["B + …", ""]], "cl-sym"]],
+      { plain: true }),
+    svgArrow(540, 72, 618, 72),
+    clSum(632, 72),
+    svgArrow(632, 34, 632, 57),
+    svgParts(642, 40, [["N", "t"], [": everything else", ""]], "cl-note"),
+    svgArrow(645, 72, 708, 72),
+    clBox(710, 44, 170, 56, [["Spread", "cl-name"], [[["Y", "t"]], "cl-sym"]], { color: spread }),
+    svgParts(450, 128, [["The aim is h", "k"], [": how much the spread moves k hours after a wind forecast error, and for how long", ""]],
+      "cl-note mid"),
+    // 2: the model classes of the book
+    svg("text", { class: "cl-title", x: 10, y: 168, text: "B · The models the book offers (section 1.3)" }),
+    ...models.flatMap(([name, chapter, what, role, chosen], i) => {
+      const x = M0 + i * (MW + MG);
+      return [clBox(x, 182, MW, 76, [[name, "cl-name"], [chapter, ""], [what, ""]], chosen ? { color: accent } : { plain: true }),
+        ...role.map((line, k) => (i === 1 && k === 0
+          ? svgParts(x + MW / 2, 278 + k * 16, [["used for the noise N", "t"]], "cl-note mid")
+          : svg("text", { class: "cl-note mid", x: x + MW / 2, y: 278 + k * 16, text: line })))];
+    }),
+    // 3: the checks on the data, and the model they lead to
+    svg("text", { class: "cl-title", x: 10, y: 336, text: "C · What the data must show to choose between them" }),
+    ...checks.flatMap(([q, answer, where], i) => [
+      clBox(C0 + i * (CW + CG), 350, CW, 74, [[q, "cl-name"], [answer, ""], [where, ""]], { plain: true })]),
+    svg("g", { class: "cl-arrow" }, svg("path", { d: `${checks.map((_, i) => `M${cx(i)},424 V440`).join(" ")} M${cx(0)},440 H${cx(3)}` })),
+    svgArrow(450, 440, 450, 452),
+    clBox(250, 454, 400, 42, [["Box–Jenkins transfer function model (The new model)", "cl-name"]], { color: accent }));
+}
+
+function drawLoopDiagram() {  // section 3: the closed loop (Madsen Figure 9.1) next to the open loop (Figure 8.2)
+  const wind = varColor(LOOP_WIND), fb = token("--series-4");
+  const panel = (x0, closed) => [
+    svg("text", { class: "cl-title", x: x0 + 10, y: 22, text: closed ? "Closed loop: a VAR (chapter 9)" : "Open loop: a transfer function (chapter 8)" }),
+    clBox(x0 + 10, 78, 160, 56, [["Wind forecast error", "cl-name"], [[["X", "t"]], "cl-sym"]], { color: wind }),
+    clBox(x0 + 250, 78, 160, 56, [["Spread", "cl-name"], [[["Y", "t"]], "cl-sym"]], { plain: true }),
+    svgArrow(x0 + 170, 106, x0 + 248, 106),
+    svgParts(x0 + 209, 96, closed ? [["h", "1"], ["(B)", ""]] : [["h(B)", ""]], "cl-sym"),
+    svgArrow(x0 + 330, 44, x0 + 330, 76),
+    svgParts(x0 + 338, 52, [["N", closed ? "1,t" : "t"]], "cl-note"),
+    ...(closed ? [svgArrow(x0 + 90, 44, x0 + 90, 76), svgParts(x0 + 98, 52, [["N", "2,t"]], "cl-note"),
+      svgPathArrow([[x0 + 330, 136], [x0 + 330, 176], [x0 + 90, 176], [x0 + 90, 138]], "feedback", fb),
+      svgParts(x0 + 210, 168, [["h", "2"], ["(B)", ""]], "cl-sym"),
+      svg("text", { class: "cl-note mid", x: x0 + 210, y: 200, text: "feedback: the spread moves the wind error" }),
+      svg("text", { class: "cl-note mid", x: x0 + 210, y: 230, text: "neither variable is the input: model both together" })]
+      : [svgParts(x0 + 210, 168, [["h", "2"], ["(B) = 0: no way back from the spread", ""]], "cl-note mid"),
+        svgParts(x0 + 210, 200, [["N", "t"], [" uncorrelated with the wind error", ""]], "cl-note mid"),
+        svg("text", { class: "cl-note mid", x: x0 + 210, y: 230, text: "the wind error is the input, the spread the output" })]),
+  ];
+  svgFigure("#choice-loops", 900, 250, "A closed loop, with feedback from the spread to the wind error, and an open loop without it",
+    ...panel(0, true), svg("line", { class: "cl-axis", x1: 450, x2: 450, y1: 10, y2: 240 }), ...panel(470, false));
+}
+
+function drawPrewhitenDiagram() {  // section 2: the same filter pi(B) for the input and the output (Madsen 8.4)
+  const wind = varColor(LOOP_WIND), spread = varColor("x_id_bal_spread");
+  const row = (y, name, sym, color, outName, outSym, note) => [
+    clBox(20, y, 200, 56, [[name, "cl-name"], [sym, "cl-sym"]], { color }),
+    svgArrow(220, y + 28, 288, y + 28),
+    clBox(290, y + 4, 110, 48, [["π(B)", "cl-sym"]], { plain: true }),
+    svgArrow(400, y + 28, 468, y + 28),
+    clBox(470, y, 210, 56, [[outName, "cl-name"], [outSym, "cl-sym"]], { color }),
+    svg("text", { class: "cl-note", x: 470, y: y + 72, text: note }),
+  ];
+  svgFigure("#choice-prewhite-diagram", 900, 250, "Pre-whitening: the wind error and the spread pass through the same filter",
+    ...row(20, "Wind forecast error", [["X", "t"]], wind, "Its innovations (white noise)", [["α", "t"], [" = π(B) X", "t"]],
+      "what its own past cannot predict"),
+    ...row(140, "Spread", [["Y", "t"]], spread, "The filtered spread", [["β", "t"], [" = π(B) Y", "t"]],
+      "the same filter: h(B) is unchanged"),
+    svg("path", { class: "cl-link", d: "M345,72 V144" }),
+    svg("text", { class: "cl-note", x: 352, y: 112, text: "the same filter" }),
+    svgPathArrow([[680, 48], [720, 48], [720, 104], [736, 104]]),
+    svgPathArrow([[680, 168], [720, 168], [720, 128], [736, 128]]),
+    clBox(738, 84, 150, 64, [[[["corr(α", "t"], [", β", "t+k"], [")", ""]], "cl-sym"], [[["∝ h", "k"], [", the response", ""]], "cl-name"]],
+      { plain: true }));
+}
+
+function drawTfDiagram() {  // the new model, section 1: the transfer-function model (Madsen Figure 8.3) with our variables
+  const wind = varColor(LOOP_WIND), spread = varColor("x_id_bal_spread");
+  svgFigure("#newmodel-tf-diagram", 900, 260, "The transfer-function model: the wind error through the transfer function, plus the noise",
+    clBox(20, 22, 150, 52, [["White noise", "cl-name"], [[["ε", "t"]], "cl-sym"]], { plain: true }),
+    svgArrow(170, 48, 268, 48),
+    svg("g", { class: "cl-box plain" }, svg("rect", { x: 270, y: 12, width: 130, height: 72, rx: 9 })), clFrac(335, 50, "θ(B)", "φ(B)"),
+    svgPathArrow([[400, 48], [640, 48], [640, 162]]),
+    svgParts(450, 38, [["N", "t"], [": everything else that moves the spread", ""]], "cl-note"),
+    clBox(20, 150, 150, 56, [["Wind forecast error", "cl-name"], [[["X", "t"]], "cl-sym"]], { color: wind }),
+    svgArrow(170, 178, 268, 178),
+    svg("g", { class: "cl-box", style: `--c:${wind}` }, svg("rect", { x: 270, y: 138, width: 160, height: 80, rx: 9 })),
+    clFrac(350, 178, "ω(B) Bᵇ", "δ(B)"),
+    svgArrow(430, 178, 625, 178),
+    clSum(640, 178),
+    svgArrow(653, 178, 728, 178),
+    clBox(730, 150, 150, 56, [["Spread", "cl-name"], [[["Y", "t"]], "cl-sym"]], { color: spread }),
+    svg("text", { class: "cl-note mid", x: 95, y: 236, text: "the input" }),
+    svg("text", { class: "cl-note mid", x: 350, y: 240, text: "the transfer function: how much, when, how long" }),
+    svg("text", { class: "cl-note mid", x: 805, y: 236, text: "the output" }));
+}
+
+function drawResponseShapes() {  // the new model, section 2: transfer functions and their impulse responses (Madsen Figure 8.4)
+  const c = varColor("x_id_bal_spread");
+  const shapes = [[[["ω", "0"]], "b = 0, r = 0, s = 0", "one hour only", [1]],
+    [[["ω", "0"], [" + ω", "1"], ["B", ""]], "b = 0, r = 0, s = 1", "two hours, then nothing", [1, 0.55]],
+    [[["ω", "0"], [" / (1 + δ", "1"], ["B)", ""]], "b = 0, r = 1, s = 0", "shrinks by the same factor each hour",
+      [1, 0.7, 0.49, 0.34, 0.24, 0.17, 0.12, 0.08]],
+    [[["B² ω", "0"], [" / (1 + δ", "1"], ["B)", ""]], "b = 2, r = 1, s = 0", "starts two hours later", [0, 0, 1, 0.7, 0.49, 0.34, 0.24, 0.17]]];
+  const W = 225, base = 150, H = 80, dx = 22;
+  svgFigure("#newmodel-shapes", 900, 230, "Four transfer functions and the impulse responses they produce",
+    ...shapes.flatMap(([f, orders, note, h], i) => {
+      const x0 = i * W + 22;
+      return [svgParts(x0 + 90, 26, f, "cl-sym"),
+        svg("text", { class: "cl-note mid", x: x0 + 90, y: 46, text: orders }),
+        svg("line", { class: "cl-axis", x1: x0, x2: x0 + 185, y1: base, y2: base }),
+        ...h.flatMap((v, k) => (v ? [svg("line", { class: "cl-stem", style: `--c:${c}`, x1: x0 + 10 + k * dx, x2: x0 + 10 + k * dx, y1: base, y2: base - v * H }),
+          svg("circle", { class: "cl-dot", style: `--c:${c}`, cx: x0 + 10 + k * dx, cy: base - v * H, r: 3.5 })] : [])),
+        ...[0, 2, 4, 6].map(k => svg("text", { class: "cl-note mid", x: x0 + 10 + k * dx, y: base + 18, text: `${k}` })),
+        svg("text", { class: "cl-note mid", x: x0 + 90, y: base + 40, text: `k (hours): ${note}` })];
+    }));
+}
+
+function drawTfLanes() {  // the new model, section 3: how one hour of ID-BAL is explained by a transfer function with b = 0, s = 2
+  const wind = LOOP_WIND, bal = "x_id_bal_spread";
+  const tx = 190, cells = [410, 540, 670], CELL = [104, 34], rowY = [18, 80], mid = r => rowY[r] + CELL[1] / 2;
+  const n = (LOOP.calendar || []).find(r => r.sample === mainSample() && r.series === bal)?.hours;
+  svgFigure("#newmodel-lanes", 900, 190, "ID-BAL in hour t explained by the wind error in hours t, t−1 and t−2, plus the noise",
+    svg("text", { class: "ln-name", x: tx - 14, y: mid(0) + 4, style: `fill:${varInk(wind)}`, text: label(wind) }),
+    svg("text", { class: "ln-name", x: tx - 14, y: mid(1) + 4, style: `fill:${varInk(bal)}`, text: label(bal) }),
+    ...cells.map(x => svg("path", { class: "ln-curve", style: `stroke:${varColor(wind)}`,
+      d: `M${tx + CELL[0] + 40},${mid(1)} C${tx + CELL[0] + 100},${mid(1)} ${x - 60},${mid(0)} ${x},${mid(0)}` })),
+    svg("g", { class: "ln-target on", style: varStyle(bal) }, svg("rect", { x: tx, y: rowY[1], width: CELL[0] - 40, height: CELL[1], rx: 7 }),
+      svgSym(tx + (CELL[0] - 40) / 2, mid(1) + 4, "Y", "t", "ln-sym")),
+    svg("text", { class: "ln-extra", x: tx + CELL[0] - 28, y: mid(1) + 5, text: "=" }),
+    ...cells.map((x, k) => svg("g", { class: "ln-cell", style: `--c:${varColor(wind)}` },
+      svg("title", { text: `ω${k}: the response of ID-BAL to the wind error ${k ? `${k} hour${k > 1 ? "s" : ""} earlier` : "of the same hour"}` }),
+      svg("rect", { x, y: rowY[0], width: CELL[0], height: CELL[1], rx: 7 }),
+      svgParts(x + CELL[0] / 2, mid(0) + 5, [["ω", String(k)], [" · X", k ? `t−${k}` : "t"]], "ln-sym"))),
+    svgParts(800, mid(1) + 5, [["+ N", "t"]], "ln-extra"),
+    svg("text", { class: "ln-axis", x: 820, y: mid(1) + 30, text: "the spread's own memory" }),
+    svg("text", { class: "ln-axis", x: tx + (CELL[0] - 40) / 2, y: 140, text: "t" }),
+    ...cells.map((x, k) => svg("text", { class: "ln-axis", x: x + CELL[0] / 2, y: 140, text: k ? `t−${k}` : "t" })),
+    svg("path", { class: "ln-brace", d: `M${cells[0]},${150} v6 H${cells[2] + CELL[0]} v-6` }),
+    svg("text", { class: "ln-axis", x: tx + (CELL[0] - 40) / 2, y: 174, text: "the hour explained" }),
+    svg("text", { class: "ln-axis", x: (cells[0] + cells[2] + CELL[0]) / 2, y: 174, text: "the wind error in the same hour and the two before" }));
+  $("#newmodel-tiles").replaceChildren(...[
+    ["VAR, step 0", "76", "coefficients in the ID-BAL equation: 1 + 3 × 25 lags"],
+    ["Transfer function, example", "3", "response coefficients ω₀, ω₁, ω₂, plus a few in the noise model"],
+    ["Sample", n ? intText(n) : "–", `hours, ${mainSample() || "the analysis year"}`],
+  ].map(([name, value, note]) => el("div", { class: "tile" }, el("div", { class: "tile-label", text: name }),
+    el("div", { class: "tile-value", text: value }), el("div", { class: "tile-note", text: note }))));
+}
+
+function drawBoxJenkinsCycle() {  // the new model, section 4: identification, estimation, model checking, and back (Madsen Figure 6.1)
+  const fb = token("--series-4"), boxes = [["Identification", "b, r, s and the noise model"], ["Estimation", "prediction error method"],
+    ["Model checking", "white residuals? (8.7)"]];
+  svgFigure("#newmodel-cycle", 920, 190, "The model-building cycle: identification, estimation, model checking, and back",
+    ...boxes.flatMap(([name, sub], i) => [clBox(40 + i * 290, 30, 210, 60, [[name, "cl-name"], [sub, ""]], { plain: true }),
+      i < 2 ? svgArrow(250 + i * 290, 60, 328 + i * 290, 60) : null]),
+    svgArrow(830, 60, 905, 60),
+    svg("text", { class: "cl-note mid", x: 868, y: 48, text: "passes" }),
+    svgPathArrow([[725, 92], [725, 140], [145, 140], [145, 94]], "feedback", fb),
+    svg("text", { class: "cl-note mid", x: 435, y: 162, text: "a check fails: identify the model again" }));
+}
+
+/* ---------- findings so far: the main result and the model's checks, step by step ---------- */
+function renderFindings() {
+  const steps = (VAR.steps || []).map(s => s.step);
+  if (!steps.length) { missing($("#find-checks"), "var_step_0"); return; }
+  const zones = SITE.zones;
+  const WIND = "c_wind_total_err", DEMAND = "c_load_err", ID_BAL = "x_id_bal_spread", DA_ID = "x_da_id_spread";
+  const at = (key, s, z, f) => (VAR[key] || []).find(r => r.step === s && r.zone === z && f(r));
+  const chosen = (s, z) => at("checks", s, z, r => r.chosen);
+  const test = (s, z, a, b) => at("granger", s, z, r => r.chosen && r.causing === a && r.caused === b);
+  const peak = (s, z, a, b) => at("sensitivity_irf", s, z, r => r.version === "as is" && r.impulse === a && r.response === b)?.peak;
+
+  // the two charts: one bar per zone and step
+  const bars = (box, legendBox, value, yTitle, limit = null) => {
+    legend($(legendBox), [...zones.map(z => [z, zoneColor(z), "bar"]),
+      ...(limit ? [["5 % significance limit", token("--text-secondary"), "dashed"]] : [])]);
+    Plotly.react($(box), [...zones.map(z => ({ type: "bar", name: z, x: steps, y: steps.map(s => value(s, z)),
+      marker: { color: zoneColor(z) }, hovertemplate: `${z}, %{x}: %{y:.2f}<extra></extra>` })),
+    ...(limit ? [{ type: "scatter", mode: "lines", x: steps, y: steps.map(limit), line: { color: token("--text-secondary"),
+      width: 1.5, dash: "dash" }, hovertemplate: "5 % limit: %{y:.2f}<extra></extra>" }] : [])], {
+      ...baseLayout(), barmode: "group", bargap: 0.35, hovermode: "closest", margin: { l: 56, r: 12, t: 10, b: 36 },
+      xaxis: { ...axisStyle(""), type: "category" }, yaxis: { ...axisStyle(yTitle), rangemode: "tozero" } }, PLOT_CONFIG);
+  };
+  bars("#find-strength", "#find-strength-legend", (s, z) => { const g = test(s, z, WIND, ID_BAL); return g ? g.stat / g.df : null; },
+    "Strength W / p", s => { const g = test(s, zones[0], WIND, ID_BAL); return g ? g.crit / g.df : null; });
+  bars("#find-response", "#find-response-legend", (s, z) => { const v = peak(s, z, WIND, ID_BAL); return v == null ? null : Math.abs(v); },
+    "EUR/MWh lower");
+
+  // the table: one column per step (the planned ones greyed), each cell DK1 above DK2
+  const planned = [...document.querySelectorAll("#var-ladder .fb-step[data-step]")].map(li => li.dataset.step).filter(s => !steps.includes(s));
+  const adds = s => $(`#var-ladder .fb-step[data-step="${s}"] b`)?.textContent || "";
+  const stationary = (s, z) => {  // the step's variables that pass ADF and KPSS, as the step's model sees them
+    const step = VAR.steps.find(x => x.step === s), endo = step.endogenous.split(", ");
+    const mine = ((step.dummies ? TESTS.after : TESTS.levels) || []).filter(r => r.zone === z && endo.includes(r.series));
+    if (!mine.length) return null;
+    const ok = mine.filter(r => r.decision === "STATIONARY").length;
+    return el("span", { class: `decision ${ok === mine.length ? "good" : "warning"}`, text: `${ok} of ${mine.length}` });
+  };
+  const pValue = (a, b) => (s, z) => { const g = test(s, z, a, b); return g ? (g.p_value < 0.05 ? el("b", { text: fmtP(g.p_value) }) : fmtP(g.p_value)) : null; };
+  const groups = [
+    ["The model", [
+      ["What the step adds", null, adds],
+      ["Exogenous columns (dummies + controls)", (s, z) => (chosen(s, z) ? String(chosen(s, z).k_exog ?? 0) : null)]]],
+    ["The model's checks", [
+      ["Variables that pass the stationarity tests", stationary],
+      ["Leftover pattern: portmanteau ÷ its 5 % limit", (s, z) => { const c = chosen(s, z); return c ? (c.white_stat / c.white_crit).toFixed(2) : null; }],
+      ["Shocks fade: largest modulus (stable below 1)", (s, z) => chosen(s, z)?.modulus.toFixed(3) ?? null]]],
+    ["The hypothesis", [
+      ["Wind → ID-BAL: strength W / p", (s, z) => { const g = test(s, z, WIND, ID_BAL); return g ? (g.stat / g.df).toFixed(2) : null; }],
+      ["Wind → ID-BAL: p-value", pValue(WIND, ID_BAL)],
+      ["Wind → ID-BAL: largest response (EUR/MWh)", (s, z) => { const v = peak(s, z, WIND, ID_BAL); return v == null ? null : `${v > 0 ? "+" : "−"}${fmt(Math.abs(v))}`; }],
+      ["Wind → DA-ID: p-value", pValue(WIND, DA_ID)],
+      ["Demand → ID-BAL: p-value", pValue(DEMAND, ID_BAL)]]],
+    ["How much of ID-BAL the model explains", [
+      ["ID-BAL explained (R²)", (s, z) => { const r = at("sensitivity", s, z, x => x.version === "as is"); return r ? `${(100 * r.r2_x_id_bal_spread).toFixed(1)} %` : null; }]]],
+  ];
+  const cols = steps.length + planned.length;
+  const cell = (perZone, single, s) => el("td", {}, ...(single ? [el("span", { class: "find-adds", text: single(s) })]
+    : zones.map(z => el("div", { class: "find-cell" }, zoneDot(z), perZone(s, z) ?? "–"))));
+  $("#find-checks").replaceChildren(el("table", { class: "stats find-table" },
+    el("thead", {}, el("tr", {}, el("th", { class: "left", text: "" }), ...steps.map(s => el("th", { text: s })),
+      ...planned.map(s => el("th", { class: "planned" }, `${s} `, el("span", { class: "planned-tag", text: "planned" }))))),
+    el("tbody", {}, ...groups.flatMap(([title, rows]) => [
+      el("tr", { class: "find-group" }, el("td", { class: "left", colspan: String(cols + 1), text: title })),
+      ...rows.map(([name, perZone, single]) => el("tr", {}, el("td", { class: "left find-name", text: name }),
+        ...steps.map(s => cell(perZone, single, s)),
+        ...planned.map(s => el("td", { class: "planned" }, single ? el("span", { class: "find-adds", text: single(s) }) : "")))),
+    ]))));
 }
 
 function withSub(text, sub, sup) {  // "text" with a subscript (and a superscript), as nodes
@@ -2452,6 +3260,80 @@ function renderVarTest(endo, exo, dum, checks) {  // one Granger test written ou
   });
   $("#var-test-numbers").replaceChildren(table(["Bidding zone", "W", "Lags p", "Strength W / p", "Critical value (5 %)",
     "p-value", "Unexplained part added", "At 5 %"], rows));
+
+  // the same W as "how much worse the forecast gets": the unexplained part with and without the lags of X (drawn to
+  // scale, the extra part in X's colour), then hours left × share added = W, in each zone
+  $(".test-ssr").style.setProperty("--test-c", varColor(causing));
+  const parts = SITE.zones.map(z => {
+    const g = stepRows(VAR.granger).find(r => r.zone === z && r.chosen && r.causing === causing && r.caused === caused);
+    const c = checks.find(r => r.zone === z && r.chosen);
+    if (!g || !c) return null;
+    const left = c.T - (endo.length * c.p + 1 + (c.k_exog ?? exo.length));
+    return { z, g, left, share: g.stat / left };
+  }).filter(Boolean);
+  const scale = 1 + Math.max(...parts.map(x => x.share));  // the longer bar fills the track
+  const pct = x => `${(100 * x).toFixed(2)} %`;
+  const bar = (name, share, value) => el("div", { class: "ssr-row" }, el("span", { class: "ssr-label", text: name }),
+    el("div", { class: "ssr-track" }, el("div", { class: "ssr-base", style: `width:${100 / scale}%` }),
+      share ? el("div", { class: "ssr-extra", style: `width:${100 * share / scale}%` }) : null),
+    el("span", { class: "ssr-value", text: value }));
+  const tile = (value, name, cls = "") => el("div", { class: `ssr-tile ${cls}` }, el("b", { text: value }), el("span", { text: name }));
+  const xName = lowerFirst(label(causing));
+  $("#var-test-ssr").replaceChildren(...parts.map(({ z, g, left, share }) => {
+    const sig = g.p_value < 0.05;
+    return el("div", { class: "ssr-zone" },
+      el("div", { class: "ssr-zone-head" }, zoneDot(z), z),
+      bar(`With the past of the ${xName}`, 0, "100 %"),
+      bar("Without it", share, `${(100 + 100 * share).toFixed(2)} %`),
+      el("div", { class: "ssr-calc" },
+        tile(left.toLocaleString("en-GB"), "hours left"), el("span", { class: "ssr-op", text: "×" }),
+        tile(pct(share), "more left unexplained"), el("span", { class: "ssr-op", text: "=" }),
+        tile(fmt(g.stat), "W", sig ? "sig" : ""),
+        el("p", { class: "ssr-verdict", text: sig
+          ? `Beyond the 5 % limit of ${fmt(g.crit)}: too much to blame on chance, so the ${xName} helps predict the ${lowerFirst(label(caused))}.`
+          : `Below the 5 % limit of ${fmt(g.crit)}: no more than chance would give, so no evidence that the ${xName} helps.` })));
+  }), el("p", { class: "note ssr-note", text: "The extra part is often a sliver you can barely see. What makes it count is "
+    + "the number of hours it is spread over: with thousands of hours, even a small improvement is too steady to be chance. "
+    + "That is why significant does not mean big." }));
+}
+
+function renderVarWaldChart() {  // the χ² curve of the example test (wind error → ID-BAL, at the AIC order): what chance
+  // alone gives, the 5 % limit, and where W lands in each zone; drawn only while step 0 shows it
+  const box = $("#var-wald-chart");
+  if (!box || box.closest("[hidden]")) return;
+  const rows = SITE.zones.map(z => stepRows(VAR.granger).find(r => r.zone === z && r.chosen
+    && r.causing === "c_wind_total_err" && r.caused === "x_id_bal_spread")).filter(Boolean);
+  if (!rows.length) { missing(box, "var_step_0"); return; }
+  const df = rows[0].df, crit = rows[0].crit;
+  const xMax = Math.max(crit * 1.6, ...rows.map(r => r.stat)) * 1.12;
+  const curve = chiSquareDensity(df, xMax);
+  const tail = curve.xs.map((x, i) => [x, curve.ys[i]]).filter(([x]) => x >= crit);
+  const peak = Math.max(...curve.ys);
+  legend($("#var-wald-legend"), [[`χ²(${df}): the values W takes by chance alone`, token("--text-secondary")],
+    ["the 5 % of chance values beyond the limit", rgba(token("--text-muted"), 0.35), "bar"],
+    ...rows.map(r => [`W for wind error → ID-BAL in ${r.zone}`, zoneColor(r.zone)])]);
+  const vline = (x, color, dash, width = 1.5) => ({ type: "line", x0: x, x1: x, yref: "paper", y0: 0, y1: 1,
+    line: { color, width, dash } });
+  const note = (x, y, text, color, anchor = "left") => ({ x, y, yref: "paper", text, showarrow: false, xanchor: anchor,
+    xshift: anchor === "left" ? 6 : -6, yanchor: "top", font: { size: 11.5, color } });
+  Plotly.react(box, [
+    { type: "scatter", mode: "lines", x: curve.xs, y: curve.ys, line: { color: token("--text-secondary"), width: 2 },
+      hoverinfo: "skip" },
+    { type: "scatter", mode: "lines", x: tail.map(p => p[0]), y: tail.map(p => p[1]), fill: "tozeroy",
+      fillcolor: rgba(token("--text-muted"), 0.35), line: { width: 0 }, hoverinfo: "skip" },
+    ...rows.map(r => ({ type: "scatter", mode: "markers", x: [r.stat], y: [peak * 0.06], cliponaxis: false,
+      marker: { symbol: "diamond", size: 13, color: zoneColor(r.zone), line: { color: token("--surface-1"), width: 1.5 } },
+      hovertemplate: `${r.zone}: W = ${fmt(r.stat)}, p-value ${fmtP(r.p_value)}<extra></extra>` })),
+  ], {
+    ...baseLayout(), hovermode: "closest", margin: { l: 24, r: 16, t: 10, b: 44 },
+    xaxis: { ...axisStyle("W"), range: [0, xMax], zeroline: false },
+    yaxis: { ...axisStyle(""), rangemode: "tozero", showticklabels: false, showgrid: false, zeroline: false },
+    shapes: [vline(df, token("--text-muted"), "dot"), vline(crit, token("--text-secondary"), "dash"),
+      ...rows.map(r => vline(r.stat, zoneColor(r.zone), "solid", 2))],
+    annotations: [note(df, 1, `average by chance: ${df}`, token("--text-muted")),
+      note(crit, 0.88, `5 % limit: ${fmt(crit)}`, token("--text-secondary")),
+      ...rows.map((r, k) => note(r.stat, 1 - 0.12 * k, `${r.zone}: W = ${fmt(r.stat)}`, zoneColor(r.zone), "right"))],
+  }, PLOT_CONFIG);
 }
 
 function varName(id) {  // a model variable's name with its colour dot
@@ -2687,7 +3569,7 @@ function renderVarGranger(endo) {  // Wald p-values per ordered pair, lag order 
 }
 
 function renderVarResponses(endo, checks) {  // every variable's response to a shock in the chosen variable, at the
-  // chosen lag order, DK1 and DK2 in one chart (each zone with its own usual surprise): whether it is significant,
+  // chosen lag order, DK1 and DK2 in one chart (each zone with its own usual shock): whether it is significant,
   // how large it is against a normal hour, and what it means
   const orders = unique(checks.map(r => r.p)).sort((a, b) => a - b);
   const aics = unique(checks.filter(r => r.chosen).map(r => r.p)), aic = aics.length === 1 ? aics[0] : null;
@@ -2711,11 +3593,11 @@ function renderVarResponses(endo, checks) {  // every variable's response to a s
   // the shock: one residual standard deviation of the chosen variable in each zone, in one hour
   const info = VAR_INFO[varState.impulse] || {}, u0 = unit(varState.impulse);
   $("#var-irf-shock").replaceChildren(el("span", { class: "var-dot", style: `background:${varColor(varState.impulse)}` }),
-    `Shock: the ${lowerFirst(label(varState.impulse))} is `
+    `The shock: in one hour, the ${lowerFirst(label(varState.impulse))} comes out `
     + listText(zones.map(z => `${fmt(of(z, responses[0]).shock)} ${u0} in ${z}`))
-    + ` higher than its past predicts, in one hour` + (info.up ? ` (${info.up})` : "")
-    + `. This is one residual standard deviation in each zone, the usual surprise there, with ${varState.irfP} lags. `
-    + "Nothing else changes in that hour.");
+    + ` higher than its past predicted` + (info.up ? ` (${info.up})` : "")
+    + `, and nothing else changes in that hour. That is a typical shock in each zone (one residual standard deviation),`
+    + ` in the model with ${varState.irfP} lags.`);
   legend($("#var-irf-legend"), [...zones.map(z => [z, zoneColor(z)]), ["95 % band", rgba(token("--text-secondary"), 0.2), "bar"],
     ["± median absolute value of the variable in each zone, 2025", token("--text-muted"), "dashed"],
     ["largest response, hours 1 to 48", token("--text-secondary"), "star"]]);
@@ -2773,7 +3655,261 @@ function renderVarResponses(endo, checks) {  // every variable's response to a s
   });
 }
 
+/* ---------- the new model, applied: stage 1, the transfer function with the wind error as input (transfer_function
+   step, SITE.applied; Madsen 2008, ch. 6 and 8) ---------- */
+const APPLIED = SITE.applied || {};
+const APPLIED_PAGE = "The new model, applied";  // its button in the step selector
+const appliedState = { pair: null };
+const PER_100 = "EUR/MWh per 100 MW";
+const apPairs = () => SITE.zones.flatMap(z => LOOP_SPREADS.map(s => [z, s]));
+const apSplit = () => appliedState.pair.split("|");
+const apOf = (key, z, s) => (APPLIED[key] || []).filter(r => r.zone === z && r.spread === s);
+const est = (x, d = 2) => (x == null ? "–" : `${x < 0 ? "−" : ""}${Math.abs(x).toFixed(d)}`);
+const AP_PARAM = { omega_0: "ω₀: the same hour", omega_1: "ω₁: one hour later", omega_2: "ω₂: two hours later",
+  omega_3: "ω₃: three hours later", delta_1: "δ₁: the fading" };
+const AP_SEGMENT_SYMBOL = { A: "circle", B: "square", C: "triangle-up" };
+
+function renderApplied() {
+  for (const img of document.querySelectorAll("#applied img[data-math]")) img.src = versioned(SITE.math[img.dataset.math]);
+  $("#applied-steps").replaceChildren(...stepChoice(APPLIED_PAGE));
+  if (!APPLIED.effects) { missing($("#applied-ident-chart"), "transfer_function"); return; }
+  if (!appliedState.pair) appliedState.pair = `${SITE.zones[0]}|x_id_bal_spread`;
+  renderAppliedCharts();
+  renderAppliedNoise();
+  renderAppliedCandidates();
+  renderAppliedChecksTable();
+  renderAppliedEstimates();
+  renderAppliedEffects();
+  renderAppliedVariance();
+  renderAppliedRobust();
+  renderAppliedCv();
+}
+
+// the three charts share one choice of zone and spread
+function renderAppliedCharts() {
+  for (const id of ["#applied-ident-pick", "#applied-checks-pick", "#applied-response-pick"]) {
+    $(id).replaceChildren(seg(apPairs().map(([z, s]) => [`${z}|${s}`, `${z} · ${shortName(s)}`]), appliedState.pair,
+      v => { appliedState.pair = v; renderAppliedCharts(); }, "Zone and spread"));
+  }
+  renderAppliedIdent();
+  renderAppliedChecks();
+  renderAppliedResponse();
+}
+
+// section 1: h_k read from the pre-whitened cross-correlation (eq. 8.69), with its band
+function renderAppliedIdent() {
+  const [z, s] = apSplit();
+  const rows = apOf("identification", z, s);
+  if (!rows.length) return;
+  const b = rows[0].band_h;
+  legend($("#applied-ident-legend"), [["h_k from the pre-whitened cross-correlation", varColor(s), "bar"],
+    ["±2/√N, in the units of h_k", token("--grid"), "bar"]]);
+  Plotly.react($("#applied-ident-chart"), [{ type: "bar", x: rows.map(r => r.k), y: rows.map(r => r.h),
+    marker: { color: varColor(s), opacity: rows.map(r => (Math.abs(r.h) > b ? 1 : 0.35)) },
+    hovertemplate: `h<sub>%{x}</sub> = %{y:.2f} ${PER_100}<extra></extra>` }],
+  { ...baseLayout(), shapes: [bandShape(b, -0.5, rows.length - 0.5)],
+    xaxis: { ...axisStyle("k: hours after the wind error"), dtick: 2, range: [-0.6, rows.length - 0.4], zeroline: false },
+    yaxis: { ...axisStyle(`h_k, ${PER_100}`), zeroline: true } }, { ...PLOT_CONFIG, displayModeBar: false });
+}
+
+// section 4: the residual autocorrelation (left) and the cross-correlation with the pre-whitened input (right)
+function renderAppliedChecks() {
+  const [z, s] = apSplit();
+  const rows = apOf("check_series", z, s);
+  const acf = rows.filter(r => r.kind === "acf"), ccf = rows.filter(r => r.kind === "ccf");
+  if (!acf.length) return;
+  const col = varColor(s), muted = token("--text-secondary");
+  legend($("#applied-checks-legend"), [["Correlation", col, "bar"], ["±2/√N (the book)", token("--grid"), "bar"],
+    ["±2 standard errors allowing for the extreme hours", muted, "dotted"]]);
+  const robust = (rs, xa, ya) => [1, -1].map(sign => ({ type: "scatter", mode: "lines", x: rs.map(r => r.k),
+    y: rs.map(r => sign * r.band_robust), line: { color: muted, width: 1.2, dash: "dot", shape: "hvh" }, xaxis: xa,
+    yaxis: ya, hoverinfo: "skip" }));
+  const title = (x, text) => ({ xref: "paper", yref: "paper", x, y: 1.02, xanchor: "left", yanchor: "bottom",
+    showarrow: false, text, font: { size: 12, color: token("--text-secondary") } });
+  const top = Math.max(0.06, ...rows.map(r => Math.max(Math.abs(r.r), r.band_robust))) * 1.15;
+  Plotly.react($("#applied-checks"), [
+    { type: "bar", x: acf.map(r => r.k), y: acf.map(r => r.r), marker: { color: col }, xaxis: "x", yaxis: "y",
+      hovertemplate: "lag %{x}: %{y:.3f}<extra>residual autocorrelation</extra>" },
+    ...robust(acf, "x", "y"),
+    { type: "bar", x: ccf.map(r => r.k), y: ccf.map(r => r.r), marker: { color: col }, xaxis: "x2", yaxis: "y2",
+      hovertemplate: "lag %{x}: %{y:.3f}<extra>residual and input</extra>" },
+    ...robust(ccf, "x2", "y2")],
+  { ...baseLayout(), margin: { ...baseLayout().margin, t: 30 }, bargap: 0.3,
+    shapes: [bandShape(acf[0].band, 0.5, 48.5, "x", "y"), bandShape(ccf[0].band, -48.5, 48.5, "x2", "y2"),
+      { type: "rect", xref: "x2", yref: "paper", x0: -48.5, x1: -0.5, y0: 0, y1: 1, fillcolor: token("--surface-2"),
+        opacity: 0.8, line: { width: 0 }, layer: "below" }],
+    annotations: [title(0, "Residual autocorrelation, lags 1 to 48"),
+      title(0.44, "Residuals and the pre-whitened wind error: left of 0 the residual comes first")],
+    xaxis: { ...axisStyle("Lag (hours)"), domain: [0, 0.38], dtick: 12, range: [0, 49], zeroline: false },
+    yaxis: { ...axisStyle("Correlation"), range: [-top, top], zeroline: true },
+    xaxis2: { ...axisStyle("Lag k (hours): the residual k hours after the wind innovation"), domain: [0.44, 1],
+      anchor: "y2", dtick: 12, range: [-49, 49], zeroline: false },
+    yaxis2: { ...axisStyle(""), anchor: "x2", range: [-top, top], zeroline: true } }, { ...PLOT_CONFIG, displayModeBar: false });
+}
+
+// section 5: h_k (left: pooled with its band, the segments and the Huber estimate) and the response to a wind
+// innovation, as the wind error then persists (right)
+function renderAppliedResponse() {
+  const [z, s] = apSplit();
+  const rows = apOf("response", z, s);
+  const of = m => rows.filter(r => r.model === m);
+  const sMax = apOf("effects", z, s)[0]?.s ?? 2;                     // the chosen s: h_k = 0 after it
+  const pooled = of("pooled").filter(r => r.k <= 4), innov = of("innovation"), huber = of("Huber").filter(r => r.k <= sMax);
+  if (!pooled.length) return;
+  const col = varColor(s), muted = token("--text-muted"), accent = token("--accent");
+  legend($("#applied-response-legend"), [["Pooled estimate, ±1.96 standard errors (one-week blocks)", col, "bar"],
+    ["Segments A, B and C", muted, "dot"], ["Huber estimate", accent, "ring"],
+    ["Response to a wind innovation of 100 MW, with its band", col, "line"]]);
+  const segTraces = ["A", "B", "C"].map((g, i) => {
+    const r = of(g).filter(x => x.k <= sMax);
+    return { type: "scatter", mode: "markers", x: r.map(x => x.k + (i - 1) * 0.22), y: r.map(x => x.h),
+      marker: { color: muted, size: 7, symbol: AP_SEGMENT_SYMBOL[g] }, xaxis: "x", yaxis: "y",
+      hovertemplate: `segment ${g}, k = ${"%{customdata}"}: %{y:.2f}<extra></extra>`, customdata: r.map(x => x.k) };
+  });
+  const lo = innov.map(r => r.h - 1.96 * r.se), hi = innov.map(r => r.h + 1.96 * r.se);
+  const title = (x, text) => ({ xref: "paper", yref: "paper", x, y: 1.02, xanchor: "left", yanchor: "bottom",
+    showarrow: false, text, font: { size: 12, color: token("--text-secondary") } });
+  Plotly.react($("#applied-response-chart"), [
+    { type: "bar", x: pooled.map(r => r.k), y: pooled.map(r => r.h), width: 0.5, marker: { color: col, opacity: 0.85 },
+      error_y: { type: "data", array: pooled.map(r => 1.96 * r.se), color: token("--text-primary"), thickness: 1.2, width: 4 },
+      xaxis: "x", yaxis: "y", hovertemplate: `h<sub>%{x}</sub> = %{y:.2f} ${PER_100}<extra>pooled</extra>` },
+    ...segTraces,
+    { type: "scatter", mode: "markers", x: huber.map(r => r.k), y: huber.map(r => r.h), xaxis: "x", yaxis: "y",
+      marker: { color: accent, size: 11, symbol: "diamond-open", line: { width: 2 } },
+      hovertemplate: `Huber, k = %{x}: %{y:.2f}<extra></extra>` },
+    { type: "scatter", mode: "lines", x: innov.map(r => r.k), y: hi, line: { width: 0 }, xaxis: "x2", yaxis: "y2", hoverinfo: "skip" },
+    { type: "scatter", mode: "lines", x: innov.map(r => r.k), y: lo, line: { width: 0 }, fill: "tonexty",
+      fillcolor: rgba(col.startsWith("#") ? col : "#888888", 0.18), xaxis: "x2", yaxis: "y2", hoverinfo: "skip" },
+    { type: "scatter", mode: "lines+markers", x: innov.map(r => r.k), y: innov.map(r => r.h), line: { color: col, width: 2 },
+      marker: { size: 5, color: col }, xaxis: "x2", yaxis: "y2",
+      customdata: innov.map(r => 100 * r.wind),
+      hovertemplate: `hour %{x}: %{y:.2f} EUR/MWh (wind error %{customdata:.0f} MW)<extra></extra>` }],
+  { ...baseLayout(), margin: { ...baseLayout().margin, t: 30 },
+    annotations: [title(0, "h_k: the response to the wind error of one hour"),
+      title(0.54, "The response to a wind innovation of 100 MW, as the wind error persists")],
+    xaxis: { ...axisStyle("k: hours after the wind error"), domain: [0, 0.46], dtick: 1, range: [-0.6, 4.6], zeroline: false },
+    yaxis: { ...axisStyle(PER_100), zeroline: true },
+    xaxis2: { ...axisStyle("Hours after the innovation"), domain: [0.54, 1], anchor: "y2", dtick: 2, range: [-0.3, 12.3],
+      zeroline: false },
+    yaxis2: { ...axisStyle("EUR/MWh"), anchor: "x2", zeroline: true } }, { ...PLOT_CONFIG, displayModeBar: false });
+}
+
+function apTable(headers, rows, lead = 2) {  // lead: the first columns, which hold text (zone, spread, ...)
+  const t = table(headers, rows);
+  t.classList.add("num-table", `lead-${lead}`);
+  return t;
+}
+
+// section 2: the noise model of each segment
+function renderAppliedNoise() {
+  $("#applied-noise-table").replaceChildren(apTable(["Zone", "Spread", "Segment A", "Segment B", "Segment C"],
+    apPairs().map(([z, s]) => {
+      const r = apOf("noise", z, s);
+      return [z, shortName(s), ...["A", "B", "C"].map(g => r.find(x => x.segment === g)?.noise || "–")];
+    }), 5));
+}
+
+// section 3: the candidates b = 0, r, s, compared by BIC summed over the segments
+function renderAppliedCandidates() {
+  const cands = (APPLIED.candidates || []).filter(r => r.zone === SITE.zones[0] && r.spread === LOOP_SPREADS[0]);
+  const rows = cands.map(c => [`r = ${c.r}, s = ${c.s}`, ...apPairs().map(([z, s]) => {
+    const x = (APPLIED.candidates || []).find(r => r.zone === z && r.spread === s && r.r === c.r && r.s === c.s);
+    return x.chosen ? el("b", { text: "0 (chosen)" }) : `+${x.delta_bic.toFixed(1)}`;
+  })]);
+  $("#applied-candidates").replaceChildren(apTable(["Candidate (b = 0)", ...apPairs().map(([z, s]) => `${z} · ${shortName(s)}`)], rows, 1),
+    el("p", { class: "note", text: "BIC summed over the three segments, minus that of the chosen candidate: a positive "
+      + "number means a worse candidate. Each candidate is estimated by the prediction error method with the noise "
+      + "models of section 2." }));
+}
+
+// section 4: the tests of the residuals, as the book computes them and allowing for the extreme hours
+function renderAppliedChecksTable() {
+  const both = (r, key) => `${pText(r[`${key}_p`])} / ${pText(r[`${key}_robust_p`])}`;
+  const rows = apPairs().map(([z, s]) => {
+    const r = apOf("checks", z, s).find(x => x.segment === "pooled");
+    const pos = apOf("checks", z, s).find(x => x.segment === "pooled, price above zero");
+    return [z, shortName(s), both(r, "q48"), both(r, "q168"), both(r, "qx_pos"), both(r, "qx_neg"),
+      `${signed3(r.r_minus1)} (${r.se_minus1.toFixed(3)})`, pos ? pText(pos.qx_neg_robust_p) : "–"];
+  });
+  $("#applied-checks-table").replaceChildren(apTable(["Zone", "Spread", "Residuals, lags 1–48: p", "Lags 1–168: p",
+    "Residuals and input, lags 0–24 (eq. 8.65): p", "Lags −1 to −48: p", "r at lag −1 (s.e.)",
+    "Lags −1 to −48, price above zero: p"], rows),
+  el("p", { class: "note", text: "Each p-value as the book computes it / allowing for the extreme hours. The residuals "
+    + "are those of the pooled model, each segment divided by its standard deviation. Price above zero: the model "
+    + "estimated and checked on the hours with a day-ahead price above zero only." }));
+}
+
+// section 5: the estimated response with three standard errors, and H(1)
+function renderAppliedEstimates() {
+  const rows = apPairs().flatMap(([z, s]) => {
+    const ps = apOf("estimates", z, s).filter(r => r.model === "pooled");
+    const eff = apOf("effects", z, s)[0];
+    const line = (name, e, sm, sh, sw) => [name, est(e), sm == null ? "–" : sm.toFixed(2), sh == null ? "–" : sh.toFixed(2),
+      sw.toFixed(2), `${est(e - 1.96 * sw)} to ${est(e + 1.96 * sw)}`];
+    return [
+      ...ps.map((r, i) => [i ? "" : z, i ? "" : shortName(s), ...line(AP_PARAM[r.parameter] || r.parameter, r.estimate,
+        r.se_model, r.se_hour, r.se_week)]),
+      ["", "", ...line("H(1): the total effect", eff.H1, null, null, eff.H1_se)]];
+  });
+  $("#applied-estimates").replaceChildren(apTable(["Zone", "Spread", "Parameter", `Estimate, ${PER_100}`,
+    "s.e.: the model's", "s.e.: one-hour blocks", "s.e.: one-week blocks", "95 % interval (one-week blocks)"], rows, 3));
+}
+
+// section 6: the test of omega = 0, as the book computes it and with the weekly sandwich
+function renderAppliedEffects() {
+  const rows = apPairs().map(([z, s]) => {
+    const e = apOf("effects", z, s)[0];
+    return [z, shortName(s), `${(100 * e.delta).toFixed(2)} %`, `${e.F.toFixed(1)} (${e.F_df1}, ${intText(e.F_df2)})`,
+      pText(e.F_p), `${e.W.toFixed(1)} (${e.W_df})`, e.W_p_boot < 0.001 ? "< 0.001" : e.W_p_boot.toFixed(3)];
+  });
+  $("#applied-effects").replaceChildren(apTable(["Zone", "Spread", "Δ: fall in the unexplained variation",
+    "F (degrees of freedom)", "p", "Wald, one-week blocks (df)", "p, block wild bootstrap"], rows),
+  el("p", { class: "note", text: "The pooled model against the same model without the wind error. The 5 % critical value "
+    + "of F is 3.84 with one tested parameter and 2.61 with three. The bootstrap uses 9,999 draws with one random sign "
+    + "per week (53 weeks)." }));
+}
+
+// section 6: Example 8.1, the residual variance without and with the wind error, per segment
+function renderAppliedVariance() {
+  const rows = apPairs().flatMap(([z, s]) => apOf("variance", z, s).map((r, i) => [i ? "" : z, i ? "" : shortName(s),
+    r.segment, intText(r.hours), fmt(r.var_without), fmt(r.var_with), `${(100 * r.fall).toFixed(1)} %`]));
+  $("#applied-variance").replaceChildren(apTable(["Zone", "Spread", "Segment", "Hours", "σ² without the wind error",
+    "σ² with it", "Fall"], rows, 3));
+}
+
+// section 7: the response as least squares, Huber, capped and with the hours of a price above zero only
+function renderAppliedRobust() {
+  const rows = apPairs().flatMap(([z, s]) => {
+    const all = apOf("estimates", z, s);
+    const get = (m, p) => all.find(r => r.model === m && r.parameter === p)?.estimate;
+    const params = all.filter(r => r.model === "pooled").map(r => r.parameter);
+    return params.map((p, i) => [i ? "" : z, i ? "" : shortName(s), AP_PARAM[p] || p, est(get("pooled", p)),
+      est(get("Huber", p)), est(get("capped", p)), est(get("price above zero", p))]);
+  });
+  const e = apPairs().map(([z, s]) => apOf("effects", z, s)[0]);
+  $("#applied-robust-table").replaceChildren(apTable(["Zone", "Spread", "Parameter", "Least squares", "Huber",
+    "Spreads capped at the 1st and 99th percentiles", "Hours with a price above zero"], rows, 3));
+  $("#applied-segments").replaceChildren(apTable(["Zone", "Spread", "F: one response against one per segment (df)", "p",
+    "Wald, one-hour blocks (df)", "p"], apPairs().map(([z, s], i) => [z, shortName(s),
+    `${e[i].seg_F.toFixed(2)} (${e[i].seg_F_df1}, ${intText(e[i].seg_F_df2)})`, pText(e[i].seg_F_p),
+    `${e[i].seg_W.toFixed(1)} (${e[i].seg_W_df})`, pText(e[i].seg_W_p)])));
+}
+
+// section 8: cross-validation, the one-hour-ahead prediction error in and out of the estimation hours
+function renderAppliedCv() {
+  const rows = apPairs().map(([z, s]) => {
+    const r = apOf("crossval", z, s)[0];
+    const pct2 = x => `${Math.abs(100 * x) < 0.005 ? "0.00" : est(100 * x)} %`;
+    return [z, shortName(s), `${fmt(r.mse_in_without)} → ${fmt(r.mse_in_with)}`, pct2(r.fall_in),
+      `${fmt(r.mse_out_without)} → ${fmt(r.mse_out_with)}`, pct2(r.fall_out), pct2(r.fall_out_mae)];
+  });
+  $("#applied-cv").replaceChildren(apTable(["Zone", "Spread", "Estimation weeks: mean squared error, without → with",
+    "Fall", "Held-out weeks: without → with", "Fall", "Fall in the mean absolute error, held-out weeks"], rows),
+  el("p", { class: "note", text: "The weeks of the analysis year in four groups (week 1, 5, 9, … in the first). The model "
+    + "is estimated four times, each time without one group, and predicts that group one hour ahead. Squared errors in "
+    + "(EUR/MWh)²." }));
+}
+
 /* ---------- start ---------- */
 $("#tree-search").addEventListener("input", buildTree);
-renderPipeline();
 route();

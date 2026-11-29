@@ -66,6 +66,15 @@ import requests
 
 # ----------------------- CONFIG -----------------------
 PROJECT_ROOT = Path(__file__).resolve().parents[2]  # src/imports/<this file> -> project root
+
+# Tokens from the project's .env file when set there (NORDPOOL_BEARER_TOKEN, ENTSOE_API_KEY); otherwise the
+# script asks for them as before. The values are never printed.
+import os  # noqa: E402
+try:
+    from dotenv import load_dotenv  # noqa: E402
+    load_dotenv(PROJECT_ROOT / ".env")
+except ImportError:
+    pass
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 
@@ -73,10 +82,10 @@ BASE_URL = "https://dataportal-api.nordpoolgroup.com/api"
 
 # Analysis window (inclusive dates, UTC hours) of the hourly outputs.
 START_DATE = date(2022, 1, 1)
-END_DATE = date(2025, 12, 31)
+END_DATE = date(2026, 3, 19)  # extended to the analysis year 19 Mar 2025 - 18 Mar 2026 (padded)
 
 # Paste a token here (with or without "Bearer "), or leave as-is to be asked.
-NORDPOOL_BEARER_TOKEN = "PASTE_YOUR_TOKEN_HERE"
+NORDPOOL_BEARER_TOKEN = os.getenv("NORDPOOL_BEARER_TOKEN") or "PASTE_YOUR_TOKEN_HERE"
 
 REQUEST_DELAY_SECONDS = 1.0   # between real (non-cached) requests
 MAX_RETRIES = 6
@@ -334,7 +343,9 @@ def download_reservoir():
     weekly.sort_values(["Area", "WeekStartDate"]).to_csv(RESERVOIR_OUT_DIR / "reservoir_weekly.csv", index=False)
 
     hourly = _weekly_to_hourly(weekly)
-    out = RESERVOIR_OUT_DIR / f"reservoir_{START_DATE.year}_{END_DATE.year}_hourly.csv"
+    # the file keeps its original name (the dataframe reads it by that name), like the other processed files that
+    # now also hold January-March 2026
+    out = RESERVOIR_OUT_DIR / "reservoir_2022_2025_hourly.csv"
     hourly.to_csv(out, index=False)
     print(f"[Reservoir] wrote {len(weekly)} weekly rows and {len(hourly)} hourly rows "
           f"({len(RESERVOIR_AREAS)} areas x {len(hourly) // len(RESERVOIR_AREAS)} hours) -> {out}")
@@ -472,7 +483,7 @@ def download_system_price():
 
     hourly = _system_to_hourly(raw)
     SYSTEM_OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out = SYSTEM_OUT_DIR / f"system_price_turnover_{START_DATE.year}_{END_DATE.year}_hourly.csv"
+    out = SYSTEM_OUT_DIR / "system_price_turnover_2022_2025_hourly.csv"  # original name, read by the dataframe
     hourly.to_csv(out, index=False)
     print(f"[System price] wrote {len(hourly)} hourly rows -> {out}")
 

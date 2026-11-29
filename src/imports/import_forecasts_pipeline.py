@@ -63,6 +63,15 @@ import requests
 
 # ----------------------- CONFIG -----------------------
 PROJECT_ROOT = Path(__file__).resolve().parents[2]  # src/imports/<this file> -> project root
+
+# Tokens from the project's .env file when set there (NORDPOOL_BEARER_TOKEN, ENTSOE_API_KEY); otherwise the
+# script asks for them as before. The values are never printed.
+import os  # noqa: E402
+try:
+    from dotenv import load_dotenv  # noqa: E402
+    load_dotenv(PROJECT_ROOT / ".env")
+except ImportError:
+    pass
 RAW_DIR = PROJECT_ROOT / "data" / "raw" / "da_forecasts"
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed" / "da_forecasts"
 OUTPUT_CSV = PROCESSED_DIR / "da_forecasts_and_actual.csv"
@@ -75,7 +84,7 @@ AREAS = ["DK1", "DK2"]
 # 2025-12-31 run into CET day 2026-01-01. The surplus days are dropped when the
 # dataframe is built.
 START_DATE = date(2021, 12, 31)
-END_DATE = date(2026, 1, 1)
+END_DATE = date(2026, 3, 20)  # extended to the analysis year 19 Mar 2025 - 18 Mar 2026 (padded)
 
 BASE_URL = "https://dataportal-api.nordpoolgroup.com/api"
 
@@ -94,7 +103,7 @@ RUN_PROCESS = True
 # Thread-safe token handling
 # ---------------------------------------------------------------------------
 _token_lock = threading.Lock()
-TOKEN_HOLDER = {"token": None}
+TOKEN_HOLDER = {"token": os.getenv("NORDPOOL_BEARER_TOKEN") or None}
 
 
 def _clean_token(raw: str) -> str:

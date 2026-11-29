@@ -24,6 +24,15 @@ import requests
 # src/imports/ -> project), so this works from any working directory.
 PROJECT_ROOT = Path(__file__).resolve().parents[2]  # src/imports/<this file> -> project root
 
+# Tokens from the project's .env file when set there (NORDPOOL_BEARER_TOKEN, ENTSOE_API_KEY); otherwise the
+# script asks for them as before. The values are never printed.
+import os  # noqa: E402
+try:
+    from dotenv import load_dotenv  # noqa: E402
+    load_dotenv(PROJECT_ROOT / ".env")
+except ImportError:
+    pass
+
 # ----------------------- CONFIG -----------------------
 # Padded 1 day on each side vs. the true 2022-2025 analysis window, same
 # reasoning as balancing_pipeline.py / import_da_forecasts_pipeline.py: the
@@ -34,7 +43,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]  # src/imports/<this file> ->
 # (confirmed: id_* columns' last_non_null stopped at 21:00 UTC instead of
 # 23:00 UTC before this fix).
 START_DATE = date(2020, 12, 31)    # first day to pull (inclusive)
-END_DATE = date(2026, 1, 1)        # last day to pull (inclusive)
+END_DATE = date(2026, 3, 20)       # last day to pull (inclusive); extended to the analysis year (padded)
 AREAS = ["DK1", "DK2"]
 CACHE_DIR = PROJECT_ROOT / "data/raw/intraday/intraday_stats"   # raw JSON, one file per (day, area)
 
@@ -52,7 +61,7 @@ MAX_RETRIES_PER_REQUEST = 5          # for 429s before giving up on that (day, a
 
 # Paste a fresh bearer token here (with or without the leading "Bearer ").
 # The script will also ask you interactively if/when this one expires.
-BEARER_TOKEN = "PASTE_YOUR_TOKEN_HERE"
+BEARER_TOKEN = os.getenv("NORDPOOL_BEARER_TOKEN") or "PASTE_YOUR_TOKEN_HERE"
 # --------------------------------------------------------
 
 BASE_URL = "https://dataportal-api.nordpoolgroup.com/api/IntradayMarketStatistics/hourly"

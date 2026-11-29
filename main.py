@@ -13,7 +13,8 @@ Code layout (src/):
                  shocks_and_breaks.py (the shocks of the forecast errors, the breaks, the spreads around a shock)
     VAR_tests/   stationarity.py, lag_selection.py, residual_checks.py
     models/      VARX.py (the first VARX: the model, Granger causality, impulse responses),
-                 var_step_0.py (the VAR built step by step: one file per step, settings inside the file)
+                 var_step_0.py (the VAR built step by step: one file per step, settings inside the file),
+                 open_loop.py (choosing the model: open or closed loop, the sample, pre-whitening)
     web/         build.py + assets/ (the dashboard for the supervisors)
     latex_outputs.py  the figures and tables of the LaTeX thesis
     imports/     download scripts for the raw data (not run by main.py)
@@ -35,6 +36,8 @@ For every dataframe, the steps run in this order:
     var_step_1         plots/<name>/var_step_1/           (step 1: step 0 + the demand forecast error)
     var_step_2         plots/<name>/var_step_2/           (step 2: step 1 + the hour and month dummies)
     var_step_3         plots/<name>/var_step_3/           (step 3: step 2 + the exogenous controls)
+    open_loop          plots/<name>/open_loop/            (choosing the model: is the loop open? Madsen ch. 8)
+    transfer_function  plots/<name>/transfer_function/    (the new model, applied: the transfer function, stage 1)
     web                web/<name>/index.html              (the dashboard: open it in a browser)
     latex              latex_outputs/<name>/              (the figures and tables used in the LaTeX thesis)
 
@@ -63,7 +66,7 @@ from common import PLOTS_DIR  # noqa: E402
 from dataframe import building, correlation, visualisation  # noqa: E402
 from dataframe.documentation import write_documentation  # noqa: E402
 from hypothesis import error_spreads, forecast_errors, shocks_and_breaks  # noqa: E402
-from models import VARX, var_step_0, var_step_1, var_step_2, var_step_3  # noqa: E402
+from models import VARX, open_loop, transfer_function, var_step_0, var_step_1, var_step_2, var_step_3  # noqa: E402
 from VAR_tests import lag_selection, residual_checks, stationarity  # noqa: E402
 from web import build as web  # noqa: E402
 
@@ -80,7 +83,7 @@ CROSS_BORDER_FLOWS = [f"da_flow_{code}_net_export_mw" for code in building.FLOW_
 HYDRO_DEVIATIONS = ["c_reservoir_deviation_pct_no", "c_reservoir_deviation_pct_se", "c_reservoir_deviation_pct_fi"]
 SPREADS = ["x_da_id_spread", "x_id_bal_spread", "x_da_bal_spread"]
 
-BASELINE = {  # the literature baseline (Spodniak et al. 2019)
+BASELINE = {  # the literature baseline (Spodniak et al. 2021)
     "endogenous": [
         *SPREADS,                                               # price spreads
         "c_wind_total_err",                                     # wind forecast error
@@ -109,6 +112,13 @@ EXPECTED_SIGNS = {
 DATAFRAMES = {
     "baseline_2025": {"start": "2025-01-01", "end": "2025-12-31", "areas": ["DK1", "DK2"], **BASELINE},
     # "baseline_2022_2025": {"start": "2022-01-01", "end": "2025-12-31", "areas": ["DK1", "DK2"], **BASELINE},
+    # The analysis year of the transfer-function model (web page Choosing the model, section 5): 19 March 2025, when the
+    # imbalance price took its current form, to 18 March 2026. Starts on 1 January 2025 so that the lags and the hours
+    # before the year are there; the open_loop step cuts the year itself (open_loop.YEAR). Needs the raw data up to
+    # 19 March 2026 (the END_DATE settings in src/imports/*.py). Build it with
+    #     python main.py analysis_2025_2026 --only build
+    # The dashboard stays on baseline_2025; its open_loop step reads this dataframe (ANALYSES below).
+    "analysis_2025_2026": {"start": "2025-01-01", "end": "2026-03-18", "areas": ["DK1", "DK2"], **BASELINE},
 }
 
 # Which steps to run. With "build" off, the existing data/dataframes/<name>.csv is used.
@@ -128,6 +138,8 @@ STEPS = {
     "var_step_1": True,
     "var_step_2": True,
     "var_step_3": True,
+    "open_loop": True,
+    "transfer_function": True,
     "web": True,
     "latex": True,
 }
@@ -135,7 +147,7 @@ STEPS = {
 # The analysis steps: module (with run() and FOLDERS) and settings. Before a
 # step runs, its folders under plots/<name>/ are deleted, so no plot of a
 # column that is no longer in the dataframe is left behind.
-# LITERATURE_LAGS: the lag structure of Spodniak et al. (2019), scored in lag_selection and a robustness model in varx.
+# LITERATURE_LAGS: the lag structure of Spodniak et al. (2021), scored in lag_selection and a robustness model in varx.
 # WEEKLY_LAGS: the hours around one and two weeks back, used to check the weekly residual pattern
 # (residual_checks) and as a robustness model (varx).
 LITERATURE_LAGS = [*range(1, 25), 48]
@@ -182,7 +194,17 @@ ANALYSES = {
     "var_step_1": (var_step_1, {}),
     "var_step_2": (var_step_2, {}),
     "var_step_3": (var_step_3, {}),
-    "web": (web, {"title": "Forecast errors and price spreads in DK1 and DK2", "expected_signs": EXPECTED_SIGNS}),
+    # open_loop: the questions that decide the next model (Madsen 2008, ch. 5, 6, 8, 9): stationarity, pre-whitening of
+    # the wind error, the loop test at negative lags, the same hour, the candidate samples and the segments; settings in
+    # the file. dataframe: the dataframe it analyses (the analysis year), whatever dataframe the pipeline runs for
+    "open_loop": (open_loop, {"dataframe": "analysis_2025_2026"}),
+    # transfer_function: stage 1 of the plan, the Box–Jenkins transfer function with the wind error as the one input
+    # (Madsen 2008, ch. 6 and 8), estimated on the same analysis year as open_loop; settings in the file
+    "transfer_function": (transfer_function, {"dataframe": "analysis_2025_2026"}),
+    # overview: the Data overview shows every hour of this dataframe (2025 to March 2026); the other pages keep
+    # the sample their results were estimated on
+    "web": (web, {"title": "Forecast errors and price spreads in DK1 and DK2", "expected_signs": EXPECTED_SIGNS,
+                  "overview": "analysis_2025_2026"}),
     # descriptive: file name of the descriptive-statistics table of the endogenous variables (appendix; "" = none)
     "latex": (latex_outputs, {"figures": LATEX_FIGURES, "descriptive": "descriptive_statistics.tex"}),
 }

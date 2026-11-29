@@ -46,6 +46,15 @@ import requests
 # src/imports/ -> project), so this works from any working directory.
 PROJECT_ROOT = Path(__file__).resolve().parents[2]  # src/imports/<this file> -> project root
 
+# Tokens from the project's .env file when set there (NORDPOOL_BEARER_TOKEN, ENTSOE_API_KEY); otherwise the
+# script asks for them as before. The values are never printed.
+import os  # noqa: E402
+try:
+    from dotenv import load_dotenv  # noqa: E402
+    load_dotenv(PROJECT_ROOT / ".env")
+except ImportError:
+    pass
+
 
 def daterange(start: date, end: date):
     days = (end - start).days
@@ -91,7 +100,7 @@ def resample_to_hourly(df: pd.DataFrame, time_col: str, group_col: str, agg_map:
 # Padded one day on each side of the true analysis window (2022-01-01 to
 # 2025-12-31) — see the DATE PADDING NOTE in the module docstring.
 NORDPOOL_START_DATE = date(2021, 1, 3)
-NORDPOOL_END_DATE = date(2026, 1, 1)
+NORDPOOL_END_DATE = date(2026, 3, 20)  # extended to the analysis year 19 Mar 2025 - 18 Mar 2026 (padded)
 NORDPOOL_AREAS = ["DK1", "DK2"]
 NORDPOOL_CACHE_DIR = PROJECT_ROOT / "data/raw/balancing"
 NORDPOOL_OUTPUT_CSV = PROJECT_ROOT / "data/processed/mfrr/mfrr_DK1_DK2_2021_2025_MW.csv"
@@ -102,7 +111,7 @@ NORDPOOL_BASE_URL = "https://dataportal-api.nordpoolgroup.com/ManualFrequencyRes
 # Paste a fresh bearer token here (with or without the leading "Bearer ")
 # before running, or leave as-is and the script will prompt for one
 # interactively.
-NORDPOOL_BEARER_TOKEN = "PASTE_YOUR_TOKEN_HERE"
+NORDPOOL_BEARER_TOKEN = os.getenv("NORDPOOL_BEARER_TOKEN") or "PASTE_YOUR_TOKEN_HERE"
 
 
 def _clean_token(raw: str) -> str:
@@ -566,7 +575,7 @@ def download_energinet_afrr():
 # needed, unlike the Nord Pool sources above.
 
 ENTSOE_AFRR_START_DATE = date(2024, 10, 2)
-ENTSOE_AFRR_END_DATE = date(2025, 12, 31)   # capped to match the 2021-2025 analysis window — not pulling into 2026
+ENTSOE_AFRR_END_DATE = date(2026, 3, 20)   # extended to the analysis year 19 Mar 2025 - 18 Mar 2026 (padded)
 ENTSOE_AFRR_AREAS = {
     "DK1": "10YDK-1--------W",   # confirmed via successful query (note: ends in W, not M)
     "DK2": "10YDK-2--------M",   # confirmed via successful query
@@ -581,7 +590,7 @@ ENTSOE_AFRR_MAX_RETRIES = 5
 
 # Paste your ENTSO-E security token here (a GUID, not a JWT — doesn't expire
 # the way Nord Pool's did, but treat it like a password).
-ENTSOE_SECURITY_TOKEN = "PASTE_YOUR_TOKEN_HERE"
+ENTSOE_SECURITY_TOKEN = os.getenv("ENTSOE_API_KEY") or "PASTE_YOUR_TOKEN_HERE"
 
 
 def _entsoe_prompt_for_new_token() -> str:

@@ -41,7 +41,7 @@ EXTREME_IQR_MULT = 3.0       # outside [Q1 - k*IQR, Q3 + k*IQR] -> extreme value
 QUANTILES = [0.01, 0.05, 0.25, 0.50, 0.75, 0.95, 0.99]
 
 UNDOCUMENTED = "UNDOCUMENTED"
-LITERATURE_REFERENCE = "Spodniak et al. (2019); also Nieminen et al. (2023)"
+LITERATURE_REFERENCE = "Spodniak et al. (2021); also Nieminen (2023)"
 
 # ---------------------------------------------------------------------------
 # SOURCE-LEVEL METADATA — keyed by the SOURCES name in building.py.

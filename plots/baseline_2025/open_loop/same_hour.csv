@@ -1,0 +1,25 @@
+zone,sample,spread,group,hours,share,r0
+DK1,19 March 2025 – 18 March 2026,x_da_id_spread,All hours,8590,1.0,-0.009003075555408276
+DK1,19 March 2025 – 18 March 2026,x_da_id_spread,Day-ahead price above zero,8087,0.9414435389988358,-0.01452753202844543
+DK1,19 March 2025 – 18 March 2026,x_da_id_spread,Day-ahead price at or below zero,503,0.05855646100116414,0.06401261752551461
+DK1,19 March 2025 – 18 March 2026,x_id_bal_spread,All hours,8590,1.0,-0.1021585559970819
+DK1,19 March 2025 – 18 March 2026,x_id_bal_spread,Day-ahead price above zero,8087,0.9414435389988358,-0.11059015554219162
+DK1,19 March 2025 – 18 March 2026,x_id_bal_spread,Day-ahead price at or below zero,503,0.05855646100116414,-0.00718129397785995
+DK1,1 January 2025 – 18 March 2026,x_da_id_spread,All hours,10557,1.0,-0.017524464815763894
+DK1,1 January 2025 – 18 March 2026,x_da_id_spread,Day-ahead price above zero,10034,0.9504594108174671,-0.024763772102932805
+DK1,1 January 2025 – 18 March 2026,x_da_id_spread,Day-ahead price at or below zero,523,0.049540589182532915,0.08902448841972432
+DK1,1 January 2025 – 18 March 2026,x_id_bal_spread,All hours,10557,1.0,-0.08528186738928616
+DK1,1 January 2025 – 18 March 2026,x_id_bal_spread,Day-ahead price above zero,10034,0.9504594108174671,-0.09159538241916347
+DK1,1 January 2025 – 18 March 2026,x_id_bal_spread,Day-ahead price at or below zero,523,0.049540589182532915,-0.005747301009270404
+DK2,19 March 2025 – 18 March 2026,x_da_id_spread,All hours,8734,1.0,-0.03245012424810664
+DK2,19 March 2025 – 18 March 2026,x_da_id_spread,Day-ahead price above zero,8452,0.9677123883673002,-0.0341985898993936
+DK2,19 March 2025 – 18 March 2026,x_da_id_spread,Day-ahead price at or below zero,282,0.032287611632699796,-0.021947865725740357
+DK2,19 March 2025 – 18 March 2026,x_id_bal_spread,All hours,8734,1.0,-0.13229269626610315
+DK2,19 March 2025 – 18 March 2026,x_id_bal_spread,Day-ahead price above zero,8452,0.9677123883673002,-0.13719369384691402
+DK2,19 March 2025 – 18 March 2026,x_id_bal_spread,Day-ahead price at or below zero,282,0.032287611632699796,0.03162475437005359
+DK2,1 January 2025 – 18 March 2026,x_da_id_spread,All hours,10582,1.0,-0.035880350003790175
+DK2,1 January 2025 – 18 March 2026,x_da_id_spread,Day-ahead price above zero,10291,0.9725004725004724,-0.037529387999198416
+DK2,1 January 2025 – 18 March 2026,x_da_id_spread,Day-ahead price at or below zero,291,0.0274995274995275,-0.025065417921984044
+DK2,1 January 2025 – 18 March 2026,x_id_bal_spread,All hours,10582,1.0,-0.11772764995296361
+DK2,1 January 2025 – 18 March 2026,x_id_bal_spread,Day-ahead price above zero,10291,0.9725004725004724,-0.12186693296097277
+DK2,1 January 2025 – 18 March 2026,x_id_bal_spread,Day-ahead price at or below zero,291,0.0274995274995275,0.03025778960686428

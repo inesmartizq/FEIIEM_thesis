@@ -1,0 +1,5 @@
+date,event,description
+2025-03-04,mFRR energy activation market,Balancing energy is activated and priced per 15 minutes (Nordic mFRR EAM)
+2025-03-19,aFRR in the imbalance price,The imbalance price becomes the higher (up) or lower (down) of the mFRR and the volume-weighted aFRR price
+2025-06-02,mFRR deadband of ±25 MW,An mFRR need of 25 MW or less is rounded down to zero; activation algorithms adjusted
+2025-10-01,15-minute day-ahead market,The day-ahead auction moves to 15-minute products

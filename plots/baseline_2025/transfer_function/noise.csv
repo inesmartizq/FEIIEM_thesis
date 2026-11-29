@@ -1,0 +1,13 @@
+zone,spread,segment,noise,noise_params,max_lag,hours
+DK1,x_da_id_spread,A,AR(1),1,1,1799
+DK1,x_da_id_spread,B,AR(2) + 1 day,5,26,2904
+DK1,x_da_id_spread,C,AR(2) + 1 day,5,26,4057
+DK1,x_id_bal_spread,A,AR(1),1,1,1799
+DK1,x_id_bal_spread,B,AR(1),1,1,2904
+DK1,x_id_bal_spread,C,AR(1),1,1,4057
+DK2,x_da_id_spread,A,AR(2),2,2,1799
+DK2,x_da_id_spread,B,AR(2),2,2,2904
+DK2,x_da_id_spread,C,AR(4),4,4,4057
+DK2,x_id_bal_spread,A,AR(1),1,1,1799
+DK2,x_id_bal_spread,B,AR(1),1,1,2904
+DK2,x_id_bal_spread,C,AR(1),1,1,4057

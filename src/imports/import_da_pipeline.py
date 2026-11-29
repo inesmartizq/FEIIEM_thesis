@@ -60,9 +60,18 @@ import requests
 # src/imports/ -> project), so this works from any working directory.
 PROJECT_ROOT = Path(__file__).resolve().parents[2]  # src/imports/<this file> -> project root
 
+# Tokens from the project's .env file when set there (NORDPOOL_BEARER_TOKEN, ENTSOE_API_KEY); otherwise the
+# script asks for them as before. The values are never printed.
+import os  # noqa: E402
+try:
+    from dotenv import load_dotenv  # noqa: E402
+    load_dotenv(PROJECT_ROOT / ".env")
+except ImportError:
+    pass
+
 # ----------------------- CONFIG -----------------------
 START_DATE = date(2020, 12, 31)    # padded 1 day early (see DATE RANGE PADDING note above)
-END_DATE = date(2026, 1, 1)        # padded 1 day late (see DATE RANGE PADDING note above)
+END_DATE = date(2026, 3, 20)       # padded; extended to the analysis year 19 Mar 2025 - 18 Mar 2026
 AREAS = ["DK1", "DK2"]             # NOTE: not independently verified this far back for these
 SDAC_15MIN_DATE = date(2025, 10, 1)  # go-live of 15-min MTU — now used by _check_daily_completeness()
 
@@ -85,7 +94,7 @@ MAX_RETRIES = 5
 
 # Paste a fresh bearer token here (with or without the leading "Bearer ").
 # Same Nord Pool token flow as the other scripts.
-BEARER_TOKEN = "PASTE_YOUR_TOKEN_HERE"
+BEARER_TOKEN = os.getenv("NORDPOOL_BEARER_TOKEN") or "PASTE_YOUR_TOKEN_HERE"
 # --------------------------------------------------------
 
 

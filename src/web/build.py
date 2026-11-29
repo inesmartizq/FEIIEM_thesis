@@ -25,16 +25,27 @@ SECTIONS, in three parts
                        them (error_spreads step). The shocks_and_breaks data are in
                        SITE.hypothesis, not shown
   2 VAR model
-    Overall pipeline   the stages and their key facts; how the model is rebuilt from
-                       scratch (libraries, tests of the data vs tests of the model)
     Data overview      the model variables and their inputs, in folders by
                        theme: hourly series per zone (every value on hover),
                        source, definition, statistics (no CSV download: the
                        page may go online, and Nord Pool limits redistribution)
-    Data tests         stationarity and its robustness (stationarity step)
-    VAR model          the VAR built step by step with statsmodels (var_step_<n> steps):
+    Step-by-step VAR   the VAR built step by step with statsmodels (var_step_<n> steps):
                        the steps, the model, the code line by line, the model
-                       tests, the results and the conclusions of each step
+                       tests, the results and the conclusions of each step. Each idea
+                       is explained once, in the step that introduces it; the
+                       stationarity tests (stationarity step) sit in step 0 (as the
+                       series are) and step 2 (after the hour and month dummies)
+    Testing the tests  the pause after step 0: why its tests cannot be read as they
+                       are, in nine sections (assumptions, sample size, serial
+                       correlation, tails, capping, the same hour, specification,
+                       the reference studies, consequences). The charts and tables
+                       come from the step 0 results; the other numbers are written
+                       in index.html
+    Choosing the model after testing the tests: is the loop open (Madsen 2008, ch. 8)
+                       or closed (ch. 9)? Stationarity, pre-whitening, the loop test,
+                       the sample, and the transfer-function model built next (the
+                       open_loop step, SITE.loop)
+    Findings so far    what each step changed, with the main numbers step by step
     First VARX         hidden until shown: the first full estimation, kept for
                        reference: the model, lag selection, residual checks (their
                        steps' CSV files), what the hypothesis expects
@@ -61,7 +72,7 @@ from matplotlib.font_manager import FontProperties
 from matplotlib.mathtext import math_to_image
 
 from common import varies, zone_frame, zones
-from dataframe.building import CALENDAR_PREFIX, DERIVED_FEATURES, PROJECT_ROOT, Spec
+from dataframe.building import CALENDAR_PREFIX, DERIVED_FEATURES, PROJECT_ROOT, Spec, load_dataframe
 from dataframe.documentation import LITERATURE, _MetadataResolver
 from web.flags import LIMITATIONS, POINTS
 
@@ -98,6 +109,111 @@ EQUATIONS = {
                     r"\ \ \Rightarrow\ \ \mathrm{strength} \approx 1",
     "var_irf": r"\Phi_0 = I,\qquad \Phi_h = \sum_{i=1}^{\min(h,\,p)} \Phi_{h-i}\, A_i,\qquad"
                r"r_{kj}(h) = \Phi_h[k,j]\;\sigma_j\ \pm\ 1.96\ \mathrm{se}",
+    # testing the tests: the conditions behind the step 0 tests, and how our data are checked against them
+    "tt_ols": r"\hat{\beta}_j = (X^{\prime}X)^{-1}X^{\prime}y_j,\qquad \hat{V}_j = \hat{\sigma}_j^2\,(X^{\prime}X)^{-1},"
+              r"\qquad W \ \overset{a}{\sim}\ \chi^2(p)\ \ \mathrm{under}\ H_0",
+    "tt_assume": r"\mathrm{(A1)}\ \ E[u_t\,u_s^{\prime}] = 0\ \ (s \neq t)\qquad"
+                 r" \mathrm{(A2)}\ \ E[u_t\,u_t^{\prime} \mid y_{t-1}, y_{t-2}, \ldots] = \Sigma_u",
+    "tt_regs": r"y_{j,t} = c_j + \sum_{m=1}^{K}\sum_{i=1}^{p} a_{jm,i}\, y_{m,t-i} + u_{j,t},\qquad"
+               r" SSR_u = \sum_{t} \hat{u}_{j,t}^{2},\qquad SSR_r = \sum_{t} \tilde{u}_{j,t}^{2}",
+    "tt_wald_delta": r"W = \dfrac{SSR_r - SSR_u}{\hat{\sigma}_j^{2}} = (T - Kp - 1)\,\Delta,\qquad"
+                     r" \hat{\sigma}_j^{2} = \dfrac{SSR_u}{T - Kp - 1},\qquad \Delta = \dfrac{SSR_r - SSR_u}{SSR_u}",
+    "tt_reject": r"\mathrm{reject}\ H_0\ \Leftrightarrow\ W > \chi^2_{0.95}(p)\ \Leftrightarrow\ "
+                 r"\Delta > \dfrac{\chi^2_{0.95}(p)}{T - Kp - 1} = \dfrac{37.65}{8\,659} = 0.43\%",
+    "tt_portmanteau": r"Q_h = T\sum_{i=1}^{h}\mathrm{tr}\left(\hat{C}_i^{\prime}\,\hat{C}_0^{-1}\,\hat{C}_i\,\hat{C}_0^{-1}\right)"
+                      r"\ \overset{a}{\sim}\ \chi^2\left(K^2(h - p)\right),\qquad"
+                      r" \hat{C}_i = \dfrac{1}{T}\sum_{t=i+1}^{T}\hat{u}_t\,\hat{u}_{t-i}^{\prime}",
+    "tt_white_h0": r"H_0:\ C_1 = C_2 = \cdots = C_h = 0,\qquad C_i = E[\,u_t\,u_{t-i}^{\prime}\,]",
+    "tt_white_reject": r"\mathrm{reject}\ H_0\ \Leftrightarrow\ Q_h > \chi^2_{0.95}\left(K^2(h - p)\right)"
+                       r" = \chi^2_{0.95}(9 \times 24) = \chi^2_{0.95}(216) = 251.3",
+    "tt_sandwich":r"\mathrm{Var}(\hat{\beta}_j \mid X) = (X^{\prime}X)^{-1}\left[\sum_{t=1}^{T}\sum_{s=1}^{T} x_t\,x_s^{\prime}\,"
+                   r"E[u_{j,t}\,u_{j,s} \mid X]\right](X^{\prime}X)^{-1}",
+    "tt_bartlett": r"\mathrm{Var}(\hat{b}) \approx \dfrac{\sigma_u^2}{T\,\sigma_x^2}\left[1 + 2\sum_{k=1}^{\infty}"
+                   r"\rho_x(k)\,\rho_u(k)\right]",
+    "tt_w_factor": r"W = \dfrac{\hat{b}^{2}}{\hat{V}(\hat{b})},\qquad \mathrm{Var}(\hat{b}) \approx f\,\hat{V}(\hat{b}),"
+                   r"\qquad f = 1 + 2\sum_{k=1}^{\infty}\rho_x(k)\,\rho_u(k)\qquad \Rightarrow\qquad"
+                   r" W_{\mathrm{correct}} \approx \dfrac{W}{f}",
+    "tt_tails": r"\kappa = \dfrac{\frac{1}{T}\sum_t (x_t - \bar{x})^4}{\left(\frac{1}{T}\sum_t (x_t - \bar{x})^2\right)^2} - 3,"
+                r"\qquad s_{1\%} = \dfrac{\sum_{t\,\in\,\mathrm{top}\ 1\%} (x_t - \bar{x})^2}{\sum_{t=1}^{T} (x_t - \bar{x})^2}",
+    "tt_cap": r"\tilde{x}_t = \min\{\,\max\{x_t,\ q_{0.01}\},\ q_{0.99}\,\}",
+    "tt_fwl": r"\hat{a}_{31,i} = \dfrac{\sum_t y^{\perp}_{3,t}\ y^{\perp}_{1,t-i}}{\sum_t (y^{\perp}_{1,t-i})^2},\qquad"
+              r" \Delta = \dfrac{SSR_r - SSR_u}{SSR_u}",
+    "tt_contemp": r"\hat{\rho}_{13} = \dfrac{\hat{\Sigma}_u[1,3]}{\sqrt{\hat{\Sigma}_u[1,1]\ \hat{\Sigma}_u[3,3]}},"
+                  r"\qquad \Phi_0 = I_K",
+    "tt_ic": r"\mathrm{AIC}(p) = \ln\left|\hat{\Sigma}_u(p)\right| + \dfrac{2\,pK^2}{T},\qquad"
+             r" \mathrm{BIC}(p) = \ln\left|\hat{\Sigma}_u(p)\right| + \dfrac{\ln T\ \, pK^2}{T}",
+    "tt_zero": r"x_t = (1 - D_t)\,y_t,\quad P(D_t = 1) = \pi,\quad E[y_t] = 0\ \ \Rightarrow\ \ "
+               r"\dfrac{E[x_t^4]}{E[x_t^2]^2} = \dfrac{1}{1 - \pi}\;\dfrac{E[y_t^4]}{E[y_t^2]^2}",
+    "tt_chol": r"\Theta_0 = P,\quad P\,P^{\prime} = \Sigma_u,\quad P\ \mathrm{lower\ triangular}\ \ \Rightarrow\ \ "
+               r"\Theta_0[1,k] = 0\ \ (k > 1)",
+    "tt_cumsum": r"c_t = c_{t-1} + \Delta c_t\ \ \Rightarrow\ \ \dfrac{\partial c_{t+h}}{\partial \varepsilon_t}"
+                 r" = \sum_{i=0}^{h} \dfrac{\partial\,\Delta c_{t+i}}{\partial \varepsilon_t}",
+    "tt_boot": r"y^{*}_{t} = x_t^{\prime}\hat{\beta} + \eta_{k(t)}\,\hat{u}_t,\quad \eta_k = \pm 1,\quad"
+               r" \hat{\beta}^{*} = (X^{\prime}X)^{-1}X^{\prime}y^{*},\quad f = (\mathrm{se}^{*}\,/\,\mathrm{se})^{2}",
+    # choosing the model (open_loop step): Madsen (2008), ch. 5, 6, 8, 9
+    "cl_closed": r"Y_t = h_1(B)\,X_t + N_{1,t},\qquad X_t = h_2(B)\,Y_t + N_{2,t}",
+    "cl_open": r"Y_t = \sum_{k=0}^{\infty} h_k\,X_{t-k} + N_t = h(B)\,X_t + N_t,\qquad"
+               r" N_t\ \mathrm{uncorrelated\ with\ every}\ X_s",
+    "cl_causal": r"\mathrm{open\ loop:}\quad h_2(B) = 0,\qquad h_k = 0\ \ \mathrm{for}\ k < 0",
+    "cl_calendar": r"Y_t = \mu + \mu_{\mathrm{hour}(t)} + \mu_{\mathrm{month}(t)} + W_t",
+    "cl_acfdecay": r"\rho(k) = A_1\,\lambda_1^{k} + \cdots + A_p\,\lambda_p^{k},\qquad"
+                   r" |\lambda_1|, \ldots, |\lambda_p| < 1\ \ (\mathrm{stationary})",
+    "cl_rawccf": r"\gamma_{XY}(-k) = \sum_{j=0}^{\infty} h_j\,\gamma_{XX}(k + j)\ \neq\ 0"
+                 r"\qquad (k > 0,\ \mathrm{an\ autocorrelated\ input})",
+    "cl_bartlett": r"\mathrm{Var}[\hat{\rho}_{XY}(k)] \approx \dfrac{1}{N}\left[1 + 2\sum_{h=1}^{\infty}"
+                   r"\rho_{XX}(h)\,\rho_{YY}(h)\right]",
+    "cl_ccf_avg": r"\hat{\rho}_{XY}(k) \approx \dfrac{1}{N}\sum_{t=1}^{N} x_t\,y_{t+k}",
+    "cl_prod_cov": r"\mathrm{Cov}[x_t\,y_{t+k},\ x_{t+h}\,y_{t+h+k}] = \mathrm{E}[x_t\,x_{t+h}]"
+                   r"\ \mathrm{E}[y_{t+k}\,y_{t+h+k}] = \rho_{XX}(h)\,\rho_{YY}(h)",
+    "cl_var_sum": r"\mathrm{Var}[\hat{\rho}_{XY}(k)] \approx \dfrac{1}{N}\sum_{h=-\infty}^{\infty}\rho_{XX}(h)\,"
+                  r"\rho_{YY}(h) = \dfrac{1}{N}\left[1 + 2\sum_{h=1}^{\infty}\rho_{XX}(h)\,\rho_{YY}(h)\right]",
+    "cl_ar1": r"X,\ Y\ \mathrm{AR(1)\ with}\ \phi,\ \psi:\qquad 1 + 2\sum_{h=1}^{\infty}(\phi\psi)^h"
+              r" = \dfrac{1 + \phi\psi}{1 - \phi\psi}",
+    "cl_prewhiten": r"\pi(B)\,X_t = \alpha_t,\qquad \beta_t = \pi(B)\,Y_t = h(B)\,\alpha_t + \pi(B)\,N_t",
+    "cl_hk": r"\rho_{\alpha\beta}(k) = h_k\,\dfrac{\sigma_\alpha}{\sigma_\beta}\qquad \Rightarrow\qquad"
+             r" \mathrm{open\ loop:}\ \ \rho_{\alpha\beta}(k) = 0\ \ \mathrm{for}\ k < 0",
+    "cl_q": r"Q_{-} = N\sum_{k=1}^{48}\hat{\rho}_{\alpha\beta}(-k)^2\ \ \overset{a}{\sim}\ \ \chi^2(48)"
+            r"\quad \mathrm{in\ an\ open\ loop}",
+    "cl_tf": r"Y_t = \dfrac{\omega(B)}{\delta(B)}\,B^b X_t + \dfrac{\theta(B)}{\varphi(B)}\,\varepsilon_t",
+    "cl_polys": r"\omega(B) = \omega_0 + \omega_1 B + \cdots + \omega_s B^s,\qquad"
+                r" \delta(B) = 1 + \delta_1 B + \cdots + \delta_r B^r,\qquad B\,X_t = X_{t-1}",
+    "cl_impulse": r"h(B) = \dfrac{\omega(B)}{\delta(B)}\,B^b = h_0 + h_1 B + h_2 B^2 + \cdots,\qquad"
+                  r" H(1) = \sum_{k=0}^{\infty} h_k = \dfrac{\omega(1)}{\delta(1)}",
+    "cl_ftest": r"F = \dfrac{(S_1 - S_2)\,/\,(n_2 - n_1)}{S_2\,/\,(N - n_2)}\ \ \overset{a}{\sim}\ \ F(n_2 - n_1,\ N - n_2)",
+    # the new model: the F-test written out, and the extreme hours
+    "nm_f_h0": r"H_0:\ \omega_0 = \omega_1 = \omega_2 = 0\qquad (b = 0,\ r = 0,\ s = 2)",
+    "nm_f_delta": r"F = \dfrac{N - n_2}{n_2 - n_1}\,\Delta,\qquad \Delta = \dfrac{S_1 - S_2}{S_2}",
+    "nm_f_reject": r"\mathrm{reject}\ H_0\ \Leftrightarrow\ F > F_{0.95}(3,\ N - n_2) = 2.61\ \Leftrightarrow\ "
+                   r"\Delta > \dfrac{2.61 \times 3}{8\,650} \approx 0.09\%",
+    "nm_sandwich": r"\mathrm{Var}(\hat{\beta}) = (Z^{\prime}Z)^{-1}\,[\,\sum_{g} s_g\,s_g^{\prime}\,]\,(Z^{\prime}Z)^{-1},"
+                   r"\qquad s_g = \sum_{t\,\in\,g} z_t\,\hat{\varepsilon}_t",
+    "nm_huber": r"\min\ \sum_t w_t\,\varepsilon_t^{2},\qquad w_t = \min\{\,1,\ c\,\hat{s}\,/\,|\varepsilon_t|\,\},"
+                r"\qquad c = 1.345",
+    # the new model, applied (transfer_function step): stage 1, the wind error as the one input
+    "ap_hk": r"\hat{h}_k = \hat{\rho}_{\alpha\beta}(k)\,\dfrac{\hat{\sigma}_\beta}{\hat{\sigma}_\alpha},\qquad"
+             r" \mathrm{band:}\ \ \pm\dfrac{2}{\sqrt{N}}\,\dfrac{\hat{\sigma}_\beta}{\hat{\sigma}_\alpha}",
+    "ap_pem": r"\hat{\theta} = \mathrm{arg\,min}_{\theta}\ \sum_{g}\ \sum_{t\,\in\,g}\dfrac{\varepsilon_t(\theta)^2}"
+              r"{\hat{\sigma}_g^2},\qquad \varepsilon_t(\theta) = \varphi_g(B)\,u_t,\qquad"
+              r" u_t = Y_t - \mu_g(t) - \dfrac{\omega(B)}{\delta(B)}\,X_t",
+    "ap_model": r"Y_t = \mu_g(t) + (\omega_0 + \omega_1 B + \omega_2 B^2)\,X_t + N_t,\qquad"
+                r" (1 - \phi_g B)\,N_t = \varepsilon_t,\qquad \mathrm{Var}(\varepsilon_t) = \sigma_g^2",
+    "ap_innov": r"X_t = \dfrac{1}{\pi(B)}\,\alpha_t\quad\Rightarrow\quad Y_t = \dfrac{\omega(B)}{\delta(B)\,\pi(B)}"
+                r"\,\alpha_t + \cdots = (g_0 + g_1 B + g_2 B^2 + \cdots)\,\alpha_t + \cdots",
+    "ap_qx": r"Q_{\varepsilon\alpha} = N\sum_{k=0}^{m}\hat{\rho}_{\varepsilon\alpha}(k)^2\ \overset{a}{\sim}\ "
+             r"\chi^2(m - r - s),\qquad \tilde{Q} = \sum_{k}\,(\,\hat{\rho}(k)\,/\,\widehat{\mathrm{se}}(k)\,)^2,"
+             r"\qquad \widehat{\mathrm{se}}(k) = \dfrac{\sqrt{\sum_t u_t^2\,v_{t+k}^2}}{\sqrt{\sum_t u_t^2\ \sum_t v_t^2}}",
+    "cl_segment": r"Y_t = \mu_g(t) + \sum_{k=0}^{s}\omega_{g,k}\,X_{t-k} + N_t,\qquad \varphi_g(B)\,N_t = \varepsilon_t,"
+                  r"\quad \mathrm{Var}(\varepsilon_t) = \sigma_g^2,\qquad t\ \mathrm{in\ segment}\ g",
+    "cl_wls": r"\tilde{Y}_t = \dfrac{\hat{\varphi}_g(B)\,Y_t}{\hat{\sigma}_g},\qquad"
+              r" \tilde{X}_{t-k} = \dfrac{\hat{\varphi}_g(B)\,X_{t-k}}{\hat{\sigma}_g}\qquad (t\ \mathrm{in\ segment}\ g)",
+    "cl_h0seg": r"H_0:\ \omega_{A,k} = \omega_{B,k} = \omega_{C,k}\qquad \mathrm{for}\ k = 0, 1, \ldots, s",
+    "cl_fseg": r"F = \dfrac{(S_{\mathrm{shared}} - S_{\mathrm{separate}})\,/\,((G - 1)(s + 1))}"
+               r"{S_{\mathrm{separate}}\,/\,(N - n_{\mathrm{separate}})}\ \ \overset{a}{\sim}\ \ F((G - 1)(s + 1),\ N - n_{\mathrm{separate}})",
+    "cl_aicbic": r"\mathrm{AIC} = N\log\hat{\sigma}^2 + 2\,n,\qquad \mathrm{BIC} = N\log\hat{\sigma}^2 + n\,\log N",
+    "cl_miso": r"Y_t = \sum_{i=1}^{m}\dfrac{\omega_i(B)}{\delta_i(B)}\,B^{b_i}X_{i,t}"
+               r" + \dfrac{\theta(B)}{\varphi(B)}\,\varepsilon_t",
+    "cl_filter": r"X_t = \sum_{j=1}^{p} a_j\,X_{t-j} + \sum_{d=1}^{D}\sum_{j=0}^{p} a_{24d+j}\,X_{t-24d-j}"
+                 r" + \sum_{j=0}^{p} a_{168+j}\,X_{t-168-j} + \alpha_t",
     "adf": r"\Delta y_t = \alpha + \gamma\, y_{t-1} + \sum_{j=1}^{k} \delta_j\, \Delta y_{t-j} + \varepsilon_t"
            r"\qquad H_0:\ \gamma = 0\ \ \mathrm{(unit\ root)}",
     "kpss": r"\eta = \dfrac{1}{T^2\,\hat{\sigma}^2_{LR}} \sum_{t=1}^{T} S_t^2,\quad S_t = \sum_{s=1}^{t} \hat{e}_s"
@@ -181,6 +297,18 @@ HYPOTHESIS_FILES = {
     "effects": "shocks_and_breaks/effects.csv", "breaks": "shocks_and_breaks/breaks.csv",
     "segments": "shocks_and_breaks/segments.csv",
 }
+# the CSV files of the open_loop step (choosing the model), under plots/<name>/
+LOOP_FILES = {"calendar": "open_loop/calendar.csv", "autocorrelation": "open_loop/autocorrelation.csv",
+              "filters": "open_loop/filters.csv", "crosscorrelation": "open_loop/crosscorrelation.csv",
+              "loop": "open_loop/loop.csv", "same_hour": "open_loop/same_hour.csv", "weekly": "open_loop/weekly.csv",
+              "options": "open_loop/options.csv", "market_events": "open_loop/events.csv",
+              "segments": "open_loop/segments.csv", "segment_tests": "open_loop/segment_tests.csv"}
+# the CSV files of the transfer_function step (the new model, applied), under plots/<name>/
+APPLIED_FILES = {"identification": "transfer_function/identification.csv", "noise": "transfer_function/noise.csv",
+                 "candidates": "transfer_function/candidates.csv", "estimates": "transfer_function/estimates.csv",
+                 "response": "transfer_function/response.csv", "effects": "transfer_function/effects.csv",
+                 "variance": "transfer_function/variance.csv", "checks": "transfer_function/checks.csv",
+                 "check_series": "transfer_function/check_series.csv", "crossval": "transfer_function/crossval.csv"}
 
 
 def _theme(col: str) -> str:
@@ -303,6 +431,10 @@ def results(plot_dir: Path, files: dict) -> dict:
                          **{col: _series_with_gaps(g[col]) for col in ("estimate", "lower", "upper")}}
                         for (z, s, p, c, i, r), g in table.groupby(["zone", "step", "p", "chosen", "impulse", "response"],
                                                                     sort=False)]
+        elif key in ("autocorrelation", "crosscorrelation"):  # open_loop: one array of r per series, lag k in order
+            group = [c for c in table.columns if c not in ("k", "r")]
+            out[key] = [{**dict(zip(group, g_key)), "k": g["k"].astype(int).tolist(), "r": _series(g["r"])}
+                        for g_key, g in table.groupby(group, sort=False)]
         elif key in ("events", "around"):
             out[key] = [{"zone": z, "error": e, "spread": s, "sign": int(k), "h": g["h"].tolist(),
                          **{c: _series_with_gaps(g[c]) for c in ("mean", "lower", "upper")},
@@ -334,7 +466,7 @@ def write_equations(out: Path) -> dict:
     with matplotlib.rc_context({"mathtext.fontset": "cm", "svg.fonttype": "path", "savefig.transparent": True}):
         for key, tex in EQUATIONS.items():
             rel = f"data/math/{key}.svg"
-            math_to_image(f"${tex}$", out / rel, prop=FontProperties(size=15), format="svg", color="#0b0b0b")
+            math_to_image(f"${tex}$", out / rel, prop=FontProperties(size=17), format="svg", color="#0b0b0b")
             paths[key] = rel
     return paths
 
@@ -361,19 +493,62 @@ def pipeline_facts(df: pd.DataFrame, records: list) -> dict:
     }
 
 
+def write_overview(name: str | None, spec: Spec, records: list, plotted: set, folder: Path) -> dict | None:
+    """The Data overview's own data: the hourly values of every plotted variable in dataframe `name`
+    (data/overview/<col>.js, window.SITE_OVERVIEW) and its statistics (overview_stats in each record). None, and
+    the folder removed, when no such dataframe is named or it cannot be read."""
+    full = None
+    if name:
+        try:
+            full = load_dataframe(name, spec)
+        except (FileNotFoundError, ValueError) as e:
+            print(f"  web: {e} The Data overview shows the pipeline's own dataframe instead.")
+    if full is None:
+        shutil.rmtree(folder, ignore_errors=True)
+        return None
+    folder.mkdir(parents=True, exist_ok=True)
+    full_records = {r["id"]: r for r in variables(full, spec)}
+    for r in records:
+        r["overview_stats"] = full_records.get(r["id"], {}).get("stats", {})
+    for col in plotted:
+        zone_names = next(r["zones"] for r in records if r["id"] == col)
+        (folder / f"{col}.js").write_text(
+            "window.SITE_OVERVIEW = window.SITE_OVERVIEW || {};\n"
+            + _js(f"SITE_OVERVIEW[{json.dumps(col)}]", series(full, col, zone_names)), encoding="utf-8")
+    for old in folder.glob("*.js"):
+        if old.stem not in plotted:
+            old.unlink()
+    print(f"  web: the Data overview shows {name}")
+    return {"dataframe": name, **pipeline_facts(full, list(full_records.values()))}
+
+
 # ---------------------------------------------------------------------------
 # ENTRY POINT
+# the page's own files, as index.html links them
+PAGE_FILES = ("assets/style.css", "assets/plotly.min.js", "assets/app.js", "data/site.js")
+
+
+def page(version: str) -> str:
+    """index.html with the build's version on the links to its own files (style.css?v=...), so that a browser or
+    a web host that kept an older copy of a file fetches the new one."""
+    html = (ASSETS / "index.html").read_text(encoding="utf-8")
+    for ref in PAGE_FILES:
+        html = html.replace(f'"{ref}"', f'"{ref}?v={version}"')
+    return html
+
+
 # ---------------------------------------------------------------------------
 def run(df: pd.DataFrame, spec: Spec, plot_dir, title: str = "Thesis dashboard",
-        expected_signs: dict | None = None) -> Path:
+        expected_signs: dict | None = None, overview: str | None = None) -> Path:
     """expected_signs: {error: {spread: +1 / -1}}, the sign the hypothesis expects for each spread's response
-    to a positive forecast error (main.py's EXPECTED_SIGNS)."""
+    to a positive forecast error (main.py's EXPECTED_SIGNS). overview: a dataframe (same spec) whose hours the
+    Data overview shows instead, e.g. a longer period; every other page keeps the pipeline's own dataframe."""
     name = Path(plot_dir).name
     out = WEB_DIR / name
     series_dir = out / "data" / "series"
     series_dir.mkdir(parents=True, exist_ok=True)  # overwritten in place (OneDrive may hold the old files open)
     shutil.copytree(ASSETS, out / "assets", ignore=shutil.ignore_patterns("index.html"), dirs_exist_ok=True)
-    shutil.copy(ASSETS / "index.html", out / "index.html")
+    (out / "index.html").write_text(page(f"{datetime.now():%Y%m%d%H%M%S}"), encoding="utf-8")
     try:
         import plotly
     except ImportError:
@@ -390,6 +565,7 @@ def run(df: pd.DataFrame, spec: Spec, plot_dir, title: str = "Thesis dashboard",
     for old in series_dir.glob("*.js"):  # variables no longer in the dataframe
         if old.stem not in plotted:
             old.unlink()
+    overview_info = write_overview(overview, spec, records, plotted, out / "data" / "overview")
     site = {
         "title": title, "dataframe": name, "generated": f"{datetime.now():%Y-%m-%d %H:%M}",
         "zones": zones(df), "themes": [t for t, _ in THEMES] + ["Other"],
@@ -397,8 +573,10 @@ def run(df: pd.DataFrame, spec: Spec, plot_dir, title: str = "Thesis dashboard",
         "errors": results(Path(plot_dir), ERROR_FILES), "spreads": results(Path(plot_dir), SPREAD_FILES),
         "hypothesis": hypothesis(Path(plot_dir)),
         "tests": tests(Path(plot_dir)), "var": results(Path(plot_dir), VAR_FILES), "libraries": library_versions(),
+        "loop": results(Path(plot_dir), LOOP_FILES),
+        "applied": results(Path(plot_dir), APPLIED_FILES),
         "results": results(Path(plot_dir), RESULT_FILES), "expected": expected_signs or {}, "math": write_equations(out),
-        "flags": {"points": POINTS, "limitations": LIMITATIONS},
+        "flags": {"points": POINTS, "limitations": LIMITATIONS}, "overview": overview_info,
     }
     (out / "data" / "site.js").write_text(_js("window.SITE", site), encoding="utf-8")
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file()) / 1e6

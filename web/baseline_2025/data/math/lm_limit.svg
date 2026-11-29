@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="541pt" height="21pt" viewBox="0 0 541 21" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="592pt" height="21pt" viewBox="0 0 592 21" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-11T16:31:59.283123</dc:date>
+    <dc:date>2026-11-27T10:15:37.931051</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>
@@ -22,8 +22,8 @@
  <g id="figure_1">
   <g id="patch_1">
    <path d="M 0 21 
-L 541 21 
-L 541 0 
+L 592 21 
+L 592 0 
 L 0 0 
 L 0 21 
 z
@@ -31,9 +31,9 @@ z
   </g>
   <g id="text_1">
    <!-- $\chi^2_n = Z_1^2 + \cdots + Z_n^2,\quad Z_i \sim N(0, 1);\qquad \mathrm{P}\left(\chi^2_{hK^2} &gt; c\right) = 0.05;\qquad p = \mathrm{P}\left(\chi^2_{hK^2} \geq \mathrm{LM}\right)$ -->
-   <g style="fill: #0b0b0b" transform="translate(0 14) scale(0.15 -0.15)">
+   <g style="fill: #0b0b0b" transform="translate(0 16) scale(0.17 -0.17)">
     <defs>
-     <path id="Cmmi10-11" d="M 275 -1241 
+     <path id="Cmmi10-c2" d="M 275 -1241 
 Q 244 -1241 214 -1214 
 Q 184 -1188 184 -1159 
 Q 184 -1116 213 -1094 
@@ -78,7 +78,7 @@ L 353 -1203
 Q 322 -1241 275 -1241 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmr10-31" d="M 319 0 
+     <path id="Cmr10-32" d="M 319 0 
 L 319 172 
 Q 319 188 331 206 
 L 1325 1306 
@@ -119,7 +119,7 @@ L 2694 0
 L 319 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmmi10-7a" d="M 494 109 
+     <path id="Cmmi10-6e" d="M 494 109 
 Q 494 147 500 166 
 L 978 2075 
 Q 1025 2253 1025 2388 
@@ -172,7 +172,7 @@ Q 606 -72 550 -22
 Q 494 28 494 109 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmr10-29" d="M 481 850 
+     <path id="Cmr10-3d" d="M 481 850 
 Q 428 850 393 890 
 Q 359 931 359 978 
 Q 359 1031 393 1068 
@@ -197,7 +197,7 @@ Q 4547 2094 4500 2094
 L 481 2094 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmmi10-2e" d="M 372 50 
+     <path id="Cmmi10-5a" d="M 372 50 
 Q 372 144 416 197 
 L 3938 4147 
 L 2994 4147 
@@ -227,7 +227,7 @@ L 428 0
 Q 372 0 372 50 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmr10-64" d="M 594 0 
+     <path id="Cmr10-31" d="M 594 0 
 L 594 225 
 Q 1394 225 1394 428 
 L 1394 3788 
@@ -243,7 +243,7 @@ L 2694 0
 L 594 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmr10-4c" d="M 481 1472 
+     <path id="Cmr10-2b" d="M 481 1472 
 Q 428 1472 393 1512 
 Q 359 1553 359 1600 
 Q 359 1647 393 1687 
@@ -270,7 +270,7 @@ L 2363 1472
 L 481 1472 
 z
 " transform="scale(0.015625)"/>
-     <path id="STIXGeneral-Regular-502" d="M 5235 1619 
+     <path id="STIXGeneral-Regular-22ef" d="M 5235 1619 
 Q 5235 1453 5123 1331 
 Q 5011 1210 4832 1210 
 Q 4646 1210 4534 1322 
@@ -301,7 +301,7 @@ Q 1261 2022 1382 1907
 Q 1504 1792 1504 1619 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmmi10-2c" d="M 634 -1153 
+     <path id="Cmmi10-3b" d="M 634 -1153 
 Q 634 -1125 659 -1100 
 Q 891 -878 1019 -587 
 Q 1147 -297 1147 25 
@@ -320,7 +320,7 @@ Q 697 -1241 665 -1212
 Q 634 -1184 634 -1153 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmmi10-37" d="M 500 459 
+     <path id="Cmmi10-69" d="M 500 459 
 Q 500 578 550 709 
 L 1069 2088 
 Q 1153 2322 1153 2472 
@@ -362,7 +362,7 @@ Q 1363 3634 1292 3704
 Q 1222 3775 1222 3878 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmsy10-1b" d="M 447 850 
+     <path id="Cmsy10-bb" d="M 447 850 
 Q 378 850 359 1013 
 L 359 1050 
 Q 359 1544 654 1947 
@@ -390,7 +390,7 @@ Q 538 1259 538 1013
 Q 519 850 447 850 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmmi10-5d" d="M 300 0 
+     <path id="Cmmi10-4e" d="M 300 0 
 Q 238 0 238 84 
 Q 241 100 250 139 
 Q 259 178 276 201 
@@ -435,7 +435,7 @@ Q 1725 0 1672 0
 L 300 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmr10-77" d="M 1984 -1588 
+     <path id="Cmr10-28" d="M 1984 -1588 
 Q 1628 -1306 1370 -942 
 Q 1113 -578 948 -165 
 Q 784 247 703 697 
@@ -461,7 +461,7 @@ L 2016 -1600
 Q 1984 -1600 1984 -1588 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmr10-28" d="M 1600 -141 
+     <path id="Cmr10-30" d="M 1600 -141 
 Q 816 -141 533 504 
 Q 250 1150 250 2041 
 Q 250 2597 351 3087 
@@ -491,7 +491,7 @@ Q 991 484 1158 254
 Q 1325 25 1600 25 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmr10-44" d="M 416 -1600 
+     <path id="Cmr10-29" d="M 416 -1600 
 Q 359 -1600 359 -1544 
 Q 359 -1516 372 -1503 
 Q 1466 -434 1466 1600 
@@ -512,7 +512,7 @@ Q 494 -1600 475 -1600
 L 416 -1600 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmr10-1f" d="M 634 -1153 
+     <path id="Cmr10-3b" d="M 634 -1153 
 Q 634 -1125 647 -1113 
 Q 1094 -628 1094 25 
 L 1094 56 
@@ -543,7 +543,7 @@ Q 747 2053 642 2158
 Q 538 2263 538 2406 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmr10-5f" d="M 213 0 
+     <path id="Cmr10-50" d="M 213 0 
 L 213 225 
 Q 872 225 872 428 
 L 872 3944 
@@ -576,36 +576,29 @@ Q 1447 4038 1447 3944
 L 1447 2188 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmex10-70" d="M 3359 -11244 
-Q 2763 -10725 2339 -10065 
-Q 1916 -9406 1655 -8656 
-Q 1394 -7906 1273 -7115 
-Q 1153 -6325 1153 -5503 
-Q 1153 -4678 1273 -3886 
-Q 1394 -3094 1655 -2344 
-Q 1916 -1594 2339 -934 
-Q 2763 -275 3359 244 
-Q 3359 256 3391 256 
-L 3541 256 
-Q 3559 256 3575 236 
-Q 3591 216 3591 197 
-Q 3591 172 3578 159 
-Q 3031 -388 2662 -1041 
-Q 2294 -1694 2072 -2439 
-Q 1850 -3184 1756 -3948 
-Q 1663 -4713 1663 -5509 
-Q 1663 -6303 1756 -7070 
-Q 1850 -7838 2072 -8575 
-Q 2294 -9313 2667 -9969 
-Q 3041 -10625 3578 -11163 
-Q 3591 -11175 3591 -11200 
-Q 3591 -11216 3573 -11236 
-Q 3556 -11256 3541 -11256 
-L 3391 -11256 
-Q 3359 -11256 3359 -11244 
+     <path id="Cmex10-a1" d="M 2503 -7406 
+Q 1713 -6744 1342 -5734 
+Q 972 -4725 972 -3584 
+Q 972 -2434 1342 -1423 
+Q 1713 -413 2503 244 
+Q 2503 256 2534 256 
+L 2613 256 
+Q 2631 256 2647 236 
+Q 2663 216 2663 197 
+Q 2663 172 2650 159 
+Q 2303 -200 2067 -640 
+Q 1831 -1081 1695 -1554 
+Q 1559 -2028 1500 -2543 
+Q 1441 -3059 1441 -3591 
+Q 1441 -6072 2650 -7322 
+Q 2663 -7334 2663 -7359 
+Q 2663 -7378 2645 -7398 
+Q 2628 -7419 2613 -7419 
+L 2534 -7419 
+Q 2503 -7419 2503 -7406 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmmi10-5f" d="M 341 116 
+     <path id="Cmmi10-68" d="M 341 116 
 Q 341 153 347 172 
 L 1275 3872 
 Q 1300 3981 1306 4044 
@@ -654,7 +647,7 @@ Q 456 -72 398 -17
 Q 341 38 341 116 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmmi10-81" d="M 300 0 
+     <path id="Cmmi10-4b" d="M 300 0 
 Q 238 0 238 84 
 Q 241 100 250 139 
 Q 259 178 276 201 
@@ -720,7 +713,7 @@ Q 2084 0 2022 0
 L 300 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmmi10-6b" d="M 531 -128 
+     <path id="Cmmi10-3e" d="M 531 -128 
 Q 531 -47 616 -6 
 L 4013 1600 
 L 594 3219 
@@ -737,7 +730,7 @@ Q 603 -256 567 -214
 Q 531 -172 531 -128 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmmi10-7f" d="M 750 763 
+     <path id="Cmmi10-63" d="M 750 763 
 Q 750 484 892 290 
 Q 1034 97 1300 97 
 Q 1681 97 2032 272 
@@ -770,34 +763,26 @@ Q 1034 2022 892 1576
 Q 750 1131 750 763 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmex10-51" d="M 281 -11256 
-Q 225 -11256 225 -11200 
-Q 225 -11175 238 -11163 
-Q 781 -10619 1156 -9955 
-Q 1531 -9291 1747 -8566 
-Q 1963 -7841 2056 -7075 
-Q 2150 -6309 2150 -5497 
-Q 2150 -4666 2054 -3906 
-Q 1959 -3147 1743 -2425 
-Q 1528 -1703 1154 -1039 
-Q 781 -375 238 159 
-Q 225 172 225 197 
-Q 225 256 281 256 
-L 428 256 
-Q 447 256 459 244 
-Q 1050 -266 1478 -933 
-Q 1906 -1600 2167 -2348 
-Q 2428 -3097 2545 -3887 
-Q 2663 -4678 2663 -5503 
-Q 2663 -6325 2545 -7114 
-Q 2428 -7903 2167 -8653 
-Q 1906 -9403 1478 -10068 
-Q 1050 -10734 459 -11244 
-Q 447 -11256 428 -11256 
-L 281 -11256 
+     <path id="Cmex10-a2" d="M 319 -7419 
+Q 263 -7419 263 -7359 
+Q 263 -7334 275 -7322 
+Q 734 -6844 1001 -6236 
+Q 1269 -5628 1376 -4961 
+Q 1484 -4294 1484 -3578 
+Q 1484 -1091 275 159 
+Q 263 172 263 197 
+Q 263 256 319 256 
+L 397 256 
+Q 416 256 428 244 
+Q 1216 -413 1584 -1423 
+Q 1953 -2434 1953 -3584 
+Q 1953 -4725 1586 -5734 
+Q 1219 -6744 428 -7406 
+Q 416 -7419 397 -7419 
+L 319 -7419 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmmi10-33" d="M 538 353 
+     <path id="Cmmi10-3a" d="M 538 353 
 Q 538 497 644 600 
 Q 750 703 891 703 
 Q 978 703 1062 656 
@@ -809,7 +794,7 @@ Q 750 0 644 106
 Q 538 213 538 353 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmr10-78" d="M 556 728 
+     <path id="Cmr10-35" d="M 556 728 
 Q 622 541 758 387 
 Q 894 234 1080 148 
 Q 1266 63 1466 63 
@@ -862,7 +847,7 @@ Q 625 716 597 720
 Q 569 725 556 728 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmmi10-80" d="M -159 -1241 
+     <path id="Cmmi10-70" d="M -159 -1241 
 Q -219 -1241 -219 -1159 
 Q -197 -1019 -134 -1019 
 Q 66 -1019 145 -983 
@@ -916,7 +901,7 @@ Q 1138 419 1263 258
 Q 1388 97 1594 97 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmsy10-1d" d="M 653 -878 
+     <path id="Cmsy10-b8" d="M 653 -878 
 Q 600 -878 565 -837 
 Q 531 -797 531 -750 
 Q 531 -697 565 -659 
@@ -945,7 +930,7 @@ Q 606 366 568 403
 Q 531 441 531 494 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmr10-4e" d="M 197 0 
+     <path id="Cmr10-4c" d="M 197 0 
 L 197 225 
 Q 856 225 856 428 
 L 856 3944 
@@ -966,7 +951,7 @@ L 3547 0
 L 197 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="Cmr10-17" d="M 225 0 
+     <path id="Cmr10-4d" d="M 225 0 
 L 225 225 
 Q 884 225 884 603 
 L 884 3944 
@@ -998,59 +983,59 @@ L 225 0
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#Cmmi10-11" transform="translate(0 0.084203)"/>
-    <use xlink:href="#Cmr10-31" transform="translate(73.760182 41.373437) scale(0.7)"/>
-    <use xlink:href="#Cmmi10-7a" transform="translate(62.5 -24.637514) scale(0.7)"/>
-    <use xlink:href="#Cmr10-29" transform="translate(134.480655 0.084203)"/>
-    <use xlink:href="#Cmmi10-2e" transform="translate(232.166259 0.084203)"/>
-    <use xlink:href="#Cmr10-31" transform="translate(316.705581 41.373437) scale(0.7)"/>
-    <use xlink:href="#Cmr10-64" transform="translate(300.379149 -30.253125) scale(0.7)"/>
-    <use xlink:href="#Cmr10-4c" transform="translate(377.426054 0.084203)"/>
-    <use xlink:href="#STIXGeneral-Regular-502" transform="translate(475.111658 0.084203)"/>
-    <use xlink:href="#Cmr10-4c" transform="translate(587.71163 0.084203)"/>
-    <use xlink:href="#Cmmi10-2e" transform="translate(685.397234 0.084203)"/>
-    <use xlink:href="#Cmr10-31" transform="translate(769.936556 41.373437) scale(0.7)"/>
-    <use xlink:href="#Cmmi10-7a" transform="translate(753.610124 -24.637514) scale(0.7)"/>
-    <use xlink:href="#Cmmi10-2c" transform="translate(810.656972 0.084203)"/>
-    <use xlink:href="#Cmmi10-2e" transform="translate(958.342862 0.084203)"/>
-    <use xlink:href="#Cmmi10-37" transform="translate(1026.555753 -14.915759) scale(0.7)"/>
-    <use xlink:href="#Cmsy10-1b" transform="translate(1076.372905 0.084203)"/>
-    <use xlink:href="#Cmmi10-5d" transform="translate(1174.058509 0.084203)"/>
-    <use xlink:href="#Cmr10-77" transform="translate(1254.380775 0.084203)"/>
-    <use xlink:href="#Cmr10-28" transform="translate(1293.199134 0.084203)"/>
-    <use xlink:href="#Cmmi10-2c" transform="translate(1343.199134 0.084203)"/>
-    <use xlink:href="#Cmr10-64" transform="translate(1390.884738 0.084203)"/>
-    <use xlink:href="#Cmr10-44" transform="translate(1440.884738 0.084203)"/>
-    <use xlink:href="#Cmr10-1f" transform="translate(1479.703098 0.084203)"/>
-    <use xlink:href="#Cmr10-5f" transform="translate(1727.389274 0.084203)"/>
-    <use xlink:href="#Cmex10-70" transform="translate(1795.406852 85.01363) scale(0.744712)"/>
-    <use xlink:href="#Cmmi10-11" transform="translate(1839.877204 0.084203)"/>
-    <use xlink:href="#Cmr10-31" transform="translate(1913.637386 41.373438) scale(0.7)"/>
-    <use xlink:href="#Cmmi10-5f" transform="translate(1902.377204 -45.16762) scale(0.7)"/>
-    <use xlink:href="#Cmmi10-81" transform="translate(1942.709235 -45.16762) scale(0.7)"/>
-    <use xlink:href="#Cmr10-31" transform="translate(2013.576214 -16.265156) scale(0.49)"/>
-    <use xlink:href="#Cmmi10-6b" transform="translate(2067.800978 0.084203)"/>
-    <use xlink:href="#Cmmi10-7f" transform="translate(2165.486582 0.084203)"/>
-    <use xlink:href="#Cmex10-51" transform="translate(2208.699473 85.01363) scale(0.744712)"/>
-    <use xlink:href="#Cmr10-29" transform="translate(2273.169882 0.084203)"/>
-    <use xlink:href="#Cmr10-28" transform="translate(2370.855486 0.084203)"/>
-    <use xlink:href="#Cmmi10-33" transform="translate(2420.855486 0.084203)"/>
-    <use xlink:href="#Cmr10-28" transform="translate(2448.541033 0.084203)"/>
-    <use xlink:href="#Cmr10-78" transform="translate(2498.541033 0.084203)"/>
-    <use xlink:href="#Cmr10-1f" transform="translate(2548.541033 0.084203)"/>
-    <use xlink:href="#Cmmi10-80" transform="translate(2796.227209 0.084203)"/>
-    <use xlink:href="#Cmr10-29" transform="translate(2866.520235 0.084203)"/>
-    <use xlink:href="#Cmr10-5f" transform="translate(2964.205839 0.084203)"/>
-    <use xlink:href="#Cmex10-70" transform="translate(3032.223417 85.01363) scale(0.744712)"/>
-    <use xlink:href="#Cmmi10-11" transform="translate(3076.69377 0.084203)"/>
-    <use xlink:href="#Cmr10-31" transform="translate(3150.453951 41.373438) scale(0.7)"/>
-    <use xlink:href="#Cmmi10-5f" transform="translate(3139.19377 -45.16762) scale(0.7)"/>
-    <use xlink:href="#Cmmi10-81" transform="translate(3179.525801 -45.16762) scale(0.7)"/>
-    <use xlink:href="#Cmr10-31" transform="translate(3250.39278 -16.265156) scale(0.49)"/>
-    <use xlink:href="#Cmsy10-1d" transform="translate(3304.617543 0.084203)"/>
-    <use xlink:href="#Cmr10-4e" transform="translate(3402.303147 0.084203)"/>
-    <use xlink:href="#Cmr10-17" transform="translate(3464.803147 0.084203)"/>
-    <use xlink:href="#Cmex10-51" transform="translate(3556.40471 85.01363) scale(0.744712)"/>
+    <use xlink:href="#Cmmi10-c2" transform="translate(0 0.959375)"/>
+    <use xlink:href="#Cmr10-32" transform="translate(68.803281 39.223437) scale(0.7)"/>
+    <use xlink:href="#Cmmi10-6e" transform="translate(62.5 -24.55) scale(0.7)"/>
+    <use xlink:href="#Cmr10-3d" transform="translate(128.442773 0.959375)"/>
+    <use xlink:href="#Cmmi10-5a" transform="translate(223.686914 0.959375)"/>
+    <use xlink:href="#Cmr10-32" transform="translate(303.269336 39.223437) scale(0.7)"/>
+    <use xlink:href="#Cmr10-31" transform="translate(291.899805 -24.55) scale(0.7)"/>
+    <use xlink:href="#Cmr10-2b" transform="translate(362.205273 0.959375)"/>
+    <use xlink:href="#STIXGeneral-Regular-22ef" transform="translate(457.449414 0.959375)"/>
+    <use xlink:href="#Cmr10-2b" transform="translate(567.607999 0.959375)"/>
+    <use xlink:href="#Cmmi10-5a" transform="translate(662.852139 0.959375)"/>
+    <use xlink:href="#Cmr10-32" transform="translate(742.434561 39.223437) scale(0.7)"/>
+    <use xlink:href="#Cmmi10-6e" transform="translate(731.06503 -24.55) scale(0.7)"/>
+    <use xlink:href="#Cmmi10-3b" transform="translate(783.811905 0.959375)"/>
+    <use xlink:href="#Cmmi10-5a" transform="translate(916.849014 0.959375)"/>
+    <use xlink:href="#Cmmi10-69" transform="translate(985.061905 -16.046875) scale(0.7)"/>
+    <use xlink:href="#Cmsy10-bb" transform="translate(1033.094522 0.959375)"/>
+    <use xlink:href="#Cmmi10-4e" transform="translate(1128.338663 0.959375)"/>
+    <use xlink:href="#Cmr10-28" transform="translate(1208.660928 0.959375)"/>
+    <use xlink:href="#Cmr10-30" transform="translate(1247.479288 0.959375)"/>
+    <use xlink:href="#Cmmi10-3b" transform="translate(1297.479288 0.959375)"/>
+    <use xlink:href="#Cmr10-31" transform="translate(1342.723428 0.959375)"/>
+    <use xlink:href="#Cmr10-29" transform="translate(1392.723428 0.959375)"/>
+    <use xlink:href="#Cmr10-3b" transform="translate(1431.541788 0.959375)"/>
+    <use xlink:href="#Cmr10-50" transform="translate(1652.371866 0.959375)"/>
+    <use xlink:href="#Cmex10-a1" transform="translate(1720.389444 90.00625) scale(0.995127)"/>
+    <use xlink:href="#Cmmi10-c2" transform="translate(1765.961221 0.959375)"/>
+    <use xlink:href="#Cmr10-32" transform="translate(1834.764503 47.373438) scale(0.7)"/>
+    <use xlink:href="#Cmmi10-68" transform="translate(1828.461221 -24.55) scale(0.7)"/>
+    <use xlink:href="#Cmmi10-4b" transform="translate(1868.793253 -24.55) scale(0.7)"/>
+    <use xlink:href="#Cmr10-32" transform="translate(1936.190401 2.234844) scale(0.49)"/>
+    <use xlink:href="#Cmmi10-3e" transform="translate(1989.090479 0.959375)"/>
+    <use xlink:href="#Cmmi10-63" transform="translate(2084.33462 0.959375)"/>
+    <use xlink:href="#Cmex10-a2" transform="translate(2127.54751 90.00625) scale(0.995127)"/>
+    <use xlink:href="#Cmr10-3d" transform="translate(2190.677881 0.959375)"/>
+    <use xlink:href="#Cmr10-30" transform="translate(2285.922022 0.959375)"/>
+    <use xlink:href="#Cmmi10-3a" transform="translate(2335.922022 0.959375)"/>
+    <use xlink:href="#Cmr10-30" transform="translate(2363.607569 0.959375)"/>
+    <use xlink:href="#Cmr10-35" transform="translate(2413.607569 0.959375)"/>
+    <use xlink:href="#Cmr10-3b" transform="translate(2463.607569 0.959375)"/>
+    <use xlink:href="#Cmmi10-70" transform="translate(2684.437647 0.959375)"/>
+    <use xlink:href="#Cmr10-3d" transform="translate(2752.28921 0.959375)"/>
+    <use xlink:href="#Cmr10-50" transform="translate(2847.53335 0.959375)"/>
+    <use xlink:href="#Cmex10-a1" transform="translate(2915.550928 90.00625) scale(0.995127)"/>
+    <use xlink:href="#Cmmi10-c2" transform="translate(2961.122706 0.959375)"/>
+    <use xlink:href="#Cmr10-32" transform="translate(3029.925987 47.373438) scale(0.7)"/>
+    <use xlink:href="#Cmmi10-68" transform="translate(3023.622706 -24.55) scale(0.7)"/>
+    <use xlink:href="#Cmmi10-4b" transform="translate(3063.954737 -24.55) scale(0.7)"/>
+    <use xlink:href="#Cmr10-32" transform="translate(3131.351885 2.234844) scale(0.49)"/>
+    <use xlink:href="#Cmsy10-b8" transform="translate(3184.251964 0.959375)"/>
+    <use xlink:href="#Cmr10-4c" transform="translate(3279.496104 0.959375)"/>
+    <use xlink:href="#Cmr10-4d" transform="translate(3341.996104 0.959375)"/>
+    <use xlink:href="#Cmex10-a2" transform="translate(3433.597667 90.00625) scale(0.995127)"/>
    </g>
   </g>
  </g>

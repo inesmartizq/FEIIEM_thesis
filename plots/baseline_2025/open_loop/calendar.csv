@@ -1,0 +1,13 @@
+zone,sample,role,series,hours,r2
+DK1,19 March 2025 – 18 March 2026,Analysis year,c_wind_total_err,8760,0.21946099355030502
+DK1,19 March 2025 – 18 March 2026,Analysis year,x_da_id_spread,8760,0.01727726560586995
+DK1,19 March 2025 – 18 March 2026,Analysis year,x_id_bal_spread,8760,0.004620545680821264
+DK1,1 January 2025 – 18 March 2026,All data,c_wind_total_err,10608,0.14257518433044414
+DK1,1 January 2025 – 18 March 2026,All data,x_da_id_spread,10608,0.009595691579933119
+DK1,1 January 2025 – 18 March 2026,All data,x_id_bal_spread,10608,0.0037859834323268338
+DK2,19 March 2025 – 18 March 2026,Analysis year,c_wind_total_err,8760,0.10228497889316224
+DK2,19 March 2025 – 18 March 2026,Analysis year,x_da_id_spread,8760,0.018213125707377653
+DK2,19 March 2025 – 18 March 2026,Analysis year,x_id_bal_spread,8760,0.005075205208794675
+DK2,1 January 2025 – 18 March 2026,All data,c_wind_total_err,10608,0.09292402436703506
+DK2,1 January 2025 – 18 March 2026,All data,x_da_id_spread,10608,0.008690010734908271
+DK2,1 January 2025 – 18 March 2026,All data,x_id_bal_spread,10608,0.0038948191262015985
