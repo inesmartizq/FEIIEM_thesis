@@ -47,7 +47,8 @@ POINTS = [
         "question": "How should the extreme balancing prices enter the model: as they are, removed with the fixed "
                     "window of Spodniak et al., or capped at a high percentile, so that a few hours cannot dominate "
                     "the least-squares estimates?",
-        "status": ["open", "To decide before the final model"],
+        "status": ["done", "Decided: all hours kept, with the bootstrap and the Huber estimate (Choosing the model, "
+                           "section 11)"],
         "at": [["#results-variance", None]],
     },
     {
@@ -61,7 +62,8 @@ POINTS = [
                     "spread first as in the reference studies, or the demand error after the spread (wind error, "
                     "spread, demand error), which lets consumption react to prices within the hour? The other two "
                     "would then serve as checks.",
-        "status": ["next", "Revising the tests"],
+        "status": ["done", "Replaced: the direction within the hour comes from the open-loop checks (Choosing the "
+                           "model, section 3)"],
         "at": [["#answer-irf", ".card"]],
     },
     {
@@ -71,7 +73,8 @@ POINTS = [
                     "adding lags at one and two weeks changes two Granger decisions.",
         "question": "Should the main model include lags at one and two weeks, even though AIC only compares unbroken "
                     "runs of lags? Or should it stay as it is?",
-        "status": ["later", "When the build resumes"],
+        "status": ["done", "Answered: the noise model's candidates include the lags one week back, and BIC chooses (new "
+                           "model, stage 3)"],
         "at": [["#results-weekly", None]],
     },
     {
@@ -83,7 +86,7 @@ POINTS = [
         "question": "Should the DK1 wind forecast be corrected for its bias before the error is computed, as "
                     "Spodniak et al. (2021) do for Finland with a 30-day rolling regression of actual on forecast "
                     "production? The error would then measure unanticipated deviations rather than the bias.",
-        "status": ["data", "Data to fix"],
+        "status": ["done", "Decided: no correction; the forecast is used as published, an assumption (Data issues)"],
         "at": [["#results-irf h2", None]],
     },
     {
@@ -94,7 +97,7 @@ POINTS = [
                     "replace it.",
         "question": "Should the forecast ramp of the same hour replace the actual ramp of the previous hour as the "
                     "ramping control?",
-        "status": ["later", "When the build resumes"],
+        "status": ["later", "Not in the new model, which has no controls; open if controls are added"],
         "at": [["#results-ramp", None]],
     },
     {
@@ -105,7 +108,8 @@ POINTS = [
                     "changed with the new market.",
         "question": "Should the sample be split at March 2025, even though only two months come before the redesign, "
                     "or let a single model's links change after March?",
-        "status": ["later", "After the tests are revised"],
+        "status": ["done", "Answered: the year split at the rule changes (new model, step 10; multiple-input model, "
+                           "step 20)"],
         "at": [["#results-h", ".intro"]],
     },
     {
@@ -115,7 +119,7 @@ POINTS = [
                     "The price of the last three hours of trading (VWAP3H) is a natural check.",
         "question": "Should the model switch to VWAP3H or VWAP1H? Or model the intraday auctions instead, now that "
                     "their data are available, even though the earlier studies do not?",
-        "status": ["data", "Data to fix"],
+        "status": ["later", "Possible check, not now: it can be done, but is expected to add little"],
         "at": [["#data-h", ".intro"]],
     },
     {
@@ -124,7 +128,8 @@ POINTS = [
                     "profile that changes with the season would show whether this assumption matters.",
         "question": "Are the dummies well chosen and correctly applied? Would a different set describe the daily "
                     "and seasonal pattern better?",
-        "status": ["later", "When the build resumes"],
+        "status": ["open", "Partly: the new model takes out the hour and month means, and in step 20 each segment has "
+                           "its own daily pattern"],
         "at": [["img[data-math='dummies']", "figure"]],
     },
     {
@@ -133,7 +138,7 @@ POINTS = [
                     "spreads. The generalized additive model and quantile regression are designed for exactly that.",
         "question": "Should the next stage first correct the VARX along the points above, or move on to the "
                     "generalized additive model and quantile regression with the current specification?",
-        "status": ["stage", "Next stage"],
+        "status": ["done", "Decided: the transfer function first; non-linear models parked (stage 4 of the plan)"],
         "at": [["img[data-math='varx']", "figure"]],
     },
     {
@@ -155,7 +160,7 @@ POINTS = [
                     "0.43 % (Δ); the main link, wind forecast error → ID-BAL, has Δ ≈ 1 %. Should the results be judged "
                     "by Δ and by the size of the impulse responses, with a threshold for relevance set in advance, "
                     "rather than by the p-value? (Testing the tests, section 2)",
-        "status": ["next", "Revising the tests"],
+        "status": ["done", "Answered by the proposed threshold of question 19 (f²)"],
         "step": "Step 0",
         "at": [["#var-wald-size-h", None]],
     },
@@ -166,19 +171,20 @@ POINTS = [
                     "with Δ = 0.74 % and 0.58 %. Is this a real effect, through wind farms that reduce their output "
                     "when the balancing price is low, or a result of the sample size and the violated assumptions? "
                     "Could curtailment data tell the two apart? (Choosing the model, section 3)",
-        "status": ["next", "Revising the tests"],
+        "status": ["done", "Answered: not curtailment (new model, step 7); the lead enters the model in step 11"],
         "step": "Step 0",
         "at": [["#var-granger", ".card"]],
     },
     {
         "title": "Serial correlation",
         "learning": None,
-        "question": "The portmanteau test finds a pattern left in the residuals at every lag order in step 0 (Q = 340 "
+        "question": "The portmanteau test finds a pattern left in the residuals at every lag order in step 1 (Q = 340 "
                     "against 251 in DK1). The OLS estimate of uncertainty, used for the Wald test and for the bands of "
                     "the impulse responses, is then too optimistic, and because the regressors are lags of the "
                     "variables themselves, the coefficients may be biased as well. Which estimate of uncertainty, or "
                     "which resampling method, should the revised tests use? (Testing the tests, section 3)",
-        "status": ["next", "Revising the tests"],
+        "status": ["done", "Answered: the noise model, checked, and the block wild bootstrap (new model, steps 4 and "
+                           "13)"],
         "step": "Step 0",
         "at": [["img[data-math='var_wald']", "figure"], ["#var .irf-guide", None]],
     },
@@ -189,7 +195,7 @@ POINTS = [
                     "deviation, and the extreme hours come in clusters. Can W still be compared with the χ²(p) "
                     "distribution under these conditions, and how can the influence of a few dozen hours on "
                     "the estimates be assessed? (Testing the tests, section 4)",
-        "status": ["next", "Revising the tests"],
+        "status": ["done", "Answered: the block wild bootstrap and the Huber estimate (new model, steps 13 and 14)"],
         "step": "Step 0",
         "at": [["#var-wald-chart", ".card"], ["#var-sensitivity-intro", None]],
     },
@@ -201,7 +207,7 @@ POINTS = [
                     "variation. The capped hours are those with the highest balancing costs. Should the extreme hours "
                     "be modelled explicitly instead of capped, and if they are capped, how should the cut-off be "
                     "chosen? (Testing the tests, section 4)",
-        "status": ["next", "Revising the tests"],
+        "status": ["done", "Decided: capping only as a check (Choosing the model, section 11)"],
         "step": "Step 0",
         "at": [["#var-caps", ".card"]],
     },
@@ -210,10 +216,11 @@ POINTS = [
         "learning": None,
         "question": "The residuals of the wind forecast error and of ID-BAL are correlated within the same hour (−0.088 "
                     "in DK1, −0.123 in DK2), about as strongly as the predictive power of all 25 lags together. The "
-                    "Granger test leaves this out, and the step 0 impulse responses set it to zero (Φ0 = I). Which "
+                    "Granger test leaves this out, and the step 1 impulse responses set it to zero (Φ0 = I). Which "
                     "assumption about the ordering within the hour should be used to measure it? (Testing the tests, "
                     "section 5)",
-        "status": ["next", "Revising the tests"],
+        "status": ["done", "Answered: the same hour is part of the response, its direction from the open loop "
+                           "(Choosing the model, section 3)"],
         "step": "Step 0",
         "at": [["img[data-math='var_granger']", "figure"], ["img[data-math='var_irf']", "figure"]],
     },
@@ -224,9 +231,107 @@ POINTS = [
                     "spread the Granger test over coefficients that are probably zero (W / p for wind → ID-BAL in DK1: "
                     "29.0 with 2 lags, 3.7 with 25). Should the order be chosen by BIC, together with a daily seasonal "
                     "term, or set from the market mechanism? (Testing the tests, section 6)",
-        "status": ["next", "Revising the tests"],
+        "status": ["done", "Answered: b, r and s from the cross-correlations, the orders compared by BIC (Choosing the "
+                           "model, section 6)"],
         "step": "Step 0",
         "at": [[".granger-explainer", None]],
+    },
+    # choosing the model, section 10: the threshold for a relevant effect, proposed and used as a working rule until
+    # the supervisor answers
+    {
+        "title": "A threshold for relevance",
+        "learning": None,
+        "question": "Is f² ≥ 0.02 the right threshold for a relevant effect? f² is the fall in the unexplained variation "
+                    "relative to what stays unexplained, the number the F-test is built from, but unlike F it does not "
+                    "grow with the number of hours; 0.02 is Cohen's small effect. With it, ID-BAL is relevant in DK2 "
+                    "(f² = 0.033) and at the threshold in DK1 (0.022), and DA-ID is significant but not relevant "
+                    "(0.0006 and 0.0044). (Choosing the model, section 10)",
+        "status": ["open", "Proposed and used as a working rule; to confirm"],
+        "at": [["#choice-threshold-h", None]],
+    },
+    # the multiple-input model (Part 4): step 17, the demand error in the same hour; step 18, how to read a response
+    # with several inputs. Each says what happens and the options to fix it; until the supervisor answers, the page
+    # keeps the rule and does not read the same-hour demand coefficient
+    {
+        "title": "The demand error in the same hour",
+        "learning": None,
+        "question": "What happens: with the demand forecast error in the model (step 17), ID-BAL moves by −15 EUR/MWh per "
+                    "100 MW of demand error in the same hour, in both zones. That is the opposite of the expected sign, "
+                    "and the total effect H(1), +1.3, is not clear of zero. The actual demand is ENTSO-E's computed total "
+                    "load, which holds the demand that reacts to prices. A high imbalance price can lower the load "
+                    "measured in the same hour and so raise the error: a link from the spread to the error within the "
+                    "hour, which no test can tell from a response. For now the same-hour coefficient is not read as a "
+                    "response. Options to fix it: (1) keep it so, and read the demand error only by its total effect and "
+                    "its relevance, with the caveat stated; (2) let the demand response start one hour after the error "
+                    "(b = 1), so that a reaction within the hour cannot enter; (3) leave the demand error out of the "
+                    "final model, since it is not relevant (f² at most 0.007); (4) later, a model at quarter-hour "
+                    "resolution, where a reaction within the hour shows as the spread moving first. Step 19 adds: with "
+                    "the demand error alone the sign is the same (−15.8 in DK1, −16.5 in DK2), so it is the demand "
+                    "error's own, not an effect of the other inputs. Which should it be? (Multiple-input model, steps 17 "
+                    "and 19)",
+        "status": ["open", "For now the same-hour coefficient is not read as a response"],
+        "at": [["#inputs-demand h2", None], ["#multi-conclusion-16 .main-finding", None]],
+    },
+    {
+        "title": "Reading a response with several inputs",
+        "learning": None,
+        "question": "What happens: with the solar forecast error in the model (step 18), ID-BAL in DK2 can no longer be "
+                    "read by the rule. The errors are linked to the solar error one hour later. With the links left out "
+                    "added, the same-hour solar coefficient moves from −19.8 to −29.9 EUR/MWh per 100 MW, 3.0 bootstrap "
+                    "standard errors, while BIC turns the solar lead down (2.6 points worse). The wind coefficients move "
+                    "by at most 0.16. The rule judges the whole response of a zone and spread, so the wind response of "
+                    "ID-BAL in DK2 is not read either, although it is unchanged. Options to fix it: (1) keep the rule: "
+                    "ID-BAL in DK2 is a limitation from step 18 on, like DK1; (2) judge each input by its own checks and "
+                    "its own coefficients, so that the wind response of DK2 stays readable and the solar one does not (a "
+                    "new rule for several inputs); (3) give the solar error the lead, as the wind error has it, although "
+                    "BIC turns it down (a rule change: BIC would no longer decide); (4) leave the solar error out of the "
+                    "ID-BAL model, since it is not relevant (f² = 0.005); (5) later, a model at quarter-hour resolution, "
+                    "where a lead of minutes may not show as a lead of one hour. Step 19 adds: the wind error alone can "
+                    "be read for ID-BAL in DK2 and gives the same response (−33.2 alone, −32.6 with the others), while "
+                    "the solar error alone fails the same way (its coefficient moves 3.3 bootstrap standard errors), so "
+                    "the failure belongs to the solar error, not to the combination of the inputs. Which should it be? "
+                    "(Multiple-input model, steps 18 and 19)",
+        "status": ["open", "For now the rule is kept: ID-BAL in DK2 is a limitation (not readable)"],
+        "at": [["#inputs-rules h2", None], ["#multi-conclusion-17 .main-finding", None]],
+    },
+    # the review of 2 December 2026, item 6: how the rule handles a failed check that comes from chance (multiple
+    # testing). Only a learning, no change to the rule; Holm checked on the results of step 19 (code 18)
+    {
+        "title": "Many tests and the rule",
+        "learning": "Each check is a test at 5 %: even when the model is right, it fails about 1 time in 20, since one "
+                    "year of data is one outcome among the years the market could have produced. With three inputs a "
+                    "pair has 13 such tests, so a failure or two by chance is expected. The rule does not let a single "
+                    "failed test decide: a failed whiteness test only matters if its bracket is 1.05 or more, and a failed "
+                    "test of the link only matters if the response moves by a standard error or more once the link is "
+                    "added. The pairs that cannot be read (ID-BAL in DK1, and ID-BAL in DK2 with the solar error) are "
+                    "unreadable because their response moves (1.8 and 3.0 bootstrap standard errors), which does not "
+                    "depend on how many tests are run. A Holm correction for the number of tests changes no conclusion "
+                    "of step 19: every significant effect stays significant (the largest p is 0.019, against a limit of "
+                    "0.025), and every pair keeps its status.",
+        "question": None,
+        "at": [["#newmodel-checking h2", None], ["#multi-checking h2", None]],
+    },
+    # the review of 2 December 2026, item 7: what the three limits of the rule are for, and over which range the verdicts
+    # stay the same (numbers of the last step of the new model and of step 19). Only a learning, no change to the rule
+    {
+        "title": "The three limits of the rule",
+        "learning": "Each limit serves a purpose, and the verdicts hold over a wide range around it. (1) A bracket below "
+                    "1.05: memory left in the errors makes a standard error at most 2.5 % too small, which cannot change "
+                    "a conclusion unless it sits on the edge. The brackets found lie between 0.98 and 1.03, so any limit "
+                    "from about 1.03 up gives the same verdicts. Since step 13 the bootstrap already allows for memory "
+                    "within a week, so this is a second guard. (2) A link moves the response by less than one standard "
+                    "error: every effect is reported with its band, and a move inside one standard error keeps the stated "
+                    "result inside that band. The readable pairs move at most 0.5 standard errors, the unreadable ones "
+                    "1.8 to 3.3, so any limit between 0.5 and 1.8 gives the same verdicts. The limit is counted in "
+                    "standard errors, not in EUR. (3) f² ≥ 0.02: f² is the share of the hour-to-hour variation of the "
+                    "spread that the error explains, and 0.02 is Cohen's (1988) small effect, a convention from the social "
+                    "sciences. It answers to what extent the spread comes from the error, not whether the effect matters "
+                    "in money: the spikes dominate the variation of ID-BAL, so an effect of many EUR/MWh still explains a "
+                    "small share. The values found are 0.033 and 0.022 for the wind error on ID-BAL and 0.007 or less for "
+                    "everything else, so any limit between 0.008 and 0.022 gives the same verdicts. An economic limit in "
+                    "EUR is a possible next step (question 19).",
+        "question": None,
+        "at": [["#newmodel-checking h2", None], ["#inputs-rules h2", None], ["#choice-threshold-h", None]],
     },
     # the step-by-step VAR (learnings only, one set per step; short: the point first, then why)
     {
@@ -312,7 +417,7 @@ POINTS = [
     {
         "title": "Demand does not move the spreads",
         "learning": "Demand errors predict neither spread, while wind errors still predict ID-BAL as before. So the "
-                    "wind effect of step 0 was not demand in disguise.",
+                    "wind effect of step 1 was not demand in disguise.",
         "question": None,
         "step": "Step 1",
         "at": [["#var-granger-h", None]],
@@ -350,9 +455,9 @@ POINTS = [
         "at": [["#var-sensitivity-h", None]],
     },
     {
-        "title": "Step 1 confirms step 0",
+        "title": "Step 2 confirms step 1",
         "learning": "The wind results move by 3 % or less, and the spreads are explained no better. Adding demand "
-                    "confirms step 0 rather than changing it.",
+                    "confirms step 1 rather than changing it.",
         "question": None,
         "step": "Step 1",
         "at": [[".var-conclusions[data-step='Step 1'] .var-compare", ".card"]],
@@ -360,7 +465,7 @@ POINTS = [
     # step 2: what changed from step 1, and what it means
     {
         "title": "The dummies",
-        "learning": "Step 2 adds 34 dummies: 23 for the hour of the day and 11 for the month. They come from the "
+        "learning": "Step 3 adds 34 dummies: 23 for the hour of the day and 11 for the month. They come from the "
                     "clock, so they have no gaps.",
         "question": None,
         "step": "Step 2",
@@ -384,14 +489,14 @@ POINTS = [
     },
     {
         "title": "The wind link holds",
-        "learning": "Wind → ID-BAL is as strong as in step 1, so it is not a time-of-day effect.",
+        "learning": "Wind → ID-BAL is as strong as in step 2, so it is not a time-of-day effect.",
         "question": None,
         "step": "Step 2",
         "at": [["#var-granger-h", None]],
     },
     {
         "title": "A calendar link goes",
-        "learning": "The demand error no longer predicts the wind error. In step 1 that link was just the two errors' "
+        "learning": "The demand error no longer predicts the wind error. In step 2 that link was just the two errors' "
                     "shared daily shape.",
         "question": None,
         "step": "Step 2",
@@ -406,7 +511,7 @@ POINTS = [
     },
     {
         "title": "Same wind response",
-        "learning": "A typical wind forecast error lowers ID-BAL by about 13 EUR/MWh, as in step 1. Demand forecast errors now "
+        "learning": "A typical wind forecast error lowers ID-BAL by about 13 EUR/MWh, as in step 2. Demand forecast errors now "
                     "push ID-BAL in the expected direction, but only weakly.",
         "question": None,
         "step": "Step 2",
@@ -422,7 +527,7 @@ POINTS = [
     },
     {
         "title": "Spikes: fewer changes",
-        "learning": "Capping the spikes changes two conclusions, one fewer than in step 1. The wind → ID-BAL link "
+        "learning": "Capping the spikes changes two conclusions, one fewer than in step 2. The wind → ID-BAL link "
                     "holds either way.",
         "question": None,
         "step": "Step 2",
@@ -440,7 +545,7 @@ POINTS = [
     # step 3: what changed from step 2, and what it means
     {
         "title": "The controls",
-        "learning": "Step 3 adds 9 controls in DK1 and 7 in DK2 on top of the dummies: the wind ramp, hydro levels and "
+        "learning": "Step 4 adds 9 controls in DK1 and 7 in DK2 on top of the dummies: the wind ramp, hydro levels and "
                     "cross-border flows. Cables a zone does not have are left out.",
         "question": None,
         "step": "Step 3",
@@ -455,7 +560,7 @@ POINTS = [
     },
     {
         "title": "Pattern still left",
-        "learning": "Slightly more pattern is left than in step 2. The controls have no lags, so they cannot remove "
+        "learning": "Slightly more pattern is left than in step 3. The controls have no lags, so they cannot remove "
                     "the weekly pattern.",
         "question": None,
         "step": "Step 3",
@@ -487,7 +592,7 @@ POINTS = [
     },
     {
         "title": "Half the wind response",
-        "learning": "A typical wind forecast error now lowers ID-BAL by about 6 EUR/MWh, half as much as in step 2, and in "
+        "learning": "A typical wind forecast error now lowers ID-BAL by about 6 EUR/MWh, half as much as in step 3, and in "
                     "DK1 it bounces back the next hour. Demand forecast errors still do little.",
         "question": None,
         "step": "Step 3",
@@ -503,7 +608,7 @@ POINTS = [
     },
     {
         "title": "Spikes, again",
-        "learning": "As in step 2, the same two links depend on the spikes, and the wind → ID-BAL link holds either "
+        "learning": "As in step 3, the same two links depend on the spikes, and the wind → ID-BAL link holds either "
                     "way.",
         "question": None,
         "step": "Step 3",
@@ -585,8 +690,16 @@ LIMITATIONS = [
         "title": "Wind forecast timing",
         "text": "The wind forecast is the one published at 18:00 on the day before delivery, six hours after the "
                 "day-ahead auction closes. So the wind error only picks up deviations that arise after 18:00, which may "
-                "understate its link with the DA-ID and DA-BAL spreads.",
-        "at": [["#data-h", ".intro"]],
+                "understate its link with the DA-ID and DA-BAL spreads. Kept as it is: an assumption.",
+        "at": [["#data-h", ".intro"], ["#newmodel-variables h2", None]],
+    },
+    {
+        "title": "DK1 forecast bias",
+        "text": "The DK1 day-ahead wind forecast is on average 17 % below actual production, so a large DK1 error mostly "
+                "means a windy hour. The hour and month means take out its average bias by hour and by month, not the "
+                "part that grows with the wind. Kept as it is: the forecast is used as published, an assumption "
+                "(question 5).",
+        "at": [["#newmodel-variables h2", None], ["#volchoice-method h2", None]],
     },
     {
         "title": "Demand data",
@@ -602,8 +715,8 @@ LIMITATIONS = [
                 "forecasts. The TSO forecasts are close to the inputs of the flow-based capacity calculation, but not "
                 "exactly those inputs: the domain is published by 11:00 on the day before delivery, while the wind "
                 "forecast used here is published at 18:00 that day. The results describe how the TSOs' misses relate "
-                "to the spreads, not how each participant's own misses do.",
-        "at": [["img[data-math='error']", "figure"]],
+                "to the spreads, not how each participant's own misses do. Kept as it is: an assumption.",
+        "at": [["img[data-math='error']", "figure"], ["#newmodel-variables h2", None]],
     },
     {
         "title": "Imbalance price",

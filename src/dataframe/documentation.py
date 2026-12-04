@@ -169,6 +169,21 @@ SOURCE_META = {
                         "available at DA gate closure.",
         "transformation": "Raw (hourly mean)",
     },
+    "energinet_forecasts": {
+        "market": "Physical (system fundamentals)",
+        "source": "Energinet, Energi Data Service — dataset Forecasts_Hour, column Forecast1Hour "
+                  "(import_energinet_forecasts.py)",
+        "frequency": "Hourly (Energinet computes the hourly value from its 5-minute forecasts)",
+        "delivery_ts": "Start of the delivery hour the forecast refers to, UTC (HourUTC)",
+        "availability": "About 1 hour before each 5 minutes of the hour (Energinet's metadata: 'the forecast valid 1 "
+                        "hours ahead in time'), so known before the hour starts.",
+        "fva": "Forecast",
+        "horizon": "About 1 hour before delivery",
+        "leakage": "No",
+        "leakage_note": "Known before delivery, but later than the day-ahead forecast: it holds the news of the delivery "
+                        "day up to about one hour before. Used in the new model, step 7, to split the wind error.",
+        "transformation": "Raw (hourly mean)",
+    },
 }
 
 # The wind and solar prognoses: Nord Pool's DayAhead series, which matches the ENTSO-E Transparency "day-ahead
@@ -349,6 +364,12 @@ COLUMN_META = {
     "c_wind_offshore_forecast_mw": {"meaning": "Day-ahead offshore wind generation forecast",
                                     "unit": "MW (hourly mean)", "direction": "Higher -> lower DA price",
                                     **_RES_FORECAST_TIMING},
+    "c_wind_onshore_forecast_1h_mw": {"meaning": "Energinet's 1-hour-ahead onshore wind generation forecast",
+                                      "unit": "MW (hourly mean)",
+                                      "direction": "Closer to the actual than the day-ahead forecast"},
+    "c_wind_offshore_forecast_1h_mw": {"meaning": "Energinet's 1-hour-ahead offshore wind generation forecast",
+                                       "unit": "MW (hourly mean)",
+                                       "direction": "Closer to the actual than the day-ahead forecast"},
     "c_load_forecast_mw": {"meaning": "Day-ahead consumption (load) forecast", "unit": "MW",
                            "direction": "Higher -> higher DA price", **_LOAD_FORECAST_TIMING},
     "c_solar_actual_mw": {"meaning": "Actual solar generation", "unit": "MW (hourly mean)",

@@ -1,0 +1,209 @@
+step,zone,month,series,share
+8,DK1,2025-03,Wind forecast (day-ahead),0.0
+8,DK1,2025-03,Wind production,0.0
+8,DK1,2025-03,Imbalance price,0.9807073954983923
+8,DK1,2025-03,Day-ahead price,0.0
+8,DK1,2025-04,Wind forecast (day-ahead),0.7
+8,DK1,2025-04,Wind production,0.7
+8,DK1,2025-04,Imbalance price,0.9805555555555555
+8,DK1,2025-04,Day-ahead price,0.0
+8,DK1,2025-05,Wind forecast (day-ahead),1.0
+8,DK1,2025-05,Wind production,0.9959677419354839
+8,DK1,2025-05,Imbalance price,0.9879032258064516
+8,DK1,2025-05,Day-ahead price,0.0
+8,DK1,2025-06,Wind forecast (day-ahead),1.0
+8,DK1,2025-06,Wind production,1.0
+8,DK1,2025-06,Imbalance price,0.9722222222222222
+8,DK1,2025-06,Day-ahead price,0.0
+8,DK1,2025-07,Wind forecast (day-ahead),1.0
+8,DK1,2025-07,Wind production,0.9959677419354839
+8,DK1,2025-07,Imbalance price,0.9852150537634409
+8,DK1,2025-07,Day-ahead price,0.0
+8,DK1,2025-08,Wind forecast (day-ahead),0.9663978494623656
+8,DK1,2025-08,Wind production,1.0
+8,DK1,2025-08,Imbalance price,0.9704301075268817
+8,DK1,2025-08,Day-ahead price,0.0
+8,DK1,2025-09,Wind forecast (day-ahead),0.9333333333333333
+8,DK1,2025-09,Wind production,1.0
+8,DK1,2025-09,Imbalance price,0.975
+8,DK1,2025-09,Day-ahead price,0.0
+8,DK1,2025-10,Wind forecast (day-ahead),1.0
+8,DK1,2025-10,Wind production,1.0
+8,DK1,2025-10,Imbalance price,1.0
+8,DK1,2025-10,Day-ahead price,0.9986577181208054
+8,DK1,2025-11,Wind forecast (day-ahead),1.0
+8,DK1,2025-11,Wind production,1.0
+8,DK1,2025-11,Imbalance price,0.9972222222222222
+8,DK1,2025-11,Day-ahead price,1.0
+8,DK1,2025-12,Wind forecast (day-ahead),1.0
+8,DK1,2025-12,Wind production,1.0
+8,DK1,2025-12,Imbalance price,1.0
+8,DK1,2025-12,Day-ahead price,1.0
+8,DK1,2026-01,Wind forecast (day-ahead),1.0
+8,DK1,2026-01,Wind production,1.0
+8,DK1,2026-01,Imbalance price,0.9973118279569892
+8,DK1,2026-01,Day-ahead price,1.0
+8,DK1,2026-02,Wind forecast (day-ahead),1.0
+8,DK1,2026-02,Wind production,1.0
+8,DK1,2026-02,Imbalance price,0.9985119047619048
+8,DK1,2026-02,Day-ahead price,1.0
+8,DK1,2026-03,Wind forecast (day-ahead),1.0
+8,DK1,2026-03,Wind production,0.9976851851851852
+8,DK1,2026-03,Imbalance price,0.9976851851851852
+8,DK1,2026-03,Day-ahead price,1.0
+8,DK2,2025-03,Wind forecast (day-ahead),0.0
+8,DK2,2025-03,Wind production,0.0
+8,DK2,2025-03,Imbalance price,0.977491961414791
+8,DK2,2025-03,Day-ahead price,0.0
+8,DK2,2025-04,Wind forecast (day-ahead),0.6972222222222222
+8,DK2,2025-04,Wind production,0.6944444444444444
+8,DK2,2025-04,Imbalance price,0.9819444444444444
+8,DK2,2025-04,Day-ahead price,0.0
+8,DK2,2025-05,Wind forecast (day-ahead),1.0
+8,DK2,2025-05,Wind production,0.9959677419354839
+8,DK2,2025-05,Imbalance price,0.9825268817204301
+8,DK2,2025-05,Day-ahead price,0.0
+8,DK2,2025-06,Wind forecast (day-ahead),0.9986111111111111
+8,DK2,2025-06,Wind production,1.0
+8,DK2,2025-06,Imbalance price,0.9541666666666667
+8,DK2,2025-06,Day-ahead price,0.0
+8,DK2,2025-07,Wind forecast (day-ahead),0.9905913978494624
+8,DK2,2025-07,Wind production,0.9879032258064516
+8,DK2,2025-07,Imbalance price,0.9623655913978495
+8,DK2,2025-07,Day-ahead price,0.0
+8,DK2,2025-08,Wind forecast (day-ahead),0.9596774193548387
+8,DK2,2025-08,Wind production,1.0
+8,DK2,2025-08,Imbalance price,0.9556451612903226
+8,DK2,2025-08,Day-ahead price,0.0
+8,DK2,2025-09,Wind forecast (day-ahead),0.9319444444444445
+8,DK2,2025-09,Wind production,1.0
+8,DK2,2025-09,Imbalance price,0.9611111111111111
+8,DK2,2025-09,Day-ahead price,0.0
+8,DK2,2025-10,Wind forecast (day-ahead),0.9959731543624161
+8,DK2,2025-10,Wind production,1.0
+8,DK2,2025-10,Imbalance price,1.0
+8,DK2,2025-10,Day-ahead price,1.0
+8,DK2,2025-11,Wind forecast (day-ahead),1.0
+8,DK2,2025-11,Wind production,1.0
+8,DK2,2025-11,Imbalance price,0.9972222222222222
+8,DK2,2025-11,Day-ahead price,1.0
+8,DK2,2025-12,Wind forecast (day-ahead),1.0
+8,DK2,2025-12,Wind production,1.0
+8,DK2,2025-12,Imbalance price,1.0
+8,DK2,2025-12,Day-ahead price,1.0
+8,DK2,2026-01,Wind forecast (day-ahead),1.0
+8,DK2,2026-01,Wind production,1.0
+8,DK2,2026-01,Imbalance price,0.9973118279569892
+8,DK2,2026-01,Day-ahead price,1.0
+8,DK2,2026-02,Wind forecast (day-ahead),1.0
+8,DK2,2026-02,Wind production,0.9895833333333334
+8,DK2,2026-02,Imbalance price,0.9985119047619048
+8,DK2,2026-02,Day-ahead price,1.0
+8,DK2,2026-03,Wind forecast (day-ahead),1.0
+8,DK2,2026-03,Wind production,0.9861111111111112
+8,DK2,2026-03,Imbalance price,1.0
+8,DK2,2026-03,Day-ahead price,0.9953703703703703
+9,DK1,2025-03,Wind forecast (day-ahead),0.0
+9,DK1,2025-03,Wind production,0.0
+9,DK1,2025-03,Imbalance price,0.9807073954983923
+9,DK1,2025-03,Day-ahead price,0.0
+9,DK1,2025-04,Wind forecast (day-ahead),0.7
+9,DK1,2025-04,Wind production,0.7
+9,DK1,2025-04,Imbalance price,0.9805555555555555
+9,DK1,2025-04,Day-ahead price,0.0
+9,DK1,2025-05,Wind forecast (day-ahead),1.0
+9,DK1,2025-05,Wind production,0.9959677419354839
+9,DK1,2025-05,Imbalance price,0.9879032258064516
+9,DK1,2025-05,Day-ahead price,0.0
+9,DK1,2025-06,Wind forecast (day-ahead),1.0
+9,DK1,2025-06,Wind production,1.0
+9,DK1,2025-06,Imbalance price,0.9722222222222222
+9,DK1,2025-06,Day-ahead price,0.0
+9,DK1,2025-07,Wind forecast (day-ahead),1.0
+9,DK1,2025-07,Wind production,0.9959677419354839
+9,DK1,2025-07,Imbalance price,0.9852150537634409
+9,DK1,2025-07,Day-ahead price,0.0
+9,DK1,2025-08,Wind forecast (day-ahead),0.9663978494623656
+9,DK1,2025-08,Wind production,1.0
+9,DK1,2025-08,Imbalance price,0.9704301075268817
+9,DK1,2025-08,Day-ahead price,0.0
+9,DK1,2025-09,Wind forecast (day-ahead),0.9333333333333333
+9,DK1,2025-09,Wind production,1.0
+9,DK1,2025-09,Imbalance price,0.975
+9,DK1,2025-09,Day-ahead price,0.0
+9,DK1,2025-10,Wind forecast (day-ahead),1.0
+9,DK1,2025-10,Wind production,1.0
+9,DK1,2025-10,Imbalance price,1.0
+9,DK1,2025-10,Day-ahead price,0.9986577181208054
+9,DK1,2025-11,Wind forecast (day-ahead),1.0
+9,DK1,2025-11,Wind production,1.0
+9,DK1,2025-11,Imbalance price,0.9972222222222222
+9,DK1,2025-11,Day-ahead price,1.0
+9,DK1,2025-12,Wind forecast (day-ahead),1.0
+9,DK1,2025-12,Wind production,1.0
+9,DK1,2025-12,Imbalance price,1.0
+9,DK1,2025-12,Day-ahead price,1.0
+9,DK1,2026-01,Wind forecast (day-ahead),1.0
+9,DK1,2026-01,Wind production,1.0
+9,DK1,2026-01,Imbalance price,0.9973118279569892
+9,DK1,2026-01,Day-ahead price,1.0
+9,DK1,2026-02,Wind forecast (day-ahead),1.0
+9,DK1,2026-02,Wind production,1.0
+9,DK1,2026-02,Imbalance price,0.9985119047619048
+9,DK1,2026-02,Day-ahead price,1.0
+9,DK1,2026-03,Wind forecast (day-ahead),1.0
+9,DK1,2026-03,Wind production,0.9976851851851852
+9,DK1,2026-03,Imbalance price,0.9976851851851852
+9,DK1,2026-03,Day-ahead price,1.0
+9,DK2,2025-03,Wind forecast (day-ahead),0.0
+9,DK2,2025-03,Wind production,0.0
+9,DK2,2025-03,Imbalance price,0.977491961414791
+9,DK2,2025-03,Day-ahead price,0.0
+9,DK2,2025-04,Wind forecast (day-ahead),0.6972222222222222
+9,DK2,2025-04,Wind production,0.6944444444444444
+9,DK2,2025-04,Imbalance price,0.9819444444444444
+9,DK2,2025-04,Day-ahead price,0.0
+9,DK2,2025-05,Wind forecast (day-ahead),1.0
+9,DK2,2025-05,Wind production,0.9959677419354839
+9,DK2,2025-05,Imbalance price,0.9825268817204301
+9,DK2,2025-05,Day-ahead price,0.0
+9,DK2,2025-06,Wind forecast (day-ahead),0.9986111111111111
+9,DK2,2025-06,Wind production,1.0
+9,DK2,2025-06,Imbalance price,0.9541666666666667
+9,DK2,2025-06,Day-ahead price,0.0
+9,DK2,2025-07,Wind forecast (day-ahead),0.9905913978494624
+9,DK2,2025-07,Wind production,0.9879032258064516
+9,DK2,2025-07,Imbalance price,0.9623655913978495
+9,DK2,2025-07,Day-ahead price,0.0
+9,DK2,2025-08,Wind forecast (day-ahead),0.9596774193548387
+9,DK2,2025-08,Wind production,1.0
+9,DK2,2025-08,Imbalance price,0.9556451612903226
+9,DK2,2025-08,Day-ahead price,0.0
+9,DK2,2025-09,Wind forecast (day-ahead),0.9319444444444445
+9,DK2,2025-09,Wind production,1.0
+9,DK2,2025-09,Imbalance price,0.9611111111111111
+9,DK2,2025-09,Day-ahead price,0.0
+9,DK2,2025-10,Wind forecast (day-ahead),0.9959731543624161
+9,DK2,2025-10,Wind production,1.0
+9,DK2,2025-10,Imbalance price,1.0
+9,DK2,2025-10,Day-ahead price,1.0
+9,DK2,2025-11,Wind forecast (day-ahead),1.0
+9,DK2,2025-11,Wind production,1.0
+9,DK2,2025-11,Imbalance price,0.9972222222222222
+9,DK2,2025-11,Day-ahead price,1.0
+9,DK2,2025-12,Wind forecast (day-ahead),1.0
+9,DK2,2025-12,Wind production,1.0
+9,DK2,2025-12,Imbalance price,1.0
+9,DK2,2025-12,Day-ahead price,1.0
+9,DK2,2026-01,Wind forecast (day-ahead),1.0
+9,DK2,2026-01,Wind production,1.0
+9,DK2,2026-01,Imbalance price,0.9973118279569892
+9,DK2,2026-01,Day-ahead price,1.0
+9,DK2,2026-02,Wind forecast (day-ahead),1.0
+9,DK2,2026-02,Wind production,0.9895833333333334
+9,DK2,2026-02,Imbalance price,0.9985119047619048
+9,DK2,2026-02,Day-ahead price,1.0
+9,DK2,2026-03,Wind forecast (day-ahead),1.0
+9,DK2,2026-03,Wind production,0.9861111111111112
+9,DK2,2026-03,Imbalance price,1.0
+9,DK2,2026-03,Day-ahead price,0.9953703703703703

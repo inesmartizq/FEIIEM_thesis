@@ -1,0 +1,169 @@
+step,zone,spread,model,input,test,lags,Q,df,p_table,p_bootstrap,draws,failed
+16,DK1,x_da_id_spread,all,wind,"stage 2, before",-24..-1,29.63828569114439,24,0.1970308143456127,0.508,999,0
+16,DK1,x_da_id_spread,all,wind,"stage 5, before",-24..-1,29.0532196819112,24,0.21813437030183325,0.535,999,0
+16,DK1,x_da_id_spread,all,wind,"stage 5, after",0..24,32.90032080247776,24,0.10619421896163629,0.322,999,0
+16,DK1,x_da_id_spread,all,demand,"stage 2, before",-24..-1,30.515217749042385,24,0.16825760021674485,0.135,999,0
+16,DK1,x_da_id_spread,all,demand,"stage 5, before",-24..-1,29.535468485110822,24,0.2006277489987909,0.152,999,0
+16,DK1,x_da_id_spread,all,demand,"stage 5, after",0..24,22.332763001317026,24,0.5594127275564356,0.525,999,0
+16,DK1,x_id_bal_spread,all,wind,"stage 2, before",-24..-2,36.65160043824755,23,0.03534989217064824,0.31,999,0
+16,DK1,x_id_bal_spread,all,wind,"stage 5, before",-24..-1,47.72914695408194,23,0.0018117349819284133,0.032,999,0
+16,DK1,x_id_bal_spread,all,wind,"stage 5, after",0..24,20.146641187532023,22,0.5738674269218631,0.654,999,0
+16,DK1,x_id_bal_spread,all,demand,"stage 2, before",-24..-2,33.395986034883705,23,0.07441083190028494,0.168,999,0
+16,DK1,x_id_bal_spread,all,demand,"stage 5, before",-24..-1,39.21466180184589,23,0.018790827196904756,0.009,999,0
+16,DK1,x_id_bal_spread,all,demand,"stage 5, after",0..24,18.47032890522494,23,0.7315018923310249,0.64,999,0
+16,DK2,x_da_id_spread,all,wind,"stage 2, before",-24..-1,17.901058195617278,24,0.8077815018838365,0.585,999,0
+16,DK2,x_da_id_spread,all,wind,"stage 5, before",-24..-1,18.57541614860025,24,0.7742371939674959,0.582,999,0
+16,DK2,x_da_id_spread,all,wind,"stage 5, after",0..24,18.640815500175446,23,0.7218637129687133,0.286,999,0
+16,DK2,x_da_id_spread,all,demand,"stage 2, before",-24..-1,14.351374024715428,24,0.9383121100772891,0.673,999,0
+16,DK2,x_da_id_spread,all,demand,"stage 5, before",-24..-1,17.167857727296724,24,0.8414151116475859,0.532,999,0
+16,DK2,x_da_id_spread,all,demand,"stage 5, after",0..24,20.661180891708632,24,0.6586234039172303,0.17,999,0
+16,DK2,x_id_bal_spread,all,wind,"stage 2, before",-24..-2,37.17292411021243,23,0.031182895275045894,0.579,999,0
+16,DK2,x_id_bal_spread,all,wind,"stage 5, before",-24..-1,31.775073561362984,23,0.1049122855018576,0.699,999,0
+16,DK2,x_id_bal_spread,all,wind,"stage 5, after",0..24,39.98475580529965,22,0.01085613585437781,0.047,999,0
+16,DK2,x_id_bal_spread,all,demand,"stage 2, before",-24..-2,14.07522430975519,23,0.9246968479141593,0.879,999,0
+16,DK2,x_id_bal_spread,all,demand,"stage 5, before",-24..-1,16.183258287407423,23,0.8473120850258693,0.598,999,0
+16,DK2,x_id_bal_spread,all,demand,"stage 5, after",0..24,22.422613211559455,23,0.49487654913582046,0.128,999,0
+17,DK1,x_da_id_spread,all,wind,"stage 2, before",-24..-1,29.63828569114439,24,0.1970308143456127,0.504,999,0
+17,DK1,x_da_id_spread,all,wind,"stage 5, before",-24..-1,28.29343904479437,24,0.2478578177076145,0.57,999,0
+17,DK1,x_da_id_spread,all,wind,"stage 5, after",0..24,31.782454156921574,24,0.1324797086467896,0.367,999,0
+17,DK1,x_da_id_spread,all,demand,"stage 2, before",-24..-1,30.515217749042385,24,0.16825760021674485,0.136,999,0
+17,DK1,x_da_id_spread,all,demand,"stage 5, before",-24..-1,29.906801162302482,24,0.1878599697119531,0.146,999,0
+17,DK1,x_da_id_spread,all,demand,"stage 5, after",0..24,22.47820428296498,24,0.5507476537045979,0.531,999,0
+17,DK1,x_da_id_spread,all,solar,"stage 2, before",-24..-1,46.06203398087747,24,0.004351655457646605,0.021,999,0
+17,DK1,x_da_id_spread,all,solar,"stage 5, before",-24..-1,41.62288008235742,24,0.014217267820528625,0.032,999,0
+17,DK1,x_da_id_spread,all,solar,"stage 5, after",0..24,46.834156724600234,24,0.0035094194835702535,0.09,999,0
+17,DK1,x_id_bal_spread,all,wind,"stage 2, before",-24..-2,36.65160043824755,23,0.03534989217064824,0.313,999,0
+17,DK1,x_id_bal_spread,all,wind,"stage 5, before",-24..-1,46.68433936618102,23,0.002456381064052741,0.039,999,0
+17,DK1,x_id_bal_spread,all,wind,"stage 5, after",0..24,20.988769088752594,22,0.5214323222564875,0.6,999,0
+17,DK1,x_id_bal_spread,all,demand,"stage 2, before",-24..-2,33.395986034883705,23,0.07441083190028494,0.169,999,0
+17,DK1,x_id_bal_spread,all,demand,"stage 5, before",-24..-1,39.95902431583196,23,0.01553239126530864,0.007,999,0
+17,DK1,x_id_bal_spread,all,demand,"stage 5, after",0..24,18.933057367786873,23,0.705103204307066,0.613,999,0
+17,DK1,x_id_bal_spread,all,solar,"stage 2, before",-24..-1,26.48355767723077,24,0.32909423014129396,0.836,999,0
+17,DK1,x_id_bal_spread,all,solar,"stage 5, before",-24..-1,31.962426176387538,24,0.12792717619296576,0.73,999,0
+17,DK1,x_id_bal_spread,all,solar,"stage 5, after",0..24,32.89955269688149,24,0.10621069756740945,0.397,999,0
+17,DK2,x_da_id_spread,all,wind,"stage 2, before",-24..-1,17.90125922871221,24,0.8077718578829405,0.589,999,0
+17,DK2,x_da_id_spread,all,wind,"stage 5, before",-24..-1,18.28449414337831,24,0.7889935398623474,0.598,999,0
+17,DK2,x_da_id_spread,all,wind,"stage 5, after",0..24,19.022331693405572,23,0.6999276822451106,0.267,999,0
+17,DK2,x_da_id_spread,all,demand,"stage 2, before",-24..-1,14.355026313179998,24,0.9382211757724144,0.674,999,0
+17,DK2,x_da_id_spread,all,demand,"stage 5, before",-24..-1,17.394353921303967,24,0.8313626892027918,0.51,999,0
+17,DK2,x_da_id_spread,all,demand,"stage 5, after",0..24,21.048127095123757,24,0.6358844362629279,0.151,999,0
+17,DK2,x_da_id_spread,all,solar,"stage 2, before",-24..-1,18.437613563616942,24,0.7812787092251569,0.873,999,0
+17,DK2,x_da_id_spread,all,solar,"stage 5, before",-24..-1,24.48464179925651,24,0.4341817306075583,0.693,999,0
+17,DK2,x_da_id_spread,all,solar,"stage 5, after",0..24,18.816390032078637,24,0.7617093422164498,0.751,999,0
+17,DK2,x_id_bal_spread,all,wind,"stage 2, before",-24..-2,37.168001571983595,23,0.031220085900428282,0.58,999,0
+17,DK2,x_id_bal_spread,all,wind,"stage 5, before",-24..-1,31.533944660171294,23,0.11023069150508197,0.703,999,0
+17,DK2,x_id_bal_spread,all,wind,"stage 5, after",0..24,39.05750134213881,22,0.013899430761806756,0.059,999,0
+17,DK2,x_id_bal_spread,all,demand,"stage 2, before",-24..-2,14.057999836150607,23,0.9251983110412291,0.887,999,0
+17,DK2,x_id_bal_spread,all,demand,"stage 5, before",-24..-1,15.865237313775674,23,0.8609767295587295,0.644,999,0
+17,DK2,x_id_bal_spread,all,demand,"stage 5, after",0..24,22.35425049293837,23,0.49896076948736956,0.129,999,0
+17,DK2,x_id_bal_spread,all,solar,"stage 2, before",-24..-1,22.66325292781527,24,0.539742733805048,0.921,999,0
+17,DK2,x_id_bal_spread,all,solar,"stage 5, before",-24..-1,25.57215461038601,24,0.3752244896558106,0.869,999,0
+17,DK2,x_id_bal_spread,all,solar,"stage 5, after",0..24,32.041102334115386,23,0.09929163094489436,0.372,999,0
+18,DK1,x_da_id_spread,all,wind,"stage 2, before",-24..-1,29.63828569114439,24,0.1970308143456127,0.504,999,0
+18,DK1,x_da_id_spread,all,wind,"stage 5, before",-24..-1,28.29343904479437,24,0.2478578177076145,0.57,999,0
+18,DK1,x_da_id_spread,all,wind,"stage 5, after",0..24,31.782454156921574,24,0.1324797086467896,0.367,999,0
+18,DK1,x_da_id_spread,all,demand,"stage 2, before",-24..-1,30.515217749042385,24,0.16825760021674485,0.136,999,0
+18,DK1,x_da_id_spread,all,demand,"stage 5, before",-24..-1,29.906801162302482,24,0.1878599697119531,0.146,999,0
+18,DK1,x_da_id_spread,all,demand,"stage 5, after",0..24,22.47820428296498,24,0.5507476537045979,0.531,999,0
+18,DK1,x_da_id_spread,all,solar,"stage 2, before",-24..-1,46.06203398087747,24,0.004351655457646605,0.021,999,0
+18,DK1,x_da_id_spread,all,solar,"stage 5, before",-24..-1,41.62288008235742,24,0.014217267820528625,0.032,999,0
+18,DK1,x_da_id_spread,all,solar,"stage 5, after",0..24,46.834156724600234,24,0.0035094194835702535,0.09,999,0
+18,DK1,x_id_bal_spread,all,wind,"stage 2, before",-24..-2,36.65160043824755,23,0.03534989217064824,0.313,999,0
+18,DK1,x_id_bal_spread,all,wind,"stage 5, before",-24..-1,46.68433936618102,23,0.002456381064052741,0.039,999,0
+18,DK1,x_id_bal_spread,all,wind,"stage 5, after",0..24,20.988769088752594,22,0.5214323222564875,0.6,999,0
+18,DK1,x_id_bal_spread,all,demand,"stage 2, before",-24..-2,33.395986034883705,23,0.07441083190028494,0.169,999,0
+18,DK1,x_id_bal_spread,all,demand,"stage 5, before",-24..-1,39.95902431583196,23,0.01553239126530864,0.007,999,0
+18,DK1,x_id_bal_spread,all,demand,"stage 5, after",0..24,18.933057367786873,23,0.705103204307066,0.613,999,0
+18,DK1,x_id_bal_spread,all,solar,"stage 2, before",-24..-1,26.48355767723077,24,0.32909423014129396,0.836,999,0
+18,DK1,x_id_bal_spread,all,solar,"stage 5, before",-24..-1,31.962426176387538,24,0.12792717619296576,0.73,999,0
+18,DK1,x_id_bal_spread,all,solar,"stage 5, after",0..24,32.89955269688149,24,0.10621069756740945,0.397,999,0
+18,DK2,x_da_id_spread,all,wind,"stage 2, before",-24..-1,17.90125922871221,24,0.8077718578829405,0.589,999,0
+18,DK2,x_da_id_spread,all,wind,"stage 5, before",-24..-1,18.28449414337831,24,0.7889935398623474,0.598,999,0
+18,DK2,x_da_id_spread,all,wind,"stage 5, after",0..24,19.022331693405572,23,0.6999276822451106,0.267,999,0
+18,DK2,x_da_id_spread,all,demand,"stage 2, before",-24..-1,14.355026313179998,24,0.9382211757724144,0.674,999,0
+18,DK2,x_da_id_spread,all,demand,"stage 5, before",-24..-1,17.394353921303967,24,0.8313626892027918,0.51,999,0
+18,DK2,x_da_id_spread,all,demand,"stage 5, after",0..24,21.048127095123757,24,0.6358844362629279,0.151,999,0
+18,DK2,x_da_id_spread,all,solar,"stage 2, before",-24..-1,18.437613563616942,24,0.7812787092251569,0.873,999,0
+18,DK2,x_da_id_spread,all,solar,"stage 5, before",-24..-1,24.48464179925651,24,0.4341817306075583,0.693,999,0
+18,DK2,x_da_id_spread,all,solar,"stage 5, after",0..24,18.816390032078637,24,0.7617093422164498,0.751,999,0
+18,DK2,x_id_bal_spread,all,wind,"stage 2, before",-24..-2,37.168001571983595,23,0.031220085900428282,0.58,999,0
+18,DK2,x_id_bal_spread,all,wind,"stage 5, before",-24..-1,31.533944660171294,23,0.11023069150508197,0.703,999,0
+18,DK2,x_id_bal_spread,all,wind,"stage 5, after",0..24,39.05750134213881,22,0.013899430761806756,0.059,999,0
+18,DK2,x_id_bal_spread,all,demand,"stage 2, before",-24..-2,14.057999836150607,23,0.9251983110412291,0.887,999,0
+18,DK2,x_id_bal_spread,all,demand,"stage 5, before",-24..-1,15.865237313775674,23,0.8609767295587295,0.644,999,0
+18,DK2,x_id_bal_spread,all,demand,"stage 5, after",0..24,22.35425049293837,23,0.49896076948736956,0.129,999,0
+18,DK2,x_id_bal_spread,all,solar,"stage 2, before",-24..-1,22.66325292781527,24,0.539742733805048,0.921,999,0
+18,DK2,x_id_bal_spread,all,solar,"stage 5, before",-24..-1,25.57215461038601,24,0.3752244896558106,0.869,999,0
+18,DK2,x_id_bal_spread,all,solar,"stage 5, after",0..24,32.041102334115386,23,0.09929163094489436,0.372,999,0
+18,DK1,x_da_id_spread,demand alone,demand,"stage 2, before",-24..-1,30.515217749042385,24,0.16825760021674485,0.124,999,0
+18,DK1,x_da_id_spread,demand alone,demand,"stage 5, before",-24..-1,29.57916041333391,24,0.19909344617760336,0.138,999,0
+18,DK1,x_da_id_spread,demand alone,demand,"stage 5, after",0..24,22.747237809355912,24,0.5347574537151696,0.523,999,0
+18,DK1,x_id_bal_spread,demand alone,demand,"stage 2, before",-24..-2,33.395986034883705,23,0.07441083190028494,0.156,999,0
+18,DK1,x_id_bal_spread,demand alone,demand,"stage 5, before",-24..-1,36.9733359817372,23,0.03272312849460109,0.031,999,0
+18,DK1,x_id_bal_spread,demand alone,demand,"stage 5, after",0..24,17.957183541505657,23,0.7598076431665485,0.705,999,0
+18,DK2,x_da_id_spread,demand alone,demand,"stage 2, before",-24..-1,14.355026313179998,24,0.9382211757724144,0.683,999,0
+18,DK2,x_da_id_spread,demand alone,demand,"stage 5, before",-24..-1,17.80579158624421,24,0.8123265300825077,0.469,999,0
+18,DK2,x_da_id_spread,demand alone,demand,"stage 5, after",0..24,21.27893164201908,24,0.6222206068095937,0.145,999,0
+18,DK2,x_id_bal_spread,demand alone,demand,"stage 2, before",-24..-2,14.057999836150607,23,0.9251983110412291,0.809,999,0
+18,DK2,x_id_bal_spread,demand alone,demand,"stage 5, before",-24..-1,14.206487527991257,23,0.9208053111919311,0.762,999,0
+18,DK2,x_id_bal_spread,demand alone,demand,"stage 5, after",0..24,21.844428423015135,23,0.5296595802878155,0.189,999,0
+18,DK1,x_da_id_spread,solar alone,solar,"stage 2, before",-24..-1,46.06203398087747,24,0.004351655457646605,0.022,999,0
+18,DK1,x_da_id_spread,solar alone,solar,"stage 5, before",-24..-1,41.235226105788776,24,0.01569369202177305,0.044,999,0
+18,DK1,x_da_id_spread,solar alone,solar,"stage 5, after",0..24,48.10347287230719,24,0.002450708399672996,0.065,999,0
+18,DK1,x_id_bal_spread,solar alone,solar,"stage 2, before",-24..-1,26.48355767723077,24,0.32909423014129396,0.836,999,0
+18,DK1,x_id_bal_spread,solar alone,solar,"stage 5, before",-24..-1,31.82888201159201,24,0.13129312016353897,0.757,999,0
+18,DK1,x_id_bal_spread,solar alone,solar,"stage 5, after",0..24,29.74015371343297,22,0.12491800804214975,0.452,999,0
+18,DK2,x_da_id_spread,solar alone,solar,"stage 2, before",-24..-1,18.437613563616942,24,0.7812787092251569,0.866,999,0
+18,DK2,x_da_id_spread,solar alone,solar,"stage 5, before",-24..-1,24.103578439837168,24,0.45568727193311725,0.683,999,0
+18,DK2,x_da_id_spread,solar alone,solar,"stage 5, after",0..24,20.152116993930292,24,0.6880934648671306,0.677,999,0
+18,DK2,x_id_bal_spread,solar alone,solar,"stage 2, before",-24..-1,22.66325292781527,24,0.539742733805048,0.935,999,0
+18,DK2,x_id_bal_spread,solar alone,solar,"stage 5, before",-24..-1,28.013509234090286,24,0.2594705241029498,0.802,999,0
+18,DK2,x_id_bal_spread,solar alone,solar,"stage 5, after",0..24,33.33117610761887,23,0.07546722587504522,0.32,999,0
+18,DK1,x_da_id_spread,wind alone,wind,"stage 2, before",-24..-1,29.63828569114439,24,0.1970308143456127,0.531,999,0
+18,DK1,x_da_id_spread,wind alone,wind,"stage 5, before",-24..-1,28.904463477365645,24,0.22374712053094706,0.565,999,0
+18,DK1,x_da_id_spread,wind alone,wind,"stage 5, after",0..24,32.9601521536155,24,0.10491705216153657,0.322,999,0
+18,DK1,x_id_bal_spread,wind alone,wind,"stage 2, before",-24..-2,36.65160043824755,23,0.03534989217064824,0.305,999,0
+18,DK1,x_id_bal_spread,wind alone,wind,"stage 5, before",-24..-1,49.04945393362108,23,0.001225663685992533,0.026,999,0
+18,DK1,x_id_bal_spread,wind alone,wind,"stage 5, after",0..24,20.932429203245757,22,0.52491747927837,0.601,999,0
+18,DK2,x_da_id_spread,wind alone,wind,"stage 2, before",-24..-1,17.90125922871221,24,0.8077718578829405,0.608,999,0
+18,DK2,x_da_id_spread,wind alone,wind,"stage 5, before",-24..-1,18.33333273480135,24,0.7865455775152126,0.611,999,0
+18,DK2,x_da_id_spread,wind alone,wind,"stage 5, after",0..24,18.55921955062184,23,0.7264901037409551,0.281,999,0
+18,DK2,x_id_bal_spread,wind alone,wind,"stage 2, before",-24..-2,37.168001571983595,23,0.031220085900428282,0.593,999,0
+18,DK2,x_id_bal_spread,wind alone,wind,"stage 5, before",-24..-1,31.781655884306847,23,0.10477011635842845,0.684,999,0
+18,DK2,x_id_bal_spread,wind alone,wind,"stage 5, after",0..24,40.382411941763095,22,0.00975126950279449,0.063,999,0
+19,DK1,x_da_id_spread,all,wind,"stage 2, before",-24..-1,29.63828569114439,24,0.1970308143456127,0.504,999,0
+19,DK1,x_da_id_spread,all,wind,"stage 5, before",-24..-1,28.29343904479437,24,0.2478578177076145,0.57,999,0
+19,DK1,x_da_id_spread,all,wind,"stage 5, after",0..24,31.782454156921574,24,0.1324797086467896,0.367,999,0
+19,DK1,x_da_id_spread,all,demand,"stage 2, before",-24..-1,30.515217749042385,24,0.16825760021674485,0.136,999,0
+19,DK1,x_da_id_spread,all,demand,"stage 5, before",-24..-1,29.906801162302482,24,0.1878599697119531,0.146,999,0
+19,DK1,x_da_id_spread,all,demand,"stage 5, after",0..24,22.47820428296498,24,0.5507476537045979,0.531,999,0
+19,DK1,x_da_id_spread,all,solar,"stage 2, before",-24..-1,46.06203398087747,24,0.004351655457646605,0.021,999,0
+19,DK1,x_da_id_spread,all,solar,"stage 5, before",-24..-1,41.62288008235742,24,0.014217267820528625,0.032,999,0
+19,DK1,x_da_id_spread,all,solar,"stage 5, after",0..24,46.834156724600234,24,0.0035094194835702535,0.09,999,0
+19,DK1,x_id_bal_spread,all,wind,"stage 2, before",-24..-2,36.65160043824755,23,0.03534989217064824,0.313,999,0
+19,DK1,x_id_bal_spread,all,wind,"stage 5, before",-24..-1,46.68433936618102,23,0.002456381064052741,0.039,999,0
+19,DK1,x_id_bal_spread,all,wind,"stage 5, after",0..24,20.988769088752594,22,0.5214323222564875,0.6,999,0
+19,DK1,x_id_bal_spread,all,demand,"stage 2, before",-24..-2,33.395986034883705,23,0.07441083190028494,0.169,999,0
+19,DK1,x_id_bal_spread,all,demand,"stage 5, before",-24..-1,39.95902431583196,23,0.01553239126530864,0.007,999,0
+19,DK1,x_id_bal_spread,all,demand,"stage 5, after",0..24,18.933057367786873,23,0.705103204307066,0.613,999,0
+19,DK1,x_id_bal_spread,all,solar,"stage 2, before",-24..-1,26.48355767723077,24,0.32909423014129396,0.836,999,0
+19,DK1,x_id_bal_spread,all,solar,"stage 5, before",-24..-1,31.962426176387538,24,0.12792717619296576,0.73,999,0
+19,DK1,x_id_bal_spread,all,solar,"stage 5, after",0..24,32.89955269688149,24,0.10621069756740945,0.397,999,0
+19,DK2,x_da_id_spread,all,wind,"stage 2, before",-24..-1,17.90125922871221,24,0.8077718578829405,0.589,999,0
+19,DK2,x_da_id_spread,all,wind,"stage 5, before",-24..-1,18.28449414337831,24,0.7889935398623474,0.598,999,0
+19,DK2,x_da_id_spread,all,wind,"stage 5, after",0..24,19.022331693405572,23,0.6999276822451106,0.267,999,0
+19,DK2,x_da_id_spread,all,demand,"stage 2, before",-24..-1,14.355026313179998,24,0.9382211757724144,0.674,999,0
+19,DK2,x_da_id_spread,all,demand,"stage 5, before",-24..-1,17.394353921303967,24,0.8313626892027918,0.51,999,0
+19,DK2,x_da_id_spread,all,demand,"stage 5, after",0..24,21.048127095123757,24,0.6358844362629279,0.151,999,0
+19,DK2,x_da_id_spread,all,solar,"stage 2, before",-24..-1,18.437613563616942,24,0.7812787092251569,0.873,999,0
+19,DK2,x_da_id_spread,all,solar,"stage 5, before",-24..-1,24.48464179925651,24,0.4341817306075583,0.693,999,0
+19,DK2,x_da_id_spread,all,solar,"stage 5, after",0..24,18.816390032078637,24,0.7617093422164498,0.751,999,0
+19,DK2,x_id_bal_spread,all,wind,"stage 2, before",-24..-2,37.168001571983595,23,0.031220085900428282,0.58,999,0
+19,DK2,x_id_bal_spread,all,wind,"stage 5, before",-24..-1,31.533944660171294,23,0.11023069150508197,0.703,999,0
+19,DK2,x_id_bal_spread,all,wind,"stage 5, after",0..24,39.05750134213881,22,0.013899430761806756,0.059,999,0
+19,DK2,x_id_bal_spread,all,demand,"stage 2, before",-24..-2,14.057999836150607,23,0.9251983110412291,0.887,999,0
+19,DK2,x_id_bal_spread,all,demand,"stage 5, before",-24..-1,15.865237313775674,23,0.8609767295587295,0.644,999,0
+19,DK2,x_id_bal_spread,all,demand,"stage 5, after",0..24,22.35425049293837,23,0.49896076948736956,0.129,999,0
+19,DK2,x_id_bal_spread,all,solar,"stage 2, before",-24..-1,22.66325292781527,24,0.539742733805048,0.921,999,0
+19,DK2,x_id_bal_spread,all,solar,"stage 5, before",-24..-1,25.57215461038601,24,0.3752244896558106,0.869,999,0
+19,DK2,x_id_bal_spread,all,solar,"stage 5, after",0..24,32.041102334115386,23,0.09929163094489436,0.372,999,0

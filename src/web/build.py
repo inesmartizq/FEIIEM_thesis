@@ -189,19 +189,57 @@ EQUATIONS = {
                    r"\qquad s_g = \sum_{t\,\in\,g} z_t\,\hat{\varepsilon}_t",
     "nm_huber": r"\min\ \sum_t w_t\,\varepsilon_t^{2},\qquad w_t = \min\{\,1,\ c\,\hat{s}\,/\,|\varepsilon_t|\,\},"
                 r"\qquad c = 1.345",
-    # the new model, applied (transfer_function step): stage 1, the wind error as the one input
-    "ap_hk": r"\hat{h}_k = \hat{\rho}_{\alpha\beta}(k)\,\dfrac{\hat{\sigma}_\beta}{\hat{\sigma}_\alpha},\qquad"
-             r" \mathrm{band:}\ \ \pm\dfrac{2}{\sqrt{N}}\,\dfrac{\hat{\sigma}_\beta}{\hat{\sigma}_\alpha}",
-    "ap_pem": r"\hat{\theta} = \mathrm{arg\,min}_{\theta}\ \sum_{g}\ \sum_{t\,\in\,g}\dfrac{\varepsilon_t(\theta)^2}"
-              r"{\hat{\sigma}_g^2},\qquad \varepsilon_t(\theta) = \varphi_g(B)\,u_t,\qquad"
-              r" u_t = Y_t - \mu_g(t) - \dfrac{\omega(B)}{\delta(B)}\,X_t",
-    "ap_model": r"Y_t = \mu_g(t) + (\omega_0 + \omega_1 B + \omega_2 B^2)\,X_t + N_t,\qquad"
-                r" (1 - \phi_g B)\,N_t = \varepsilon_t,\qquad \mathrm{Var}(\varepsilon_t) = \sigma_g^2",
-    "ap_innov": r"X_t = \dfrac{1}{\pi(B)}\,\alpha_t\quad\Rightarrow\quad Y_t = \dfrac{\omega(B)}{\delta(B)\,\pi(B)}"
-                r"\,\alpha_t + \cdots = (g_0 + g_1 B + g_2 B^2 + \cdots)\,\alpha_t + \cdots",
-    "ap_qx": r"Q_{\varepsilon\alpha} = N\sum_{k=0}^{m}\hat{\rho}_{\varepsilon\alpha}(k)^2\ \overset{a}{\sim}\ "
-             r"\chi^2(m - r - s),\qquad \tilde{Q} = \sum_{k}\,(\,\hat{\rho}(k)\,/\,\widehat{\mathrm{se}}(k)\,)^2,"
-             r"\qquad \widehat{\mathrm{se}}(k) = \dfrac{\sqrt{\sum_t u_t^2\,v_{t+k}^2}}{\sqrt{\sum_t u_t^2\ \sum_t v_t^2}}",
+    # the new model (tf_step_1 .. tf_step_6): the transfer function estimated step by step, the simplest version
+    "tf_goal": r"Y_t = c + h_0\,X_t + h_1\,X_{t-1} + h_2\,X_{t-2} + \cdots + N_t",
+    "tf_filter": r"\pi(B)\,X_t = X_t - c - \sum_{l} a_l\,X_{t-l} = \alpha_t\qquad"
+                 r"(l = 1, \ldots, p;\ \ 24d, \ldots, 24d + p;\ \ 168, \ldots, 168 + p)",
+    "tf_hk": r"\beta_t = \pi(B)\,Y_t,\qquad \hat{h}_k = r_{\alpha\beta}(k)\,\dfrac{s_\beta}{s_\alpha},\qquad"
+             r"\mathrm{significant\ if}\ \ |r_{\alpha\beta}(k)| > \dfrac{2}{\sqrt{N}}",
+    "tf_prelim": r"Y_t = c + \sum_{k=b}^{b+s} w_k\,X_{t-k} + N_t,\qquad \varphi(B)\,N_t = N_t - \sum_l \varphi_l\,N_{t-l}"
+                 r" = \varepsilon_t",
+    "tf_model": r"Y_t = c + \dfrac{\omega_0 + \omega_1 B + \cdots + \omega_s B^s}{1 + \delta_1 B}\,X_{t-b} + N_t,\qquad"
+                r"\varphi(B)\,N_t = \varepsilon_t",
+    "tf_pem": r"\varepsilon_t(\theta) = \varphi(B)\left[Y_t - c - \dfrac{\omega(B)}{\delta(B)}\,X_{t-b}\right],\qquad"
+              r"\hat{\theta} = \mathrm{arg\,min}_{\theta}\ \sum_t \varepsilon_t(\theta)^2",
+    "tf_lb": r"Q = N(N + 2)\sum_{k=1}^{m}\dfrac{r_{\varepsilon\varepsilon}(k)^2}{N - k}\ \ \overset{a}{\sim}\ \ "
+             r"\chi^2(m - n_\varphi)",
+    "tf_qx": r"Q_{+} = N\sum_{k=0}^{24} r_{\alpha\varepsilon}(k)^2\ \overset{a}{\sim}\ \chi^2(25 - n_\omega - r),\qquad"
+             r"Q_{-} = N\sum_{k=1}^{24} r_{\alpha\varepsilon}(-k)^2\ \overset{a}{\sim}\ \chi^2(24)",
+    "tf_fall": r"F = \dfrac{(S_0 - S_1)\,/\,q}{S_1\,/\,(N - n)}\ \overset{a}{\sim}\ F(q,\ N - n),\qquad"
+               r"\mathrm{fall} = 1 - \dfrac{\hat{\sigma}^2_1}{\hat{\sigma}^2_0}",
+    # the new model, step 4: one more response coefficient one day after the wind error
+    "tf_day": r"\omega(B) = \omega_0 + \omega_1 B + \cdots + \omega_s B^s + \omega_{24}\,B^{24}",
+    # choosing the model, section 10: the proposed threshold for a relevant effect, on Cohen's f^2
+    "nm_relevance": r"f^2 = \dfrac{S_0 - S_1}{S_1} = \dfrac{\mathrm{fall}}{1 - \mathrm{fall}},\qquad"
+                    r"F = f^2\,\dfrac{N - n}{q},\qquad \mathrm{relevant\ if}\ f^2 \geq 0.02",
+    # the variability of the spreads (Part 5): the size of the prediction errors against the wind error by its sign
+    # (step 21), and the swing of the imbalance price within the hour (step 22)
+    "vol_size": r"|\hat{\varepsilon}_t| = \gamma_0 + \mu_{\mathrm{hour}(t)} + \mu_{\mathrm{month}(t)}"
+                r" + \gamma^{+} X^{+}_t + \gamma^{-} X^{-}_t + v_t,\qquad X^{+}_t = \max(X_t, 0),\quad"
+                r" X^{-}_t = \max(-X_t, 0)",
+    "vol_swing": r"\mathrm{swing}_t = \sqrt{\frac{1}{4} \sum_{q=1}^{4} \left(P^{\mathrm{BAL}}_{t,q}"
+                 r" - \bar{P}^{\mathrm{BAL}}_t\right)^2}",
+    # the multiple-input model (step 17 on): one response per input, all estimated together (Madsen 2008, 8.5)
+    "mtf_model": r"Y_t = c + \sum_{j} \dfrac{\omega_j(B)}{\delta_j(B)}\,X^{j}_{t-b_j}"
+                 r" + \sum_{j} \sum_{k \geq 1} \omega^{j}_{-k}\,X^{j}_{t+k} + N_t,\qquad \phi(B)\,N_t = \varepsilon_t",
+    "mtf_ftest": r"F_j = \dfrac{(S_{-j} - S)\,/\,q_j}{S\,/\,(N - n)},\qquad \mathrm{fall}_j = 1 - \dfrac{S}{S_{-j}},"
+                 r"\qquad f^2_j = \dfrac{S_{-j}}{S} - 1",
+    # the new model, step 15 (16 on the page): the fall on hours not used for estimation, group g of days left out
+    "tf_holdout": r"\mathrm{MSE}_{j} = \dfrac{1}{N_g} \sum_{t\,\in\,g} \hat{\varepsilon}^{\,2}_{j,t}\ \ (\mathrm{fitted\ without}\ g),"
+                  r"\qquad \mathrm{fall}_{\mathrm{out}} = 1 - \dfrac{\mathrm{MSE}_1}{\mathrm{MSE}_0}",
+    # the new model, step 10 (11 on the page): the response may start one hour before the wind error (the lead)
+    "tf_lead": r"Y_t = c + \dfrac{\omega(B)}{\delta(B)}\,X_{t-b} + \omega_{-1}\,X_{t+1} + N_t",
+    # the new model, step 7: the wind error split by Energinet's 1-hour-ahead forecast, and the model with two inputs
+    "tf_split": r"X_t = R_t + S_t,\quad R_t = F^{\mathrm{DA}}_t - F^{\mathrm{1h}}_t,\quad S_t = F^{\mathrm{1h}}_t - A_t,"
+                r"\qquad Y_t = c + \dfrac{\omega_R(B)}{\delta_R(B)}\,R_{t-b} + \dfrac{\omega_S(B)}{\delta_S(B)}\,S_{t-b}"
+                r" + N_t",
+    # the new model, step 6: the response with the links of the failed open-loop tests added
+    "tf_links": r"u_t = \dfrac{\omega(B)}{\delta(B)}\,X_{t-b} + \gamma_{-1}\,X_{t+1} + \gamma_{6}\,X_{t-6}"
+                r" + \gamma_{24}\,X_{t-24}",
+    # the new model, step 5: the bracket of Theorem 9.6 for the standard error of a response coefficient
+    "tf_se_bracket": r"\hat{\theta}_j - \theta_j \approx -\dfrac{\sum_t g_t\,\varepsilon_t}{\sum_t g_t^2},\qquad"
+                     r"\mathrm{bracket}_j = 1 + 2\sum_{h=1}^{200} r_{gg}(h)\,r_{\varepsilon\varepsilon}(h),\qquad"
+                     r"\mathrm{se}_j^{\mathrm{memory}} = \mathrm{se}_j\,\sqrt{\mathrm{bracket}_j}",
     "cl_segment": r"Y_t = \mu_g(t) + \sum_{k=0}^{s}\omega_{g,k}\,X_{t-k} + N_t,\qquad \varphi_g(B)\,N_t = \varepsilon_t,"
                   r"\quad \mathrm{Var}(\varepsilon_t) = \sigma_g^2,\qquad t\ \mathrm{in\ segment}\ g",
     "cl_wls": r"\tilde{Y}_t = \dfrac{\hat{\varphi}_g(B)\,Y_t}{\hat{\sigma}_g},\qquad"
@@ -276,7 +314,8 @@ RESULT_FILES = {
     "irf_robustness": "varx/irf_robustness.csv", "irf": "varx/impulse_responses.csv",
 }
 # the CSV files of the step-by-step VAR, under plots/<name>/: one folder per step (var_step_0, var_step_1, ...),
-# read together into one table per kind, with the step's name from its folder (var_step_0 -> "Step 0")
+# read together into one table per kind, with the step's name from its folder (var_step_0 -> "Step 0"). The page
+# counts from 1 and shows "Step 0" as "Step 1" (app.js, stepLabel); the steps of the new model likewise as step + 1
 VAR_FILES = {"steps": "var_step_*/variables.csv", "orders": "var_step_*/orders.csv",
              "checks": "var_step_*/checks.csv", "granger": "var_step_*/granger.csv", "responses": "var_step_*/irf.csv",
              "sensitivity": "var_step_*/sensitivity.csv", "sensitivity_granger": "var_step_*/sensitivity_granger.csv",
@@ -303,12 +342,46 @@ LOOP_FILES = {"calendar": "open_loop/calendar.csv", "autocorrelation": "open_loo
               "loop": "open_loop/loop.csv", "same_hour": "open_loop/same_hour.csv", "weekly": "open_loop/weekly.csv",
               "options": "open_loop/options.csv", "market_events": "open_loop/events.csv",
               "segments": "open_loop/segments.csv", "segment_tests": "open_loop/segment_tests.csv"}
-# the CSV files of the transfer_function step (the new model, applied), under plots/<name>/
-APPLIED_FILES = {"identification": "transfer_function/identification.csv", "noise": "transfer_function/noise.csv",
-                 "candidates": "transfer_function/candidates.csv", "estimates": "transfer_function/estimates.csv",
-                 "response": "transfer_function/response.csv", "effects": "transfer_function/effects.csv",
-                 "variance": "transfer_function/variance.csv", "checks": "transfer_function/checks.csv",
-                 "check_series": "transfer_function/check_series.csv", "crossval": "transfer_function/crossval.csv"}
+# the CSV files of the tf_step_<n> steps (the new model, estimated step by step), under plots/<name>/
+TF_FILES = {"means": "tf_step_1/calendar.csv", "spread_means": "tf_step_2/calendar.csv",
+            "filter_candidates": "tf_step_1/candidates.csv", "filter": "tf_step_1/filter.csv",
+            "filter_acf": "tf_step_1/acf.csv", "whiteness": "tf_step_1/whiteness.csv", "week": "tf_step_1/week.csv",
+            "ccf": "tf_step_2/ccf.csv", "impulse": "tf_step_2/impulse.csv", "shape": "tf_step_2/shape.csv",
+            "preliminary": "tf_step_3/preliminary.csv", "noise_candidates": "tf_step_3/candidates.csv",
+            "noise": "tf_step_3/noise.csv", "noise_acf": "tf_step_3/acf.csv",
+            "candidates": "tf_step_4/candidates.csv", "estimates": "tf_step_4/estimates.csv",
+            "sensitivity": "tf_step_4/sensitivity.csv", "link": "tf_step_5/link.csv",
+            "split_checks": "tf_step_5/split_checks.csv", "split_white": "tf_step_1/whiteness_split.csv",
+            "quarter_ccf": "tf_step_5/quarter_ccf.csv", "quarter_tests": "tf_step_5/quarter_tests.csv",
+            "quarter_resolution": "tf_step_5/quarter_resolution.csv",
+            "segments": "tf_step_4/segments.csv", "segment_tests": "tf_step_4/segment_tests.csv",
+            "typical": "tf_step_4/typical.csv",   # step 14 on the page: the Huber estimate and the capped spreads
+            "check_acf": "tf_step_5/acf.csv", "check_ccf": "tf_step_5/ccf.csv", "checks": "tf_step_5/checks.csv",
+            "response": "tf_step_6/response.csv", "effects": "tf_step_6/effects.csv",
+            # step 13 on the page (code step 12): the block wild bootstrap (tf_bootstrap.py); None until it has run
+            "boot_coefficients": "tf_bootstrap/coefficients.csv", "boot_response": "tf_bootstrap/response.csv",
+            "boot_ftest": "tf_bootstrap/ftest.csv", "boot_segments": "tf_bootstrap/segment_tests.csv",
+            # step 15 on the page: the tests of stages 2 and 5 and the links with the bootstrap's yardstick
+            "boot_cross": "tf_bootstrap/cross_tests.csv", "boot_band": "tf_bootstrap/cross_band.csv",
+            "boot_links": "tf_bootstrap/links.csv",
+            "crossval": "tf_step_6/crossval.csv"}   # step 16 on the page: the hours not used for estimation
+# the CSV files of the multiple-input model (mtf_step_<n>, mtf_bootstrap; from step 17 on the page)
+MTF_FILES = {"filter": "mtf_step_1/filter.csv", "whiteness": "mtf_step_1/whiteness.csv",
+             "inputs": "mtf_step_1/inputs.csv", "ccf": "mtf_step_2/ccf.csv", "shape": "mtf_step_2/shape.csv",
+             "noise": "mtf_step_3/noise.csv", "candidates": "mtf_step_4/candidates.csv",
+             "model": "mtf_step_4/model.csv", "estimates": "mtf_step_4/estimates.csv",
+             "checks": "mtf_step_5/checks.csv", "check_ccf": "mtf_step_5/ccf.csv", "check_acf": "mtf_step_5/acf.csv",
+             "response": "mtf_step_6/response.csv", "effects": "mtf_step_6/effects.csv",
+             "crossval": "mtf_step_6/crossval.csv",
+             "boot_coefficients": "mtf_bootstrap/coefficients.csv", "boot_response": "mtf_bootstrap/response.csv",
+             "boot_ftest": "mtf_bootstrap/ftest.csv", "boot_cross": "mtf_bootstrap/cross_tests.csv",
+             "boot_band": "mtf_bootstrap/cross_band.csv", "boot_links": "mtf_bootstrap/links.csv",
+             # step 20 on the page: the market redesign (mtf_segments.py)
+             "seg_tests": "mtf_segments/segment_tests.csv", "seg_estimates": "mtf_segments/segments.csv"}
+# the variability of the spreads (Part 5; vol_errors.py, step 21 on the page, and vol_swing.py, step 22)
+VOL_FILES = {"err_bins": "vol_errors/bins.csv", "err_tests": "vol_errors/tests.csv",
+             "err_coefficients": "vol_errors/coefficients.csv", "swing_bins": "vol_swing/bins.csv",
+             "swing_tests": "vol_swing/tests.csv", "swing_coefficients": "vol_swing/coefficients.csv"}
 
 
 def _theme(col: str) -> str:
@@ -574,7 +647,8 @@ def run(df: pd.DataFrame, spec: Spec, plot_dir, title: str = "Thesis dashboard",
         "hypothesis": hypothesis(Path(plot_dir)),
         "tests": tests(Path(plot_dir)), "var": results(Path(plot_dir), VAR_FILES), "libraries": library_versions(),
         "loop": results(Path(plot_dir), LOOP_FILES),
-        "applied": results(Path(plot_dir), APPLIED_FILES),
+        "tf": results(Path(plot_dir), TF_FILES), "mtf": results(Path(plot_dir), MTF_FILES),
+        "vol": results(Path(plot_dir), VOL_FILES),
         "results": results(Path(plot_dir), RESULT_FILES), "expected": expected_signs or {}, "math": write_equations(out),
         "flags": {"points": POINTS, "limitations": LIMITATIONS}, "overview": overview_info,
     }

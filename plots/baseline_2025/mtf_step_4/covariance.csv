@@ -1,0 +1,1990 @@
+step,zone,spread,model,row,column,covariance
+16,DK1,x_da_id_spread,all,c,c,0.399680587253369
+16,DK1,x_da_id_spread,all,c,wind:omega_0,5.211381538829797e-07
+16,DK1,x_da_id_spread,all,c,demand:omega_0,-2.704288593815534e-07
+16,DK1,x_da_id_spread,all,c,phi_1,-9.945093883120178e-08
+16,DK1,x_da_id_spread,all,c,phi_2,-5.088604543128069e-07
+16,DK1,x_da_id_spread,all,c,phi_23,3.1842910363440858e-06
+16,DK1,x_da_id_spread,all,c,phi_24,8.666613458492072e-07
+16,DK1,x_da_id_spread,all,c,phi_25,7.419411072863367e-07
+16,DK1,x_da_id_spread,all,c,phi_26,4.881958447143545e-06
+16,DK1,x_da_id_spread,all,wind:omega_0,c,5.211381537607651e-07
+16,DK1,x_da_id_spread,all,wind:omega_0,wind:omega_0,4.6354933594314674e-07
+16,DK1,x_da_id_spread,all,wind:omega_0,demand:omega_0,-3.911897527987345e-08
+16,DK1,x_da_id_spread,all,wind:omega_0,phi_1,2.96431159858776e-08
+16,DK1,x_da_id_spread,all,wind:omega_0,phi_2,1.5497956774372528e-07
+16,DK1,x_da_id_spread,all,wind:omega_0,phi_23,7.504670090502365e-08
+16,DK1,x_da_id_spread,all,wind:omega_0,phi_24,-4.373625091756602e-08
+16,DK1,x_da_id_spread,all,wind:omega_0,phi_25,6.901708055271736e-08
+16,DK1,x_da_id_spread,all,wind:omega_0,phi_26,-4.9655034811190544e-08
+16,DK1,x_da_id_spread,all,demand:omega_0,c,-2.7042885937988433e-07
+16,DK1,x_da_id_spread,all,demand:omega_0,wind:omega_0,-3.9118975279873486e-08
+16,DK1,x_da_id_spread,all,demand:omega_0,demand:omega_0,1.5548996242967326e-06
+16,DK1,x_da_id_spread,all,demand:omega_0,phi_1,-4.3614869473058245e-08
+16,DK1,x_da_id_spread,all,demand:omega_0,phi_2,1.0574953699621454e-07
+16,DK1,x_da_id_spread,all,demand:omega_0,phi_23,4.2309607323102865e-08
+16,DK1,x_da_id_spread,all,demand:omega_0,phi_24,-5.239639609694881e-08
+16,DK1,x_da_id_spread,all,demand:omega_0,phi_25,7.02556827526126e-08
+16,DK1,x_da_id_spread,all,demand:omega_0,phi_26,-1.4601099867685687e-07
+16,DK1,x_da_id_spread,all,phi_1,c,-9.945093881280687e-08
+16,DK1,x_da_id_spread,all,phi_1,wind:omega_0,2.964311598587716e-08
+16,DK1,x_da_id_spread,all,phi_1,demand:omega_0,-4.3614869473058185e-08
+16,DK1,x_da_id_spread,all,phi_1,phi_1,0.00011907980836614902
+16,DK1,x_da_id_spread,all,phi_1,phi_2,-9.58103209576914e-05
+16,DK1,x_da_id_spread,all,phi_1,phi_23,-1.753923002540333e-06
+16,DK1,x_da_id_spread,all,phi_1,phi_24,-4.514759357937904e-06
+16,DK1,x_da_id_spread,all,phi_1,phi_25,-7.111516965887959e-06
+16,DK1,x_da_id_spread,all,phi_1,phi_26,1.0386256770681808e-05
+16,DK1,x_da_id_spread,all,phi_2,c,-5.088604544552639e-07
+16,DK1,x_da_id_spread,all,phi_2,wind:omega_0,1.5497956774372565e-07
+16,DK1,x_da_id_spread,all,phi_2,demand:omega_0,1.0574953699621455e-07
+16,DK1,x_da_id_spread,all,phi_2,phi_1,-9.581032095769142e-05
+16,DK1,x_da_id_spread,all,phi_2,phi_2,0.00011924417434484631
+16,DK1,x_da_id_spread,all,phi_2,phi_23,-7.928917459087369e-07
+16,DK1,x_da_id_spread,all,phi_2,phi_24,3.153268980964689e-06
+16,DK1,x_da_id_spread,all,phi_2,phi_25,3.5210174874985994e-06
+16,DK1,x_da_id_spread,all,phi_2,phi_26,-1.201575827243028e-05
+16,DK1,x_da_id_spread,all,phi_23,c,3.1842910363460136e-06
+16,DK1,x_da_id_spread,all,phi_23,wind:omega_0,7.504670090502413e-08
+16,DK1,x_da_id_spread,all,phi_23,demand:omega_0,4.230960732310264e-08
+16,DK1,x_da_id_spread,all,phi_23,phi_1,-1.7539230025403338e-06
+16,DK1,x_da_id_spread,all,phi_23,phi_2,-7.928917459087303e-07
+16,DK1,x_da_id_spread,all,phi_23,phi_23,0.00011825916534415568
+16,DK1,x_da_id_spread,all,phi_23,phi_24,-0.00010304401540893034
+16,DK1,x_da_id_spread,all,phi_23,phi_25,1.0822653522345092e-05
+16,DK1,x_da_id_spread,all,phi_23,phi_26,-1.3392290094328371e-06
+16,DK1,x_da_id_spread,all,phi_24,c,8.666613458802888e-07
+16,DK1,x_da_id_spread,all,phi_24,wind:omega_0,-4.37362509175678e-08
+16,DK1,x_da_id_spread,all,phi_24,demand:omega_0,-5.239639609694834e-08
+16,DK1,x_da_id_spread,all,phi_24,phi_1,-4.514759357937895e-06
+16,DK1,x_da_id_spread,all,phi_24,phi_2,3.1532689809646766e-06
+16,DK1,x_da_id_spread,all,phi_24,phi_23,-0.00010304401540893038
+16,DK1,x_da_id_spread,all,phi_24,phi_24,0.00020831191440286723
+16,DK1,x_da_id_spread,all,phi_24,phi_25,-0.00011196639360711907
+16,DK1,x_da_id_spread,all,phi_24,phi_26,1.0247741139894925e-05
+16,DK1,x_da_id_spread,all,phi_25,c,7.419411072757301e-07
+16,DK1,x_da_id_spread,all,phi_25,wind:omega_0,6.901708055271835e-08
+16,DK1,x_da_id_spread,all,phi_25,demand:omega_0,7.025568275261211e-08
+16,DK1,x_da_id_spread,all,phi_25,phi_1,-7.111516965887968e-06
+16,DK1,x_da_id_spread,all,phi_25,phi_2,3.5210174874986104e-06
+16,DK1,x_da_id_spread,all,phi_25,phi_23,1.0822653522345158e-05
+16,DK1,x_da_id_spread,all,phi_25,phi_24,-0.00011196639360711913
+16,DK1,x_da_id_spread,all,phi_25,phi_25,0.00020868814550648512
+16,DK1,x_da_id_spread,all,phi_25,phi_26,-0.00010356835818731376
+16,DK1,x_da_id_spread,all,phi_26,c,4.881958447135681e-06
+16,DK1,x_da_id_spread,all,phi_26,wind:omega_0,-4.965503481118937e-08
+16,DK1,x_da_id_spread,all,phi_26,demand:omega_0,-1.4601099867685669e-07
+16,DK1,x_da_id_spread,all,phi_26,phi_1,1.0386256770681811e-05
+16,DK1,x_da_id_spread,all,phi_26,phi_2,-1.2015758272430285e-05
+16,DK1,x_da_id_spread,all,phi_26,phi_23,-1.339229009432852e-06
+16,DK1,x_da_id_spread,all,phi_26,phi_24,1.0247741139894932e-05
+16,DK1,x_da_id_spread,all,phi_26,phi_25,-0.00010356835818731375
+16,DK1,x_da_id_spread,all,phi_26,phi_26,0.00011932675142346183
+16,DK1,x_id_bal_spread,all,c,c,3.295894988146886
+16,DK1,x_id_bal_spread,all,c,wind:omega_0,-5.842356910534988e-06
+16,DK1,x_id_bal_spread,all,c,wind:omega_1,1.2428139997198696e-05
+16,DK1,x_id_bal_spread,all,c,wind:omega_2,4.681338404420861e-06
+16,DK1,x_id_bal_spread,all,c,demand:omega_0,-5.638908133283942e-06
+16,DK1,x_id_bal_spread,all,c,demand:omega_1,-1.1392111257702045e-05
+16,DK1,x_id_bal_spread,all,c,phi_1,1.1825033854855532e-06
+16,DK1,x_id_bal_spread,all,c,wind:lead_1,8.152077667221891e-06
+16,DK1,x_id_bal_spread,all,c,demand:lead_1,-2.6331462182224465e-06
+16,DK1,x_id_bal_spread,all,wind:omega_0,c,-5.842356911938522e-06
+16,DK1,x_id_bal_spread,all,wind:omega_0,wind:omega_0,0.00019444434527874036
+16,DK1,x_id_bal_spread,all,wind:omega_0,wind:omega_1,-0.0001141129562772271
+16,DK1,x_id_bal_spread,all,wind:omega_0,wind:omega_2,1.6431409322207262e-05
+16,DK1,x_id_bal_spread,all,wind:omega_0,demand:omega_0,-8.54236984728938e-06
+16,DK1,x_id_bal_spread,all,wind:omega_0,demand:omega_1,4.0800079178386665e-06
+16,DK1,x_id_bal_spread,all,wind:omega_0,phi_1,2.147197302416541e-06
+16,DK1,x_id_bal_spread,all,wind:omega_0,wind:lead_1,-9.712198332004303e-05
+16,DK1,x_id_bal_spread,all,wind:omega_0,demand:lead_1,4.3120463568710484e-06
+16,DK1,x_id_bal_spread,all,wind:omega_1,c,1.242813999879635e-05
+16,DK1,x_id_bal_spread,all,wind:omega_1,wind:omega_0,-0.00011411295627722718
+16,DK1,x_id_bal_spread,all,wind:omega_1,wind:omega_1,0.0001936044358171855
+16,DK1,x_id_bal_spread,all,wind:omega_1,wind:omega_2,-9.642299457452441e-05
+16,DK1,x_id_bal_spread,all,wind:omega_1,demand:omega_0,2.755304768975721e-06
+16,DK1,x_id_bal_spread,all,wind:omega_1,demand:omega_1,-5.344744156303549e-06
+16,DK1,x_id_bal_spread,all,wind:omega_1,phi_1,-6.678025490752039e-08
+16,DK1,x_id_bal_spread,all,wind:omega_1,wind:lead_1,1.6615551138152974e-05
+16,DK1,x_id_bal_spread,all,wind:omega_1,demand:lead_1,2.008328928921331e-06
+16,DK1,x_id_bal_spread,all,wind:omega_2,c,4.6813384058961065e-06
+16,DK1,x_id_bal_spread,all,wind:omega_2,wind:omega_0,1.6431409322207306e-05
+16,DK1,x_id_bal_spread,all,wind:omega_2,wind:omega_1,-9.642299457452446e-05
+16,DK1,x_id_bal_spread,all,wind:omega_2,wind:omega_2,9.053357026207197e-05
+16,DK1,x_id_bal_spread,all,wind:omega_2,demand:omega_0,1.792225360358695e-06
+16,DK1,x_id_bal_spread,all,wind:omega_2,demand:omega_1,4.725482474129615e-07
+16,DK1,x_id_bal_spread,all,wind:omega_2,phi_1,7.419183011758137e-08
+16,DK1,x_id_bal_spread,all,wind:omega_2,wind:lead_1,-2.203832678605067e-06
+16,DK1,x_id_bal_spread,all,wind:omega_2,demand:lead_1,-2.0669670504724627e-06
+16,DK1,x_id_bal_spread,all,demand:omega_0,c,-5.638908133310093e-06
+16,DK1,x_id_bal_spread,all,demand:omega_0,wind:omega_0,-8.542369847289358e-06
+16,DK1,x_id_bal_spread,all,demand:omega_0,wind:omega_1,2.7553047689756914e-06
+16,DK1,x_id_bal_spread,all,demand:omega_0,wind:omega_2,1.792225360358725e-06
+16,DK1,x_id_bal_spread,all,demand:omega_0,demand:omega_0,0.0004112498545222994
+16,DK1,x_id_bal_spread,all,demand:omega_0,demand:omega_1,-0.00020231339787259392
+16,DK1,x_id_bal_spread,all,demand:omega_0,phi_1,-1.019181292496423e-06
+16,DK1,x_id_bal_spread,all,demand:omega_0,wind:lead_1,4.063994179597437e-06
+16,DK1,x_id_bal_spread,all,demand:omega_0,demand:lead_1,-0.0002022959346439316
+16,DK1,x_id_bal_spread,all,demand:omega_1,c,-1.1392111257569103e-05
+16,DK1,x_id_bal_spread,all,demand:omega_1,wind:omega_0,4.0800079178386614e-06
+16,DK1,x_id_bal_spread,all,demand:omega_1,wind:omega_1,-5.344744156303559e-06
+16,DK1,x_id_bal_spread,all,demand:omega_1,wind:omega_2,4.725482474129624e-07
+16,DK1,x_id_bal_spread,all,demand:omega_1,demand:omega_0,-0.00020231339787259387
+16,DK1,x_id_bal_spread,all,demand:omega_1,demand:omega_1,0.0002452241199077052
+16,DK1,x_id_bal_spread,all,demand:omega_1,phi_1,-1.0138219621528512e-07
+16,DK1,x_id_bal_spread,all,demand:omega_1,wind:lead_1,-3.434154077185761e-07
+16,DK1,x_id_bal_spread,all,demand:omega_1,demand:lead_1,1.4568554857123196e-05
+16,DK1,x_id_bal_spread,all,phi_1,c,1.1825033855989863e-06
+16,DK1,x_id_bal_spread,all,phi_1,wind:omega_0,2.1471973024165366e-06
+16,DK1,x_id_bal_spread,all,phi_1,wind:omega_1,-6.678025490751704e-08
+16,DK1,x_id_bal_spread,all,phi_1,wind:omega_2,7.41918301175813e-08
+16,DK1,x_id_bal_spread,all,phi_1,demand:omega_0,-1.019181292496424e-06
+16,DK1,x_id_bal_spread,all,phi_1,demand:omega_1,-1.0138219621528429e-07
+16,DK1,x_id_bal_spread,all,phi_1,phi_1,0.00011559105024457204
+16,DK1,x_id_bal_spread,all,phi_1,wind:lead_1,-2.4360064086782125e-06
+16,DK1,x_id_bal_spread,all,phi_1,demand:lead_1,1.609274914602033e-06
+16,DK1,x_id_bal_spread,all,wind:lead_1,c,8.152077660381743e-06
+16,DK1,x_id_bal_spread,all,wind:lead_1,wind:omega_0,-9.7121983320043e-05
+16,DK1,x_id_bal_spread,all,wind:lead_1,wind:omega_1,1.6615551138152903e-05
+16,DK1,x_id_bal_spread,all,wind:lead_1,wind:omega_2,-2.2038326786050574e-06
+16,DK1,x_id_bal_spread,all,wind:lead_1,demand:omega_0,4.063994179597467e-06
+16,DK1,x_id_bal_spread,all,wind:lead_1,demand:omega_1,-3.4341540771859337e-07
+16,DK1,x_id_bal_spread,all,wind:lead_1,phi_1,-2.4360064086782146e-06
+16,DK1,x_id_bal_spread,all,wind:lead_1,wind:lead_1,9.110380361246592e-05
+16,DK1,x_id_bal_spread,all,wind:lead_1,demand:lead_1,-5.239392389720523e-06
+16,DK1,x_id_bal_spread,all,demand:lead_1,c,-2.633146217710844e-06
+16,DK1,x_id_bal_spread,all,demand:lead_1,wind:omega_0,4.312046356871014e-06
+16,DK1,x_id_bal_spread,all,demand:lead_1,wind:omega_1,2.008328928921397e-06
+16,DK1,x_id_bal_spread,all,demand:lead_1,wind:omega_2,-2.0669670504725084e-06
+16,DK1,x_id_bal_spread,all,demand:lead_1,demand:omega_0,-0.00020229593464393168
+16,DK1,x_id_bal_spread,all,demand:lead_1,demand:omega_1,1.4568554857123233e-05
+16,DK1,x_id_bal_spread,all,demand:lead_1,phi_1,1.6092749146020325e-06
+16,DK1,x_id_bal_spread,all,demand:lead_1,wind:lead_1,-5.239392389720507e-06
+16,DK1,x_id_bal_spread,all,demand:lead_1,demand:lead_1,0.00024525502395887074
+16,DK2,x_da_id_spread,all,c,c,0.5073279618603405
+16,DK2,x_da_id_spread,all,c,wind:omega_0,-1.0373468626718324e-06
+16,DK2,x_da_id_spread,all,c,wind:delta_1,-2.0586378719485577e-05
+16,DK2,x_da_id_spread,all,c,demand:omega_0,1.6483962640872117e-06
+16,DK2,x_da_id_spread,all,c,phi_1,-5.572326041208373e-07
+16,DK2,x_da_id_spread,all,c,phi_23,1.3494955148081761e-06
+16,DK2,x_da_id_spread,all,c,phi_24,6.257617790358946e-07
+16,DK2,x_da_id_spread,all,c,phi_25,3.3795030684161703e-06
+16,DK2,x_da_id_spread,all,wind:omega_0,c,-1.0373468626718324e-06
+16,DK2,x_da_id_spread,all,wind:omega_0,wind:omega_0,2.3185397171187903e-06
+16,DK2,x_da_id_spread,all,wind:omega_0,wind:delta_1,-9.19152675946959e-05
+16,DK2,x_da_id_spread,all,wind:omega_0,demand:omega_0,-8.519697656818021e-08
+16,DK2,x_da_id_spread,all,wind:omega_0,phi_1,3.216611744082132e-07
+16,DK2,x_da_id_spread,all,wind:omega_0,phi_23,-2.1213941385695405e-08
+16,DK2,x_da_id_spread,all,wind:omega_0,phi_24,-1.7525355861436155e-07
+16,DK2,x_da_id_spread,all,wind:omega_0,phi_25,-8.467362096741885e-09
+16,DK2,x_da_id_spread,all,wind:delta_1,c,-2.0586378719485598e-05
+16,DK2,x_da_id_spread,all,wind:delta_1,wind:omega_0,-9.191526759469586e-05
+16,DK2,x_da_id_spread,all,wind:delta_1,wind:delta_1,0.008101812787740673
+16,DK2,x_da_id_spread,all,wind:delta_1,demand:omega_0,3.105368287446504e-06
+16,DK2,x_da_id_spread,all,wind:delta_1,phi_1,1.1902498307965747e-06
+16,DK2,x_da_id_spread,all,wind:delta_1,phi_23,1.574211294663936e-06
+16,DK2,x_da_id_spread,all,wind:delta_1,phi_24,5.945178608068827e-06
+16,DK2,x_da_id_spread,all,wind:delta_1,phi_25,-8.2299940196061e-06
+16,DK2,x_da_id_spread,all,demand:omega_0,c,1.6483962640872117e-06
+16,DK2,x_da_id_spread,all,demand:omega_0,wind:omega_0,-8.519697656818021e-08
+16,DK2,x_da_id_spread,all,demand:omega_0,wind:delta_1,3.105368287446504e-06
+16,DK2,x_da_id_spread,all,demand:omega_0,demand:omega_0,4.76845334463427e-06
+16,DK2,x_da_id_spread,all,demand:omega_0,phi_1,1.4821083046804195e-07
+16,DK2,x_da_id_spread,all,demand:omega_0,phi_23,-2.609250042161214e-07
+16,DK2,x_da_id_spread,all,demand:omega_0,phi_24,-1.0053565460451222e-07
+16,DK2,x_da_id_spread,all,demand:omega_0,phi_25,-1.1866095608215269e-07
+16,DK2,x_da_id_spread,all,phi_1,c,-5.572326041208374e-07
+16,DK2,x_da_id_spread,all,phi_1,wind:omega_0,3.2166117440821335e-07
+16,DK2,x_da_id_spread,all,phi_1,wind:delta_1,1.1902498307965711e-06
+16,DK2,x_da_id_spread,all,phi_1,demand:omega_0,1.4821083046804192e-07
+16,DK2,x_da_id_spread,all,phi_1,phi_1,4.6173613341454116e-05
+16,DK2,x_da_id_spread,all,phi_1,phi_23,-2.773456445679568e-06
+16,DK2,x_da_id_spread,all,phi_1,phi_24,-2.9948654444452644e-06
+16,DK2,x_da_id_spread,all,phi_1,phi_25,-2.8266331531911944e-08
+16,DK2,x_da_id_spread,all,phi_23,c,1.349495514808176e-06
+16,DK2,x_da_id_spread,all,phi_23,wind:omega_0,-2.1213941385695395e-08
+16,DK2,x_da_id_spread,all,phi_23,wind:delta_1,1.5742112946639355e-06
+16,DK2,x_da_id_spread,all,phi_23,demand:omega_0,-2.609250042161213e-07
+16,DK2,x_da_id_spread,all,phi_23,phi_1,-2.7734564456795657e-06
+16,DK2,x_da_id_spread,all,phi_23,phi_23,0.00011907757827752803
+16,DK2,x_da_id_spread,all,phi_23,phi_24,-9.058381149079486e-05
+16,DK2,x_da_id_spread,all,phi_23,phi_25,-3.3799599462039486e-06
+16,DK2,x_da_id_spread,all,phi_24,c,6.257617790358955e-07
+16,DK2,x_da_id_spread,all,phi_24,wind:omega_0,-1.7525355861436152e-07
+16,DK2,x_da_id_spread,all,phi_24,wind:delta_1,5.945178608068824e-06
+16,DK2,x_da_id_spread,all,phi_24,demand:omega_0,-1.0053565460451222e-07
+16,DK2,x_da_id_spread,all,phi_24,phi_1,-2.9948654444452657e-06
+16,DK2,x_da_id_spread,all,phi_24,phi_23,-9.058381149079485e-05
+16,DK2,x_da_id_spread,all,phi_24,phi_24,0.0001883005925582594
+16,DK2,x_da_id_spread,all,phi_24,phi_25,-9.076591605069116e-05
+16,DK2,x_da_id_spread,all,phi_25,c,3.3795030684161703e-06
+16,DK2,x_da_id_spread,all,phi_25,wind:omega_0,-8.467362096741992e-09
+16,DK2,x_da_id_spread,all,phi_25,wind:delta_1,-8.229994019606093e-06
+16,DK2,x_da_id_spread,all,phi_25,demand:omega_0,-1.186609560821529e-07
+16,DK2,x_da_id_spread,all,phi_25,phi_1,-2.8266331531912914e-08
+16,DK2,x_da_id_spread,all,phi_25,phi_23,-3.3799599462039486e-06
+16,DK2,x_da_id_spread,all,phi_25,phi_24,-9.076591605069116e-05
+16,DK2,x_da_id_spread,all,phi_25,phi_25,0.00011890718558354673
+16,DK2,x_id_bal_spread,all,c,c,3.7817727045421154
+16,DK2,x_id_bal_spread,all,c,wind:omega_0,-1.0602650592589325e-05
+16,DK2,x_id_bal_spread,all,c,wind:omega_1,9.002414673975179e-06
+16,DK2,x_id_bal_spread,all,c,wind:omega_2,-9.008663160194875e-06
+16,DK2,x_id_bal_spread,all,c,demand:omega_0,3.212965650625256e-06
+16,DK2,x_id_bal_spread,all,c,demand:omega_1,3.5404860477744466e-05
+16,DK2,x_id_bal_spread,all,c,phi_1,1.279275348177042e-06
+16,DK2,x_id_bal_spread,all,c,wind:lead_1,-3.3020545659530424e-05
+16,DK2,x_id_bal_spread,all,c,demand:lead_1,4.2888749212467456e-05
+16,DK2,x_id_bal_spread,all,wind:omega_0,c,-1.060265059258934e-05
+16,DK2,x_id_bal_spread,all,wind:omega_0,wind:omega_0,0.0006837033828143206
+16,DK2,x_id_bal_spread,all,wind:omega_0,wind:omega_1,-0.00036226626792753246
+16,DK2,x_id_bal_spread,all,wind:omega_0,wind:omega_2,2.6383555594969525e-05
+16,DK2,x_id_bal_spread,all,wind:omega_0,demand:omega_0,-3.185641159599881e-05
+16,DK2,x_id_bal_spread,all,wind:omega_0,demand:omega_1,1.2604351329695686e-05
+16,DK2,x_id_bal_spread,all,wind:omega_0,phi_1,1.5024733035269168e-06
+16,DK2,x_id_bal_spread,all,wind:omega_0,wind:lead_1,-0.0003392531911377237
+16,DK2,x_id_bal_spread,all,wind:omega_0,demand:lead_1,1.996630882829095e-05
+16,DK2,x_id_bal_spread,all,wind:omega_1,c,9.002414673975177e-06
+16,DK2,x_id_bal_spread,all,wind:omega_1,wind:omega_0,-0.00036226626792753284
+16,DK2,x_id_bal_spread,all,wind:omega_1,wind:omega_1,0.0006822603734866415
+16,DK2,x_id_bal_spread,all,wind:omega_1,wind:omega_2,-0.0003380894586927989
+16,DK2,x_id_bal_spread,all,wind:omega_1,demand:omega_0,1.979353662906235e-05
+16,DK2,x_id_bal_spread,all,wind:omega_1,demand:omega_1,-2.1931088777713924e-05
+16,DK2,x_id_bal_spread,all,wind:omega_1,phi_1,1.8543135468718783e-07
+16,DK2,x_id_bal_spread,all,wind:omega_1,wind:lead_1,2.667847562298873e-05
+16,DK2,x_id_bal_spread,all,wind:omega_1,demand:lead_1,-1.058649764770219e-07
+16,DK2,x_id_bal_spread,all,wind:omega_2,c,-9.00866316019487e-06
+16,DK2,x_id_bal_spread,all,wind:omega_2,wind:omega_0,2.6383555594969836e-05
+16,DK2,x_id_bal_spread,all,wind:omega_2,wind:omega_1,-0.000338089458692799
+16,DK2,x_id_bal_spread,all,wind:omega_2,wind:omega_2,0.00038318528106473434
+16,DK2,x_id_bal_spread,all,wind:omega_2,demand:omega_0,4.5244591352580455e-07
+16,DK2,x_id_bal_spread,all,wind:omega_2,demand:omega_1,6.231481937976881e-06
+16,DK2,x_id_bal_spread,all,wind:omega_2,phi_1,9.011950576500442e-08
+16,DK2,x_id_bal_spread,all,wind:omega_2,wind:lead_1,-1.5537222826038335e-06
+16,DK2,x_id_bal_spread,all,wind:omega_2,demand:lead_1,-7.170380356634363e-06
+16,DK2,x_id_bal_spread,all,demand:omega_0,c,3.2129656506253484e-06
+16,DK2,x_id_bal_spread,all,demand:omega_0,wind:omega_0,-3.1856411595998794e-05
+16,DK2,x_id_bal_spread,all,demand:omega_0,wind:omega_1,1.9793536629062318e-05
+16,DK2,x_id_bal_spread,all,demand:omega_0,wind:omega_2,4.524459135258278e-07
+16,DK2,x_id_bal_spread,all,demand:omega_0,demand:omega_0,0.0007644871623989658
+16,DK2,x_id_bal_spread,all,demand:omega_0,demand:omega_1,-0.0003760359794141717
+16,DK2,x_id_bal_spread,all,demand:omega_0,phi_1,-2.912744375703245e-07
+16,DK2,x_id_bal_spread,all,demand:omega_0,wind:lead_1,1.2186008733728892e-05
+16,DK2,x_id_bal_spread,all,demand:omega_0,demand:lead_1,-0.00037615547535805205
+16,DK2,x_id_bal_spread,all,demand:omega_1,c,3.540486047774446e-05
+16,DK2,x_id_bal_spread,all,demand:omega_1,wind:omega_0,1.2604351329695684e-05
+16,DK2,x_id_bal_spread,all,demand:omega_1,wind:omega_1,-2.1931088777713917e-05
+16,DK2,x_id_bal_spread,all,demand:omega_1,wind:omega_2,6.23148193797687e-06
+16,DK2,x_id_bal_spread,all,demand:omega_1,demand:omega_0,-0.00037603597941417166
+16,DK2,x_id_bal_spread,all,demand:omega_1,demand:omega_1,0.0004565344105965343
+16,DK2,x_id_bal_spread,all,demand:omega_1,phi_1,-5.433616306845057e-08
+16,DK2,x_id_bal_spread,all,demand:omega_1,wind:lead_1,-1.1153241298292767e-06
+16,DK2,x_id_bal_spread,all,demand:omega_1,demand:lead_1,2.9160207495966127e-05
+16,DK2,x_id_bal_spread,all,phi_1,c,1.279275348177042e-06
+16,DK2,x_id_bal_spread,all,phi_1,wind:omega_0,1.5024733035269168e-06
+16,DK2,x_id_bal_spread,all,phi_1,wind:omega_1,1.854313546871891e-07
+16,DK2,x_id_bal_spread,all,phi_1,wind:omega_2,9.0119505765003e-08
+16,DK2,x_id_bal_spread,all,phi_1,demand:omega_0,-2.9127443757032453e-07
+16,DK2,x_id_bal_spread,all,phi_1,demand:omega_1,-5.4336163068450546e-08
+16,DK2,x_id_bal_spread,all,phi_1,phi_1,0.00011174749909798259
+16,DK2,x_id_bal_spread,all,phi_1,wind:lead_1,-2.381975768055967e-06
+16,DK2,x_id_bal_spread,all,phi_1,demand:lead_1,5.475482185444332e-07
+16,DK2,x_id_bal_spread,all,wind:lead_1,c,-3.3020545659530444e-05
+16,DK2,x_id_bal_spread,all,wind:lead_1,wind:omega_0,-0.00033925319113772373
+16,DK2,x_id_bal_spread,all,wind:lead_1,wind:omega_1,2.6678475622988505e-05
+16,DK2,x_id_bal_spread,all,wind:lead_1,wind:omega_2,-1.553722282603581e-06
+16,DK2,x_id_bal_spread,all,wind:lead_1,demand:omega_0,1.2186008733728902e-05
+16,DK2,x_id_bal_spread,all,wind:lead_1,demand:omega_1,-1.1153241298292782e-06
+16,DK2,x_id_bal_spread,all,wind:lead_1,phi_1,-2.381975768055967e-06
+16,DK2,x_id_bal_spread,all,wind:lead_1,wind:lead_1,0.0003844310279159542
+16,DK2,x_id_bal_spread,all,wind:lead_1,demand:lead_1,-1.7048002009414984e-05
+16,DK2,x_id_bal_spread,all,demand:lead_1,c,4.288874921246743e-05
+16,DK2,x_id_bal_spread,all,demand:lead_1,wind:omega_0,1.9966308828290938e-05
+16,DK2,x_id_bal_spread,all,demand:lead_1,wind:omega_1,-1.0586497647699765e-07
+16,DK2,x_id_bal_spread,all,demand:lead_1,wind:omega_2,-7.170380356634379e-06
+16,DK2,x_id_bal_spread,all,demand:lead_1,demand:omega_0,-0.000376155475358052
+16,DK2,x_id_bal_spread,all,demand:lead_1,demand:omega_1,2.9160207495966127e-05
+16,DK2,x_id_bal_spread,all,demand:lead_1,phi_1,5.475482185444331e-07
+16,DK2,x_id_bal_spread,all,demand:lead_1,wind:lead_1,-1.7048002009414977e-05
+16,DK2,x_id_bal_spread,all,demand:lead_1,demand:lead_1,0.0004566915900800261
+17,DK1,x_da_id_spread,all,c,c,0.3997493966607983
+17,DK1,x_da_id_spread,all,c,wind:omega_0,6.59585713288521e-07
+17,DK1,x_da_id_spread,all,c,demand:omega_0,-2.0346628451889816e-07
+17,DK1,x_da_id_spread,all,c,solar:omega_0,-2.9099228933573994e-06
+17,DK1,x_da_id_spread,all,c,phi_1,-3.200996953702346e-07
+17,DK1,x_da_id_spread,all,c,phi_2,-4.3584171917399174e-07
+17,DK1,x_da_id_spread,all,c,phi_23,3.107838998691194e-06
+17,DK1,x_da_id_spread,all,c,phi_24,2.1026219558864653e-07
+17,DK1,x_da_id_spread,all,c,phi_25,1.2952432891951042e-06
+17,DK1,x_da_id_spread,all,c,phi_26,4.168658739608986e-06
+17,DK1,x_da_id_spread,all,wind:omega_0,c,6.595857132881195e-07
+17,DK1,x_da_id_spread,all,wind:omega_0,wind:omega_0,4.6734744036927443e-07
+17,DK1,x_da_id_spread,all,wind:omega_0,demand:omega_0,-3.684146573691758e-08
+17,DK1,x_da_id_spread,all,wind:omega_0,solar:omega_0,-1.0380159235780471e-07
+17,DK1,x_da_id_spread,all,wind:omega_0,phi_1,2.2269661863026833e-08
+17,DK1,x_da_id_spread,all,wind:omega_0,phi_2,1.4912247703539294e-07
+17,DK1,x_da_id_spread,all,wind:omega_0,phi_23,8.432945446749672e-08
+17,DK1,x_da_id_spread,all,wind:omega_0,phi_24,-5.877537369070872e-08
+17,DK1,x_da_id_spread,all,wind:omega_0,phi_25,9.00866512195371e-08
+17,DK1,x_da_id_spread,all,wind:omega_0,phi_26,-6.184181320492254e-08
+17,DK1,x_da_id_spread,all,demand:omega_0,c,-2.0346628451825986e-07
+17,DK1,x_da_id_spread,all,demand:omega_0,wind:omega_0,-3.684146573691758e-08
+17,DK1,x_da_id_spread,all,demand:omega_0,demand:omega_0,1.5543522137732922e-06
+17,DK1,x_da_id_spread,all,demand:omega_0,solar:omega_0,-4.903049296471948e-08
+17,DK1,x_da_id_spread,all,demand:omega_0,phi_1,-5.401876747780624e-08
+17,DK1,x_da_id_spread,all,demand:omega_0,phi_2,1.2594442805660554e-07
+17,DK1,x_da_id_spread,all,demand:omega_0,phi_23,3.8035227926821e-08
+17,DK1,x_da_id_spread,all,demand:omega_0,phi_24,-5.817173648375958e-08
+17,DK1,x_da_id_spread,all,demand:omega_0,phi_25,7.839780604430853e-08
+17,DK1,x_da_id_spread,all,demand:omega_0,phi_26,-1.4276471859436686e-07
+17,DK1,x_da_id_spread,all,solar:omega_0,c,-2.9099228933410724e-06
+17,DK1,x_da_id_spread,all,solar:omega_0,wind:omega_0,-1.0380159235780476e-07
+17,DK1,x_da_id_spread,all,solar:omega_0,demand:omega_0,-4.903049296471949e-08
+17,DK1,x_da_id_spread,all,solar:omega_0,solar:omega_0,2.181898560323377e-06
+17,DK1,x_da_id_spread,all,solar:omega_0,phi_1,1.513342473640392e-07
+17,DK1,x_da_id_spread,all,solar:omega_0,phi_2,-2.4095639928029503e-07
+17,DK1,x_da_id_spread,all,solar:omega_0,phi_23,-9.338047551095011e-08
+17,DK1,x_da_id_spread,all,solar:omega_0,phi_24,5.143516096549857e-07
+17,DK1,x_da_id_spread,all,solar:omega_0,phi_25,-4.824079631844272e-07
+17,DK1,x_da_id_spread,all,solar:omega_0,phi_26,9.24292951919195e-08
+17,DK1,x_da_id_spread,all,phi_1,c,-3.2009969537242574e-07
+17,DK1,x_da_id_spread,all,phi_1,wind:omega_0,2.226966186302678e-08
+17,DK1,x_da_id_spread,all,phi_1,demand:omega_0,-5.401876747780624e-08
+17,DK1,x_da_id_spread,all,phi_1,solar:omega_0,1.513342473640387e-07
+17,DK1,x_da_id_spread,all,phi_1,phi_1,0.00011910037731202161
+17,DK1,x_da_id_spread,all,phi_1,phi_2,-9.576717654055027e-05
+17,DK1,x_da_id_spread,all,phi_1,phi_23,-1.8825054558627418e-06
+17,DK1,x_da_id_spread,all,phi_1,phi_24,-4.42838073885869e-06
+17,DK1,x_da_id_spread,all,phi_1,phi_25,-7.277618849619103e-06
+17,DK1,x_da_id_spread,all,phi_1,phi_26,1.0507153666853318e-05
+17,DK1,x_da_id_spread,all,phi_2,c,-4.3584171916865877e-07
+17,DK1,x_da_id_spread,all,phi_2,wind:omega_0,1.4912247703539297e-07
+17,DK1,x_da_id_spread,all,phi_2,demand:omega_0,1.2594442805660554e-07
+17,DK1,x_da_id_spread,all,phi_2,solar:omega_0,-2.4095639928029455e-07
+17,DK1,x_da_id_spread,all,phi_2,phi_1,-9.576717654055029e-05
+17,DK1,x_da_id_spread,all,phi_2,phi_2,0.00011928255938006031
+17,DK1,x_da_id_spread,all,phi_2,phi_23,-7.805640226104322e-07
+17,DK1,x_da_id_spread,all,phi_2,phi_24,3.0206677513789555e-06
+17,DK1,x_da_id_spread,all,phi_2,phi_25,3.6501105428524945e-06
+17,DK1,x_da_id_spread,all,phi_2,phi_26,-1.2199886778315241e-05
+17,DK1,x_da_id_spread,all,phi_23,c,3.107838998688713e-06
+17,DK1,x_da_id_spread,all,phi_23,wind:omega_0,8.43294544674967e-08
+17,DK1,x_da_id_spread,all,phi_23,demand:omega_0,3.803522792682106e-08
+17,DK1,x_da_id_spread,all,phi_23,solar:omega_0,-9.338047551094885e-08
+17,DK1,x_da_id_spread,all,phi_23,phi_1,-1.8825054558627403e-06
+17,DK1,x_da_id_spread,all,phi_23,phi_2,-7.805640226104367e-07
+17,DK1,x_da_id_spread,all,phi_23,phi_23,0.00011824933503637383
+17,DK1,x_da_id_spread,all,phi_23,phi_24,-0.00010303316161292081
+17,DK1,x_da_id_spread,all,phi_23,phi_25,1.0875658038655955e-05
+17,DK1,x_da_id_spread,all,phi_23,phi_26,-1.299390980861216e-06
+17,DK1,x_da_id_spread,all,phi_24,c,2.102621955905165e-07
+17,DK1,x_da_id_spread,all,phi_24,wind:omega_0,-5.877537369070873e-08
+17,DK1,x_da_id_spread,all,phi_24,demand:omega_0,-5.817173648375974e-08
+17,DK1,x_da_id_spread,all,phi_24,solar:omega_0,5.143516096549848e-07
+17,DK1,x_da_id_spread,all,phi_24,phi_1,-4.428380738858684e-06
+17,DK1,x_da_id_spread,all,phi_24,phi_2,3.0206677513789568e-06
+17,DK1,x_da_id_spread,all,phi_24,phi_23,-0.00010303316161292086
+17,DK1,x_da_id_spread,all,phi_24,phi_24,0.00020837836642506786
+17,DK1,x_da_id_spread,all,phi_24,phi_25,-0.00011206696597333404
+17,DK1,x_da_id_spread,all,phi_24,phi_26,1.0289940933013558e-05
+17,DK1,x_da_id_spread,all,phi_25,c,1.2952432891823032e-06
+17,DK1,x_da_id_spread,all,phi_25,wind:omega_0,9.008665121953722e-08
+17,DK1,x_da_id_spread,all,phi_25,demand:omega_0,7.839780604430863e-08
+17,DK1,x_da_id_spread,all,phi_25,solar:omega_0,-4.824079631844282e-07
+17,DK1,x_da_id_spread,all,phi_25,phi_1,-7.277618849619116e-06
+17,DK1,x_da_id_spread,all,phi_25,phi_2,3.650110542852505e-06
+17,DK1,x_da_id_spread,all,phi_25,phi_23,1.0875658038655983e-05
+17,DK1,x_da_id_spread,all,phi_25,phi_24,-0.00011206696597333404
+17,DK1,x_da_id_spread,all,phi_25,phi_25,0.00020876469777182208
+17,DK1,x_da_id_spread,all,phi_25,phi_26,-0.00010357784361842849
+17,DK1,x_da_id_spread,all,phi_26,c,4.1686587396101025e-06
+17,DK1,x_da_id_spread,all,phi_26,wind:omega_0,-6.184181320492262e-08
+17,DK1,x_da_id_spread,all,phi_26,demand:omega_0,-1.4276471859436686e-07
+17,DK1,x_da_id_spread,all,phi_26,solar:omega_0,9.242929519192007e-08
+17,DK1,x_da_id_spread,all,phi_26,phi_1,1.0507153666853327e-05
+17,DK1,x_da_id_spread,all,phi_26,phi_2,-1.2199886778315248e-05
+17,DK1,x_da_id_spread,all,phi_26,phi_23,-1.2993909808612105e-06
+17,DK1,x_da_id_spread,all,phi_26,phi_24,1.0289940933013546e-05
+17,DK1,x_da_id_spread,all,phi_26,phi_25,-0.00010357784361842847
+17,DK1,x_da_id_spread,all,phi_26,phi_26,0.00011933937401880016
+17,DK1,x_id_bal_spread,all,c,c,3.286997333025966
+17,DK1,x_id_bal_spread,all,c,wind:omega_0,1.9039494530828509e-06
+17,DK1,x_id_bal_spread,all,c,wind:omega_1,1.2744858962589069e-05
+17,DK1,x_id_bal_spread,all,c,wind:omega_2,1.2789965760781375e-06
+17,DK1,x_id_bal_spread,all,c,demand:omega_0,-3.244867070009496e-06
+17,DK1,x_id_bal_spread,all,c,demand:omega_1,-1.0381877489389813e-05
+17,DK1,x_id_bal_spread,all,c,solar:omega_0,-0.00011138313126773488
+17,DK1,x_id_bal_spread,all,c,phi_1,1.5602478472821472e-06
+17,DK1,x_id_bal_spread,all,c,wind:lead_1,4.595879701024613e-06
+17,DK1,x_id_bal_spread,all,c,demand:lead_1,-6.863199536319081e-07
+17,DK1,x_id_bal_spread,all,wind:omega_0,c,1.9039494470323524e-06
+17,DK1,x_id_bal_spread,all,wind:omega_0,wind:omega_0,0.00019483766053731008
+17,DK1,x_id_bal_spread,all,wind:omega_0,wind:omega_1,-0.0001140795435595334
+17,DK1,x_id_bal_spread,all,wind:omega_0,wind:omega_2,1.6243254866055113e-05
+17,DK1,x_id_bal_spread,all,wind:omega_0,demand:omega_0,-8.38067960247133e-06
+17,DK1,x_id_bal_spread,all,wind:omega_0,demand:omega_1,4.145743618285826e-06
+17,DK1,x_id_bal_spread,all,wind:omega_0,solar:omega_0,-7.256769462574614e-06
+17,DK1,x_id_bal_spread,all,wind:omega_0,phi_1,1.9583319721743536e-06
+17,DK1,x_id_bal_spread,all,wind:omega_0,wind:lead_1,-9.728886409143403e-05
+17,DK1,x_id_bal_spread,all,wind:omega_0,demand:lead_1,4.430889047966594e-06
+17,DK1,x_id_bal_spread,all,wind:omega_1,c,1.2744858958227262e-05
+17,DK1,x_id_bal_spread,all,wind:omega_1,wind:omega_0,-0.00011407954355953362
+17,DK1,x_id_bal_spread,all,wind:omega_1,wind:omega_1,0.0001935021959099355
+17,DK1,x_id_bal_spread,all,wind:omega_1,wind:omega_2,-9.637769498121279e-05
+17,DK1,x_id_bal_spread,all,wind:omega_1,demand:omega_0,2.764011482143032e-06
+17,DK1,x_id_bal_spread,all,wind:omega_1,demand:omega_1,-5.335732379003176e-06
+17,DK1,x_id_bal_spread,all,wind:omega_1,solar:omega_0,-3.195757741800169e-07
+17,DK1,x_id_bal_spread,all,wind:omega_1,phi_1,-7.710142285249013e-08
+17,DK1,x_id_bal_spread,all,wind:omega_1,wind:lead_1,1.6637821726472884e-05
+17,DK1,x_id_bal_spread,all,wind:omega_1,demand:lead_1,2.0061064455384145e-06
+17,DK1,x_id_bal_spread,all,wind:omega_2,c,1.2789965776767202e-06
+17,DK1,x_id_bal_spread,all,wind:omega_2,wind:omega_0,1.624325486605537e-05
+17,DK1,x_id_bal_spread,all,wind:omega_2,wind:omega_1,-9.637769498121291e-05
+17,DK1,x_id_bal_spread,all,wind:omega_2,wind:omega_2,9.052414580788987e-05
+17,DK1,x_id_bal_spread,all,wind:omega_2,demand:omega_0,1.7198668090344298e-06
+17,DK1,x_id_bal_spread,all,wind:omega_2,demand:omega_1,4.4363499690743203e-07
+17,DK1,x_id_bal_spread,all,wind:omega_2,solar:omega_0,3.1745297254964862e-06
+17,DK1,x_id_bal_spread,all,wind:omega_2,phi_1,7.569297800867525e-08
+17,DK1,x_id_bal_spread,all,wind:omega_2,wind:lead_1,-2.1011167597672653e-06
+17,DK1,x_id_bal_spread,all,wind:omega_2,demand:lead_1,-2.1166283030470405e-06
+17,DK1,x_id_bal_spread,all,demand:omega_0,c,-3.2448670701135285e-06
+17,DK1,x_id_bal_spread,all,demand:omega_0,wind:omega_0,-8.380679602471262e-06
+17,DK1,x_id_bal_spread,all,demand:omega_0,wind:omega_1,2.7640114821429424e-06
+17,DK1,x_id_bal_spread,all,demand:omega_0,wind:omega_2,1.7198668090344753e-06
+17,DK1,x_id_bal_spread,all,demand:omega_0,demand:omega_0,0.00041105620077863577
+17,DK1,x_id_bal_spread,all,demand:omega_0,demand:omega_1,-0.00020221107224646108
+17,DK1,x_id_bal_spread,all,demand:omega_0,solar:omega_0,-2.228736476397398e-06
+17,DK1,x_id_bal_spread,all,demand:omega_0,phi_1,-9.12190120319668e-07
+17,DK1,x_id_bal_spread,all,demand:omega_0,wind:lead_1,3.9895754810174686e-06
+17,DK1,x_id_bal_spread,all,demand:omega_0,demand:lead_1,-0.00020217151947052913
+17,DK1,x_id_bal_spread,all,demand:omega_1,c,-1.0381877489442629e-05
+17,DK1,x_id_bal_spread,all,demand:omega_1,wind:omega_0,4.145743618285809e-06
+17,DK1,x_id_bal_spread,all,demand:omega_1,wind:omega_1,-5.3357323790031334e-06
+17,DK1,x_id_bal_spread,all,demand:omega_1,wind:omega_2,4.4363499690739937e-07
+17,DK1,x_id_bal_spread,all,demand:omega_1,demand:omega_0,-0.00020221107224646117
+17,DK1,x_id_bal_spread,all,demand:omega_1,demand:omega_1,0.00024494585078423727
+17,DK1,x_id_bal_spread,all,demand:omega_1,solar:omega_0,-9.275951811975121e-07
+17,DK1,x_id_bal_spread,all,demand:omega_1,phi_1,-8.589197942626024e-08
+17,DK1,x_id_bal_spread,all,demand:omega_1,wind:lead_1,-3.777298481722809e-07
+17,DK1,x_id_bal_spread,all,demand:omega_1,demand:lead_1,1.4672108590491458e-05
+17,DK1,x_id_bal_spread,all,solar:omega_0,c,-0.00011138313126738509
+17,DK1,x_id_bal_spread,all,solar:omega_0,wind:omega_0,-7.2567694625744655e-06
+17,DK1,x_id_bal_spread,all,solar:omega_0,wind:omega_1,-3.195757741800651e-07
+17,DK1,x_id_bal_spread,all,solar:omega_0,wind:omega_2,3.1745297254964545e-06
+17,DK1,x_id_bal_spread,all,solar:omega_0,demand:omega_0,-2.2287364763974013e-06
+17,DK1,x_id_bal_spread,all,solar:omega_0,demand:omega_1,-9.275951811975184e-07
+17,DK1,x_id_bal_spread,all,solar:omega_0,solar:omega_0,0.00010448525457620773
+17,DK1,x_id_bal_spread,all,solar:omega_0,phi_1,-7.55132905249793e-09
+17,DK1,x_id_bal_spread,all,solar:omega_0,wind:lead_1,3.3164910267326896e-06
+17,DK1,x_id_bal_spread,all,solar:omega_0,demand:lead_1,-1.8176229366725727e-06
+17,DK1,x_id_bal_spread,all,phi_1,c,1.5602478474038182e-06
+17,DK1,x_id_bal_spread,all,phi_1,wind:omega_0,1.958331972174357e-06
+17,DK1,x_id_bal_spread,all,phi_1,wind:omega_1,-7.710142285249033e-08
+17,DK1,x_id_bal_spread,all,phi_1,wind:omega_2,7.569297800867358e-08
+17,DK1,x_id_bal_spread,all,phi_1,demand:omega_0,-9.121901203196675e-07
+17,DK1,x_id_bal_spread,all,phi_1,demand:omega_1,-8.589197942626068e-08
+17,DK1,x_id_bal_spread,all,phi_1,solar:omega_0,-7.551329052499401e-09
+17,DK1,x_id_bal_spread,all,phi_1,phi_1,0.00011561861256211943
+17,DK1,x_id_bal_spread,all,phi_1,wind:lead_1,-2.211880702465056e-06
+17,DK1,x_id_bal_spread,all,phi_1,demand:lead_1,1.4373968829441837e-06
+17,DK1,x_id_bal_spread,all,wind:lead_1,c,4.595879698184655e-06
+17,DK1,x_id_bal_spread,all,wind:lead_1,wind:omega_0,-9.728886409143409e-05
+17,DK1,x_id_bal_spread,all,wind:lead_1,wind:omega_1,1.663782172647281e-05
+17,DK1,x_id_bal_spread,all,wind:lead_1,wind:omega_2,-2.101116759767144e-06
+17,DK1,x_id_bal_spread,all,wind:lead_1,demand:omega_0,3.98957548101749e-06
+17,DK1,x_id_bal_spread,all,wind:lead_1,demand:omega_1,-3.777298481722854e-07
+17,DK1,x_id_bal_spread,all,wind:lead_1,solar:omega_0,3.316491026732753e-06
+17,DK1,x_id_bal_spread,all,wind:lead_1,phi_1,-2.211880702465054e-06
+17,DK1,x_id_bal_spread,all,wind:lead_1,wind:lead_1,9.109351950239564e-05
+17,DK1,x_id_bal_spread,all,wind:lead_1,demand:lead_1,-5.284449129177611e-06
+17,DK1,x_id_bal_spread,all,demand:lead_1,c,-6.863199535367375e-07
+17,DK1,x_id_bal_spread,all,demand:lead_1,wind:omega_0,4.430889047966542e-06
+17,DK1,x_id_bal_spread,all,demand:lead_1,wind:omega_1,2.0061064455384687e-06
+17,DK1,x_id_bal_spread,all,demand:lead_1,wind:omega_2,-2.1166283030470616e-06
+17,DK1,x_id_bal_spread,all,demand:lead_1,demand:omega_0,-0.00020217151947052897
+17,DK1,x_id_bal_spread,all,demand:lead_1,demand:omega_1,1.4672108590491357e-05
+17,DK1,x_id_bal_spread,all,demand:lead_1,solar:omega_0,-1.8176229366725738e-06
+17,DK1,x_id_bal_spread,all,demand:lead_1,phi_1,1.4373968829441835e-06
+17,DK1,x_id_bal_spread,all,demand:lead_1,wind:lead_1,-5.284449129177594e-06
+17,DK1,x_id_bal_spread,all,demand:lead_1,demand:lead_1,0.00024499550933611053
+17,DK2,x_da_id_spread,all,c,c,0.5050665394784798
+17,DK2,x_da_id_spread,all,c,wind:omega_0,-1.1527977732504692e-06
+17,DK2,x_da_id_spread,all,c,wind:delta_1,-8.66123945499038e-06
+17,DK2,x_da_id_spread,all,c,demand:omega_0,1.5280656361450174e-06
+17,DK2,x_da_id_spread,all,c,solar:omega_0,-5.098549967595099e-06
+17,DK2,x_da_id_spread,all,c,phi_1,5.637554501751191e-08
+17,DK2,x_da_id_spread,all,c,phi_23,8.067032755329376e-07
+17,DK2,x_da_id_spread,all,c,phi_24,1.2919483910536066e-06
+17,DK2,x_da_id_spread,all,c,phi_25,3.5489376601009823e-06
+17,DK2,x_da_id_spread,all,wind:omega_0,c,-1.1527977732504694e-06
+17,DK2,x_da_id_spread,all,wind:omega_0,wind:omega_0,2.3387213139279973e-06
+17,DK2,x_da_id_spread,all,wind:omega_0,wind:delta_1,-9.325777235618672e-05
+17,DK2,x_da_id_spread,all,wind:omega_0,demand:omega_0,-8.571708944819624e-08
+17,DK2,x_da_id_spread,all,wind:omega_0,solar:omega_0,3.3461403577127934e-08
+17,DK2,x_da_id_spread,all,wind:omega_0,phi_1,3.176309673469582e-07
+17,DK2,x_da_id_spread,all,wind:omega_0,phi_23,-1.1667979755634761e-08
+17,DK2,x_da_id_spread,all,wind:omega_0,phi_24,-1.8032743699374159e-07
+17,DK2,x_da_id_spread,all,wind:omega_0,phi_25,-2.1834186897981604e-08
+17,DK2,x_da_id_spread,all,wind:delta_1,c,-8.661239454990352e-06
+17,DK2,x_da_id_spread,all,wind:delta_1,wind:omega_0,-9.325777235618672e-05
+17,DK2,x_da_id_spread,all,wind:delta_1,wind:delta_1,0.008275617835631105
+17,DK2,x_da_id_spread,all,wind:delta_1,demand:omega_0,3.0991169794308615e-06
+17,DK2,x_da_id_spread,all,wind:delta_1,solar:omega_0,-4.520782690518679e-06
+17,DK2,x_da_id_spread,all,wind:delta_1,phi_1,1.0898074016944177e-06
+17,DK2,x_da_id_spread,all,wind:delta_1,phi_23,9.857827295068523e-07
+17,DK2,x_da_id_spread,all,wind:delta_1,phi_24,6.309494744548519e-06
+17,DK2,x_da_id_spread,all,wind:delta_1,phi_25,-8.254132634387147e-06
+17,DK2,x_da_id_spread,all,demand:omega_0,c,1.5280656361450179e-06
+17,DK2,x_da_id_spread,all,demand:omega_0,wind:omega_0,-8.571708944819624e-08
+17,DK2,x_da_id_spread,all,demand:omega_0,wind:delta_1,3.099116979430861e-06
+17,DK2,x_da_id_spread,all,demand:omega_0,demand:omega_0,4.764307212908219e-06
+17,DK2,x_da_id_spread,all,demand:omega_0,solar:omega_0,1.1979517440008764e-07
+17,DK2,x_da_id_spread,all,demand:omega_0,phi_1,1.481049712492446e-07
+17,DK2,x_da_id_spread,all,demand:omega_0,phi_23,-2.523715310135516e-07
+17,DK2,x_da_id_spread,all,demand:omega_0,phi_24,-9.715336946435777e-08
+17,DK2,x_da_id_spread,all,demand:omega_0,phi_25,-1.287537456826395e-07
+17,DK2,x_da_id_spread,all,solar:omega_0,c,-5.098549967595099e-06
+17,DK2,x_da_id_spread,all,solar:omega_0,wind:omega_0,3.3461403577127934e-08
+17,DK2,x_da_id_spread,all,solar:omega_0,wind:delta_1,-4.520782690518679e-06
+17,DK2,x_da_id_spread,all,solar:omega_0,demand:omega_0,1.1979517440008767e-07
+17,DK2,x_da_id_spread,all,solar:omega_0,solar:omega_0,2.4206929313578437e-05
+17,DK2,x_da_id_spread,all,solar:omega_0,phi_1,1.2127165877696444e-06
+17,DK2,x_da_id_spread,all,solar:omega_0,phi_23,9.606839811506933e-07
+17,DK2,x_da_id_spread,all,solar:omega_0,phi_24,-1.6282236367789388e-07
+17,DK2,x_da_id_spread,all,solar:omega_0,phi_25,-9.416252378381233e-07
+17,DK2,x_da_id_spread,all,phi_1,c,5.637554501751159e-08
+17,DK2,x_da_id_spread,all,phi_1,wind:omega_0,3.176309673469582e-07
+17,DK2,x_da_id_spread,all,phi_1,wind:delta_1,1.0898074016944177e-06
+17,DK2,x_da_id_spread,all,phi_1,demand:omega_0,1.4810497124924457e-07
+17,DK2,x_da_id_spread,all,phi_1,solar:omega_0,1.2127165877696442e-06
+17,DK2,x_da_id_spread,all,phi_1,phi_1,4.635127839846495e-05
+17,DK2,x_da_id_spread,all,phi_1,phi_23,-2.674984570963752e-06
+17,DK2,x_da_id_spread,all,phi_1,phi_24,-2.9834087924655304e-06
+17,DK2,x_da_id_spread,all,phi_1,phi_25,-8.266443743211808e-08
+17,DK2,x_da_id_spread,all,phi_23,c,8.067032755329371e-07
+17,DK2,x_da_id_spread,all,phi_23,wind:omega_0,-1.1667979755634683e-08
+17,DK2,x_da_id_spread,all,phi_23,wind:delta_1,9.857827295068523e-07
+17,DK2,x_da_id_spread,all,phi_23,demand:omega_0,-2.523715310135511e-07
+17,DK2,x_da_id_spread,all,phi_23,solar:omega_0,9.606839811506933e-07
+17,DK2,x_da_id_spread,all,phi_23,phi_1,-2.6749845709637485e-06
+17,DK2,x_da_id_spread,all,phi_23,phi_23,0.00011920517925159864
+17,DK2,x_da_id_spread,all,phi_23,phi_24,-9.059407018434088e-05
+17,DK2,x_da_id_spread,all,phi_23,phi_25,-3.4357859867744206e-06
+17,DK2,x_da_id_spread,all,phi_24,c,1.291948391053607e-06
+17,DK2,x_da_id_spread,all,phi_24,wind:omega_0,-1.803274369937418e-07
+17,DK2,x_da_id_spread,all,phi_24,wind:delta_1,6.309494744548521e-06
+17,DK2,x_da_id_spread,all,phi_24,demand:omega_0,-9.715336946435814e-08
+17,DK2,x_da_id_spread,all,phi_24,solar:omega_0,-1.6282236367789412e-07
+17,DK2,x_da_id_spread,all,phi_24,phi_1,-2.983408792465535e-06
+17,DK2,x_da_id_spread,all,phi_24,phi_23,-9.059407018434089e-05
+17,DK2,x_da_id_spread,all,phi_24,phi_24,0.00018833551275266948
+17,DK2,x_da_id_spread,all,phi_24,phi_25,-9.075900096470256e-05
+17,DK2,x_da_id_spread,all,phi_25,c,3.548937660100985e-06
+17,DK2,x_da_id_spread,all,phi_25,wind:omega_0,-2.1834186897981528e-08
+17,DK2,x_da_id_spread,all,phi_25,wind:delta_1,-8.254132634387147e-06
+17,DK2,x_da_id_spread,all,phi_25,demand:omega_0,-1.287537456826395e-07
+17,DK2,x_da_id_spread,all,phi_25,solar:omega_0,-9.416252378381234e-07
+17,DK2,x_da_id_spread,all,phi_25,phi_1,-8.26644374321177e-08
+17,DK2,x_da_id_spread,all,phi_25,phi_23,-3.4357859867744172e-06
+17,DK2,x_da_id_spread,all,phi_25,phi_24,-9.075900096470256e-05
+17,DK2,x_da_id_spread,all,phi_25,phi_25,0.00011904214097808437
+17,DK2,x_id_bal_spread,all,c,c,3.7423520855833776
+17,DK2,x_id_bal_spread,all,c,wind:omega_0,-1.2182199864745508e-05
+17,DK2,x_id_bal_spread,all,c,wind:omega_1,1.1935237250254892e-05
+17,DK2,x_id_bal_spread,all,c,wind:omega_2,-6.290426535724342e-06
+17,DK2,x_id_bal_spread,all,c,demand:omega_0,1.5126335427350955e-06
+17,DK2,x_id_bal_spread,all,c,demand:omega_1,4.067909152279834e-05
+17,DK2,x_id_bal_spread,all,c,solar:omega_0,-0.00016771232862923926
+17,DK2,x_id_bal_spread,all,c,solar:omega_24,-0.0002342011528748634
+17,DK2,x_id_bal_spread,all,c,phi_1,2.707345859830864e-06
+17,DK2,x_id_bal_spread,all,c,wind:lead_1,-3.1927060774908524e-05
+17,DK2,x_id_bal_spread,all,c,demand:lead_1,3.7854674454061136e-05
+17,DK2,x_id_bal_spread,all,wind:omega_0,c,-1.2182199864745542e-05
+17,DK2,x_id_bal_spread,all,wind:omega_0,wind:omega_0,0.0006820080309833909
+17,DK2,x_id_bal_spread,all,wind:omega_0,wind:omega_1,-0.00036191064359842587
+17,DK2,x_id_bal_spread,all,wind:omega_0,wind:omega_2,2.67615407245641e-05
+17,DK2,x_id_bal_spread,all,wind:omega_0,demand:omega_0,-3.174394302102741e-05
+17,DK2,x_id_bal_spread,all,wind:omega_0,demand:omega_1,1.2692530283437234e-05
+17,DK2,x_id_bal_spread,all,wind:omega_0,solar:omega_0,-5.347492936761162e-06
+17,DK2,x_id_bal_spread,all,wind:omega_0,solar:omega_24,-6.185033189795331e-06
+17,DK2,x_id_bal_spread,all,wind:omega_0,phi_1,1.4832597628519752e-06
+17,DK2,x_id_bal_spread,all,wind:omega_0,wind:lead_1,-0.00033844318807463693
+17,DK2,x_id_bal_spread,all,wind:omega_0,demand:lead_1,1.9745274278632448e-05
+17,DK2,x_id_bal_spread,all,wind:omega_1,c,1.1935237250254873e-05
+17,DK2,x_id_bal_spread,all,wind:omega_1,wind:omega_0,-0.00036191064359842576
+17,DK2,x_id_bal_spread,all,wind:omega_1,wind:omega_1,0.0006805751318729803
+17,DK2,x_id_bal_spread,all,wind:omega_1,wind:omega_2,-0.0003373601150880115
+17,DK2,x_id_bal_spread,all,wind:omega_1,demand:omega_0,1.9757900397775392e-05
+17,DK2,x_id_bal_spread,all,wind:omega_1,demand:omega_1,-2.1777249130799186e-05
+17,DK2,x_id_bal_spread,all,wind:omega_1,solar:omega_0,-1.9820720089428397e-06
+17,DK2,x_id_bal_spread,all,wind:omega_1,solar:omega_24,-3.52081888002398e-06
+17,DK2,x_id_bal_spread,all,wind:omega_1,phi_1,1.831974829872381e-07
+17,DK2,x_id_bal_spread,all,wind:omega_1,wind:lead_1,2.708339953266114e-05
+17,DK2,x_id_bal_spread,all,wind:omega_1,demand:lead_1,-2.253003401515104e-07
+17,DK2,x_id_bal_spread,all,wind:omega_2,c,-6.29042653572433e-06
+17,DK2,x_id_bal_spread,all,wind:omega_2,wind:omega_0,2.6761540724564096e-05
+17,DK2,x_id_bal_spread,all,wind:omega_2,wind:omega_1,-0.0003373601150880115
+17,DK2,x_id_bal_spread,all,wind:omega_2,wind:omega_2,0.0003814205957144025
+17,DK2,x_id_bal_spread,all,wind:omega_2,demand:omega_0,3.1220780128435873e-07
+17,DK2,x_id_bal_spread,all,wind:omega_2,demand:omega_1,6.156818005699765e-06
+17,DK2,x_id_bal_spread,all,wind:omega_2,solar:omega_0,6.9762577957780395e-06
+17,DK2,x_id_bal_spread,all,wind:omega_2,solar:omega_24,-2.4112589850563547e-06
+17,DK2,x_id_bal_spread,all,wind:omega_2,phi_1,3.550564052983185e-08
+17,DK2,x_id_bal_spread,all,wind:omega_2,wind:lead_1,-1.4791360131060092e-06
+17,DK2,x_id_bal_spread,all,wind:omega_2,demand:lead_1,-6.978374114922579e-06
+17,DK2,x_id_bal_spread,all,demand:omega_0,c,1.5126335427350902e-06
+17,DK2,x_id_bal_spread,all,demand:omega_0,wind:omega_0,-3.174394302102741e-05
+17,DK2,x_id_bal_spread,all,demand:omega_0,wind:omega_1,1.9757900397775386e-05
+17,DK2,x_id_bal_spread,all,demand:omega_0,wind:omega_2,3.1220780128436154e-07
+17,DK2,x_id_bal_spread,all,demand:omega_0,demand:omega_0,0.0007628148605769159
+17,DK2,x_id_bal_spread,all,demand:omega_0,demand:omega_1,-0.00037530324283215945
+17,DK2,x_id_bal_spread,all,demand:omega_0,solar:omega_0,-1.5261961026972298e-05
+17,DK2,x_id_bal_spread,all,demand:omega_0,solar:omega_24,1.0292159656153594e-05
+17,DK2,x_id_bal_spread,all,demand:omega_0,phi_1,-2.1754812666535623e-07
+17,DK2,x_id_bal_spread,all,demand:omega_0,wind:lead_1,1.2295755650017055e-05
+17,DK2,x_id_bal_spread,all,demand:omega_0,demand:lead_1,-0.00037569285633296337
+17,DK2,x_id_bal_spread,all,demand:omega_1,c,4.067909152279835e-05
+17,DK2,x_id_bal_spread,all,demand:omega_1,wind:omega_0,1.2692530283437227e-05
+17,DK2,x_id_bal_spread,all,demand:omega_1,wind:omega_1,-2.1777249130799186e-05
+17,DK2,x_id_bal_spread,all,demand:omega_1,wind:omega_2,6.156818005699766e-06
+17,DK2,x_id_bal_spread,all,demand:omega_1,demand:omega_0,-0.0003753032428321594
+17,DK2,x_id_bal_spread,all,demand:omega_1,demand:omega_1,0.0004545237096316748
+17,DK2,x_id_bal_spread,all,demand:omega_1,solar:omega_0,-4.294971614181544e-06
+17,DK2,x_id_bal_spread,all,demand:omega_1,solar:omega_24,-7.611310753451374e-06
+17,DK2,x_id_bal_spread,all,demand:omega_1,phi_1,1.8003559114028117e-08
+17,DK2,x_id_bal_spread,all,demand:omega_1,wind:lead_1,-1.1363906670911598e-06
+17,DK2,x_id_bal_spread,all,demand:omega_1,demand:lead_1,2.9518620181667554e-05
+17,DK2,x_id_bal_spread,all,solar:omega_0,c,-0.00016771232862923917
+17,DK2,x_id_bal_spread,all,solar:omega_0,wind:omega_0,-5.347492936761163e-06
+17,DK2,x_id_bal_spread,all,solar:omega_0,wind:omega_1,-1.9820720089428406e-06
+17,DK2,x_id_bal_spread,all,solar:omega_0,wind:omega_2,6.976257795778042e-06
+17,DK2,x_id_bal_spread,all,solar:omega_0,demand:omega_0,-1.52619610269723e-05
+17,DK2,x_id_bal_spread,all,solar:omega_0,demand:omega_1,-4.294971614181541e-06
+17,DK2,x_id_bal_spread,all,solar:omega_0,solar:omega_0,0.000973772571104388
+17,DK2,x_id_bal_spread,all,solar:omega_0,solar:omega_24,-0.0003226287882502105
+17,DK2,x_id_bal_spread,all,solar:omega_0,phi_1,-6.1582691238605074e-06
+17,DK2,x_id_bal_spread,all,solar:omega_0,wind:lead_1,-5.288136820806348e-06
+17,DK2,x_id_bal_spread,all,solar:omega_0,demand:lead_1,1.9074985940819554e-05
+17,DK2,x_id_bal_spread,all,solar:omega_24,c,-0.0002342011528748635
+17,DK2,x_id_bal_spread,all,solar:omega_24,wind:omega_0,-6.185033189795332e-06
+17,DK2,x_id_bal_spread,all,solar:omega_24,wind:omega_1,-3.520818880023978e-06
+17,DK2,x_id_bal_spread,all,solar:omega_24,wind:omega_2,-2.411258985056357e-06
+17,DK2,x_id_bal_spread,all,solar:omega_24,demand:omega_0,1.0292159656153596e-05
+17,DK2,x_id_bal_spread,all,solar:omega_24,demand:omega_1,-7.611310753451375e-06
+17,DK2,x_id_bal_spread,all,solar:omega_24,solar:omega_0,-0.0003226287882502105
+17,DK2,x_id_bal_spread,all,solar:omega_24,solar:omega_24,0.0009805592983952302
+17,DK2,x_id_bal_spread,all,solar:omega_24,phi_1,-2.525645563187062e-06
+17,DK2,x_id_bal_spread,all,solar:omega_24,wind:lead_1,6.53862263712036e-06
+17,DK2,x_id_bal_spread,all,solar:omega_24,demand:lead_1,3.8373299917222444e-07
+17,DK2,x_id_bal_spread,all,phi_1,c,2.7073458598308626e-06
+17,DK2,x_id_bal_spread,all,phi_1,wind:omega_0,1.4832597628519745e-06
+17,DK2,x_id_bal_spread,all,phi_1,wind:omega_1,1.831974829872383e-07
+17,DK2,x_id_bal_spread,all,phi_1,wind:omega_2,3.550564052983175e-08
+17,DK2,x_id_bal_spread,all,phi_1,demand:omega_0,-2.175481266653561e-07
+17,DK2,x_id_bal_spread,all,phi_1,demand:omega_1,1.8003559114028054e-08
+17,DK2,x_id_bal_spread,all,phi_1,solar:omega_0,-6.158269123860503e-06
+17,DK2,x_id_bal_spread,all,phi_1,solar:omega_24,-2.5256455631870615e-06
+17,DK2,x_id_bal_spread,all,phi_1,phi_1,0.0001120321133527141
+17,DK2,x_id_bal_spread,all,phi_1,wind:lead_1,-2.1832026733515216e-06
+17,DK2,x_id_bal_spread,all,phi_1,demand:lead_1,3.8436428162827097e-07
+17,DK2,x_id_bal_spread,all,wind:lead_1,c,-3.192706077490852e-05
+17,DK2,x_id_bal_spread,all,wind:lead_1,wind:omega_0,-0.0003384431880746369
+17,DK2,x_id_bal_spread,all,wind:lead_1,wind:omega_1,2.708339953266113e-05
+17,DK2,x_id_bal_spread,all,wind:lead_1,wind:omega_2,-1.4791360131060052e-06
+17,DK2,x_id_bal_spread,all,wind:lead_1,demand:omega_0,1.2295755650017053e-05
+17,DK2,x_id_bal_spread,all,wind:lead_1,demand:omega_1,-1.1363906670911644e-06
+17,DK2,x_id_bal_spread,all,wind:lead_1,solar:omega_0,-5.2881368208063495e-06
+17,DK2,x_id_bal_spread,all,wind:lead_1,solar:omega_24,6.5386226371203585e-06
+17,DK2,x_id_bal_spread,all,wind:lead_1,phi_1,-2.1832026733515216e-06
+17,DK2,x_id_bal_spread,all,wind:lead_1,wind:lead_1,0.00038257208732733825
+17,DK2,x_id_bal_spread,all,wind:lead_1,demand:lead_1,-1.7052708168356626e-05
+17,DK2,x_id_bal_spread,all,demand:lead_1,c,3.785467445406118e-05
+17,DK2,x_id_bal_spread,all,demand:lead_1,wind:omega_0,1.974527427863244e-05
+17,DK2,x_id_bal_spread,all,demand:lead_1,wind:omega_1,-2.253003401514995e-07
+17,DK2,x_id_bal_spread,all,demand:lead_1,wind:omega_2,-6.978374114922585e-06
+17,DK2,x_id_bal_spread,all,demand:lead_1,demand:omega_0,-0.00037569285633296337
+17,DK2,x_id_bal_spread,all,demand:lead_1,demand:omega_1,2.9518620181667554e-05
+17,DK2,x_id_bal_spread,all,demand:lead_1,solar:omega_0,1.9074985940819554e-05
+17,DK2,x_id_bal_spread,all,demand:lead_1,solar:omega_24,3.8373299917222746e-07
+17,DK2,x_id_bal_spread,all,demand:lead_1,phi_1,3.8436428162827107e-07
+17,DK2,x_id_bal_spread,all,demand:lead_1,wind:lead_1,-1.705270816835663e-05
+17,DK2,x_id_bal_spread,all,demand:lead_1,demand:lead_1,0.00045499199198547024
+18,DK1,x_da_id_spread,all,c,c,0.3997493966607983
+18,DK1,x_da_id_spread,all,c,wind:omega_0,6.59585713288521e-07
+18,DK1,x_da_id_spread,all,c,demand:omega_0,-2.0346628451889816e-07
+18,DK1,x_da_id_spread,all,c,solar:omega_0,-2.9099228933573994e-06
+18,DK1,x_da_id_spread,all,c,phi_1,-3.200996953702346e-07
+18,DK1,x_da_id_spread,all,c,phi_2,-4.3584171917399174e-07
+18,DK1,x_da_id_spread,all,c,phi_23,3.107838998691194e-06
+18,DK1,x_da_id_spread,all,c,phi_24,2.1026219558864653e-07
+18,DK1,x_da_id_spread,all,c,phi_25,1.2952432891951042e-06
+18,DK1,x_da_id_spread,all,c,phi_26,4.168658739608986e-06
+18,DK1,x_da_id_spread,all,wind:omega_0,c,6.595857132881195e-07
+18,DK1,x_da_id_spread,all,wind:omega_0,wind:omega_0,4.6734744036927443e-07
+18,DK1,x_da_id_spread,all,wind:omega_0,demand:omega_0,-3.684146573691758e-08
+18,DK1,x_da_id_spread,all,wind:omega_0,solar:omega_0,-1.0380159235780471e-07
+18,DK1,x_da_id_spread,all,wind:omega_0,phi_1,2.2269661863026833e-08
+18,DK1,x_da_id_spread,all,wind:omega_0,phi_2,1.4912247703539294e-07
+18,DK1,x_da_id_spread,all,wind:omega_0,phi_23,8.432945446749672e-08
+18,DK1,x_da_id_spread,all,wind:omega_0,phi_24,-5.877537369070872e-08
+18,DK1,x_da_id_spread,all,wind:omega_0,phi_25,9.00866512195371e-08
+18,DK1,x_da_id_spread,all,wind:omega_0,phi_26,-6.184181320492254e-08
+18,DK1,x_da_id_spread,all,demand:omega_0,c,-2.0346628451825986e-07
+18,DK1,x_da_id_spread,all,demand:omega_0,wind:omega_0,-3.684146573691758e-08
+18,DK1,x_da_id_spread,all,demand:omega_0,demand:omega_0,1.5543522137732922e-06
+18,DK1,x_da_id_spread,all,demand:omega_0,solar:omega_0,-4.903049296471948e-08
+18,DK1,x_da_id_spread,all,demand:omega_0,phi_1,-5.401876747780624e-08
+18,DK1,x_da_id_spread,all,demand:omega_0,phi_2,1.2594442805660554e-07
+18,DK1,x_da_id_spread,all,demand:omega_0,phi_23,3.8035227926821e-08
+18,DK1,x_da_id_spread,all,demand:omega_0,phi_24,-5.817173648375958e-08
+18,DK1,x_da_id_spread,all,demand:omega_0,phi_25,7.839780604430853e-08
+18,DK1,x_da_id_spread,all,demand:omega_0,phi_26,-1.4276471859436686e-07
+18,DK1,x_da_id_spread,all,solar:omega_0,c,-2.9099228933410724e-06
+18,DK1,x_da_id_spread,all,solar:omega_0,wind:omega_0,-1.0380159235780476e-07
+18,DK1,x_da_id_spread,all,solar:omega_0,demand:omega_0,-4.903049296471949e-08
+18,DK1,x_da_id_spread,all,solar:omega_0,solar:omega_0,2.181898560323377e-06
+18,DK1,x_da_id_spread,all,solar:omega_0,phi_1,1.513342473640392e-07
+18,DK1,x_da_id_spread,all,solar:omega_0,phi_2,-2.4095639928029503e-07
+18,DK1,x_da_id_spread,all,solar:omega_0,phi_23,-9.338047551095011e-08
+18,DK1,x_da_id_spread,all,solar:omega_0,phi_24,5.143516096549857e-07
+18,DK1,x_da_id_spread,all,solar:omega_0,phi_25,-4.824079631844272e-07
+18,DK1,x_da_id_spread,all,solar:omega_0,phi_26,9.24292951919195e-08
+18,DK1,x_da_id_spread,all,phi_1,c,-3.2009969537242574e-07
+18,DK1,x_da_id_spread,all,phi_1,wind:omega_0,2.226966186302678e-08
+18,DK1,x_da_id_spread,all,phi_1,demand:omega_0,-5.401876747780624e-08
+18,DK1,x_da_id_spread,all,phi_1,solar:omega_0,1.513342473640387e-07
+18,DK1,x_da_id_spread,all,phi_1,phi_1,0.00011910037731202161
+18,DK1,x_da_id_spread,all,phi_1,phi_2,-9.576717654055027e-05
+18,DK1,x_da_id_spread,all,phi_1,phi_23,-1.8825054558627418e-06
+18,DK1,x_da_id_spread,all,phi_1,phi_24,-4.42838073885869e-06
+18,DK1,x_da_id_spread,all,phi_1,phi_25,-7.277618849619103e-06
+18,DK1,x_da_id_spread,all,phi_1,phi_26,1.0507153666853318e-05
+18,DK1,x_da_id_spread,all,phi_2,c,-4.3584171916865877e-07
+18,DK1,x_da_id_spread,all,phi_2,wind:omega_0,1.4912247703539297e-07
+18,DK1,x_da_id_spread,all,phi_2,demand:omega_0,1.2594442805660554e-07
+18,DK1,x_da_id_spread,all,phi_2,solar:omega_0,-2.4095639928029455e-07
+18,DK1,x_da_id_spread,all,phi_2,phi_1,-9.576717654055029e-05
+18,DK1,x_da_id_spread,all,phi_2,phi_2,0.00011928255938006031
+18,DK1,x_da_id_spread,all,phi_2,phi_23,-7.805640226104322e-07
+18,DK1,x_da_id_spread,all,phi_2,phi_24,3.0206677513789555e-06
+18,DK1,x_da_id_spread,all,phi_2,phi_25,3.6501105428524945e-06
+18,DK1,x_da_id_spread,all,phi_2,phi_26,-1.2199886778315241e-05
+18,DK1,x_da_id_spread,all,phi_23,c,3.107838998688713e-06
+18,DK1,x_da_id_spread,all,phi_23,wind:omega_0,8.43294544674967e-08
+18,DK1,x_da_id_spread,all,phi_23,demand:omega_0,3.803522792682106e-08
+18,DK1,x_da_id_spread,all,phi_23,solar:omega_0,-9.338047551094885e-08
+18,DK1,x_da_id_spread,all,phi_23,phi_1,-1.8825054558627403e-06
+18,DK1,x_da_id_spread,all,phi_23,phi_2,-7.805640226104367e-07
+18,DK1,x_da_id_spread,all,phi_23,phi_23,0.00011824933503637383
+18,DK1,x_da_id_spread,all,phi_23,phi_24,-0.00010303316161292081
+18,DK1,x_da_id_spread,all,phi_23,phi_25,1.0875658038655955e-05
+18,DK1,x_da_id_spread,all,phi_23,phi_26,-1.299390980861216e-06
+18,DK1,x_da_id_spread,all,phi_24,c,2.102621955905165e-07
+18,DK1,x_da_id_spread,all,phi_24,wind:omega_0,-5.877537369070873e-08
+18,DK1,x_da_id_spread,all,phi_24,demand:omega_0,-5.817173648375974e-08
+18,DK1,x_da_id_spread,all,phi_24,solar:omega_0,5.143516096549848e-07
+18,DK1,x_da_id_spread,all,phi_24,phi_1,-4.428380738858684e-06
+18,DK1,x_da_id_spread,all,phi_24,phi_2,3.0206677513789568e-06
+18,DK1,x_da_id_spread,all,phi_24,phi_23,-0.00010303316161292086
+18,DK1,x_da_id_spread,all,phi_24,phi_24,0.00020837836642506786
+18,DK1,x_da_id_spread,all,phi_24,phi_25,-0.00011206696597333404
+18,DK1,x_da_id_spread,all,phi_24,phi_26,1.0289940933013558e-05
+18,DK1,x_da_id_spread,all,phi_25,c,1.2952432891823032e-06
+18,DK1,x_da_id_spread,all,phi_25,wind:omega_0,9.008665121953722e-08
+18,DK1,x_da_id_spread,all,phi_25,demand:omega_0,7.839780604430863e-08
+18,DK1,x_da_id_spread,all,phi_25,solar:omega_0,-4.824079631844282e-07
+18,DK1,x_da_id_spread,all,phi_25,phi_1,-7.277618849619116e-06
+18,DK1,x_da_id_spread,all,phi_25,phi_2,3.650110542852505e-06
+18,DK1,x_da_id_spread,all,phi_25,phi_23,1.0875658038655983e-05
+18,DK1,x_da_id_spread,all,phi_25,phi_24,-0.00011206696597333404
+18,DK1,x_da_id_spread,all,phi_25,phi_25,0.00020876469777182208
+18,DK1,x_da_id_spread,all,phi_25,phi_26,-0.00010357784361842849
+18,DK1,x_da_id_spread,all,phi_26,c,4.1686587396101025e-06
+18,DK1,x_da_id_spread,all,phi_26,wind:omega_0,-6.184181320492262e-08
+18,DK1,x_da_id_spread,all,phi_26,demand:omega_0,-1.4276471859436686e-07
+18,DK1,x_da_id_spread,all,phi_26,solar:omega_0,9.242929519192007e-08
+18,DK1,x_da_id_spread,all,phi_26,phi_1,1.0507153666853327e-05
+18,DK1,x_da_id_spread,all,phi_26,phi_2,-1.2199886778315248e-05
+18,DK1,x_da_id_spread,all,phi_26,phi_23,-1.2993909808612105e-06
+18,DK1,x_da_id_spread,all,phi_26,phi_24,1.0289940933013546e-05
+18,DK1,x_da_id_spread,all,phi_26,phi_25,-0.00010357784361842847
+18,DK1,x_da_id_spread,all,phi_26,phi_26,0.00011933937401880016
+18,DK1,x_da_id_spread,wind alone,c,c,0.39993454941393397
+18,DK1,x_da_id_spread,wind alone,c,wind:omega_0,5.150069164396287e-07
+18,DK1,x_da_id_spread,wind alone,c,phi_1,-9.565598968607009e-08
+18,DK1,x_da_id_spread,wind alone,c,phi_2,-5.138003552797253e-07
+18,DK1,x_da_id_spread,wind alone,c,phi_23,3.2249098355336956e-06
+18,DK1,x_da_id_spread,wind alone,c,phi_24,8.465847119456494e-07
+18,DK1,x_da_id_spread,wind alone,c,phi_25,7.47977925910485e-07
+18,DK1,x_da_id_spread,wind alone,c,phi_26,4.859990846521734e-06
+18,DK1,x_da_id_spread,wind alone,wind:omega_0,c,5.150069163366582e-07
+18,DK1,x_da_id_spread,wind alone,wind:omega_0,wind:omega_0,4.624452214171988e-07
+18,DK1,x_da_id_spread,wind alone,wind:omega_0,phi_1,2.8616432776483466e-08
+18,DK1,x_da_id_spread,wind alone,wind:omega_0,phi_2,1.5757970755636918e-07
+18,DK1,x_da_id_spread,wind alone,wind:omega_0,phi_23,7.683967025184467e-08
+18,DK1,x_da_id_spread,wind alone,wind:omega_0,phi_24,-4.2196412510713554e-08
+18,DK1,x_da_id_spread,wind alone,wind:omega_0,phi_25,6.771832013390958e-08
+18,DK1,x_da_id_spread,wind alone,wind:omega_0,phi_26,-5.558604743769241e-08
+18,DK1,x_da_id_spread,wind alone,phi_1,c,-9.565598969494812e-08
+18,DK1,x_da_id_spread,wind alone,phi_1,wind:omega_0,2.8616432776483598e-08
+18,DK1,x_da_id_spread,wind alone,phi_1,phi_1,0.00011906058695215306
+18,DK1,x_da_id_spread,wind alone,phi_1,phi_2,-9.577076304456463e-05
+18,DK1,x_da_id_spread,wind alone,phi_1,phi_23,-1.7720437992555953e-06
+18,DK1,x_da_id_spread,wind alone,phi_1,phi_24,-4.514176551141425e-06
+18,DK1,x_da_id_spread,wind alone,phi_1,phi_25,-7.1064263202660675e-06
+18,DK1,x_da_id_spread,wind alone,phi_1,phi_26,1.0371653036717863e-05
+18,DK1,x_da_id_spread,wind alone,phi_2,c,-5.138003553243739e-07
+18,DK1,x_da_id_spread,wind alone,phi_2,wind:omega_0,1.57579707556369e-07
+18,DK1,x_da_id_spread,wind alone,phi_2,phi_1,-9.577076304456464e-05
+18,DK1,x_da_id_spread,wind alone,phi_2,phi_2,0.00011922151088743681
+18,DK1,x_da_id_spread,wind alone,phi_2,phi_23,-8.000913763258332e-07
+18,DK1,x_da_id_spread,wind alone,phi_2,phi_24,3.149978740707446e-06
+18,DK1,x_da_id_spread,wind alone,phi_2,phi_25,3.5045962173897144e-06
+18,DK1,x_da_id_spread,wind alone,phi_2,phi_26,-1.2013836503187177e-05
+18,DK1,x_da_id_spread,wind alone,phi_23,c,3.2249098355578233e-06
+18,DK1,x_da_id_spread,wind alone,phi_23,wind:omega_0,7.683967025184362e-08
+18,DK1,x_da_id_spread,wind alone,phi_23,phi_1,-1.7720437992555965e-06
+18,DK1,x_da_id_spread,wind alone,phi_23,phi_2,-8.000913763258333e-07
+18,DK1,x_da_id_spread,wind alone,phi_23,phi_23,0.00011824513950357509
+18,DK1,x_da_id_spread,wind alone,phi_23,phi_24,-0.00010303115695750557
+18,DK1,x_da_id_spread,wind alone,phi_23,phi_25,1.0861659092303981e-05
+18,DK1,x_da_id_spread,wind alone,phi_23,phi_26,-1.3537618524927281e-06
+18,DK1,x_da_id_spread,wind alone,phi_24,c,8.465847119638937e-07
+18,DK1,x_da_id_spread,wind alone,phi_24,wind:omega_0,-4.219641251071358e-08
+18,DK1,x_da_id_spread,wind alone,phi_24,phi_1,-4.51417655114142e-06
+18,DK1,x_da_id_spread,wind alone,phi_24,phi_2,3.1499787407074435e-06
+18,DK1,x_da_id_spread,wind alone,phi_24,phi_23,-0.00010303115695750558
+18,DK1,x_da_id_spread,wind alone,phi_24,phi_24,0.00020828846477682976
+18,DK1,x_da_id_spread,wind alone,phi_24,phi_25,-0.0001119852370759982
+18,DK1,x_da_id_spread,wind alone,phi_24,phi_26,1.0282406836794562e-05
+18,DK1,x_da_id_spread,wind alone,phi_25,c,7.479779258908729e-07
+18,DK1,x_da_id_spread,wind alone,phi_25,wind:omega_0,6.771832013391171e-08
+18,DK1,x_da_id_spread,wind alone,phi_25,phi_1,-7.1064263202660726e-06
+18,DK1,x_da_id_spread,wind alone,phi_25,phi_2,3.504596217389715e-06
+18,DK1,x_da_id_spread,wind alone,phi_25,phi_23,1.0861659092303983e-05
+18,DK1,x_da_id_spread,wind alone,phi_25,phi_24,-0.00011198523707599823
+18,DK1,x_da_id_spread,wind alone,phi_25,phi_25,0.00020866302379912976
+18,DK1,x_da_id_spread,wind alone,phi_25,phi_26,-0.00010354974313980221
+18,DK1,x_da_id_spread,wind alone,phi_26,c,4.859990846530077e-06
+18,DK1,x_da_id_spread,wind alone,phi_26,wind:omega_0,-5.558604743769337e-08
+18,DK1,x_da_id_spread,wind alone,phi_26,phi_1,1.0371653036717863e-05
+18,DK1,x_da_id_spread,wind alone,phi_26,phi_2,-1.201383650318717e-05
+18,DK1,x_da_id_spread,wind alone,phi_26,phi_23,-1.3537618524927288e-06
+18,DK1,x_da_id_spread,wind alone,phi_26,phi_24,1.0282406836794579e-05
+18,DK1,x_da_id_spread,wind alone,phi_26,phi_25,-0.00010354974313980224
+18,DK1,x_da_id_spread,wind alone,phi_26,phi_26,0.00011929958847191311
+18,DK1,x_da_id_spread,demand alone,c,c,0.40721667806055756
+18,DK1,x_da_id_spread,demand alone,c,demand:omega_0,-2.3014630393646273e-07
+18,DK1,x_da_id_spread,demand alone,c,phi_1,-2.4105090418161874e-07
+18,DK1,x_da_id_spread,demand alone,c,phi_2,-7.542412998836058e-07
+18,DK1,x_da_id_spread,demand alone,c,phi_23,3.339890187010954e-06
+18,DK1,x_da_id_spread,demand alone,c,phi_24,9.558135144493143e-07
+18,DK1,x_da_id_spread,demand alone,c,phi_25,7.253857499392772e-07
+18,DK1,x_da_id_spread,demand alone,c,phi_26,5.309328250393422e-06
+18,DK1,x_da_id_spread,demand alone,demand:omega_0,c,-2.3014630393646273e-07
+18,DK1,x_da_id_spread,demand alone,demand:omega_0,demand:omega_0,1.5526731113161122e-06
+18,DK1,x_da_id_spread,demand alone,demand:omega_0,phi_1,-3.839527143139433e-08
+18,DK1,x_da_id_spread,demand alone,demand:omega_0,phi_2,1.1927014928140438e-07
+18,DK1,x_da_id_spread,demand alone,demand:omega_0,phi_23,3.744916825846183e-08
+18,DK1,x_da_id_spread,demand alone,demand:omega_0,phi_24,-6.25366277311573e-08
+18,DK1,x_da_id_spread,demand alone,demand:omega_0,phi_25,8.203571759236501e-08
+18,DK1,x_da_id_spread,demand alone,demand:omega_0,phi_26,-1.5438028184642427e-07
+18,DK1,x_da_id_spread,demand alone,phi_1,c,-2.4105090418161805e-07
+18,DK1,x_da_id_spread,demand alone,phi_1,demand:omega_0,-3.8395271431394315e-08
+18,DK1,x_da_id_spread,demand alone,phi_1,phi_1,0.00011907635750225065
+18,DK1,x_da_id_spread,demand alone,phi_1,phi_2,-9.59700825267844e-05
+18,DK1,x_da_id_spread,demand alone,phi_1,phi_23,-1.7858352851328322e-06
+18,DK1,x_da_id_spread,demand alone,phi_1,phi_24,-4.506294405244816e-06
+18,DK1,x_da_id_spread,demand alone,phi_1,phi_25,-7.04933317865949e-06
+18,DK1,x_da_id_spread,demand alone,phi_1,phi_26,1.0323885238238786e-05
+18,DK1,x_da_id_spread,demand alone,phi_2,c,-7.54241299883606e-07
+18,DK1,x_da_id_spread,demand alone,phi_2,demand:omega_0,1.1927014928140438e-07
+18,DK1,x_da_id_spread,demand alone,phi_2,phi_1,-9.597008252678442e-05
+18,DK1,x_da_id_spread,demand alone,phi_2,phi_2,0.00011919991605536359
+18,DK1,x_da_id_spread,demand alone,phi_2,phi_23,-8.571375017545629e-07
+18,DK1,x_da_id_spread,demand alone,phi_2,phi_24,3.166137835774131e-06
+18,DK1,x_da_id_spread,demand alone,phi_2,phi_25,3.459672450112471e-06
+18,DK1,x_da_id_spread,demand alone,phi_2,phi_26,-1.1955633873739332e-05
+18,DK1,x_da_id_spread,demand alone,phi_23,c,3.3398901870109564e-06
+18,DK1,x_da_id_spread,demand alone,phi_23,demand:omega_0,3.7449168258461874e-08
+18,DK1,x_da_id_spread,demand alone,phi_23,phi_1,-1.785835285132837e-06
+18,DK1,x_da_id_spread,demand alone,phi_23,phi_2,-8.571375017545601e-07
+18,DK1,x_da_id_spread,demand alone,phi_23,phi_23,0.00011824977580654414
+18,DK1,x_da_id_spread,demand alone,phi_23,phi_24,-0.00010314807414104493
+18,DK1,x_da_id_spread,demand alone,phi_23,phi_25,1.0838061590319045e-05
+18,DK1,x_da_id_spread,demand alone,phi_23,phi_26,-1.4422457925607396e-06
+18,DK1,x_da_id_spread,demand alone,phi_24,c,9.558135144493164e-07
+18,DK1,x_da_id_spread,demand alone,phi_24,demand:omega_0,-6.253662773115737e-08
+18,DK1,x_da_id_spread,demand alone,phi_24,phi_1,-4.5062944052448115e-06
+18,DK1,x_da_id_spread,demand alone,phi_24,phi_2,3.166137835774126e-06
+18,DK1,x_da_id_spread,demand alone,phi_24,phi_23,-0.00010314807414104493
+18,DK1,x_da_id_spread,demand alone,phi_24,phi_24,0.00020850193446505732
+18,DK1,x_da_id_spread,demand alone,phi_24,phi_25,-0.0001120959479415667
+18,DK1,x_da_id_spread,demand alone,phi_24,phi_26,1.0269777593478462e-05
+18,DK1,x_da_id_spread,demand alone,phi_25,c,7.253857499392721e-07
+18,DK1,x_da_id_spread,demand alone,phi_25,demand:omega_0,8.203571759236505e-08
+18,DK1,x_da_id_spread,demand alone,phi_25,phi_1,-7.049333178659485e-06
+18,DK1,x_da_id_spread,demand alone,phi_25,phi_2,3.459672450112467e-06
+18,DK1,x_da_id_spread,demand alone,phi_25,phi_23,1.0838061590319022e-05
+18,DK1,x_da_id_spread,demand alone,phi_25,phi_24,-0.00011209594794156666
+18,DK1,x_da_id_spread,demand alone,phi_25,phi_25,0.00020886395678084284
+18,DK1,x_da_id_spread,demand alone,phi_25,phi_26,-0.00010366469554393388
+18,DK1,x_da_id_spread,demand alone,phi_26,c,5.309328250393426e-06
+18,DK1,x_da_id_spread,demand alone,phi_26,demand:omega_0,-1.5438028184642427e-07
+18,DK1,x_da_id_spread,demand alone,phi_26,phi_1,1.0323885238238777e-05
+18,DK1,x_da_id_spread,demand alone,phi_26,phi_2,-1.1955633873739325e-05
+18,DK1,x_da_id_spread,demand alone,phi_26,phi_23,-1.442245792560713e-06
+18,DK1,x_da_id_spread,demand alone,phi_26,phi_24,1.0269777593478412e-05
+18,DK1,x_da_id_spread,demand alone,phi_26,phi_25,-0.00010366469554393384
+18,DK1,x_da_id_spread,demand alone,phi_26,phi_26,0.00011930676405255988
+18,DK1,x_da_id_spread,solar alone,c,c,0.4081546764659142
+18,DK1,x_da_id_spread,solar alone,c,solar:omega_0,-2.780912058249864e-06
+18,DK1,x_da_id_spread,solar alone,c,phi_1,-4.6715742514584244e-07
+18,DK1,x_da_id_spread,solar alone,c,phi_2,-7.079502792252669e-07
+18,DK1,x_da_id_spread,solar alone,c,phi_23,3.3054129787130908e-06
+18,DK1,x_da_id_spread,solar alone,c,phi_24,3.060735356638491e-07
+18,DK1,x_da_id_spread,solar alone,c,phi_25,1.250413443014324e-06
+18,DK1,x_da_id_spread,solar alone,c,phi_26,4.708792601713459e-06
+18,DK1,x_da_id_spread,solar alone,solar:omega_0,c,-2.7809120582236394e-06
+18,DK1,x_da_id_spread,solar alone,solar:omega_0,solar:omega_0,2.159703128644129e-06
+18,DK1,x_da_id_spread,solar alone,solar:omega_0,phi_1,1.5299693133219557e-07
+18,DK1,x_da_id_spread,solar alone,solar:omega_0,phi_2,-2.1103137339014926e-07
+18,DK1,x_da_id_spread,solar alone,solar:omega_0,phi_23,-7.23070214068698e-08
+18,DK1,x_da_id_spread,solar alone,solar:omega_0,phi_24,5.062703531687643e-07
+18,DK1,x_da_id_spread,solar alone,solar:omega_0,phi_25,-4.5840389681049314e-07
+18,DK1,x_da_id_spread,solar alone,solar:omega_0,phi_26,6.777821583389615e-08
+18,DK1,x_da_id_spread,solar alone,phi_1,c,-4.671574251456614e-07
+18,DK1,x_da_id_spread,solar alone,phi_1,solar:omega_0,1.5299693133219565e-07
+18,DK1,x_da_id_spread,solar alone,phi_1,phi_1,0.00011907852691854429
+18,DK1,x_da_id_spread,solar alone,phi_1,phi_2,-9.590282673711471e-05
+18,DK1,x_da_id_spread,solar alone,phi_1,phi_23,-1.9223762218228494e-06
+18,DK1,x_da_id_spread,solar alone,phi_1,phi_24,-4.428136079016766e-06
+18,DK1,x_da_id_spread,solar alone,phi_1,phi_25,-7.199833047461418e-06
+18,DK1,x_da_id_spread,solar alone,phi_1,phi_26,1.042219051588908e-05
+18,DK1,x_da_id_spread,solar alone,phi_2,c,-7.079502792201732e-07
+18,DK1,x_da_id_spread,solar alone,phi_2,solar:omega_0,-2.1103137339014947e-07
+18,DK1,x_da_id_spread,solar alone,phi_2,phi_1,-9.590282673711471e-05
+18,DK1,x_da_id_spread,solar alone,phi_2,phi_2,0.00011921682916352681
+18,DK1,x_da_id_spread,solar alone,phi_2,phi_23,-8.55203657159908e-07
+18,DK1,x_da_id_spread,solar alone,phi_2,phi_24,3.0439595590623212e-06
+18,DK1,x_da_id_spread,solar alone,phi_2,phi_25,3.5617821440550863e-06
+18,DK1,x_da_id_spread,solar alone,phi_2,phi_26,-1.212254760077502e-05
+18,DK1,x_da_id_spread,solar alone,phi_23,c,3.3054129787136185e-06
+18,DK1,x_da_id_spread,solar alone,phi_23,solar:omega_0,-7.230702140686885e-08
+18,DK1,x_da_id_spread,solar alone,phi_23,phi_1,-1.92237622182285e-06
+18,DK1,x_da_id_spread,solar alone,phi_23,phi_2,-8.552036571599114e-07
+18,DK1,x_da_id_spread,solar alone,phi_23,phi_23,0.0001182239490181067
+18,DK1,x_da_id_spread,solar alone,phi_23,phi_24,-0.00010313728945848039
+18,DK1,x_da_id_spread,solar alone,phi_23,phi_25,1.0922787830104996e-05
+18,DK1,x_da_id_spread,solar alone,phi_23,phi_26,-1.4183851319599128e-06
+18,DK1,x_da_id_spread,solar alone,phi_24,c,3.0607353567248524e-07
+18,DK1,x_da_id_spread,solar alone,phi_24,solar:omega_0,5.062703531687631e-07
+18,DK1,x_da_id_spread,solar alone,phi_24,phi_1,-4.4281360790167765e-06
+18,DK1,x_da_id_spread,solar alone,phi_24,phi_2,3.04395955906233e-06
+18,DK1,x_da_id_spread,solar alone,phi_24,phi_23,-0.00010313728945848034
+18,DK1,x_da_id_spread,solar alone,phi_24,phi_24,0.0002085725633932998
+18,DK1,x_da_id_spread,solar alone,phi_24,phi_25,-0.00011222650056704484
+18,DK1,x_da_id_spread,solar alone,phi_24,phi_26,1.0338767629356755e-05
+18,DK1,x_da_id_spread,solar alone,phi_25,c,1.2504134430117514e-06
+18,DK1,x_da_id_spread,solar alone,phi_25,solar:omega_0,-4.5840389681049367e-07
+18,DK1,x_da_id_spread,solar alone,phi_25,phi_1,-7.199833047461408e-06
+18,DK1,x_da_id_spread,solar alone,phi_25,phi_2,3.5617821440550664e-06
+18,DK1,x_da_id_spread,solar alone,phi_25,phi_23,1.0922787830104925e-05
+18,DK1,x_da_id_spread,solar alone,phi_25,phi_24,-0.00011222650056704477
+18,DK1,x_da_id_spread,solar alone,phi_25,phi_25,0.00020893292191564853
+18,DK1,x_da_id_spread,solar alone,phi_25,phi_26,-0.00010366204082537895
+18,DK1,x_da_id_spread,solar alone,phi_26,c,4.708792601714142e-06
+18,DK1,x_da_id_spread,solar alone,phi_26,solar:omega_0,6.777821583389741e-08
+18,DK1,x_da_id_spread,solar alone,phi_26,phi_1,1.0422190515889077e-05
+18,DK1,x_da_id_spread,solar alone,phi_26,phi_2,-1.2122547600775013e-05
+18,DK1,x_da_id_spread,solar alone,phi_26,phi_23,-1.4183851319598946e-06
+18,DK1,x_da_id_spread,solar alone,phi_26,phi_24,1.0338767629356748e-05
+18,DK1,x_da_id_spread,solar alone,phi_26,phi_25,-0.00010366204082537898
+18,DK1,x_da_id_spread,solar alone,phi_26,phi_26,0.00011928657699290198
+18,DK1,x_id_bal_spread,all,c,c,3.286997333025966
+18,DK1,x_id_bal_spread,all,c,wind:omega_0,1.9039494530828509e-06
+18,DK1,x_id_bal_spread,all,c,wind:omega_1,1.2744858962589069e-05
+18,DK1,x_id_bal_spread,all,c,wind:omega_2,1.2789965760781375e-06
+18,DK1,x_id_bal_spread,all,c,demand:omega_0,-3.244867070009496e-06
+18,DK1,x_id_bal_spread,all,c,demand:omega_1,-1.0381877489389813e-05
+18,DK1,x_id_bal_spread,all,c,solar:omega_0,-0.00011138313126773488
+18,DK1,x_id_bal_spread,all,c,phi_1,1.5602478472821472e-06
+18,DK1,x_id_bal_spread,all,c,wind:lead_1,4.595879701024613e-06
+18,DK1,x_id_bal_spread,all,c,demand:lead_1,-6.863199536319081e-07
+18,DK1,x_id_bal_spread,all,wind:omega_0,c,1.9039494470323524e-06
+18,DK1,x_id_bal_spread,all,wind:omega_0,wind:omega_0,0.00019483766053731008
+18,DK1,x_id_bal_spread,all,wind:omega_0,wind:omega_1,-0.0001140795435595334
+18,DK1,x_id_bal_spread,all,wind:omega_0,wind:omega_2,1.6243254866055113e-05
+18,DK1,x_id_bal_spread,all,wind:omega_0,demand:omega_0,-8.38067960247133e-06
+18,DK1,x_id_bal_spread,all,wind:omega_0,demand:omega_1,4.145743618285826e-06
+18,DK1,x_id_bal_spread,all,wind:omega_0,solar:omega_0,-7.256769462574614e-06
+18,DK1,x_id_bal_spread,all,wind:omega_0,phi_1,1.9583319721743536e-06
+18,DK1,x_id_bal_spread,all,wind:omega_0,wind:lead_1,-9.728886409143403e-05
+18,DK1,x_id_bal_spread,all,wind:omega_0,demand:lead_1,4.430889047966594e-06
+18,DK1,x_id_bal_spread,all,wind:omega_1,c,1.2744858958227262e-05
+18,DK1,x_id_bal_spread,all,wind:omega_1,wind:omega_0,-0.00011407954355953362
+18,DK1,x_id_bal_spread,all,wind:omega_1,wind:omega_1,0.0001935021959099355
+18,DK1,x_id_bal_spread,all,wind:omega_1,wind:omega_2,-9.637769498121279e-05
+18,DK1,x_id_bal_spread,all,wind:omega_1,demand:omega_0,2.764011482143032e-06
+18,DK1,x_id_bal_spread,all,wind:omega_1,demand:omega_1,-5.335732379003176e-06
+18,DK1,x_id_bal_spread,all,wind:omega_1,solar:omega_0,-3.195757741800169e-07
+18,DK1,x_id_bal_spread,all,wind:omega_1,phi_1,-7.710142285249013e-08
+18,DK1,x_id_bal_spread,all,wind:omega_1,wind:lead_1,1.6637821726472884e-05
+18,DK1,x_id_bal_spread,all,wind:omega_1,demand:lead_1,2.0061064455384145e-06
+18,DK1,x_id_bal_spread,all,wind:omega_2,c,1.2789965776767202e-06
+18,DK1,x_id_bal_spread,all,wind:omega_2,wind:omega_0,1.624325486605537e-05
+18,DK1,x_id_bal_spread,all,wind:omega_2,wind:omega_1,-9.637769498121291e-05
+18,DK1,x_id_bal_spread,all,wind:omega_2,wind:omega_2,9.052414580788987e-05
+18,DK1,x_id_bal_spread,all,wind:omega_2,demand:omega_0,1.7198668090344298e-06
+18,DK1,x_id_bal_spread,all,wind:omega_2,demand:omega_1,4.4363499690743203e-07
+18,DK1,x_id_bal_spread,all,wind:omega_2,solar:omega_0,3.1745297254964862e-06
+18,DK1,x_id_bal_spread,all,wind:omega_2,phi_1,7.569297800867525e-08
+18,DK1,x_id_bal_spread,all,wind:omega_2,wind:lead_1,-2.1011167597672653e-06
+18,DK1,x_id_bal_spread,all,wind:omega_2,demand:lead_1,-2.1166283030470405e-06
+18,DK1,x_id_bal_spread,all,demand:omega_0,c,-3.2448670701135285e-06
+18,DK1,x_id_bal_spread,all,demand:omega_0,wind:omega_0,-8.380679602471262e-06
+18,DK1,x_id_bal_spread,all,demand:omega_0,wind:omega_1,2.7640114821429424e-06
+18,DK1,x_id_bal_spread,all,demand:omega_0,wind:omega_2,1.7198668090344753e-06
+18,DK1,x_id_bal_spread,all,demand:omega_0,demand:omega_0,0.00041105620077863577
+18,DK1,x_id_bal_spread,all,demand:omega_0,demand:omega_1,-0.00020221107224646108
+18,DK1,x_id_bal_spread,all,demand:omega_0,solar:omega_0,-2.228736476397398e-06
+18,DK1,x_id_bal_spread,all,demand:omega_0,phi_1,-9.12190120319668e-07
+18,DK1,x_id_bal_spread,all,demand:omega_0,wind:lead_1,3.9895754810174686e-06
+18,DK1,x_id_bal_spread,all,demand:omega_0,demand:lead_1,-0.00020217151947052913
+18,DK1,x_id_bal_spread,all,demand:omega_1,c,-1.0381877489442629e-05
+18,DK1,x_id_bal_spread,all,demand:omega_1,wind:omega_0,4.145743618285809e-06
+18,DK1,x_id_bal_spread,all,demand:omega_1,wind:omega_1,-5.3357323790031334e-06
+18,DK1,x_id_bal_spread,all,demand:omega_1,wind:omega_2,4.4363499690739937e-07
+18,DK1,x_id_bal_spread,all,demand:omega_1,demand:omega_0,-0.00020221107224646117
+18,DK1,x_id_bal_spread,all,demand:omega_1,demand:omega_1,0.00024494585078423727
+18,DK1,x_id_bal_spread,all,demand:omega_1,solar:omega_0,-9.275951811975121e-07
+18,DK1,x_id_bal_spread,all,demand:omega_1,phi_1,-8.589197942626024e-08
+18,DK1,x_id_bal_spread,all,demand:omega_1,wind:lead_1,-3.777298481722809e-07
+18,DK1,x_id_bal_spread,all,demand:omega_1,demand:lead_1,1.4672108590491458e-05
+18,DK1,x_id_bal_spread,all,solar:omega_0,c,-0.00011138313126738509
+18,DK1,x_id_bal_spread,all,solar:omega_0,wind:omega_0,-7.2567694625744655e-06
+18,DK1,x_id_bal_spread,all,solar:omega_0,wind:omega_1,-3.195757741800651e-07
+18,DK1,x_id_bal_spread,all,solar:omega_0,wind:omega_2,3.1745297254964545e-06
+18,DK1,x_id_bal_spread,all,solar:omega_0,demand:omega_0,-2.2287364763974013e-06
+18,DK1,x_id_bal_spread,all,solar:omega_0,demand:omega_1,-9.275951811975184e-07
+18,DK1,x_id_bal_spread,all,solar:omega_0,solar:omega_0,0.00010448525457620773
+18,DK1,x_id_bal_spread,all,solar:omega_0,phi_1,-7.55132905249793e-09
+18,DK1,x_id_bal_spread,all,solar:omega_0,wind:lead_1,3.3164910267326896e-06
+18,DK1,x_id_bal_spread,all,solar:omega_0,demand:lead_1,-1.8176229366725727e-06
+18,DK1,x_id_bal_spread,all,phi_1,c,1.5602478474038182e-06
+18,DK1,x_id_bal_spread,all,phi_1,wind:omega_0,1.958331972174357e-06
+18,DK1,x_id_bal_spread,all,phi_1,wind:omega_1,-7.710142285249033e-08
+18,DK1,x_id_bal_spread,all,phi_1,wind:omega_2,7.569297800867358e-08
+18,DK1,x_id_bal_spread,all,phi_1,demand:omega_0,-9.121901203196675e-07
+18,DK1,x_id_bal_spread,all,phi_1,demand:omega_1,-8.589197942626068e-08
+18,DK1,x_id_bal_spread,all,phi_1,solar:omega_0,-7.551329052499401e-09
+18,DK1,x_id_bal_spread,all,phi_1,phi_1,0.00011561861256211943
+18,DK1,x_id_bal_spread,all,phi_1,wind:lead_1,-2.211880702465056e-06
+18,DK1,x_id_bal_spread,all,phi_1,demand:lead_1,1.4373968829441837e-06
+18,DK1,x_id_bal_spread,all,wind:lead_1,c,4.595879698184655e-06
+18,DK1,x_id_bal_spread,all,wind:lead_1,wind:omega_0,-9.728886409143409e-05
+18,DK1,x_id_bal_spread,all,wind:lead_1,wind:omega_1,1.663782172647281e-05
+18,DK1,x_id_bal_spread,all,wind:lead_1,wind:omega_2,-2.101116759767144e-06
+18,DK1,x_id_bal_spread,all,wind:lead_1,demand:omega_0,3.98957548101749e-06
+18,DK1,x_id_bal_spread,all,wind:lead_1,demand:omega_1,-3.777298481722854e-07
+18,DK1,x_id_bal_spread,all,wind:lead_1,solar:omega_0,3.316491026732753e-06
+18,DK1,x_id_bal_spread,all,wind:lead_1,phi_1,-2.211880702465054e-06
+18,DK1,x_id_bal_spread,all,wind:lead_1,wind:lead_1,9.109351950239564e-05
+18,DK1,x_id_bal_spread,all,wind:lead_1,demand:lead_1,-5.284449129177611e-06
+18,DK1,x_id_bal_spread,all,demand:lead_1,c,-6.863199535367375e-07
+18,DK1,x_id_bal_spread,all,demand:lead_1,wind:omega_0,4.430889047966542e-06
+18,DK1,x_id_bal_spread,all,demand:lead_1,wind:omega_1,2.0061064455384687e-06
+18,DK1,x_id_bal_spread,all,demand:lead_1,wind:omega_2,-2.1166283030470616e-06
+18,DK1,x_id_bal_spread,all,demand:lead_1,demand:omega_0,-0.00020217151947052897
+18,DK1,x_id_bal_spread,all,demand:lead_1,demand:omega_1,1.4672108590491357e-05
+18,DK1,x_id_bal_spread,all,demand:lead_1,solar:omega_0,-1.8176229366725738e-06
+18,DK1,x_id_bal_spread,all,demand:lead_1,phi_1,1.4373968829441835e-06
+18,DK1,x_id_bal_spread,all,demand:lead_1,wind:lead_1,-5.284449129177594e-06
+18,DK1,x_id_bal_spread,all,demand:lead_1,demand:lead_1,0.00024499550933611053
+18,DK1,x_id_bal_spread,wind alone,c,c,3.285536287740457
+18,DK1,x_id_bal_spread,wind alone,c,wind:omega_0,-6.0134222304518195e-06
+18,DK1,x_id_bal_spread,wind alone,c,wind:omega_1,1.2249379573390232e-05
+18,DK1,x_id_bal_spread,wind alone,c,wind:omega_2,4.732128505528384e-06
+18,DK1,x_id_bal_spread,wind alone,c,phi_1,7.986328211064934e-07
+18,DK1,x_id_bal_spread,wind alone,c,wind:lead_1,8.065554953622567e-06
+18,DK1,x_id_bal_spread,wind alone,wind:omega_0,c,-6.013422233666725e-06
+18,DK1,x_id_bal_spread,wind alone,wind:omega_0,wind:omega_0,0.00019626602193955408
+18,DK1,x_id_bal_spread,wind alone,wind:omega_0,wind:omega_1,-0.00011553575800780451
+18,DK1,x_id_bal_spread,wind alone,wind:omega_0,wind:omega_2,1.6891657091569722e-05
+18,DK1,x_id_bal_spread,wind alone,wind:omega_0,phi_1,2.2674318711313233e-06
+18,DK1,x_id_bal_spread,wind alone,wind:omega_0,wind:lead_1,-9.801298166344978e-05
+18,DK1,x_id_bal_spread,wind alone,wind:omega_1,c,1.224937957143134e-05
+18,DK1,x_id_bal_spread,wind alone,wind:omega_1,wind:omega_0,-0.00011553575800780477
+18,DK1,x_id_bal_spread,wind alone,wind:omega_1,wind:omega_1,0.00019545465657996234
+18,DK1,x_id_bal_spread,wind alone,wind:omega_1,wind:omega_2,-9.73621642751524e-05
+18,DK1,x_id_bal_spread,wind alone,wind:omega_1,phi_1,-9.936979086974579e-08
+18,DK1,x_id_bal_spread,wind alone,wind:omega_1,wind:lead_1,1.7081636624537312e-05
+18,DK1,x_id_bal_spread,wind alone,wind:omega_2,c,4.732128506182797e-06
+18,DK1,x_id_bal_spread,wind alone,wind:omega_2,wind:omega_0,1.689165709156988e-05
+18,DK1,x_id_bal_spread,wind alone,wind:omega_2,wind:omega_1,-9.736216427515246e-05
+18,DK1,x_id_bal_spread,wind alone,wind:omega_2,wind:omega_2,9.108931077564413e-05
+18,DK1,x_id_bal_spread,wind alone,wind:omega_2,phi_1,8.766919017704897e-08
+18,DK1,x_id_bal_spread,wind alone,wind:omega_2,wind:lead_1,-2.265696077366516e-06
+18,DK1,x_id_bal_spread,wind alone,phi_1,c,7.986328210069284e-07
+18,DK1,x_id_bal_spread,wind alone,phi_1,wind:omega_0,2.267431871131323e-06
+18,DK1,x_id_bal_spread,wind alone,phi_1,wind:omega_1,-9.936979086974309e-08
+18,DK1,x_id_bal_spread,wind alone,phi_1,wind:omega_2,8.766919017704704e-08
+18,DK1,x_id_bal_spread,wind alone,phi_1,phi_1,0.00011571808441062812
+18,DK1,x_id_bal_spread,wind alone,phi_1,wind:lead_1,-2.542032747583796e-06
+18,DK1,x_id_bal_spread,wind alone,wind:lead_1,c,8.065554959119752e-06
+18,DK1,x_id_bal_spread,wind alone,wind:lead_1,wind:omega_0,-9.801298166344969e-05
+18,DK1,x_id_bal_spread,wind alone,wind:lead_1,wind:omega_1,1.7081636624537136e-05
+18,DK1,x_id_bal_spread,wind alone,wind:lead_1,wind:omega_2,-2.2656960773664144e-06
+18,DK1,x_id_bal_spread,wind alone,wind:lead_1,phi_1,-2.5420327475837953e-06
+18,DK1,x_id_bal_spread,wind alone,wind:lead_1,wind:lead_1,9.1576939905031e-05
+18,DK1,x_id_bal_spread,demand alone,c,c,3.3987192461391404
+18,DK1,x_id_bal_spread,demand alone,c,demand:omega_0,-6.031979313799076e-06
+18,DK1,x_id_bal_spread,demand alone,c,demand:omega_1,-9.838372406846332e-06
+18,DK1,x_id_bal_spread,demand alone,c,phi_1,-6.343196270096033e-07
+18,DK1,x_id_bal_spread,demand alone,c,demand:lead_1,-1.8184352986834118e-06
+18,DK1,x_id_bal_spread,demand alone,demand:omega_0,c,-6.0319793137990585e-06
+18,DK1,x_id_bal_spread,demand alone,demand:omega_0,demand:omega_0,0.0004177462829460838
+18,DK1,x_id_bal_spread,demand alone,demand:omega_0,demand:omega_1,-0.00020532006931127636
+18,DK1,x_id_bal_spread,demand alone,demand:omega_0,phi_1,-1.1142795600277713e-06
+18,DK1,x_id_bal_spread,demand alone,demand:omega_0,demand:lead_1,-0.0002052545627507289
+18,DK1,x_id_bal_spread,demand alone,demand:omega_1,c,-9.838372406846337e-06
+18,DK1,x_id_bal_spread,demand alone,demand:omega_1,demand:omega_0,-0.00020532006931127636
+18,DK1,x_id_bal_spread,demand alone,demand:omega_1,demand:omega_1,0.0002500062991271247
+18,DK1,x_id_bal_spread,demand alone,demand:omega_1,phi_1,-1.3667594086480544e-07
+18,DK1,x_id_bal_spread,demand alone,demand:omega_1,demand:lead_1,1.4195062156457597e-05
+18,DK1,x_id_bal_spread,demand alone,phi_1,c,-6.343196270096032e-07
+18,DK1,x_id_bal_spread,demand alone,phi_1,demand:omega_0,-1.1142795600277713e-06
+18,DK1,x_id_bal_spread,demand alone,phi_1,demand:omega_1,-1.366759408648055e-07
+18,DK1,x_id_bal_spread,demand alone,phi_1,phi_1,0.00011528605901602458
+18,DK1,x_id_bal_spread,demand alone,phi_1,demand:lead_1,1.7703937964878882e-06
+18,DK1,x_id_bal_spread,demand alone,demand:lead_1,c,-1.818435298683414e-06
+18,DK1,x_id_bal_spread,demand alone,demand:lead_1,demand:omega_0,-0.0002052545627507289
+18,DK1,x_id_bal_spread,demand alone,demand:lead_1,demand:omega_1,1.4195062156457599e-05
+18,DK1,x_id_bal_spread,demand alone,demand:lead_1,phi_1,1.7703937964878882e-06
+18,DK1,x_id_bal_spread,demand alone,demand:lead_1,demand:lead_1,0.00024998028760843166
+18,DK1,x_id_bal_spread,solar alone,c,c,3.362237572240507
+18,DK1,x_id_bal_spread,solar alone,c,solar:omega_0,-9.702104087665707e-05
+18,DK1,x_id_bal_spread,solar alone,c,solar:omega_1,3.0104920084445673e-05
+18,DK1,x_id_bal_spread,solar alone,c,solar:omega_2,-6.524370947828966e-05
+18,DK1,x_id_bal_spread,solar alone,c,phi_1,-2.994193328921565e-07
+18,DK1,x_id_bal_spread,solar alone,solar:omega_0,c,-9.702104087976419e-05
+18,DK1,x_id_bal_spread,solar alone,solar:omega_0,solar:omega_0,0.0003743057535704369
+18,DK1,x_id_bal_spread,solar alone,solar:omega_0,solar:omega_1,-0.00039091521442013533
+18,DK1,x_id_bal_spread,solar alone,solar:omega_0,solar:omega_2,9.391177775280623e-05
+18,DK1,x_id_bal_spread,solar alone,solar:omega_0,phi_1,-2.133618455898338e-06
+18,DK1,x_id_bal_spread,solar alone,solar:omega_1,c,3.010492008655796e-05
+18,DK1,x_id_bal_spread,solar alone,solar:omega_1,solar:omega_0,-0.00039091521442013554
+18,DK1,x_id_bal_spread,solar alone,solar:omega_1,solar:omega_1,0.0007587555173014285
+18,DK1,x_id_bal_spread,solar alone,solar:omega_1,solar:omega_2,-0.0003907563989518024
+18,DK1,x_id_bal_spread,solar alone,solar:omega_1,phi_1,1.8536173575648195e-06
+18,DK1,x_id_bal_spread,solar alone,solar:omega_2,c,-6.524370947880298e-05
+18,DK1,x_id_bal_spread,solar alone,solar:omega_2,solar:omega_0,9.39117777528063e-05
+18,DK1,x_id_bal_spread,solar alone,solar:omega_2,solar:omega_1,-0.0003907563989518024
+18,DK1,x_id_bal_spread,solar alone,solar:omega_2,solar:omega_2,0.00037392845035121003
+18,DK1,x_id_bal_spread,solar alone,solar:omega_2,phi_1,-2.4145148176230324e-07
+18,DK1,x_id_bal_spread,solar alone,phi_1,c,-2.994193328924794e-07
+18,DK1,x_id_bal_spread,solar alone,phi_1,solar:omega_0,-2.1336184558983377e-06
+18,DK1,x_id_bal_spread,solar alone,phi_1,solar:omega_1,1.8536173575648192e-06
+18,DK1,x_id_bal_spread,solar alone,phi_1,solar:omega_2,-2.414514817623031e-07
+18,DK1,x_id_bal_spread,solar alone,phi_1,phi_1,0.0001155324810975529
+18,DK2,x_da_id_spread,all,c,c,0.5050665394784798
+18,DK2,x_da_id_spread,all,c,wind:omega_0,-1.1527977732504692e-06
+18,DK2,x_da_id_spread,all,c,wind:delta_1,-8.66123945499038e-06
+18,DK2,x_da_id_spread,all,c,demand:omega_0,1.5280656361450174e-06
+18,DK2,x_da_id_spread,all,c,solar:omega_0,-5.098549967595099e-06
+18,DK2,x_da_id_spread,all,c,phi_1,5.637554501751191e-08
+18,DK2,x_da_id_spread,all,c,phi_23,8.067032755329376e-07
+18,DK2,x_da_id_spread,all,c,phi_24,1.2919483910536066e-06
+18,DK2,x_da_id_spread,all,c,phi_25,3.5489376601009823e-06
+18,DK2,x_da_id_spread,all,wind:omega_0,c,-1.1527977732504694e-06
+18,DK2,x_da_id_spread,all,wind:omega_0,wind:omega_0,2.3387213139279973e-06
+18,DK2,x_da_id_spread,all,wind:omega_0,wind:delta_1,-9.325777235618672e-05
+18,DK2,x_da_id_spread,all,wind:omega_0,demand:omega_0,-8.571708944819624e-08
+18,DK2,x_da_id_spread,all,wind:omega_0,solar:omega_0,3.3461403577127934e-08
+18,DK2,x_da_id_spread,all,wind:omega_0,phi_1,3.176309673469582e-07
+18,DK2,x_da_id_spread,all,wind:omega_0,phi_23,-1.1667979755634761e-08
+18,DK2,x_da_id_spread,all,wind:omega_0,phi_24,-1.8032743699374159e-07
+18,DK2,x_da_id_spread,all,wind:omega_0,phi_25,-2.1834186897981604e-08
+18,DK2,x_da_id_spread,all,wind:delta_1,c,-8.661239454990352e-06
+18,DK2,x_da_id_spread,all,wind:delta_1,wind:omega_0,-9.325777235618672e-05
+18,DK2,x_da_id_spread,all,wind:delta_1,wind:delta_1,0.008275617835631105
+18,DK2,x_da_id_spread,all,wind:delta_1,demand:omega_0,3.0991169794308615e-06
+18,DK2,x_da_id_spread,all,wind:delta_1,solar:omega_0,-4.520782690518679e-06
+18,DK2,x_da_id_spread,all,wind:delta_1,phi_1,1.0898074016944177e-06
+18,DK2,x_da_id_spread,all,wind:delta_1,phi_23,9.857827295068523e-07
+18,DK2,x_da_id_spread,all,wind:delta_1,phi_24,6.309494744548519e-06
+18,DK2,x_da_id_spread,all,wind:delta_1,phi_25,-8.254132634387147e-06
+18,DK2,x_da_id_spread,all,demand:omega_0,c,1.5280656361450179e-06
+18,DK2,x_da_id_spread,all,demand:omega_0,wind:omega_0,-8.571708944819624e-08
+18,DK2,x_da_id_spread,all,demand:omega_0,wind:delta_1,3.099116979430861e-06
+18,DK2,x_da_id_spread,all,demand:omega_0,demand:omega_0,4.764307212908219e-06
+18,DK2,x_da_id_spread,all,demand:omega_0,solar:omega_0,1.1979517440008764e-07
+18,DK2,x_da_id_spread,all,demand:omega_0,phi_1,1.481049712492446e-07
+18,DK2,x_da_id_spread,all,demand:omega_0,phi_23,-2.523715310135516e-07
+18,DK2,x_da_id_spread,all,demand:omega_0,phi_24,-9.715336946435777e-08
+18,DK2,x_da_id_spread,all,demand:omega_0,phi_25,-1.287537456826395e-07
+18,DK2,x_da_id_spread,all,solar:omega_0,c,-5.098549967595099e-06
+18,DK2,x_da_id_spread,all,solar:omega_0,wind:omega_0,3.3461403577127934e-08
+18,DK2,x_da_id_spread,all,solar:omega_0,wind:delta_1,-4.520782690518679e-06
+18,DK2,x_da_id_spread,all,solar:omega_0,demand:omega_0,1.1979517440008767e-07
+18,DK2,x_da_id_spread,all,solar:omega_0,solar:omega_0,2.4206929313578437e-05
+18,DK2,x_da_id_spread,all,solar:omega_0,phi_1,1.2127165877696444e-06
+18,DK2,x_da_id_spread,all,solar:omega_0,phi_23,9.606839811506933e-07
+18,DK2,x_da_id_spread,all,solar:omega_0,phi_24,-1.6282236367789388e-07
+18,DK2,x_da_id_spread,all,solar:omega_0,phi_25,-9.416252378381233e-07
+18,DK2,x_da_id_spread,all,phi_1,c,5.637554501751159e-08
+18,DK2,x_da_id_spread,all,phi_1,wind:omega_0,3.176309673469582e-07
+18,DK2,x_da_id_spread,all,phi_1,wind:delta_1,1.0898074016944177e-06
+18,DK2,x_da_id_spread,all,phi_1,demand:omega_0,1.4810497124924457e-07
+18,DK2,x_da_id_spread,all,phi_1,solar:omega_0,1.2127165877696442e-06
+18,DK2,x_da_id_spread,all,phi_1,phi_1,4.635127839846495e-05
+18,DK2,x_da_id_spread,all,phi_1,phi_23,-2.674984570963752e-06
+18,DK2,x_da_id_spread,all,phi_1,phi_24,-2.9834087924655304e-06
+18,DK2,x_da_id_spread,all,phi_1,phi_25,-8.266443743211808e-08
+18,DK2,x_da_id_spread,all,phi_23,c,8.067032755329371e-07
+18,DK2,x_da_id_spread,all,phi_23,wind:omega_0,-1.1667979755634683e-08
+18,DK2,x_da_id_spread,all,phi_23,wind:delta_1,9.857827295068523e-07
+18,DK2,x_da_id_spread,all,phi_23,demand:omega_0,-2.523715310135511e-07
+18,DK2,x_da_id_spread,all,phi_23,solar:omega_0,9.606839811506933e-07
+18,DK2,x_da_id_spread,all,phi_23,phi_1,-2.6749845709637485e-06
+18,DK2,x_da_id_spread,all,phi_23,phi_23,0.00011920517925159864
+18,DK2,x_da_id_spread,all,phi_23,phi_24,-9.059407018434088e-05
+18,DK2,x_da_id_spread,all,phi_23,phi_25,-3.4357859867744206e-06
+18,DK2,x_da_id_spread,all,phi_24,c,1.291948391053607e-06
+18,DK2,x_da_id_spread,all,phi_24,wind:omega_0,-1.803274369937418e-07
+18,DK2,x_da_id_spread,all,phi_24,wind:delta_1,6.309494744548521e-06
+18,DK2,x_da_id_spread,all,phi_24,demand:omega_0,-9.715336946435814e-08
+18,DK2,x_da_id_spread,all,phi_24,solar:omega_0,-1.6282236367789412e-07
+18,DK2,x_da_id_spread,all,phi_24,phi_1,-2.983408792465535e-06
+18,DK2,x_da_id_spread,all,phi_24,phi_23,-9.059407018434089e-05
+18,DK2,x_da_id_spread,all,phi_24,phi_24,0.00018833551275266948
+18,DK2,x_da_id_spread,all,phi_24,phi_25,-9.075900096470256e-05
+18,DK2,x_da_id_spread,all,phi_25,c,3.548937660100985e-06
+18,DK2,x_da_id_spread,all,phi_25,wind:omega_0,-2.1834186897981528e-08
+18,DK2,x_da_id_spread,all,phi_25,wind:delta_1,-8.254132634387147e-06
+18,DK2,x_da_id_spread,all,phi_25,demand:omega_0,-1.287537456826395e-07
+18,DK2,x_da_id_spread,all,phi_25,solar:omega_0,-9.416252378381234e-07
+18,DK2,x_da_id_spread,all,phi_25,phi_1,-8.26644374321177e-08
+18,DK2,x_da_id_spread,all,phi_25,phi_23,-3.4357859867744172e-06
+18,DK2,x_da_id_spread,all,phi_25,phi_24,-9.075900096470256e-05
+18,DK2,x_da_id_spread,all,phi_25,phi_25,0.00011904214097808437
+18,DK2,x_da_id_spread,wind alone,c,c,0.5110673676523828
+18,DK2,x_da_id_spread,wind alone,c,wind:omega_0,-1.106995660948269e-06
+18,DK2,x_da_id_spread,wind alone,c,wind:delta_1,-1.0189800904259046e-05
+18,DK2,x_da_id_spread,wind alone,c,phi_1,2.3644052260618086e-07
+18,DK2,x_da_id_spread,wind alone,c,phi_23,1.4359616746279684e-06
+18,DK2,x_da_id_spread,wind alone,c,phi_24,1.2975669293162887e-06
+18,DK2,x_da_id_spread,wind alone,c,phi_25,3.030648601562972e-06
+18,DK2,x_da_id_spread,wind alone,wind:omega_0,c,-1.1069956609482691e-06
+18,DK2,x_da_id_spread,wind alone,wind:omega_0,wind:omega_0,2.2911142785423394e-06
+18,DK2,x_da_id_spread,wind alone,wind:omega_0,wind:delta_1,-9.154336346834276e-05
+18,DK2,x_da_id_spread,wind alone,wind:omega_0,phi_1,3.197414321922345e-07
+18,DK2,x_da_id_spread,wind alone,wind:omega_0,phi_23,-2.6549049213006728e-08
+18,DK2,x_da_id_spread,wind alone,wind:omega_0,phi_24,-1.743600985748965e-07
+18,DK2,x_da_id_spread,wind alone,wind:omega_0,phi_25,-7.764311428402931e-09
+18,DK2,x_da_id_spread,wind alone,wind:delta_1,c,-1.0189800904259037e-05
+18,DK2,x_da_id_spread,wind alone,wind:delta_1,wind:omega_0,-9.154336346834277e-05
+18,DK2,x_da_id_spread,wind alone,wind:delta_1,wind:delta_1,0.008101433047546147
+18,DK2,x_da_id_spread,wind alone,wind:delta_1,phi_1,8.495469010704996e-07
+18,DK2,x_da_id_spread,wind alone,wind:delta_1,phi_23,1.814924319296359e-06
+18,DK2,x_da_id_spread,wind alone,wind:delta_1,phi_24,6.024413385045036e-06
+18,DK2,x_da_id_spread,wind alone,wind:delta_1,phi_25,-7.938555544869096e-06
+18,DK2,x_da_id_spread,wind alone,phi_1,c,2.3644052260618117e-07
+18,DK2,x_da_id_spread,wind alone,phi_1,wind:omega_0,3.197414321922345e-07
+18,DK2,x_da_id_spread,wind alone,phi_1,wind:delta_1,8.495469010704993e-07
+18,DK2,x_da_id_spread,wind alone,phi_1,phi_1,4.625924290690332e-05
+18,DK2,x_da_id_spread,wind alone,phi_1,phi_23,-2.8133570990562734e-06
+18,DK2,x_da_id_spread,wind alone,phi_1,phi_24,-3.0390921275971266e-06
+18,DK2,x_da_id_spread,wind alone,phi_1,phi_25,-8.354531238766868e-08
+18,DK2,x_da_id_spread,wind alone,phi_23,c,1.4359616746279684e-06
+18,DK2,x_da_id_spread,wind alone,phi_23,wind:omega_0,-2.6549049213006645e-08
+18,DK2,x_da_id_spread,wind alone,phi_23,wind:delta_1,1.8149243192963559e-06
+18,DK2,x_da_id_spread,wind alone,phi_23,phi_1,-2.8133570990562764e-06
+18,DK2,x_da_id_spread,wind alone,phi_23,phi_23,0.00011910777011844896
+18,DK2,x_da_id_spread,wind alone,phi_23,phi_24,-9.068934715102091e-05
+18,DK2,x_da_id_spread,wind alone,phi_23,phi_25,-3.2507389176760438e-06
+18,DK2,x_da_id_spread,wind alone,phi_24,c,1.2975669293162894e-06
+18,DK2,x_da_id_spread,wind alone,phi_24,wind:omega_0,-1.7436009857489658e-07
+18,DK2,x_da_id_spread,wind alone,phi_24,wind:delta_1,6.02441338504504e-06
+18,DK2,x_da_id_spread,wind alone,phi_24,phi_1,-3.0390921275971245e-06
+18,DK2,x_da_id_spread,wind alone,phi_24,phi_23,-9.068934715102094e-05
+18,DK2,x_da_id_spread,wind alone,phi_24,phi_24,0.00018848932700626797
+18,DK2,x_da_id_spread,wind alone,phi_24,phi_25,-9.087209175080337e-05
+18,DK2,x_da_id_spread,wind alone,phi_25,c,3.030648601562972e-06
+18,DK2,x_da_id_spread,wind alone,phi_25,wind:omega_0,-7.764311428403009e-09
+18,DK2,x_da_id_spread,wind alone,phi_25,wind:delta_1,-7.938555544869094e-06
+18,DK2,x_da_id_spread,wind alone,phi_25,phi_1,-8.354531238766928e-08
+18,DK2,x_da_id_spread,wind alone,phi_25,phi_23,-3.2507389176760387e-06
+18,DK2,x_da_id_spread,wind alone,phi_25,phi_24,-9.087209175080337e-05
+18,DK2,x_da_id_spread,wind alone,phi_25,phi_25,0.00011894609177153445
+18,DK2,x_da_id_spread,demand alone,c,c,0.5313710641241831
+18,DK2,x_da_id_spread,demand alone,c,demand:omega_0,1.5061897066457773e-06
+18,DK2,x_da_id_spread,demand alone,c,phi_1,-1.2833274249785037e-07
+18,DK2,x_da_id_spread,demand alone,c,phi_23,1.8052256799123241e-06
+18,DK2,x_da_id_spread,demand alone,c,phi_24,1.4784491420525229e-06
+18,DK2,x_da_id_spread,demand alone,c,phi_25,3.4332398901432147e-06
+18,DK2,x_da_id_spread,demand alone,demand:omega_0,c,1.5061897066457773e-06
+18,DK2,x_da_id_spread,demand alone,demand:omega_0,demand:omega_0,4.799937960823002e-06
+18,DK2,x_da_id_spread,demand alone,demand:omega_0,phi_1,1.5375322067849998e-07
+18,DK2,x_da_id_spread,demand alone,demand:omega_0,phi_23,-2.45402812556708e-07
+18,DK2,x_da_id_spread,demand alone,demand:omega_0,phi_24,-1.2380660496274645e-07
+18,DK2,x_da_id_spread,demand alone,demand:omega_0,phi_25,-8.526482724961383e-08
+18,DK2,x_da_id_spread,demand alone,phi_1,c,-1.2833274249785048e-07
+18,DK2,x_da_id_spread,demand alone,phi_1,demand:omega_0,1.5375322067849996e-07
+18,DK2,x_da_id_spread,demand alone,phi_1,phi_1,4.514219977990957e-05
+18,DK2,x_da_id_spread,demand alone,phi_1,phi_23,-2.6905672925355244e-06
+18,DK2,x_da_id_spread,demand alone,phi_1,phi_24,-2.918412458982426e-06
+18,DK2,x_da_id_spread,demand alone,phi_1,phi_25,7.179472593742076e-08
+18,DK2,x_da_id_spread,demand alone,phi_23,c,1.805225679912325e-06
+18,DK2,x_da_id_spread,demand alone,phi_23,demand:omega_0,-2.4540281255670795e-07
+18,DK2,x_da_id_spread,demand alone,phi_23,phi_1,-2.6905672925355265e-06
+18,DK2,x_da_id_spread,demand alone,phi_23,phi_23,0.00011910309351759088
+18,DK2,x_da_id_spread,demand alone,phi_23,phi_24,-9.108462201130845e-05
+18,DK2,x_da_id_spread,demand alone,phi_23,phi_25,-3.5104128500153767e-06
+18,DK2,x_da_id_spread,demand alone,phi_24,c,1.4784491420525233e-06
+18,DK2,x_da_id_spread,demand alone,phi_24,demand:omega_0,-1.238066049627465e-07
+18,DK2,x_da_id_spread,demand alone,phi_24,phi_1,-2.918412458982424e-06
+18,DK2,x_da_id_spread,demand alone,phi_24,phi_23,-9.108462201130841e-05
+18,DK2,x_da_id_spread,demand alone,phi_24,phi_24,0.00018905143991049147
+18,DK2,x_da_id_spread,demand alone,phi_24,phi_25,-9.12714065865161e-05
+18,DK2,x_da_id_spread,demand alone,phi_25,c,3.433239890143215e-06
+18,DK2,x_da_id_spread,demand alone,phi_25,demand:omega_0,-8.526482724961379e-08
+18,DK2,x_da_id_spread,demand alone,phi_25,phi_1,7.179472593741892e-08
+18,DK2,x_da_id_spread,demand alone,phi_25,phi_23,-3.510412850015426e-06
+18,DK2,x_da_id_spread,demand alone,phi_25,phi_24,-9.127140658651603e-05
+18,DK2,x_da_id_spread,demand alone,phi_25,phi_25,0.00011892861917502634
+18,DK2,x_da_id_spread,solar alone,c,c,0.5306114316264896
+18,DK2,x_da_id_spread,solar alone,c,solar:omega_0,-5.2140037094654406e-06
+18,DK2,x_da_id_spread,solar alone,c,phi_1,-3.4730893617469034e-07
+18,DK2,x_da_id_spread,solar alone,c,phi_23,1.4062945477627326e-06
+18,DK2,x_da_id_spread,solar alone,c,phi_24,1.4194970024567873e-06
+18,DK2,x_da_id_spread,solar alone,c,phi_25,3.826330338583096e-06
+18,DK2,x_da_id_spread,solar alone,solar:omega_0,c,-5.2140037094654406e-06
+18,DK2,x_da_id_spread,solar alone,solar:omega_0,solar:omega_0,2.4410135558252176e-05
+18,DK2,x_da_id_spread,solar alone,solar:omega_0,phi_1,1.2290846936663605e-06
+18,DK2,x_da_id_spread,solar alone,solar:omega_0,phi_23,1.0063675077352356e-06
+18,DK2,x_da_id_spread,solar alone,solar:omega_0,phi_24,-1.4785698174050138e-07
+18,DK2,x_da_id_spread,solar alone,solar:omega_0,phi_25,-9.405195432207102e-07
+18,DK2,x_da_id_spread,solar alone,phi_1,c,-3.473089361746903e-07
+18,DK2,x_da_id_spread,solar alone,phi_1,solar:omega_0,1.2290846936663603e-06
+18,DK2,x_da_id_spread,solar alone,phi_1,phi_1,4.538859221326458e-05
+18,DK2,x_da_id_spread,solar alone,phi_1,phi_23,-2.62351568609616e-06
+18,DK2,x_da_id_spread,solar alone,phi_1,phi_24,-2.943473635704486e-06
+18,DK2,x_da_id_spread,solar alone,phi_1,phi_25,-2.703868534574629e-08
+18,DK2,x_da_id_spread,solar alone,phi_23,c,1.4062945477627348e-06
+18,DK2,x_da_id_spread,solar alone,phi_23,solar:omega_0,1.0063675077352362e-06
+18,DK2,x_da_id_spread,solar alone,phi_23,phi_1,-2.623515686096162e-06
+18,DK2,x_da_id_spread,solar alone,phi_23,phi_23,0.00011914437765852854
+18,DK2,x_da_id_spread,solar alone,phi_23,phi_24,-9.108969116269466e-05
+18,DK2,x_da_id_spread,solar alone,phi_23,phi_25,-3.43955079942827e-06
+18,DK2,x_da_id_spread,solar alone,phi_24,c,1.4194970024567903e-06
+18,DK2,x_da_id_spread,solar alone,phi_24,solar:omega_0,-1.4785698174050242e-07
+18,DK2,x_da_id_spread,solar alone,phi_24,phi_1,-2.943473635704486e-06
+18,DK2,x_da_id_spread,solar alone,phi_24,phi_23,-9.108969116269473e-05
+18,DK2,x_da_id_spread,solar alone,phi_24,phi_24,0.00018905258738119294
+18,DK2,x_da_id_spread,solar alone,phi_24,phi_25,-9.125718432683712e-05
+18,DK2,x_da_id_spread,solar alone,phi_25,c,3.826330338583094e-06
+18,DK2,x_da_id_spread,solar alone,phi_25,solar:omega_0,-9.405195432207096e-07
+18,DK2,x_da_id_spread,solar alone,phi_25,phi_1,-2.7038685345745863e-08
+18,DK2,x_da_id_spread,solar alone,phi_25,phi_23,-3.4395507994281963e-06
+18,DK2,x_da_id_spread,solar alone,phi_25,phi_24,-9.12571843268372e-05
+18,DK2,x_da_id_spread,solar alone,phi_25,phi_25,0.00011897499414207331
+18,DK2,x_id_bal_spread,all,c,c,3.7423520855833776
+18,DK2,x_id_bal_spread,all,c,wind:omega_0,-1.2182199864745508e-05
+18,DK2,x_id_bal_spread,all,c,wind:omega_1,1.1935237250254892e-05
+18,DK2,x_id_bal_spread,all,c,wind:omega_2,-6.290426535724342e-06
+18,DK2,x_id_bal_spread,all,c,demand:omega_0,1.5126335427350955e-06
+18,DK2,x_id_bal_spread,all,c,demand:omega_1,4.067909152279834e-05
+18,DK2,x_id_bal_spread,all,c,solar:omega_0,-0.00016771232862923926
+18,DK2,x_id_bal_spread,all,c,solar:omega_24,-0.0002342011528748634
+18,DK2,x_id_bal_spread,all,c,phi_1,2.707345859830864e-06
+18,DK2,x_id_bal_spread,all,c,wind:lead_1,-3.1927060774908524e-05
+18,DK2,x_id_bal_spread,all,c,demand:lead_1,3.7854674454061136e-05
+18,DK2,x_id_bal_spread,all,wind:omega_0,c,-1.2182199864745542e-05
+18,DK2,x_id_bal_spread,all,wind:omega_0,wind:omega_0,0.0006820080309833909
+18,DK2,x_id_bal_spread,all,wind:omega_0,wind:omega_1,-0.00036191064359842587
+18,DK2,x_id_bal_spread,all,wind:omega_0,wind:omega_2,2.67615407245641e-05
+18,DK2,x_id_bal_spread,all,wind:omega_0,demand:omega_0,-3.174394302102741e-05
+18,DK2,x_id_bal_spread,all,wind:omega_0,demand:omega_1,1.2692530283437234e-05
+18,DK2,x_id_bal_spread,all,wind:omega_0,solar:omega_0,-5.347492936761162e-06
+18,DK2,x_id_bal_spread,all,wind:omega_0,solar:omega_24,-6.185033189795331e-06
+18,DK2,x_id_bal_spread,all,wind:omega_0,phi_1,1.4832597628519752e-06
+18,DK2,x_id_bal_spread,all,wind:omega_0,wind:lead_1,-0.00033844318807463693
+18,DK2,x_id_bal_spread,all,wind:omega_0,demand:lead_1,1.9745274278632448e-05
+18,DK2,x_id_bal_spread,all,wind:omega_1,c,1.1935237250254873e-05
+18,DK2,x_id_bal_spread,all,wind:omega_1,wind:omega_0,-0.00036191064359842576
+18,DK2,x_id_bal_spread,all,wind:omega_1,wind:omega_1,0.0006805751318729803
+18,DK2,x_id_bal_spread,all,wind:omega_1,wind:omega_2,-0.0003373601150880115
+18,DK2,x_id_bal_spread,all,wind:omega_1,demand:omega_0,1.9757900397775392e-05
+18,DK2,x_id_bal_spread,all,wind:omega_1,demand:omega_1,-2.1777249130799186e-05
+18,DK2,x_id_bal_spread,all,wind:omega_1,solar:omega_0,-1.9820720089428397e-06
+18,DK2,x_id_bal_spread,all,wind:omega_1,solar:omega_24,-3.52081888002398e-06
+18,DK2,x_id_bal_spread,all,wind:omega_1,phi_1,1.831974829872381e-07
+18,DK2,x_id_bal_spread,all,wind:omega_1,wind:lead_1,2.708339953266114e-05
+18,DK2,x_id_bal_spread,all,wind:omega_1,demand:lead_1,-2.253003401515104e-07
+18,DK2,x_id_bal_spread,all,wind:omega_2,c,-6.29042653572433e-06
+18,DK2,x_id_bal_spread,all,wind:omega_2,wind:omega_0,2.6761540724564096e-05
+18,DK2,x_id_bal_spread,all,wind:omega_2,wind:omega_1,-0.0003373601150880115
+18,DK2,x_id_bal_spread,all,wind:omega_2,wind:omega_2,0.0003814205957144025
+18,DK2,x_id_bal_spread,all,wind:omega_2,demand:omega_0,3.1220780128435873e-07
+18,DK2,x_id_bal_spread,all,wind:omega_2,demand:omega_1,6.156818005699765e-06
+18,DK2,x_id_bal_spread,all,wind:omega_2,solar:omega_0,6.9762577957780395e-06
+18,DK2,x_id_bal_spread,all,wind:omega_2,solar:omega_24,-2.4112589850563547e-06
+18,DK2,x_id_bal_spread,all,wind:omega_2,phi_1,3.550564052983185e-08
+18,DK2,x_id_bal_spread,all,wind:omega_2,wind:lead_1,-1.4791360131060092e-06
+18,DK2,x_id_bal_spread,all,wind:omega_2,demand:lead_1,-6.978374114922579e-06
+18,DK2,x_id_bal_spread,all,demand:omega_0,c,1.5126335427350902e-06
+18,DK2,x_id_bal_spread,all,demand:omega_0,wind:omega_0,-3.174394302102741e-05
+18,DK2,x_id_bal_spread,all,demand:omega_0,wind:omega_1,1.9757900397775386e-05
+18,DK2,x_id_bal_spread,all,demand:omega_0,wind:omega_2,3.1220780128436154e-07
+18,DK2,x_id_bal_spread,all,demand:omega_0,demand:omega_0,0.0007628148605769159
+18,DK2,x_id_bal_spread,all,demand:omega_0,demand:omega_1,-0.00037530324283215945
+18,DK2,x_id_bal_spread,all,demand:omega_0,solar:omega_0,-1.5261961026972298e-05
+18,DK2,x_id_bal_spread,all,demand:omega_0,solar:omega_24,1.0292159656153594e-05
+18,DK2,x_id_bal_spread,all,demand:omega_0,phi_1,-2.1754812666535623e-07
+18,DK2,x_id_bal_spread,all,demand:omega_0,wind:lead_1,1.2295755650017055e-05
+18,DK2,x_id_bal_spread,all,demand:omega_0,demand:lead_1,-0.00037569285633296337
+18,DK2,x_id_bal_spread,all,demand:omega_1,c,4.067909152279835e-05
+18,DK2,x_id_bal_spread,all,demand:omega_1,wind:omega_0,1.2692530283437227e-05
+18,DK2,x_id_bal_spread,all,demand:omega_1,wind:omega_1,-2.1777249130799186e-05
+18,DK2,x_id_bal_spread,all,demand:omega_1,wind:omega_2,6.156818005699766e-06
+18,DK2,x_id_bal_spread,all,demand:omega_1,demand:omega_0,-0.0003753032428321594
+18,DK2,x_id_bal_spread,all,demand:omega_1,demand:omega_1,0.0004545237096316748
+18,DK2,x_id_bal_spread,all,demand:omega_1,solar:omega_0,-4.294971614181544e-06
+18,DK2,x_id_bal_spread,all,demand:omega_1,solar:omega_24,-7.611310753451374e-06
+18,DK2,x_id_bal_spread,all,demand:omega_1,phi_1,1.8003559114028117e-08
+18,DK2,x_id_bal_spread,all,demand:omega_1,wind:lead_1,-1.1363906670911598e-06
+18,DK2,x_id_bal_spread,all,demand:omega_1,demand:lead_1,2.9518620181667554e-05
+18,DK2,x_id_bal_spread,all,solar:omega_0,c,-0.00016771232862923917
+18,DK2,x_id_bal_spread,all,solar:omega_0,wind:omega_0,-5.347492936761163e-06
+18,DK2,x_id_bal_spread,all,solar:omega_0,wind:omega_1,-1.9820720089428406e-06
+18,DK2,x_id_bal_spread,all,solar:omega_0,wind:omega_2,6.976257795778042e-06
+18,DK2,x_id_bal_spread,all,solar:omega_0,demand:omega_0,-1.52619610269723e-05
+18,DK2,x_id_bal_spread,all,solar:omega_0,demand:omega_1,-4.294971614181541e-06
+18,DK2,x_id_bal_spread,all,solar:omega_0,solar:omega_0,0.000973772571104388
+18,DK2,x_id_bal_spread,all,solar:omega_0,solar:omega_24,-0.0003226287882502105
+18,DK2,x_id_bal_spread,all,solar:omega_0,phi_1,-6.1582691238605074e-06
+18,DK2,x_id_bal_spread,all,solar:omega_0,wind:lead_1,-5.288136820806348e-06
+18,DK2,x_id_bal_spread,all,solar:omega_0,demand:lead_1,1.9074985940819554e-05
+18,DK2,x_id_bal_spread,all,solar:omega_24,c,-0.0002342011528748635
+18,DK2,x_id_bal_spread,all,solar:omega_24,wind:omega_0,-6.185033189795332e-06
+18,DK2,x_id_bal_spread,all,solar:omega_24,wind:omega_1,-3.520818880023978e-06
+18,DK2,x_id_bal_spread,all,solar:omega_24,wind:omega_2,-2.411258985056357e-06
+18,DK2,x_id_bal_spread,all,solar:omega_24,demand:omega_0,1.0292159656153596e-05
+18,DK2,x_id_bal_spread,all,solar:omega_24,demand:omega_1,-7.611310753451375e-06
+18,DK2,x_id_bal_spread,all,solar:omega_24,solar:omega_0,-0.0003226287882502105
+18,DK2,x_id_bal_spread,all,solar:omega_24,solar:omega_24,0.0009805592983952302
+18,DK2,x_id_bal_spread,all,solar:omega_24,phi_1,-2.525645563187062e-06
+18,DK2,x_id_bal_spread,all,solar:omega_24,wind:lead_1,6.53862263712036e-06
+18,DK2,x_id_bal_spread,all,solar:omega_24,demand:lead_1,3.8373299917222444e-07
+18,DK2,x_id_bal_spread,all,phi_1,c,2.7073458598308626e-06
+18,DK2,x_id_bal_spread,all,phi_1,wind:omega_0,1.4832597628519745e-06
+18,DK2,x_id_bal_spread,all,phi_1,wind:omega_1,1.831974829872383e-07
+18,DK2,x_id_bal_spread,all,phi_1,wind:omega_2,3.550564052983175e-08
+18,DK2,x_id_bal_spread,all,phi_1,demand:omega_0,-2.175481266653561e-07
+18,DK2,x_id_bal_spread,all,phi_1,demand:omega_1,1.8003559114028054e-08
+18,DK2,x_id_bal_spread,all,phi_1,solar:omega_0,-6.158269123860503e-06
+18,DK2,x_id_bal_spread,all,phi_1,solar:omega_24,-2.5256455631870615e-06
+18,DK2,x_id_bal_spread,all,phi_1,phi_1,0.0001120321133527141
+18,DK2,x_id_bal_spread,all,phi_1,wind:lead_1,-2.1832026733515216e-06
+18,DK2,x_id_bal_spread,all,phi_1,demand:lead_1,3.8436428162827097e-07
+18,DK2,x_id_bal_spread,all,wind:lead_1,c,-3.192706077490852e-05
+18,DK2,x_id_bal_spread,all,wind:lead_1,wind:omega_0,-0.0003384431880746369
+18,DK2,x_id_bal_spread,all,wind:lead_1,wind:omega_1,2.708339953266113e-05
+18,DK2,x_id_bal_spread,all,wind:lead_1,wind:omega_2,-1.4791360131060052e-06
+18,DK2,x_id_bal_spread,all,wind:lead_1,demand:omega_0,1.2295755650017053e-05
+18,DK2,x_id_bal_spread,all,wind:lead_1,demand:omega_1,-1.1363906670911644e-06
+18,DK2,x_id_bal_spread,all,wind:lead_1,solar:omega_0,-5.2881368208063495e-06
+18,DK2,x_id_bal_spread,all,wind:lead_1,solar:omega_24,6.5386226371203585e-06
+18,DK2,x_id_bal_spread,all,wind:lead_1,phi_1,-2.1832026733515216e-06
+18,DK2,x_id_bal_spread,all,wind:lead_1,wind:lead_1,0.00038257208732733825
+18,DK2,x_id_bal_spread,all,wind:lead_1,demand:lead_1,-1.7052708168356626e-05
+18,DK2,x_id_bal_spread,all,demand:lead_1,c,3.785467445406118e-05
+18,DK2,x_id_bal_spread,all,demand:lead_1,wind:omega_0,1.974527427863244e-05
+18,DK2,x_id_bal_spread,all,demand:lead_1,wind:omega_1,-2.253003401514995e-07
+18,DK2,x_id_bal_spread,all,demand:lead_1,wind:omega_2,-6.978374114922585e-06
+18,DK2,x_id_bal_spread,all,demand:lead_1,demand:omega_0,-0.00037569285633296337
+18,DK2,x_id_bal_spread,all,demand:lead_1,demand:omega_1,2.9518620181667554e-05
+18,DK2,x_id_bal_spread,all,demand:lead_1,solar:omega_0,1.9074985940819554e-05
+18,DK2,x_id_bal_spread,all,demand:lead_1,solar:omega_24,3.8373299917222746e-07
+18,DK2,x_id_bal_spread,all,demand:lead_1,phi_1,3.8436428162827107e-07
+18,DK2,x_id_bal_spread,all,demand:lead_1,wind:lead_1,-1.705270816835663e-05
+18,DK2,x_id_bal_spread,all,demand:lead_1,demand:lead_1,0.00045499199198547024
+18,DK2,x_id_bal_spread,wind alone,c,c,3.775677098501411
+18,DK2,x_id_bal_spread,wind alone,c,wind:omega_0,-1.634837242744259e-05
+18,DK2,x_id_bal_spread,wind alone,c,wind:omega_1,1.101398516119681e-05
+18,DK2,x_id_bal_spread,wind alone,c,wind:omega_2,-4.8817453960736446e-06
+18,DK2,x_id_bal_spread,wind alone,c,phi_1,-2.46554418187027e-07
+18,DK2,x_id_bal_spread,wind alone,c,wind:lead_1,-2.923295167719604e-05
+18,DK2,x_id_bal_spread,wind alone,wind:omega_0,c,-1.634837242744258e-05
+18,DK2,x_id_bal_spread,wind alone,wind:omega_0,wind:omega_0,0.000686106694252497
+18,DK2,x_id_bal_spread,wind alone,wind:omega_0,wind:omega_1,-0.00036422630660427066
+18,DK2,x_id_bal_spread,wind alone,wind:omega_0,wind:omega_2,2.7113545920260416e-05
+18,DK2,x_id_bal_spread,wind alone,wind:omega_0,phi_1,1.4937935736879537e-06
+18,DK2,x_id_bal_spread,wind alone,wind:omega_0,wind:lead_1,-0.00034052214225225815
+18,DK2,x_id_bal_spread,wind alone,wind:omega_1,c,1.1013985161196818e-05
+18,DK2,x_id_bal_spread,wind alone,wind:omega_1,wind:omega_0,-0.00036422630660427077
+18,DK2,x_id_bal_spread,wind alone,wind:omega_1,wind:omega_1,0.0006850414436803649
+18,DK2,x_id_bal_spread,wind alone,wind:omega_1,wind:omega_2,-0.00033978378068901677
+18,DK2,x_id_bal_spread,wind alone,wind:omega_1,phi_1,1.640997589473526e-07
+18,DK2,x_id_bal_spread,wind alone,wind:omega_1,wind:lead_1,2.7297861205395917e-05
+18,DK2,x_id_bal_spread,wind alone,wind:omega_2,c,-4.881745396073637e-06
+18,DK2,x_id_bal_spread,wind alone,wind:omega_2,wind:omega_0,2.711354592026043e-05
+18,DK2,x_id_bal_spread,wind alone,wind:omega_2,wind:omega_1,-0.0003397837806890168
+18,DK2,x_id_bal_spread,wind alone,wind:omega_2,wind:omega_2,0.00038436804730368013
+18,DK2,x_id_bal_spread,wind alone,wind:omega_2,phi_1,9.225004618596299e-08
+18,DK2,x_id_bal_spread,wind alone,wind:omega_2,wind:lead_1,-1.733621569502577e-06
+18,DK2,x_id_bal_spread,wind alone,phi_1,c,-2.465544181870269e-07
+18,DK2,x_id_bal_spread,wind alone,phi_1,wind:omega_0,1.4937935736879537e-06
+18,DK2,x_id_bal_spread,wind alone,phi_1,wind:omega_1,1.6409975894735269e-07
+18,DK2,x_id_bal_spread,wind alone,phi_1,wind:omega_2,9.225004618596292e-08
+18,DK2,x_id_bal_spread,wind alone,phi_1,phi_1,0.00011189253905827492
+18,DK2,x_id_bal_spread,wind alone,phi_1,wind:lead_1,-2.3390779782410136e-06
+18,DK2,x_id_bal_spread,wind alone,wind:lead_1,c,-2.923295167719605e-05
+18,DK2,x_id_bal_spread,wind alone,wind:lead_1,wind:omega_0,-0.00034052214225225815
+18,DK2,x_id_bal_spread,wind alone,wind:lead_1,wind:omega_1,2.7297861205395923e-05
+18,DK2,x_id_bal_spread,wind alone,wind:lead_1,wind:omega_2,-1.7336215695025773e-06
+18,DK2,x_id_bal_spread,wind alone,wind:lead_1,phi_1,-2.3390779782410136e-06
+18,DK2,x_id_bal_spread,wind alone,wind:lead_1,wind:lead_1,0.00038508293638243554
+18,DK2,x_id_bal_spread,demand alone,c,c,3.9474829733331345
+18,DK2,x_id_bal_spread,demand alone,c,demand:omega_0,1.3533368835783507e-07
+18,DK2,x_id_bal_spread,demand alone,c,demand:omega_1,3.822608553954401e-05
+18,DK2,x_id_bal_spread,demand alone,c,phi_1,-3.1943589486293307e-06
+18,DK2,x_id_bal_spread,demand alone,c,demand:lead_1,4.424580154945652e-05
+18,DK2,x_id_bal_spread,demand alone,demand:omega_0,c,1.3533368835785463e-07
+18,DK2,x_id_bal_spread,demand alone,demand:omega_0,demand:omega_0,0.0007847089866440112
+18,DK2,x_id_bal_spread,demand alone,demand:omega_0,demand:omega_1,-0.00038556052237584117
+18,DK2,x_id_bal_spread,demand alone,demand:omega_0,phi_1,-3.255805531119174e-07
+18,DK2,x_id_bal_spread,demand alone,demand:omega_0,demand:lead_1,-0.0003855762293646486
+18,DK2,x_id_bal_spread,demand alone,demand:omega_1,c,3.8226085539544025e-05
+18,DK2,x_id_bal_spread,demand alone,demand:omega_1,demand:omega_0,-0.00038556052237584117
+18,DK2,x_id_bal_spread,demand alone,demand:omega_1,demand:omega_1,0.00047049156486285985
+18,DK2,x_id_bal_spread,demand alone,demand:omega_1,phi_1,-6.468618168318075e-08
+18,DK2,x_id_bal_spread,demand alone,demand:omega_1,demand:lead_1,2.8688403190477123e-05
+18,DK2,x_id_bal_spread,demand alone,phi_1,c,-3.1943589486293303e-06
+18,DK2,x_id_bal_spread,demand alone,phi_1,demand:omega_0,-3.255805531119175e-07
+18,DK2,x_id_bal_spread,demand alone,phi_1,demand:omega_1,-6.468618168318075e-08
+18,DK2,x_id_bal_spread,demand alone,phi_1,phi_1,0.00011149152402102566
+18,DK2,x_id_bal_spread,demand alone,phi_1,demand:lead_1,5.806852309861455e-07
+18,DK2,x_id_bal_spread,demand alone,demand:lead_1,c,4.424580154945653e-05
+18,DK2,x_id_bal_spread,demand alone,demand:lead_1,demand:omega_0,-0.00038557622936464874
+18,DK2,x_id_bal_spread,demand alone,demand:lead_1,demand:omega_1,2.868840319047712e-05
+18,DK2,x_id_bal_spread,demand alone,demand:lead_1,phi_1,5.806852309861455e-07
+18,DK2,x_id_bal_spread,demand alone,demand:lead_1,demand:lead_1,0.0004705235223030839
+18,DK2,x_id_bal_spread,solar alone,c,c,3.892339069763235
+18,DK2,x_id_bal_spread,solar alone,c,solar:omega_0,-0.0001761491443101916
+18,DK2,x_id_bal_spread,solar alone,c,solar:omega_24,-0.0002450671597129983
+18,DK2,x_id_bal_spread,solar alone,c,phi_1,-3.523996512800981e-07
+18,DK2,x_id_bal_spread,solar alone,solar:omega_0,c,-0.00017614914431019157
+18,DK2,x_id_bal_spread,solar alone,solar:omega_0,solar:omega_0,0.0010099234946098358
+18,DK2,x_id_bal_spread,solar alone,solar:omega_0,solar:omega_24,-0.00033518029577009296
+18,DK2,x_id_bal_spread,solar alone,solar:omega_0,phi_1,-6.799150860182447e-06
+18,DK2,x_id_bal_spread,solar alone,solar:omega_24,c,-0.0002450671597129983
+18,DK2,x_id_bal_spread,solar alone,solar:omega_24,solar:omega_0,-0.00033518029577009296
+18,DK2,x_id_bal_spread,solar alone,solar:omega_24,solar:omega_24,0.0010178152413431144
+18,DK2,x_id_bal_spread,solar alone,solar:omega_24,phi_1,-2.015647346303645e-06
+18,DK2,x_id_bal_spread,solar alone,phi_1,c,-3.523996512800978e-07
+18,DK2,x_id_bal_spread,solar alone,phi_1,solar:omega_0,-6.799150860182448e-06
+18,DK2,x_id_bal_spread,solar alone,phi_1,solar:omega_24,-2.015647346303645e-06
+18,DK2,x_id_bal_spread,solar alone,phi_1,phi_1,0.00011182957776800266
+19,DK1,x_da_id_spread,all,c,c,0.3997493966607983
+19,DK1,x_da_id_spread,all,c,wind:omega_0,6.59585713288521e-07
+19,DK1,x_da_id_spread,all,c,demand:omega_0,-2.0346628451889816e-07
+19,DK1,x_da_id_spread,all,c,solar:omega_0,-2.9099228933573994e-06
+19,DK1,x_da_id_spread,all,c,phi_1,-3.200996953702346e-07
+19,DK1,x_da_id_spread,all,c,phi_2,-4.3584171917399174e-07
+19,DK1,x_da_id_spread,all,c,phi_23,3.107838998691194e-06
+19,DK1,x_da_id_spread,all,c,phi_24,2.1026219558864653e-07
+19,DK1,x_da_id_spread,all,c,phi_25,1.2952432891951042e-06
+19,DK1,x_da_id_spread,all,c,phi_26,4.168658739608986e-06
+19,DK1,x_da_id_spread,all,wind:omega_0,c,6.595857132881195e-07
+19,DK1,x_da_id_spread,all,wind:omega_0,wind:omega_0,4.6734744036927443e-07
+19,DK1,x_da_id_spread,all,wind:omega_0,demand:omega_0,-3.684146573691758e-08
+19,DK1,x_da_id_spread,all,wind:omega_0,solar:omega_0,-1.0380159235780471e-07
+19,DK1,x_da_id_spread,all,wind:omega_0,phi_1,2.2269661863026833e-08
+19,DK1,x_da_id_spread,all,wind:omega_0,phi_2,1.4912247703539294e-07
+19,DK1,x_da_id_spread,all,wind:omega_0,phi_23,8.432945446749672e-08
+19,DK1,x_da_id_spread,all,wind:omega_0,phi_24,-5.877537369070872e-08
+19,DK1,x_da_id_spread,all,wind:omega_0,phi_25,9.00866512195371e-08
+19,DK1,x_da_id_spread,all,wind:omega_0,phi_26,-6.184181320492254e-08
+19,DK1,x_da_id_spread,all,demand:omega_0,c,-2.0346628451825986e-07
+19,DK1,x_da_id_spread,all,demand:omega_0,wind:omega_0,-3.684146573691758e-08
+19,DK1,x_da_id_spread,all,demand:omega_0,demand:omega_0,1.5543522137732922e-06
+19,DK1,x_da_id_spread,all,demand:omega_0,solar:omega_0,-4.903049296471948e-08
+19,DK1,x_da_id_spread,all,demand:omega_0,phi_1,-5.401876747780624e-08
+19,DK1,x_da_id_spread,all,demand:omega_0,phi_2,1.2594442805660554e-07
+19,DK1,x_da_id_spread,all,demand:omega_0,phi_23,3.8035227926821e-08
+19,DK1,x_da_id_spread,all,demand:omega_0,phi_24,-5.817173648375958e-08
+19,DK1,x_da_id_spread,all,demand:omega_0,phi_25,7.839780604430853e-08
+19,DK1,x_da_id_spread,all,demand:omega_0,phi_26,-1.4276471859436686e-07
+19,DK1,x_da_id_spread,all,solar:omega_0,c,-2.9099228933410724e-06
+19,DK1,x_da_id_spread,all,solar:omega_0,wind:omega_0,-1.0380159235780476e-07
+19,DK1,x_da_id_spread,all,solar:omega_0,demand:omega_0,-4.903049296471949e-08
+19,DK1,x_da_id_spread,all,solar:omega_0,solar:omega_0,2.181898560323377e-06
+19,DK1,x_da_id_spread,all,solar:omega_0,phi_1,1.513342473640392e-07
+19,DK1,x_da_id_spread,all,solar:omega_0,phi_2,-2.4095639928029503e-07
+19,DK1,x_da_id_spread,all,solar:omega_0,phi_23,-9.338047551095011e-08
+19,DK1,x_da_id_spread,all,solar:omega_0,phi_24,5.143516096549857e-07
+19,DK1,x_da_id_spread,all,solar:omega_0,phi_25,-4.824079631844272e-07
+19,DK1,x_da_id_spread,all,solar:omega_0,phi_26,9.24292951919195e-08
+19,DK1,x_da_id_spread,all,phi_1,c,-3.2009969537242574e-07
+19,DK1,x_da_id_spread,all,phi_1,wind:omega_0,2.226966186302678e-08
+19,DK1,x_da_id_spread,all,phi_1,demand:omega_0,-5.401876747780624e-08
+19,DK1,x_da_id_spread,all,phi_1,solar:omega_0,1.513342473640387e-07
+19,DK1,x_da_id_spread,all,phi_1,phi_1,0.00011910037731202161
+19,DK1,x_da_id_spread,all,phi_1,phi_2,-9.576717654055027e-05
+19,DK1,x_da_id_spread,all,phi_1,phi_23,-1.8825054558627418e-06
+19,DK1,x_da_id_spread,all,phi_1,phi_24,-4.42838073885869e-06
+19,DK1,x_da_id_spread,all,phi_1,phi_25,-7.277618849619103e-06
+19,DK1,x_da_id_spread,all,phi_1,phi_26,1.0507153666853318e-05
+19,DK1,x_da_id_spread,all,phi_2,c,-4.3584171916865877e-07
+19,DK1,x_da_id_spread,all,phi_2,wind:omega_0,1.4912247703539297e-07
+19,DK1,x_da_id_spread,all,phi_2,demand:omega_0,1.2594442805660554e-07
+19,DK1,x_da_id_spread,all,phi_2,solar:omega_0,-2.4095639928029455e-07
+19,DK1,x_da_id_spread,all,phi_2,phi_1,-9.576717654055029e-05
+19,DK1,x_da_id_spread,all,phi_2,phi_2,0.00011928255938006031
+19,DK1,x_da_id_spread,all,phi_2,phi_23,-7.805640226104322e-07
+19,DK1,x_da_id_spread,all,phi_2,phi_24,3.0206677513789555e-06
+19,DK1,x_da_id_spread,all,phi_2,phi_25,3.6501105428524945e-06
+19,DK1,x_da_id_spread,all,phi_2,phi_26,-1.2199886778315241e-05
+19,DK1,x_da_id_spread,all,phi_23,c,3.107838998688713e-06
+19,DK1,x_da_id_spread,all,phi_23,wind:omega_0,8.43294544674967e-08
+19,DK1,x_da_id_spread,all,phi_23,demand:omega_0,3.803522792682106e-08
+19,DK1,x_da_id_spread,all,phi_23,solar:omega_0,-9.338047551094885e-08
+19,DK1,x_da_id_spread,all,phi_23,phi_1,-1.8825054558627403e-06
+19,DK1,x_da_id_spread,all,phi_23,phi_2,-7.805640226104367e-07
+19,DK1,x_da_id_spread,all,phi_23,phi_23,0.00011824933503637383
+19,DK1,x_da_id_spread,all,phi_23,phi_24,-0.00010303316161292081
+19,DK1,x_da_id_spread,all,phi_23,phi_25,1.0875658038655955e-05
+19,DK1,x_da_id_spread,all,phi_23,phi_26,-1.299390980861216e-06
+19,DK1,x_da_id_spread,all,phi_24,c,2.102621955905165e-07
+19,DK1,x_da_id_spread,all,phi_24,wind:omega_0,-5.877537369070873e-08
+19,DK1,x_da_id_spread,all,phi_24,demand:omega_0,-5.817173648375974e-08
+19,DK1,x_da_id_spread,all,phi_24,solar:omega_0,5.143516096549848e-07
+19,DK1,x_da_id_spread,all,phi_24,phi_1,-4.428380738858684e-06
+19,DK1,x_da_id_spread,all,phi_24,phi_2,3.0206677513789568e-06
+19,DK1,x_da_id_spread,all,phi_24,phi_23,-0.00010303316161292086
+19,DK1,x_da_id_spread,all,phi_24,phi_24,0.00020837836642506786
+19,DK1,x_da_id_spread,all,phi_24,phi_25,-0.00011206696597333404
+19,DK1,x_da_id_spread,all,phi_24,phi_26,1.0289940933013558e-05
+19,DK1,x_da_id_spread,all,phi_25,c,1.2952432891823032e-06
+19,DK1,x_da_id_spread,all,phi_25,wind:omega_0,9.008665121953722e-08
+19,DK1,x_da_id_spread,all,phi_25,demand:omega_0,7.839780604430863e-08
+19,DK1,x_da_id_spread,all,phi_25,solar:omega_0,-4.824079631844282e-07
+19,DK1,x_da_id_spread,all,phi_25,phi_1,-7.277618849619116e-06
+19,DK1,x_da_id_spread,all,phi_25,phi_2,3.650110542852505e-06
+19,DK1,x_da_id_spread,all,phi_25,phi_23,1.0875658038655983e-05
+19,DK1,x_da_id_spread,all,phi_25,phi_24,-0.00011206696597333404
+19,DK1,x_da_id_spread,all,phi_25,phi_25,0.00020876469777182208
+19,DK1,x_da_id_spread,all,phi_25,phi_26,-0.00010357784361842849
+19,DK1,x_da_id_spread,all,phi_26,c,4.1686587396101025e-06
+19,DK1,x_da_id_spread,all,phi_26,wind:omega_0,-6.184181320492262e-08
+19,DK1,x_da_id_spread,all,phi_26,demand:omega_0,-1.4276471859436686e-07
+19,DK1,x_da_id_spread,all,phi_26,solar:omega_0,9.242929519192007e-08
+19,DK1,x_da_id_spread,all,phi_26,phi_1,1.0507153666853327e-05
+19,DK1,x_da_id_spread,all,phi_26,phi_2,-1.2199886778315248e-05
+19,DK1,x_da_id_spread,all,phi_26,phi_23,-1.2993909808612105e-06
+19,DK1,x_da_id_spread,all,phi_26,phi_24,1.0289940933013546e-05
+19,DK1,x_da_id_spread,all,phi_26,phi_25,-0.00010357784361842847
+19,DK1,x_da_id_spread,all,phi_26,phi_26,0.00011933937401880016
+19,DK1,x_id_bal_spread,all,c,c,3.286997333025966
+19,DK1,x_id_bal_spread,all,c,wind:omega_0,1.9039494530828509e-06
+19,DK1,x_id_bal_spread,all,c,wind:omega_1,1.2744858962589069e-05
+19,DK1,x_id_bal_spread,all,c,wind:omega_2,1.2789965760781375e-06
+19,DK1,x_id_bal_spread,all,c,demand:omega_0,-3.244867070009496e-06
+19,DK1,x_id_bal_spread,all,c,demand:omega_1,-1.0381877489389813e-05
+19,DK1,x_id_bal_spread,all,c,solar:omega_0,-0.00011138313126773488
+19,DK1,x_id_bal_spread,all,c,phi_1,1.5602478472821472e-06
+19,DK1,x_id_bal_spread,all,c,wind:lead_1,4.595879701024613e-06
+19,DK1,x_id_bal_spread,all,c,demand:lead_1,-6.863199536319081e-07
+19,DK1,x_id_bal_spread,all,wind:omega_0,c,1.9039494470323524e-06
+19,DK1,x_id_bal_spread,all,wind:omega_0,wind:omega_0,0.00019483766053731008
+19,DK1,x_id_bal_spread,all,wind:omega_0,wind:omega_1,-0.0001140795435595334
+19,DK1,x_id_bal_spread,all,wind:omega_0,wind:omega_2,1.6243254866055113e-05
+19,DK1,x_id_bal_spread,all,wind:omega_0,demand:omega_0,-8.38067960247133e-06
+19,DK1,x_id_bal_spread,all,wind:omega_0,demand:omega_1,4.145743618285826e-06
+19,DK1,x_id_bal_spread,all,wind:omega_0,solar:omega_0,-7.256769462574614e-06
+19,DK1,x_id_bal_spread,all,wind:omega_0,phi_1,1.9583319721743536e-06
+19,DK1,x_id_bal_spread,all,wind:omega_0,wind:lead_1,-9.728886409143403e-05
+19,DK1,x_id_bal_spread,all,wind:omega_0,demand:lead_1,4.430889047966594e-06
+19,DK1,x_id_bal_spread,all,wind:omega_1,c,1.2744858958227262e-05
+19,DK1,x_id_bal_spread,all,wind:omega_1,wind:omega_0,-0.00011407954355953362
+19,DK1,x_id_bal_spread,all,wind:omega_1,wind:omega_1,0.0001935021959099355
+19,DK1,x_id_bal_spread,all,wind:omega_1,wind:omega_2,-9.637769498121279e-05
+19,DK1,x_id_bal_spread,all,wind:omega_1,demand:omega_0,2.764011482143032e-06
+19,DK1,x_id_bal_spread,all,wind:omega_1,demand:omega_1,-5.335732379003176e-06
+19,DK1,x_id_bal_spread,all,wind:omega_1,solar:omega_0,-3.195757741800169e-07
+19,DK1,x_id_bal_spread,all,wind:omega_1,phi_1,-7.710142285249013e-08
+19,DK1,x_id_bal_spread,all,wind:omega_1,wind:lead_1,1.6637821726472884e-05
+19,DK1,x_id_bal_spread,all,wind:omega_1,demand:lead_1,2.0061064455384145e-06
+19,DK1,x_id_bal_spread,all,wind:omega_2,c,1.2789965776767202e-06
+19,DK1,x_id_bal_spread,all,wind:omega_2,wind:omega_0,1.624325486605537e-05
+19,DK1,x_id_bal_spread,all,wind:omega_2,wind:omega_1,-9.637769498121291e-05
+19,DK1,x_id_bal_spread,all,wind:omega_2,wind:omega_2,9.052414580788987e-05
+19,DK1,x_id_bal_spread,all,wind:omega_2,demand:omega_0,1.7198668090344298e-06
+19,DK1,x_id_bal_spread,all,wind:omega_2,demand:omega_1,4.4363499690743203e-07
+19,DK1,x_id_bal_spread,all,wind:omega_2,solar:omega_0,3.1745297254964862e-06
+19,DK1,x_id_bal_spread,all,wind:omega_2,phi_1,7.569297800867525e-08
+19,DK1,x_id_bal_spread,all,wind:omega_2,wind:lead_1,-2.1011167597672653e-06
+19,DK1,x_id_bal_spread,all,wind:omega_2,demand:lead_1,-2.1166283030470405e-06
+19,DK1,x_id_bal_spread,all,demand:omega_0,c,-3.2448670701135285e-06
+19,DK1,x_id_bal_spread,all,demand:omega_0,wind:omega_0,-8.380679602471262e-06
+19,DK1,x_id_bal_spread,all,demand:omega_0,wind:omega_1,2.7640114821429424e-06
+19,DK1,x_id_bal_spread,all,demand:omega_0,wind:omega_2,1.7198668090344753e-06
+19,DK1,x_id_bal_spread,all,demand:omega_0,demand:omega_0,0.00041105620077863577
+19,DK1,x_id_bal_spread,all,demand:omega_0,demand:omega_1,-0.00020221107224646108
+19,DK1,x_id_bal_spread,all,demand:omega_0,solar:omega_0,-2.228736476397398e-06
+19,DK1,x_id_bal_spread,all,demand:omega_0,phi_1,-9.12190120319668e-07
+19,DK1,x_id_bal_spread,all,demand:omega_0,wind:lead_1,3.9895754810174686e-06
+19,DK1,x_id_bal_spread,all,demand:omega_0,demand:lead_1,-0.00020217151947052913
+19,DK1,x_id_bal_spread,all,demand:omega_1,c,-1.0381877489442629e-05
+19,DK1,x_id_bal_spread,all,demand:omega_1,wind:omega_0,4.145743618285809e-06
+19,DK1,x_id_bal_spread,all,demand:omega_1,wind:omega_1,-5.3357323790031334e-06
+19,DK1,x_id_bal_spread,all,demand:omega_1,wind:omega_2,4.4363499690739937e-07
+19,DK1,x_id_bal_spread,all,demand:omega_1,demand:omega_0,-0.00020221107224646117
+19,DK1,x_id_bal_spread,all,demand:omega_1,demand:omega_1,0.00024494585078423727
+19,DK1,x_id_bal_spread,all,demand:omega_1,solar:omega_0,-9.275951811975121e-07
+19,DK1,x_id_bal_spread,all,demand:omega_1,phi_1,-8.589197942626024e-08
+19,DK1,x_id_bal_spread,all,demand:omega_1,wind:lead_1,-3.777298481722809e-07
+19,DK1,x_id_bal_spread,all,demand:omega_1,demand:lead_1,1.4672108590491458e-05
+19,DK1,x_id_bal_spread,all,solar:omega_0,c,-0.00011138313126738509
+19,DK1,x_id_bal_spread,all,solar:omega_0,wind:omega_0,-7.2567694625744655e-06
+19,DK1,x_id_bal_spread,all,solar:omega_0,wind:omega_1,-3.195757741800651e-07
+19,DK1,x_id_bal_spread,all,solar:omega_0,wind:omega_2,3.1745297254964545e-06
+19,DK1,x_id_bal_spread,all,solar:omega_0,demand:omega_0,-2.2287364763974013e-06
+19,DK1,x_id_bal_spread,all,solar:omega_0,demand:omega_1,-9.275951811975184e-07
+19,DK1,x_id_bal_spread,all,solar:omega_0,solar:omega_0,0.00010448525457620773
+19,DK1,x_id_bal_spread,all,solar:omega_0,phi_1,-7.55132905249793e-09
+19,DK1,x_id_bal_spread,all,solar:omega_0,wind:lead_1,3.3164910267326896e-06
+19,DK1,x_id_bal_spread,all,solar:omega_0,demand:lead_1,-1.8176229366725727e-06
+19,DK1,x_id_bal_spread,all,phi_1,c,1.5602478474038182e-06
+19,DK1,x_id_bal_spread,all,phi_1,wind:omega_0,1.958331972174357e-06
+19,DK1,x_id_bal_spread,all,phi_1,wind:omega_1,-7.710142285249033e-08
+19,DK1,x_id_bal_spread,all,phi_1,wind:omega_2,7.569297800867358e-08
+19,DK1,x_id_bal_spread,all,phi_1,demand:omega_0,-9.121901203196675e-07
+19,DK1,x_id_bal_spread,all,phi_1,demand:omega_1,-8.589197942626068e-08
+19,DK1,x_id_bal_spread,all,phi_1,solar:omega_0,-7.551329052499401e-09
+19,DK1,x_id_bal_spread,all,phi_1,phi_1,0.00011561861256211943
+19,DK1,x_id_bal_spread,all,phi_1,wind:lead_1,-2.211880702465056e-06
+19,DK1,x_id_bal_spread,all,phi_1,demand:lead_1,1.4373968829441837e-06
+19,DK1,x_id_bal_spread,all,wind:lead_1,c,4.595879698184655e-06
+19,DK1,x_id_bal_spread,all,wind:lead_1,wind:omega_0,-9.728886409143409e-05
+19,DK1,x_id_bal_spread,all,wind:lead_1,wind:omega_1,1.663782172647281e-05
+19,DK1,x_id_bal_spread,all,wind:lead_1,wind:omega_2,-2.101116759767144e-06
+19,DK1,x_id_bal_spread,all,wind:lead_1,demand:omega_0,3.98957548101749e-06
+19,DK1,x_id_bal_spread,all,wind:lead_1,demand:omega_1,-3.777298481722854e-07
+19,DK1,x_id_bal_spread,all,wind:lead_1,solar:omega_0,3.316491026732753e-06
+19,DK1,x_id_bal_spread,all,wind:lead_1,phi_1,-2.211880702465054e-06
+19,DK1,x_id_bal_spread,all,wind:lead_1,wind:lead_1,9.109351950239564e-05
+19,DK1,x_id_bal_spread,all,wind:lead_1,demand:lead_1,-5.284449129177611e-06
+19,DK1,x_id_bal_spread,all,demand:lead_1,c,-6.863199535367375e-07
+19,DK1,x_id_bal_spread,all,demand:lead_1,wind:omega_0,4.430889047966542e-06
+19,DK1,x_id_bal_spread,all,demand:lead_1,wind:omega_1,2.0061064455384687e-06
+19,DK1,x_id_bal_spread,all,demand:lead_1,wind:omega_2,-2.1166283030470616e-06
+19,DK1,x_id_bal_spread,all,demand:lead_1,demand:omega_0,-0.00020217151947052897
+19,DK1,x_id_bal_spread,all,demand:lead_1,demand:omega_1,1.4672108590491357e-05
+19,DK1,x_id_bal_spread,all,demand:lead_1,solar:omega_0,-1.8176229366725738e-06
+19,DK1,x_id_bal_spread,all,demand:lead_1,phi_1,1.4373968829441835e-06
+19,DK1,x_id_bal_spread,all,demand:lead_1,wind:lead_1,-5.284449129177594e-06
+19,DK1,x_id_bal_spread,all,demand:lead_1,demand:lead_1,0.00024499550933611053
+19,DK2,x_da_id_spread,all,c,c,0.5050665394784798
+19,DK2,x_da_id_spread,all,c,wind:omega_0,-1.1527977732504692e-06
+19,DK2,x_da_id_spread,all,c,wind:delta_1,-8.66123945499038e-06
+19,DK2,x_da_id_spread,all,c,demand:omega_0,1.5280656361450174e-06
+19,DK2,x_da_id_spread,all,c,solar:omega_0,-5.098549967595099e-06
+19,DK2,x_da_id_spread,all,c,phi_1,5.637554501751191e-08
+19,DK2,x_da_id_spread,all,c,phi_23,8.067032755329376e-07
+19,DK2,x_da_id_spread,all,c,phi_24,1.2919483910536066e-06
+19,DK2,x_da_id_spread,all,c,phi_25,3.5489376601009823e-06
+19,DK2,x_da_id_spread,all,wind:omega_0,c,-1.1527977732504694e-06
+19,DK2,x_da_id_spread,all,wind:omega_0,wind:omega_0,2.3387213139279973e-06
+19,DK2,x_da_id_spread,all,wind:omega_0,wind:delta_1,-9.325777235618672e-05
+19,DK2,x_da_id_spread,all,wind:omega_0,demand:omega_0,-8.571708944819624e-08
+19,DK2,x_da_id_spread,all,wind:omega_0,solar:omega_0,3.3461403577127934e-08
+19,DK2,x_da_id_spread,all,wind:omega_0,phi_1,3.176309673469582e-07
+19,DK2,x_da_id_spread,all,wind:omega_0,phi_23,-1.1667979755634761e-08
+19,DK2,x_da_id_spread,all,wind:omega_0,phi_24,-1.8032743699374159e-07
+19,DK2,x_da_id_spread,all,wind:omega_0,phi_25,-2.1834186897981604e-08
+19,DK2,x_da_id_spread,all,wind:delta_1,c,-8.661239454990352e-06
+19,DK2,x_da_id_spread,all,wind:delta_1,wind:omega_0,-9.325777235618672e-05
+19,DK2,x_da_id_spread,all,wind:delta_1,wind:delta_1,0.008275617835631105
+19,DK2,x_da_id_spread,all,wind:delta_1,demand:omega_0,3.0991169794308615e-06
+19,DK2,x_da_id_spread,all,wind:delta_1,solar:omega_0,-4.520782690518679e-06
+19,DK2,x_da_id_spread,all,wind:delta_1,phi_1,1.0898074016944177e-06
+19,DK2,x_da_id_spread,all,wind:delta_1,phi_23,9.857827295068523e-07
+19,DK2,x_da_id_spread,all,wind:delta_1,phi_24,6.309494744548519e-06
+19,DK2,x_da_id_spread,all,wind:delta_1,phi_25,-8.254132634387147e-06
+19,DK2,x_da_id_spread,all,demand:omega_0,c,1.5280656361450179e-06
+19,DK2,x_da_id_spread,all,demand:omega_0,wind:omega_0,-8.571708944819624e-08
+19,DK2,x_da_id_spread,all,demand:omega_0,wind:delta_1,3.099116979430861e-06
+19,DK2,x_da_id_spread,all,demand:omega_0,demand:omega_0,4.764307212908219e-06
+19,DK2,x_da_id_spread,all,demand:omega_0,solar:omega_0,1.1979517440008764e-07
+19,DK2,x_da_id_spread,all,demand:omega_0,phi_1,1.481049712492446e-07
+19,DK2,x_da_id_spread,all,demand:omega_0,phi_23,-2.523715310135516e-07
+19,DK2,x_da_id_spread,all,demand:omega_0,phi_24,-9.715336946435777e-08
+19,DK2,x_da_id_spread,all,demand:omega_0,phi_25,-1.287537456826395e-07
+19,DK2,x_da_id_spread,all,solar:omega_0,c,-5.098549967595099e-06
+19,DK2,x_da_id_spread,all,solar:omega_0,wind:omega_0,3.3461403577127934e-08
+19,DK2,x_da_id_spread,all,solar:omega_0,wind:delta_1,-4.520782690518679e-06
+19,DK2,x_da_id_spread,all,solar:omega_0,demand:omega_0,1.1979517440008767e-07
+19,DK2,x_da_id_spread,all,solar:omega_0,solar:omega_0,2.4206929313578437e-05
+19,DK2,x_da_id_spread,all,solar:omega_0,phi_1,1.2127165877696444e-06
+19,DK2,x_da_id_spread,all,solar:omega_0,phi_23,9.606839811506933e-07
+19,DK2,x_da_id_spread,all,solar:omega_0,phi_24,-1.6282236367789388e-07
+19,DK2,x_da_id_spread,all,solar:omega_0,phi_25,-9.416252378381233e-07
+19,DK2,x_da_id_spread,all,phi_1,c,5.637554501751159e-08
+19,DK2,x_da_id_spread,all,phi_1,wind:omega_0,3.176309673469582e-07
+19,DK2,x_da_id_spread,all,phi_1,wind:delta_1,1.0898074016944177e-06
+19,DK2,x_da_id_spread,all,phi_1,demand:omega_0,1.4810497124924457e-07
+19,DK2,x_da_id_spread,all,phi_1,solar:omega_0,1.2127165877696442e-06
+19,DK2,x_da_id_spread,all,phi_1,phi_1,4.635127839846495e-05
+19,DK2,x_da_id_spread,all,phi_1,phi_23,-2.674984570963752e-06
+19,DK2,x_da_id_spread,all,phi_1,phi_24,-2.9834087924655304e-06
+19,DK2,x_da_id_spread,all,phi_1,phi_25,-8.266443743211808e-08
+19,DK2,x_da_id_spread,all,phi_23,c,8.067032755329371e-07
+19,DK2,x_da_id_spread,all,phi_23,wind:omega_0,-1.1667979755634683e-08
+19,DK2,x_da_id_spread,all,phi_23,wind:delta_1,9.857827295068523e-07
+19,DK2,x_da_id_spread,all,phi_23,demand:omega_0,-2.523715310135511e-07
+19,DK2,x_da_id_spread,all,phi_23,solar:omega_0,9.606839811506933e-07
+19,DK2,x_da_id_spread,all,phi_23,phi_1,-2.6749845709637485e-06
+19,DK2,x_da_id_spread,all,phi_23,phi_23,0.00011920517925159864
+19,DK2,x_da_id_spread,all,phi_23,phi_24,-9.059407018434088e-05
+19,DK2,x_da_id_spread,all,phi_23,phi_25,-3.4357859867744206e-06
+19,DK2,x_da_id_spread,all,phi_24,c,1.291948391053607e-06
+19,DK2,x_da_id_spread,all,phi_24,wind:omega_0,-1.803274369937418e-07
+19,DK2,x_da_id_spread,all,phi_24,wind:delta_1,6.309494744548521e-06
+19,DK2,x_da_id_spread,all,phi_24,demand:omega_0,-9.715336946435814e-08
+19,DK2,x_da_id_spread,all,phi_24,solar:omega_0,-1.6282236367789412e-07
+19,DK2,x_da_id_spread,all,phi_24,phi_1,-2.983408792465535e-06
+19,DK2,x_da_id_spread,all,phi_24,phi_23,-9.059407018434089e-05
+19,DK2,x_da_id_spread,all,phi_24,phi_24,0.00018833551275266948
+19,DK2,x_da_id_spread,all,phi_24,phi_25,-9.075900096470256e-05
+19,DK2,x_da_id_spread,all,phi_25,c,3.548937660100985e-06
+19,DK2,x_da_id_spread,all,phi_25,wind:omega_0,-2.1834186897981528e-08
+19,DK2,x_da_id_spread,all,phi_25,wind:delta_1,-8.254132634387147e-06
+19,DK2,x_da_id_spread,all,phi_25,demand:omega_0,-1.287537456826395e-07
+19,DK2,x_da_id_spread,all,phi_25,solar:omega_0,-9.416252378381234e-07
+19,DK2,x_da_id_spread,all,phi_25,phi_1,-8.26644374321177e-08
+19,DK2,x_da_id_spread,all,phi_25,phi_23,-3.4357859867744172e-06
+19,DK2,x_da_id_spread,all,phi_25,phi_24,-9.075900096470256e-05
+19,DK2,x_da_id_spread,all,phi_25,phi_25,0.00011904214097808437
+19,DK2,x_id_bal_spread,all,c,c,3.7423520855833776
+19,DK2,x_id_bal_spread,all,c,wind:omega_0,-1.2182199864745508e-05
+19,DK2,x_id_bal_spread,all,c,wind:omega_1,1.1935237250254892e-05
+19,DK2,x_id_bal_spread,all,c,wind:omega_2,-6.290426535724342e-06
+19,DK2,x_id_bal_spread,all,c,demand:omega_0,1.5126335427350955e-06
+19,DK2,x_id_bal_spread,all,c,demand:omega_1,4.067909152279834e-05
+19,DK2,x_id_bal_spread,all,c,solar:omega_0,-0.00016771232862923926
+19,DK2,x_id_bal_spread,all,c,solar:omega_24,-0.0002342011528748634
+19,DK2,x_id_bal_spread,all,c,phi_1,2.707345859830864e-06
+19,DK2,x_id_bal_spread,all,c,wind:lead_1,-3.1927060774908524e-05
+19,DK2,x_id_bal_spread,all,c,demand:lead_1,3.7854674454061136e-05
+19,DK2,x_id_bal_spread,all,wind:omega_0,c,-1.2182199864745542e-05
+19,DK2,x_id_bal_spread,all,wind:omega_0,wind:omega_0,0.0006820080309833909
+19,DK2,x_id_bal_spread,all,wind:omega_0,wind:omega_1,-0.00036191064359842587
+19,DK2,x_id_bal_spread,all,wind:omega_0,wind:omega_2,2.67615407245641e-05
+19,DK2,x_id_bal_spread,all,wind:omega_0,demand:omega_0,-3.174394302102741e-05
+19,DK2,x_id_bal_spread,all,wind:omega_0,demand:omega_1,1.2692530283437234e-05
+19,DK2,x_id_bal_spread,all,wind:omega_0,solar:omega_0,-5.347492936761162e-06
+19,DK2,x_id_bal_spread,all,wind:omega_0,solar:omega_24,-6.185033189795331e-06
+19,DK2,x_id_bal_spread,all,wind:omega_0,phi_1,1.4832597628519752e-06
+19,DK2,x_id_bal_spread,all,wind:omega_0,wind:lead_1,-0.00033844318807463693
+19,DK2,x_id_bal_spread,all,wind:omega_0,demand:lead_1,1.9745274278632448e-05
+19,DK2,x_id_bal_spread,all,wind:omega_1,c,1.1935237250254873e-05
+19,DK2,x_id_bal_spread,all,wind:omega_1,wind:omega_0,-0.00036191064359842576
+19,DK2,x_id_bal_spread,all,wind:omega_1,wind:omega_1,0.0006805751318729803
+19,DK2,x_id_bal_spread,all,wind:omega_1,wind:omega_2,-0.0003373601150880115
+19,DK2,x_id_bal_spread,all,wind:omega_1,demand:omega_0,1.9757900397775392e-05
+19,DK2,x_id_bal_spread,all,wind:omega_1,demand:omega_1,-2.1777249130799186e-05
+19,DK2,x_id_bal_spread,all,wind:omega_1,solar:omega_0,-1.9820720089428397e-06
+19,DK2,x_id_bal_spread,all,wind:omega_1,solar:omega_24,-3.52081888002398e-06
+19,DK2,x_id_bal_spread,all,wind:omega_1,phi_1,1.831974829872381e-07
+19,DK2,x_id_bal_spread,all,wind:omega_1,wind:lead_1,2.708339953266114e-05
+19,DK2,x_id_bal_spread,all,wind:omega_1,demand:lead_1,-2.253003401515104e-07
+19,DK2,x_id_bal_spread,all,wind:omega_2,c,-6.29042653572433e-06
+19,DK2,x_id_bal_spread,all,wind:omega_2,wind:omega_0,2.6761540724564096e-05
+19,DK2,x_id_bal_spread,all,wind:omega_2,wind:omega_1,-0.0003373601150880115
+19,DK2,x_id_bal_spread,all,wind:omega_2,wind:omega_2,0.0003814205957144025
+19,DK2,x_id_bal_spread,all,wind:omega_2,demand:omega_0,3.1220780128435873e-07
+19,DK2,x_id_bal_spread,all,wind:omega_2,demand:omega_1,6.156818005699765e-06
+19,DK2,x_id_bal_spread,all,wind:omega_2,solar:omega_0,6.9762577957780395e-06
+19,DK2,x_id_bal_spread,all,wind:omega_2,solar:omega_24,-2.4112589850563547e-06
+19,DK2,x_id_bal_spread,all,wind:omega_2,phi_1,3.550564052983185e-08
+19,DK2,x_id_bal_spread,all,wind:omega_2,wind:lead_1,-1.4791360131060092e-06
+19,DK2,x_id_bal_spread,all,wind:omega_2,demand:lead_1,-6.978374114922579e-06
+19,DK2,x_id_bal_spread,all,demand:omega_0,c,1.5126335427350902e-06
+19,DK2,x_id_bal_spread,all,demand:omega_0,wind:omega_0,-3.174394302102741e-05
+19,DK2,x_id_bal_spread,all,demand:omega_0,wind:omega_1,1.9757900397775386e-05
+19,DK2,x_id_bal_spread,all,demand:omega_0,wind:omega_2,3.1220780128436154e-07
+19,DK2,x_id_bal_spread,all,demand:omega_0,demand:omega_0,0.0007628148605769159
+19,DK2,x_id_bal_spread,all,demand:omega_0,demand:omega_1,-0.00037530324283215945
+19,DK2,x_id_bal_spread,all,demand:omega_0,solar:omega_0,-1.5261961026972298e-05
+19,DK2,x_id_bal_spread,all,demand:omega_0,solar:omega_24,1.0292159656153594e-05
+19,DK2,x_id_bal_spread,all,demand:omega_0,phi_1,-2.1754812666535623e-07
+19,DK2,x_id_bal_spread,all,demand:omega_0,wind:lead_1,1.2295755650017055e-05
+19,DK2,x_id_bal_spread,all,demand:omega_0,demand:lead_1,-0.00037569285633296337
+19,DK2,x_id_bal_spread,all,demand:omega_1,c,4.067909152279835e-05
+19,DK2,x_id_bal_spread,all,demand:omega_1,wind:omega_0,1.2692530283437227e-05
+19,DK2,x_id_bal_spread,all,demand:omega_1,wind:omega_1,-2.1777249130799186e-05
+19,DK2,x_id_bal_spread,all,demand:omega_1,wind:omega_2,6.156818005699766e-06
+19,DK2,x_id_bal_spread,all,demand:omega_1,demand:omega_0,-0.0003753032428321594
+19,DK2,x_id_bal_spread,all,demand:omega_1,demand:omega_1,0.0004545237096316748
+19,DK2,x_id_bal_spread,all,demand:omega_1,solar:omega_0,-4.294971614181544e-06
+19,DK2,x_id_bal_spread,all,demand:omega_1,solar:omega_24,-7.611310753451374e-06
+19,DK2,x_id_bal_spread,all,demand:omega_1,phi_1,1.8003559114028117e-08
+19,DK2,x_id_bal_spread,all,demand:omega_1,wind:lead_1,-1.1363906670911598e-06
+19,DK2,x_id_bal_spread,all,demand:omega_1,demand:lead_1,2.9518620181667554e-05
+19,DK2,x_id_bal_spread,all,solar:omega_0,c,-0.00016771232862923917
+19,DK2,x_id_bal_spread,all,solar:omega_0,wind:omega_0,-5.347492936761163e-06
+19,DK2,x_id_bal_spread,all,solar:omega_0,wind:omega_1,-1.9820720089428406e-06
+19,DK2,x_id_bal_spread,all,solar:omega_0,wind:omega_2,6.976257795778042e-06
+19,DK2,x_id_bal_spread,all,solar:omega_0,demand:omega_0,-1.52619610269723e-05
+19,DK2,x_id_bal_spread,all,solar:omega_0,demand:omega_1,-4.294971614181541e-06
+19,DK2,x_id_bal_spread,all,solar:omega_0,solar:omega_0,0.000973772571104388
+19,DK2,x_id_bal_spread,all,solar:omega_0,solar:omega_24,-0.0003226287882502105
+19,DK2,x_id_bal_spread,all,solar:omega_0,phi_1,-6.1582691238605074e-06
+19,DK2,x_id_bal_spread,all,solar:omega_0,wind:lead_1,-5.288136820806348e-06
+19,DK2,x_id_bal_spread,all,solar:omega_0,demand:lead_1,1.9074985940819554e-05
+19,DK2,x_id_bal_spread,all,solar:omega_24,c,-0.0002342011528748635
+19,DK2,x_id_bal_spread,all,solar:omega_24,wind:omega_0,-6.185033189795332e-06
+19,DK2,x_id_bal_spread,all,solar:omega_24,wind:omega_1,-3.520818880023978e-06
+19,DK2,x_id_bal_spread,all,solar:omega_24,wind:omega_2,-2.411258985056357e-06
+19,DK2,x_id_bal_spread,all,solar:omega_24,demand:omega_0,1.0292159656153596e-05
+19,DK2,x_id_bal_spread,all,solar:omega_24,demand:omega_1,-7.611310753451375e-06
+19,DK2,x_id_bal_spread,all,solar:omega_24,solar:omega_0,-0.0003226287882502105
+19,DK2,x_id_bal_spread,all,solar:omega_24,solar:omega_24,0.0009805592983952302
+19,DK2,x_id_bal_spread,all,solar:omega_24,phi_1,-2.525645563187062e-06
+19,DK2,x_id_bal_spread,all,solar:omega_24,wind:lead_1,6.53862263712036e-06
+19,DK2,x_id_bal_spread,all,solar:omega_24,demand:lead_1,3.8373299917222444e-07
+19,DK2,x_id_bal_spread,all,phi_1,c,2.7073458598308626e-06
+19,DK2,x_id_bal_spread,all,phi_1,wind:omega_0,1.4832597628519745e-06
+19,DK2,x_id_bal_spread,all,phi_1,wind:omega_1,1.831974829872383e-07
+19,DK2,x_id_bal_spread,all,phi_1,wind:omega_2,3.550564052983175e-08
+19,DK2,x_id_bal_spread,all,phi_1,demand:omega_0,-2.175481266653561e-07
+19,DK2,x_id_bal_spread,all,phi_1,demand:omega_1,1.8003559114028054e-08
+19,DK2,x_id_bal_spread,all,phi_1,solar:omega_0,-6.158269123860503e-06
+19,DK2,x_id_bal_spread,all,phi_1,solar:omega_24,-2.5256455631870615e-06
+19,DK2,x_id_bal_spread,all,phi_1,phi_1,0.0001120321133527141
+19,DK2,x_id_bal_spread,all,phi_1,wind:lead_1,-2.1832026733515216e-06
+19,DK2,x_id_bal_spread,all,phi_1,demand:lead_1,3.8436428162827097e-07
+19,DK2,x_id_bal_spread,all,wind:lead_1,c,-3.192706077490852e-05
+19,DK2,x_id_bal_spread,all,wind:lead_1,wind:omega_0,-0.0003384431880746369
+19,DK2,x_id_bal_spread,all,wind:lead_1,wind:omega_1,2.708339953266113e-05
+19,DK2,x_id_bal_spread,all,wind:lead_1,wind:omega_2,-1.4791360131060052e-06
+19,DK2,x_id_bal_spread,all,wind:lead_1,demand:omega_0,1.2295755650017053e-05
+19,DK2,x_id_bal_spread,all,wind:lead_1,demand:omega_1,-1.1363906670911644e-06
+19,DK2,x_id_bal_spread,all,wind:lead_1,solar:omega_0,-5.2881368208063495e-06
+19,DK2,x_id_bal_spread,all,wind:lead_1,solar:omega_24,6.5386226371203585e-06
+19,DK2,x_id_bal_spread,all,wind:lead_1,phi_1,-2.1832026733515216e-06
+19,DK2,x_id_bal_spread,all,wind:lead_1,wind:lead_1,0.00038257208732733825
+19,DK2,x_id_bal_spread,all,wind:lead_1,demand:lead_1,-1.7052708168356626e-05
+19,DK2,x_id_bal_spread,all,demand:lead_1,c,3.785467445406118e-05
+19,DK2,x_id_bal_spread,all,demand:lead_1,wind:omega_0,1.974527427863244e-05
+19,DK2,x_id_bal_spread,all,demand:lead_1,wind:omega_1,-2.253003401514995e-07
+19,DK2,x_id_bal_spread,all,demand:lead_1,wind:omega_2,-6.978374114922585e-06
+19,DK2,x_id_bal_spread,all,demand:lead_1,demand:omega_0,-0.00037569285633296337
+19,DK2,x_id_bal_spread,all,demand:lead_1,demand:omega_1,2.9518620181667554e-05
+19,DK2,x_id_bal_spread,all,demand:lead_1,solar:omega_0,1.9074985940819554e-05
+19,DK2,x_id_bal_spread,all,demand:lead_1,solar:omega_24,3.8373299917222746e-07
+19,DK2,x_id_bal_spread,all,demand:lead_1,phi_1,3.8436428162827107e-07
+19,DK2,x_id_bal_spread,all,demand:lead_1,wind:lead_1,-1.705270816835663e-05
+19,DK2,x_id_bal_spread,all,demand:lead_1,demand:lead_1,0.00045499199198547024

@@ -709,6 +709,113 @@ def test_a_mean_shift_is_found_and_noise_gives_no_break():
     assert sb.seeded_segmentation(noise, 30, 0.01) == []
 
 
+# --- The transfer functions and the variability of the spreads (Parts 3 to 5) --------------------------------------
+NOISE_LAGS = [1, 24]
+SHAPES = [{"b": 0, "r": 0, "s": 2, "day": 0, "lead": 1},     # the first input: omega_0..omega_2 and a lead of one hour
+          {"b": 1, "r": 1, "s": 0, "day": 0, "lead": 0}]     # the second: omega_0 at b = 1, fading with delta_1
+THETA = np.array([0.1, -0.9, 0.3, 0.1, 0.7, 0.4, 0.5, 0.2, -0.4])   # in the order of mtf_step_4.parameter_names
+
+
+def _series(n: int = 1800, seed: int = 21) -> tuple:
+    rng = np.random.default_rng(seed)
+    return rng.standard_normal(n), rng.standard_normal(n), rng.standard_normal(n)
+
+
+def test_multiple_input_errors_with_one_input_equal_the_single_input_model():
+    from models import mtf_step_4, tf_step_4
+    x, _, y = _series()
+    theta = np.array([0.3, -0.8, 0.4, 0.2, 0.5, 0.6, 0.1, -0.3])  # c, omega_0, omega_1, omega_24, delta_1, phi, lead_1
+    single = tf_step_4.prediction_errors(theta, x, y, 1, 1, 1, NOISE_LAGS, day=True, extra_lags=(-1,))
+    multi = mtf_step_4.prediction_errors(theta, [x], y, [{"b": 1, "r": 1, "s": 1, "day": 1, "lead": 1}], NOISE_LAGS)
+    assert len(multi) == len(y) - tf_step_4.START and np.allclose(single, multi)
+
+
+def test_a_second_input_adds_its_own_response():
+    from models import mtf_segments, mtf_step_4
+    x1, x2, y = _series()
+    names = mtf_step_4.parameter_names(["wind", "demand"], SHAPES, NOISE_LAGS)
+    assert names == ["c", "wind:omega_0", "wind:omega_1", "wind:omega_2", "demand:omega_0", "demand:delta_1", "phi_1",
+                     "phi_24", "wind:lead_1"]
+    demand = mtf_step_4.layout(names)["inputs"]["demand"]
+    u2 = mtf_segments.response(x2, SHAPES[1], mtf_segments.block_of(THETA, demand))
+    without = np.delete(THETA, demand["omega"] + demand["delta"])
+    both = mtf_step_4.prediction_errors(THETA, [x1, x2], y, SHAPES, NOISE_LAGS)
+    assert np.allclose(both, mtf_step_4.prediction_errors(without, [x1], y - u2, SHAPES[:1], NOISE_LAGS))
+
+
+def test_segments_with_one_shared_response_equal_the_model_without_segments():
+    from models import mtf_segments, mtf_step_4
+    x1, x2, y = _series()
+    start, place = mtf_step_4.START, mtf_step_4.layout(mtf_step_4.parameter_names(["wind", "demand"], SHAPES,
+                                                                                    NOISE_LAGS))
+    wind, demand = (mtf_segments.block_of(THETA, place["inputs"][k]) for k in ("wind", "demand"))
+    segment = np.repeat([0, 1, 2], len(y) // 3)                    # A, B and C: 600 hours each
+    pack = lambda *wind_blocks: np.concatenate([np.repeat(THETA[:1], 3), *wind_blocks, demand,  # noqa: E731
+                                                np.tile(THETA[place["phi"]], 3)])
+    plain = mtf_step_4.prediction_errors(THETA, [x1, x2], y, SHAPES, NOISE_LAGS)
+    shared = mtf_segments.segment_errors(pack(wind), [x1, x2], y, segment, [0, 0, 0], SHAPES, NOISE_LAGS, np.ones(3))
+    assert np.allclose(shared, plain)
+    sigma = np.array([1.0, 2.0, 4.0])                              # the weights: each hour over its segment's sigma
+    weighted = mtf_segments.segment_errors(pack(wind), [x1, x2], y, segment, [0, 0, 0], SHAPES, NOISE_LAGS, sigma)
+    assert np.allclose(weighted * sigma[segment[start:]], plain)
+    # a second wind response for B and C: A keeps the first; B and C, once their noise lags are inside B, the second
+    other = THETA.copy()
+    other[place["inputs"]["wind"]["omega"] + place["inputs"]["wind"]["lead"]] = 1.5 * wind
+    split = mtf_segments.segment_errors(pack(wind, 1.5 * wind), [x1, x2], y, segment, [0, 1, 1], SHAPES, NOISE_LAGS,
+                                        np.ones(3))
+    after = 600 + max(NOISE_LAGS) - start
+    assert np.allclose(split[:600 - start], plain[:600 - start])
+    assert np.allclose(split[after:], mtf_step_4.prediction_errors(other, [x1, x2], y, SHAPES, NOISE_LAGS)[after:])
+
+
+def test_bootstrap_signs_are_shared_within_each_week():
+    from models import tf_bootstrap
+    w = tf_bootstrap.signs(1000, np.random.default_rng(2))
+    weeks = w[:5 * 168].reshape(5, 168)
+    assert len(w) == 1000 and set(np.unique(w)) <= {-1.0, 1.0}
+    assert np.all(weeks == weeks[:, :1]) and np.all(w[5 * 168:] == w[5 * 168])
+
+
+def test_each_input_alone_is_estimated_after_the_model_with_every_input():
+    from models import mtf_step_1
+    every = ["wind", "demand", "solar"]
+    assert mtf_step_1.models_of(18) == [("all", every)] + [(f"{k} alone", [k]) for k in every]
+    assert mtf_step_1.models_of(17) == [("all", every)]
+
+
+def test_variability_regression_finds_a_planted_effect_by_sign():
+    from models import vol_errors
+    n = 168 * 20
+    t = np.arange(n)
+    base = vol_errors.design(pd.DataFrame({"fe_hour": t % 24, "fe_month_of_sample": t // 720 + 1}), slice(None))
+    assert base.shape == (n, 1 + 23 + 4) and np.all(base[:, 0] == 1)
+    rng = np.random.default_rng(31)
+    x = 200 * rng.standard_normal(n)
+    extra = np.column_stack([np.maximum(x, 0), np.maximum(-x, 0)]) / 100
+    noise = rng.standard_normal(n)
+    y = 5 + 0.1 * (t % 24) + 2.0 * extra[:, 0] + noise      # only a shortfall (x > 0) makes y larger
+    out = vol_errors.ftest(y, base, extra, np.random.default_rng(1), draws=199)
+    assert abs(out["beta"][0] - 2.0) < 0.1 and abs(out["beta"][1]) < 0.1 and out["low"][0] < 2.0 < out["high"][0]
+    assert out["p_bootstrap"] == 1 / 200 and (out["df1"], out["df2"]) == (2, n - base.shape[1] - 2)
+    ssr = [np.sum((y - X @ np.linalg.lstsq(X, y, rcond=None)[0]) ** 2) for X in (base, np.column_stack([base, extra]))]
+    assert np.isclose(out["F"], (ssr[0] - ssr[1]) / 2 / (ssr[1] / out["df2"]))
+    null = vol_errors.ftest(5 + noise, base, extra, np.random.default_rng(1), draws=199)
+    assert 1 / 200 <= null["p_bootstrap"] <= 1 and abs(null["p_bootstrap"] - null["p_table"]) < 0.1
+
+
+def test_swing_is_the_spread_of_the_four_quarter_hours():
+    from models import vol_swing
+    if not vol_swing.QUARTERS.exists():
+        raise Skip("the quarter-hour file is not built")
+    q = pd.read_csv(vol_swing.QUARTERS, nrows=2000)
+    q["datetime_utc"] = pd.to_datetime(q["QuarterUTC"], utc=True).dt.floor("h")
+    full = q.dropna(subset=["imbalance_price"]).groupby(["Area", "datetime_utc"])["imbalance_price"]
+    direct = full.agg(lambda v: np.std(v, ddof=0) if len(v) == 4 else np.nan).dropna().rename("direct").reset_index()
+    both = direct.rename(columns={"Area": "bidding_zone"}).merge(vol_swing.hourly_swing(), on=["bidding_zone",
+                                                                                               "datetime_utc"])
+    assert len(both) >= 0.9 * len(direct) > 0 and np.allclose(both["direct"], both["swing"])
+
+
 # ---------------------------------------------------------------------------------------
 def run_all() -> bool:
     tests = [(n, f) for n, f in globals().items() if n.startswith("test_") and callable(f)]

@@ -1,0 +1,1477 @@
+step,zone,spread,model,input,k,h,se,se_bootstrap,low,high
+16,DK1,x_da_id_spread,all,wind,0,-0.1577888690987,0.068084457546715,0.0757620153948591,-0.3085514033695405,-0.01638478859675522
+16,DK1,x_da_id_spread,all,wind,1,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,2,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,3,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,4,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,5,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,6,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,7,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,8,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,9,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,10,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,11,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,12,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,13,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,14,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,15,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,16,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,17,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,18,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,19,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,20,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,21,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,22,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,23,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,24,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,wind,total,-0.1577888690987,0.068084457546715,0.0757620153948591,-0.3085514033695405,-0.01638478859675522
+16,DK1,x_da_id_spread,all,demand,0,0.15856694206971,0.1246956143694071,0.14908405976947062,-0.12361601927823328,0.44389291175540374
+16,DK1,x_da_id_spread,all,demand,1,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,2,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,3,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,4,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,5,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,6,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,7,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,8,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,9,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,10,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,11,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,12,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,13,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,14,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,15,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,16,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,17,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,18,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,19,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,20,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,21,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,22,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,23,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,24,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_da_id_spread,all,demand,total,0.15856694206971,0.1246956143694071,0.14908405976947062,-0.12361601927823328,0.44389291175540374
+16,DK1,x_id_bal_spread,all,wind,-1,3.80832478669268,0.9544831251125708,0.9872796231083466,1.893765507175926,5.679925010904211
+16,DK1,x_id_bal_spread,all,wind,0,-13.17046995988124,1.3944330219762928,1.4206774541513532,-15.690413443160612,-10.386829787078694
+16,DK1,x_id_bal_spread,all,wind,1,2.62355716909278,1.3914181104826728,1.34019504106364,-0.05026408179997628,5.101698060141666
+16,DK1,x_id_bal_spread,all,wind,2,6.22607276378584,0.9514913045448922,1.0703299165183444,4.122167335899091,8.356586976433388
+16,DK1,x_id_bal_spread,all,wind,3,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,4,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,5,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,6,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,7,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,8,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,9,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,10,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,11,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,12,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,13,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,14,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,15,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,16,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,17,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,18,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,19,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,20,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,21,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,22,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,23,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,24,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,wind,total,-0.5125152403099396,0.400706154062368,0.28865533292081524,-1.1146310815867368,0.024860814935354063
+16,DK1,x_id_bal_spread,all,demand,-1,8.09638899587583,1.5660620165204189,2.3346316104388807,3.718227574704357,12.415581461704093
+16,DK1,x_id_bal_spread,all,demand,0,-14.95812150390636,2.0279296203771056,3.4353610866004938,-21.398371852415707,-8.485805969500001
+16,DK1,x_id_bal_spread,all,demand,1,8.16448212722362,1.5659633453773971,2.052878671451251,4.083120149750041,11.940892216092365
+16,DK1,x_id_bal_spread,all,demand,2,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,3,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,4,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,5,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,6,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,7,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,8,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,9,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,10,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,11,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,12,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,13,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,14,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,15,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,16,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,17,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,18,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,19,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,20,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,21,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,22,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,23,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,24,0.0,0.0,0.0,0.0,0.0
+16,DK1,x_id_bal_spread,all,demand,total,1.30274961919309,1.1029389968189072,1.124905255828787,-0.9511865353716242,3.5066972926684867
+16,DK2,x_da_id_spread,all,wind,0,-0.6947587280779101,0.1522675184377246,0.16145178198141594,-1.0174724693024606,-0.38836331243723654
+16,DK2,x_da_id_spread,all,wind,1,-0.47000478109864247,0.0766903532953342,0.1072271229689301,-0.6737991186555984,-0.2517565200759297
+16,DK2,x_da_id_spread,all,wind,2,-0.3179585737148316,0.0640831239479866,0.09293848223492819,-0.4738194655970502,-0.12138263630363721
+16,DK2,x_da_id_spread,all,wind,3,-0.2150992046558609,0.064537959206547,0.08263749230539387,-0.3652129867745928,-0.050433068001183905
+16,DK2,x_da_id_spread,all,wind,4,-0.14551476723216195,0.0608438023018797,0.07201293677352746,-0.2903755082710236,-0.02071939111313909
+16,DK2,x_da_id_spread,all,wind,5,-0.09844084508126201,0.0534711537880176,0.06168073964719715,-0.23317266941660886,-0.008887607398853178
+16,DK2,x_da_id_spread,all,wind,6,-0.06659530276299815,0.0447064890985306,0.0522853393599923,-0.19364172361596635,-0.003639440253898143
+16,DK2,x_da_id_spread,all,wind,7,-0.045051770395046806,0.0360889987979189,0.04408780735019902,-0.16205502902995786,-0.0014792591783469602
+16,DK2,x_da_id_spread,all,wind,8,-0.03047755519561571,0.0283968850122202,0.03710561150633546,-0.13265961385064612,-0.000607815986505404
+16,DK2,x_da_id_spread,all,wind,9,-0.020618088091914982,0.0219169449255715,0.03124056209383623,-0.11108316215760013,-0.00024862498494652866
+16,DK2,x_da_id_spread,all,wind,10,-0.01394815147860413,0.0166632493061445,0.02635187192224073,-0.0943431923108117,-0.00010471188618082112
+16,DK2,x_da_id_spread,all,wind,11,-0.009435934544599036,0.0125176609742066,0.02229270608132565,-0.08138976590838827,-4.3463415283154247e-05
+16,DK2,x_da_id_spread,all,wind,12,-0.006383416531325757,0.0093117156458037,0.01892670046997298,-0.06900523019138595,-1.8041059764499473e-05
+16,DK2,x_da_id_spread,all,wind,13,-0.004318385891700194,0.0068706730876029,0.016134205367868103,-0.05805415292963482,-7.4887676168018425e-06
+16,DK2,x_da_id_spread,all,wind,14,-0.0029213911732252607,0.0050348356469798,0.013813507273006509,-0.048838624122964934,-3.10862664432798e-06
+16,DK2,x_da_id_spread,all,wind,15,-0.0019763232376711778,0.0036679359036968,0.011879760558844914,-0.041086003703031684,-1.2904359993770222e-06
+16,DK2,x_da_id_spread,all,wind,16,-0.001336984097013946,0.0026586121487791,0.010263016229363523,-0.034564058791317756,-5.356904026548909e-07
+16,DK2,x_da_id_spread,all,wind,17,-0.0009044707068133996,0.0019185174353723,0.008906030511819351,-0.029066685232658207,-2.223824712668587e-07
+16,DK2,x_da_id_spread,all,wind,18,-0.0006118750861065758,0.0013790645473424,0.007762170623432128,-0.02448867288451095,-9.232011427171079e-08
+16,DK2,x_da_id_spread,all,wind,19,-0.00041393393747042573,0.0009878776041254,0.006793548274789077,-0.02073156174689088,-3.832666381853929e-08
+16,DK2,x_da_id_spread,all,wind,20,-0.00028002660752218675,0.0007054761535369,0.005969418490840123,-0.017572366850263546,-1.5911620622731723e-08
+16,DK2,x_da_id_spread,all,wind,21,-0.00018943820214303476,0.0005024104398367,0.0052648372865416555,-0.014881522090687735,-6.6059661343674955e-09
+16,DK2,x_da_id_spread,all,wind,22,-0.00012815508050727627,0.0003569018349695,0.004659552889358696,-0.012487529893055715,-2.7426261878780524e-09
+16,DK2,x_da_id_spread,all,wind,23,-8.669700447972883e-05,0.0002529608214221,0.004137099019229964,-0.010453749432979437,-1.1387668929627502e-09
+16,DK2,x_da_id_spread,all,wind,24,-5.865058611805378e-05,0.0001789201872702,0.0036840586492965415,-0.008751200498881714,-4.728655048333939e-10
+16,DK2,x_da_id_spread,all,wind,total,-2.147636100401658,0.4487414114681933,0.6698556954438013,-3.6030352515124515,-1.1144081491197746
+16,DK2,x_da_id_spread,all,demand,0,0.76049875847182,0.2183678855655866,0.22790975024724677,0.3223203841614494,1.1825253175255759
+16,DK2,x_da_id_spread,all,demand,1,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,2,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,3,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,4,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,5,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,6,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,7,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,8,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,9,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,10,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,11,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,12,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,13,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,14,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,15,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,16,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,17,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,18,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,19,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,20,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,21,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,22,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,23,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,24,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_da_id_spread,all,demand,total,0.76049875847182,0.2183678855655866,0.22790975024724677,0.3223203841614494,1.1825253175255759
+16,DK2,x_id_bal_spread,all,wind,-1,8.61120283739789,1.9606912758409976,2.443330411161626,4.083500476352855,13.047390973953394
+16,DK2,x_id_bal_spread,all,wind,0,-32.604188173663516,2.6147722324564584,3.8638455733864236,-40.34471733702921,-25.26311587006166
+16,DK2,x_id_bal_spread,all,wind,1,4.22992783898984,2.6120114346791814,5.265265561201188,-5.452188462224556,14.161035378965735
+16,DK2,x_id_bal_spread,all,wind,2,14.1817873190233,1.9575118928448785,5.291571896555595,4.448412234876322,23.653654006356234
+16,DK2,x_id_bal_spread,all,wind,3,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,4,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,5,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,6,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,7,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,8,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,9,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,10,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,11,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,12,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,13,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,14,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,15,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,16,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,17,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,18,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,19,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,20,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,21,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,22,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,23,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,24,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,wind,total,-5.581270178252488,1.2545072643730075,1.382935995734564,-8.306944319454024,-2.9248135853209374
+16,DK2,x_id_bal_spread,all,demand,-1,8.56795173309952,2.1370343705237875,2.6954990309172144,3.2666841066157266,13.727497378581521
+16,DK2,x_id_bal_spread,all,demand,0,-14.83242327518804,2.764936097650209,3.916351677893075,-22.436240995691307,-7.060086656738821
+16,DK2,x_id_bal_spread,all,demand,1,7.605703793092671,2.136666587463816,2.3485447940999045,3.2192100285940057,12.048242115506433
+16,DK2,x_id_bal_spread,all,demand,2,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,3,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,4,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,5,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,6,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,7,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,8,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,9,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,10,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,11,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,12,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,13,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,14,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,15,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,16,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,17,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,18,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,19,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,20,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,21,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,22,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,23,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,24,0.0,0.0,0.0,0.0,0.0
+16,DK2,x_id_bal_spread,all,demand,total,1.3412322510041514,1.5220074524245786,1.3656535109116035,-1.2616713925766438,4.005692847159989
+17,DK1,x_da_id_spread,all,wind,0,-0.18133102906142,0.068362814480474,0.07344322998572896,-0.3292529090994297,-0.04115704770703733
+17,DK1,x_da_id_spread,all,wind,1,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,2,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,3,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,4,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,5,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,6,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,7,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,8,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,9,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,10,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,11,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,12,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,13,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,14,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,15,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,16,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,17,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,18,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,19,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,20,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,21,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,22,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,23,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,24,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,wind,total,-0.18133102906142,0.068362814480474,0.07344322998572896,-0.3292529090994297,-0.04115704770703733
+17,DK1,x_da_id_spread,all,demand,0,0.1468586267834,0.1246736625664358,0.14959839050360174,-0.1362199066653766,0.42949235807214614
+17,DK1,x_da_id_spread,all,demand,1,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,2,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,3,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,4,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,5,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,6,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,7,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,8,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,9,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,10,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,11,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,12,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,13,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,14,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,15,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,16,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,17,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,18,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,19,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,20,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,21,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,22,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,23,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,24,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,demand,total,0.1468586267834,0.1246736625664358,0.14959839050360174,-0.1362199066653766,0.42949235807214614
+17,DK1,x_da_id_spread,all,solar,0,0.48494084009475,0.1477125099754285,0.17437491361026236,0.13982645703936888,0.8046958551289337
+17,DK1,x_da_id_spread,all,solar,1,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,2,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,3,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,4,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,5,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,6,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,7,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,8,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,9,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,10,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,11,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,12,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,13,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,14,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,15,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,16,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,17,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,18,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,19,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,20,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,21,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,22,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,23,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,24,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_da_id_spread,all,solar,total,0.48494084009475,0.1477125099754285,0.17437491361026236,0.13982645703936888,0.8046958551289337
+17,DK1,x_id_bal_spread,all,wind,-1,3.70310473285344,0.9544292509264144,0.983358843070148,1.7714882475006597,5.580825426417301
+17,DK1,x_id_bal_spread,all,wind,0,-12.93846665249972,1.395842614838266,1.4095637722168417,-15.427568202459506,-10.166307566290396
+17,DK1,x_id_bal_spread,all,wind,1,2.63430679693355,1.391050667340039,1.3335099136479343,-0.012706302233375408,5.097734598798782
+17,DK1,x_id_bal_spread,all,wind,2,6.1235196983074305,0.9514417786090326,1.070107050671729,4.0232767514228,8.24049572203536
+17,DK1,x_id_bal_spread,all,wind,3,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,4,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,5,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,6,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,7,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,8,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,9,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,10,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,11,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,12,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,13,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,14,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,15,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,16,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,17,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,18,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,19,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,20,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,21,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,22,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,23,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,24,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,wind,total,-0.47753542440529956,0.4003153276948747,0.2917425272365867,-1.0695844426255796,0.06832885498690416
+17,DK1,x_id_bal_spread,all,demand,-1,8.153951254974249,1.5652332392844843,2.3337645933044313,3.797361570900073,12.401646054518498
+17,DK1,x_id_bal_spread,all,demand,0,-14.88568713850524,2.027452097545059,3.4399287573400428,-21.344465936023813,-8.420665384963279
+17,DK1,x_id_bal_spread,all,demand,1,8.19393891022337,1.5650746013626895,2.0395464999775386,4.212804307248314,11.890896945342444
+17,DK1,x_id_bal_spread,all,demand,2,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,3,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,4,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,5,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,6,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,7,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,8,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,9,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,10,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,11,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,12,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,13,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,14,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,15,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,16,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,17,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,18,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,19,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,20,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,21,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,22,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,23,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,24,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,demand,total,1.4622030266923782,1.10261776988368,1.1475655553774182,-0.7946556449661732,3.7407091764205456
+17,DK1,x_id_bal_spread,all,solar,0,-3.35776283160579,1.0221802902455173,1.2605036742383533,-5.762351959497473,-0.9145151847135851
+17,DK1,x_id_bal_spread,all,solar,1,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,2,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,3,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,4,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,5,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,6,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,7,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,8,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,9,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,10,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,11,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,12,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,13,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,14,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,15,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,16,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,17,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,18,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,19,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,20,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,21,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,22,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,23,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,24,0.0,0.0,0.0,0.0,0.0
+17,DK1,x_id_bal_spread,all,solar,total,-3.35776283160579,1.0221802902455173,1.2605036742383533,-5.762351959497473,-0.9145151847135851
+17,DK2,x_da_id_spread,all,wind,0,-0.69745887712128,0.1529287845347461,0.15946551476319354,-1.007004683756878,-0.38994538856427596
+17,DK2,x_da_id_spread,all,wind,1,-0.469252966282753,0.07655023712941,0.10664351611219869,-0.6681353644961293,-0.25022189016560936
+17,DK2,x_da_id_spread,all,wind,2,-0.31571516771571984,0.0644791662071273,0.09277325847630573,-0.47349545077755234,-0.12016985583006201
+17,DK2,x_da_id_spread,all,wind,3,-0.2124143570478877,0.0649075800549339,0.08236127717416782,-0.36311212027125866,-0.04768456429168527
+17,DK2,x_da_id_spread,all,wind,4,-0.14291318154436883,0.060901813937604,0.07157230143399824,-0.28800538722054075,-0.01914418302551029
+17,DK2,x_da_id_spread,all,wind,5,-0.09615252821413195,0.0532228899117618,0.061134814943367116,-0.23087097021049893,-0.007889961284136054
+17,DK2,x_da_id_spread,all,wind,6,-0.06469178407520892,0.0442439425819877,0.051695963354526094,-0.1918237264691738,-0.003247613834690417
+17,DK2,x_da_id_spread,all,wind,7,-0.043524876615967795,0.0355111743330048,0.04349864957779428,-0.16038224707944415,-0.0013188889386808503
+17,DK2,x_da_id_spread,all,wind,8,-0.029283701346570132,0.0277832184088515,0.0365430637090912,-0.13090802262447962,-0.0005509463887664591
+17,DK2,x_da_id_spread,all,wind,9,-0.019702184847561706,0.0213220337863599,0.03071859776194611,-0.10972722488826106,-0.00022695392284849
+17,DK2,x_da_id_spread,all,wind,10,-0.013255704365150391,0.0161197409429024,0.02587645884849104,-0.09337975945114818,-9.349053047672239e-05
+17,DK2,x_da_id_spread,all,wind,11,-0.008918487953279609,0.012041538041848,0.02186498036890633,-0.07964930623139244,-3.851227007728911e-05
+17,DK2,x_da_id_spread,all,wind,12,-0.006000392373105788,0.0089075348918245,0.018545048716177664,-0.0682503191254043,-1.5642514872929153e-05
+17,DK2,x_da_id_spread,all,wind,13,-0.004037086647404849,0.0065358665428612,0.015795565408734204,-0.05848077228718737,-6.353377378711131e-06
+17,DK2,x_da_id_spread,all,wind,14,-0.002716167141286243,0.0047628947529602,0.013514155010963551,-0.04925169694485377,-2.580497102794925e-06
+17,DK2,x_da_id_spread,all,wind,15,-0.0018274475094919214,0.0034505946423186,0.01161577309433484,-0.04090717407495678,-1.0481000706999874e-06
+17,DK2,x_da_id_spread,all,wind,16,-0.0012295135852231733,0.0024872396776983,0.010030536142523683,-0.03396213097197362,-4.256991462736904e-07
+17,DK2,x_da_id_spread,all,wind,17,-0.0008272213830473494,0.0017849339200864,0.008701409933302711,-0.028434473199968717,-1.7290337319150256e-07
+17,DK2,x_da_id_spread,all,wind,18,-0.000556557670281098,0.0012759613283996,0.0075820434599758926,-0.024044764679700948,-7.02431043475205e-08
+17,DK2,x_da_id_spread,all,wind,19,-0.0003744541022472496,0.0009089813199622,0.006634859890521794,-0.020332756319609797,-2.8547482661329992e-08
+17,DK2,x_da_id_spread,all,wind,20,-0.0002519341340116209,0.000645557745443,0.005829430429774063,-0.017191672390534613,-1.160215369224494e-08
+17,DK2,x_da_id_spread,all,wind,21,-0.00016950223672079306,0.0004572083097207,0.0051411175505130914,-0.01466651147605045,-4.775378309342258e-09
+17,DK2,x_da_id_spread,all,wind,22,-0.00011404174494285282,0.0003230044280574,0.004549958078628467,-0.01229491970701039,-1.972849710815693e-09
+17,DK2,x_da_id_spread,all,wind,23,-7.67277166438435e-05,0.0002276766724302,0.004039752164679834,-0.010396877526681647,-8.150548540603154e-10
+17,DK2,x_da_id_spread,all,wind,24,-5.162269749842946e-05,0.000160151634177,0.003597325107614702,-0.008789808417185388,-3.3673338940096623e-10
+17,DK2,x_da_id_spread,all,wind,total,-2.1316226362755186,0.4453355009946099,0.662922841442869,-3.5756949680055845,-1.124423621883241
+17,DK2,x_da_id_spread,all,demand,0,0.7518066451238999,0.2182729303625891,0.2271495479063362,0.313498011049687,1.1709627287834519
+17,DK2,x_da_id_spread,all,demand,1,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,2,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,3,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,4,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,5,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,6,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,7,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,8,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,9,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,10,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,11,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,12,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,13,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,14,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,15,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,16,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,17,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,18,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,19,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,20,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,21,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,22,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,23,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,24,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,demand,total,0.7518066451238999,0.2182729303625891,0.2271495479063362,0.313498011049687,1.1709627287834519
+17,DK2,x_da_id_spread,all,solar,0,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,1,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,2,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,3,-1.6050373700377998,0.492005379174119,0.677362092477776,-2.8596096024493334,-0.3045425408630064
+17,DK2,x_da_id_spread,all,solar,4,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,5,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,6,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,7,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,8,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,9,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,10,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,11,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,12,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,13,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,14,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,15,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,16,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,17,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,18,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,19,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,20,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,21,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,22,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,23,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,24,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_da_id_spread,all,solar,total,-1.6050373700377998,0.492005379174119,0.677362092477776,-2.8596096024493334,-0.3045425408630064
+17,DK2,x_id_bal_spread,all,wind,-1,8.77938609157124,1.955945007732324,2.47696418434022,4.198660723383953,13.447804925367208
+17,DK2,x_id_bal_spread,all,wind,0,-32.57118226197234,2.611528347500982,3.881781311938978,-40.36495601135157,-25.271975043109542
+17,DK2,x_id_bal_spread,all,wind,1,4.24670656696551,2.6087834940365835,5.252389695850392,-5.432611512868797,14.278753937613471
+17,DK2,x_id_bal_spread,all,wind,2,14.02967833746348,1.9529992209743,5.240352345003114,4.349375515370071,23.35941034874145
+17,DK2,x_id_bal_spread,all,wind,3,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,4,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,5,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,6,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,7,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,8,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,9,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,10,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,11,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,12,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,13,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,14,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,15,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,16,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,17,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,18,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,19,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,20,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,21,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,22,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,23,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,24,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,wind,total,-5.515411265972114,1.2485173641737934,1.3767527621026772,-8.221344291827508,-2.9377763704800492
+17,DK2,x_id_bal_spread,all,demand,-1,8.20777904060362,2.13305412961181,2.633686369688641,2.9668619919840356,13.18532289919882
+17,DK2,x_id_bal_spread,all,demand,0,-14.46639274501801,2.76191031821617,3.8683361745144604,-21.93152733721846,-6.828695778983877
+17,DK2,x_id_bal_spread,all,demand,1,7.62689092258312,2.1319561665979,2.3538336048135875,3.248653031337574,12.060280450227562
+17,DK2,x_id_bal_spread,all,demand,2,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,3,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,4,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,5,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,6,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,7,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,8,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,9,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,10,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,11,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,12,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,13,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,14,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,15,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,16,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,17,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,18,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,19,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,20,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,21,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,22,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,23,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,24,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,demand,total,1.3682772181687286,1.514515117874974,1.348882727386703,-1.1535558006052347,3.9729446884902524
+17,DK2,x_id_bal_spread,all,solar,0,-19.84196847257774,3.12053292099244,3.324961723408946,-26.34097765829014,-13.643031998643885
+17,DK2,x_id_bal_spread,all,solar,1,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,2,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,3,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,4,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,5,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,6,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,7,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,8,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,9,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,10,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,11,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,12,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,13,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,14,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,15,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,16,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,17,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,18,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,19,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,20,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,21,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,22,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,23,0.0,0.0,0.0,0.0,0.0
+17,DK2,x_id_bal_spread,all,solar,24,13.08766660759921,3.13138834766726,3.3687805988923416,6.483387192974159,19.49082208197252
+17,DK2,x_id_bal_spread,all,solar,total,-6.75430186497853,3.618113172642096,3.788662988296128,-14.142662964859332,0.11519846790072681
+18,DK1,x_da_id_spread,all,wind,0,-0.18133102906142,0.068362814480474,0.07344322998572896,-0.3292529090994297,-0.04115704770703733
+18,DK1,x_da_id_spread,all,wind,1,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,2,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,3,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,4,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,5,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,6,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,7,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,8,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,9,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,10,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,11,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,12,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,13,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,14,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,15,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,16,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,17,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,18,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,19,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,20,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,21,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,22,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,23,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,24,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,wind,total,-0.18133102906142,0.068362814480474,0.07344322998572896,-0.3292529090994297,-0.04115704770703733
+18,DK1,x_da_id_spread,all,demand,0,0.1468586267834,0.1246736625664358,0.14959839050360174,-0.1362199066653766,0.42949235807214614
+18,DK1,x_da_id_spread,all,demand,1,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,2,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,3,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,4,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,5,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,6,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,7,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,8,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,9,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,10,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,11,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,12,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,13,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,14,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,15,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,16,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,17,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,18,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,19,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,20,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,21,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,22,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,23,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,24,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,demand,total,0.1468586267834,0.1246736625664358,0.14959839050360174,-0.1362199066653766,0.42949235807214614
+18,DK1,x_da_id_spread,all,solar,0,0.48494084009475,0.1477125099754285,0.17437491361026236,0.13982645703936888,0.8046958551289337
+18,DK1,x_da_id_spread,all,solar,1,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,2,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,3,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,4,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,5,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,6,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,7,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,8,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,9,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,10,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,11,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,12,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,13,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,14,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,15,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,16,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,17,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,18,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,19,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,20,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,21,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,22,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,23,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,24,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,all,solar,total,0.48494084009475,0.1477125099754285,0.17437491361026236,0.13982645703936888,0.8046958551289337
+18,DK1,x_id_bal_spread,all,wind,-1,3.70310473285344,0.9544292509264144,0.983358843070148,1.7714882475006597,5.580825426417301
+18,DK1,x_id_bal_spread,all,wind,0,-12.93846665249972,1.395842614838266,1.4095637722168417,-15.427568202459506,-10.166307566290396
+18,DK1,x_id_bal_spread,all,wind,1,2.63430679693355,1.391050667340039,1.3335099136479343,-0.012706302233375408,5.097734598798782
+18,DK1,x_id_bal_spread,all,wind,2,6.1235196983074305,0.9514417786090326,1.070107050671729,4.0232767514228,8.24049572203536
+18,DK1,x_id_bal_spread,all,wind,3,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,4,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,5,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,6,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,7,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,8,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,9,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,10,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,11,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,12,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,13,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,14,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,15,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,16,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,17,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,18,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,19,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,20,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,21,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,22,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,23,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,24,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,wind,total,-0.47753542440529956,0.4003153276948747,0.2917425272365867,-1.0695844426255796,0.06832885498690416
+18,DK1,x_id_bal_spread,all,demand,-1,8.153951254974249,1.5652332392844843,2.3337645933044313,3.797361570900073,12.401646054518498
+18,DK1,x_id_bal_spread,all,demand,0,-14.88568713850524,2.027452097545059,3.4399287573400428,-21.344465936023813,-8.420665384963279
+18,DK1,x_id_bal_spread,all,demand,1,8.19393891022337,1.5650746013626895,2.0395464999775386,4.212804307248314,11.890896945342444
+18,DK1,x_id_bal_spread,all,demand,2,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,3,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,4,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,5,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,6,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,7,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,8,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,9,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,10,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,11,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,12,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,13,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,14,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,15,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,16,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,17,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,18,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,19,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,20,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,21,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,22,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,23,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,24,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,demand,total,1.4622030266923782,1.10261776988368,1.1475655553774182,-0.7946556449661732,3.7407091764205456
+18,DK1,x_id_bal_spread,all,solar,0,-3.35776283160579,1.0221802902455173,1.2605036742383533,-5.762351959497473,-0.9145151847135851
+18,DK1,x_id_bal_spread,all,solar,1,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,2,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,3,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,4,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,5,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,6,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,7,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,8,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,9,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,10,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,11,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,12,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,13,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,14,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,15,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,16,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,17,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,18,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,19,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,20,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,21,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,22,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,23,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,24,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,all,solar,total,-3.35776283160579,1.0221802902455173,1.2605036742383533,-5.762351959497473,-0.9145151847135851
+18,DK2,x_da_id_spread,all,wind,0,-0.69745887712128,0.1529287845347461,0.15946551476319354,-1.007004683756878,-0.38994538856427596
+18,DK2,x_da_id_spread,all,wind,1,-0.469252966282753,0.07655023712941,0.10664351611219869,-0.6681353644961293,-0.25022189016560936
+18,DK2,x_da_id_spread,all,wind,2,-0.31571516771571984,0.0644791662071273,0.09277325847630573,-0.47349545077755234,-0.12016985583006201
+18,DK2,x_da_id_spread,all,wind,3,-0.2124143570478877,0.0649075800549339,0.08236127717416782,-0.36311212027125866,-0.04768456429168527
+18,DK2,x_da_id_spread,all,wind,4,-0.14291318154436883,0.060901813937604,0.07157230143399824,-0.28800538722054075,-0.01914418302551029
+18,DK2,x_da_id_spread,all,wind,5,-0.09615252821413195,0.0532228899117618,0.061134814943367116,-0.23087097021049893,-0.007889961284136054
+18,DK2,x_da_id_spread,all,wind,6,-0.06469178407520892,0.0442439425819877,0.051695963354526094,-0.1918237264691738,-0.003247613834690417
+18,DK2,x_da_id_spread,all,wind,7,-0.043524876615967795,0.0355111743330048,0.04349864957779428,-0.16038224707944415,-0.0013188889386808503
+18,DK2,x_da_id_spread,all,wind,8,-0.029283701346570132,0.0277832184088515,0.0365430637090912,-0.13090802262447962,-0.0005509463887664591
+18,DK2,x_da_id_spread,all,wind,9,-0.019702184847561706,0.0213220337863599,0.03071859776194611,-0.10972722488826106,-0.00022695392284849
+18,DK2,x_da_id_spread,all,wind,10,-0.013255704365150391,0.0161197409429024,0.02587645884849104,-0.09337975945114818,-9.349053047672239e-05
+18,DK2,x_da_id_spread,all,wind,11,-0.008918487953279609,0.012041538041848,0.02186498036890633,-0.07964930623139244,-3.851227007728911e-05
+18,DK2,x_da_id_spread,all,wind,12,-0.006000392373105788,0.0089075348918245,0.018545048716177664,-0.0682503191254043,-1.5642514872929153e-05
+18,DK2,x_da_id_spread,all,wind,13,-0.004037086647404849,0.0065358665428612,0.015795565408734204,-0.05848077228718737,-6.353377378711131e-06
+18,DK2,x_da_id_spread,all,wind,14,-0.002716167141286243,0.0047628947529602,0.013514155010963551,-0.04925169694485377,-2.580497102794925e-06
+18,DK2,x_da_id_spread,all,wind,15,-0.0018274475094919214,0.0034505946423186,0.01161577309433484,-0.04090717407495678,-1.0481000706999874e-06
+18,DK2,x_da_id_spread,all,wind,16,-0.0012295135852231733,0.0024872396776983,0.010030536142523683,-0.03396213097197362,-4.256991462736904e-07
+18,DK2,x_da_id_spread,all,wind,17,-0.0008272213830473494,0.0017849339200864,0.008701409933302711,-0.028434473199968717,-1.7290337319150256e-07
+18,DK2,x_da_id_spread,all,wind,18,-0.000556557670281098,0.0012759613283996,0.0075820434599758926,-0.024044764679700948,-7.02431043475205e-08
+18,DK2,x_da_id_spread,all,wind,19,-0.0003744541022472496,0.0009089813199622,0.006634859890521794,-0.020332756319609797,-2.8547482661329992e-08
+18,DK2,x_da_id_spread,all,wind,20,-0.0002519341340116209,0.000645557745443,0.005829430429774063,-0.017191672390534613,-1.160215369224494e-08
+18,DK2,x_da_id_spread,all,wind,21,-0.00016950223672079306,0.0004572083097207,0.0051411175505130914,-0.01466651147605045,-4.775378309342258e-09
+18,DK2,x_da_id_spread,all,wind,22,-0.00011404174494285282,0.0003230044280574,0.004549958078628467,-0.01229491970701039,-1.972849710815693e-09
+18,DK2,x_da_id_spread,all,wind,23,-7.67277166438435e-05,0.0002276766724302,0.004039752164679834,-0.010396877526681647,-8.150548540603154e-10
+18,DK2,x_da_id_spread,all,wind,24,-5.162269749842946e-05,0.000160151634177,0.003597325107614702,-0.008789808417185388,-3.3673338940096623e-10
+18,DK2,x_da_id_spread,all,wind,total,-2.1316226362755186,0.4453355009946099,0.662922841442869,-3.5756949680055845,-1.124423621883241
+18,DK2,x_da_id_spread,all,demand,0,0.7518066451238999,0.2182729303625891,0.2271495479063362,0.313498011049687,1.1709627287834519
+18,DK2,x_da_id_spread,all,demand,1,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,2,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,3,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,4,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,5,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,6,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,7,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,8,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,9,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,10,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,11,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,12,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,13,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,14,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,15,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,16,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,17,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,18,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,19,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,20,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,21,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,22,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,23,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,24,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,demand,total,0.7518066451238999,0.2182729303625891,0.2271495479063362,0.313498011049687,1.1709627287834519
+18,DK2,x_da_id_spread,all,solar,0,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,1,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,2,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,3,-1.6050373700377998,0.492005379174119,0.677362092477776,-2.8596096024493334,-0.3045425408630064
+18,DK2,x_da_id_spread,all,solar,4,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,5,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,6,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,7,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,8,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,9,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,10,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,11,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,12,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,13,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,14,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,15,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,16,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,17,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,18,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,19,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,20,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,21,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,22,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,23,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,24,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,all,solar,total,-1.6050373700377998,0.492005379174119,0.677362092477776,-2.8596096024493334,-0.3045425408630064
+18,DK2,x_id_bal_spread,all,wind,-1,8.77938609157124,1.955945007732324,2.47696418434022,4.198660723383953,13.447804925367208
+18,DK2,x_id_bal_spread,all,wind,0,-32.57118226197234,2.611528347500982,3.881781311938978,-40.36495601135157,-25.271975043109542
+18,DK2,x_id_bal_spread,all,wind,1,4.24670656696551,2.6087834940365835,5.252389695850392,-5.432611512868797,14.278753937613471
+18,DK2,x_id_bal_spread,all,wind,2,14.02967833746348,1.9529992209743,5.240352345003114,4.349375515370071,23.35941034874145
+18,DK2,x_id_bal_spread,all,wind,3,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,4,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,5,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,6,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,7,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,8,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,9,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,10,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,11,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,12,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,13,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,14,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,15,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,16,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,17,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,18,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,19,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,20,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,21,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,22,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,23,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,24,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,wind,total,-5.515411265972114,1.2485173641737934,1.3767527621026772,-8.221344291827508,-2.9377763704800492
+18,DK2,x_id_bal_spread,all,demand,-1,8.20777904060362,2.13305412961181,2.633686369688641,2.9668619919840356,13.18532289919882
+18,DK2,x_id_bal_spread,all,demand,0,-14.46639274501801,2.76191031821617,3.8683361745144604,-21.93152733721846,-6.828695778983877
+18,DK2,x_id_bal_spread,all,demand,1,7.62689092258312,2.1319561665979,2.3538336048135875,3.248653031337574,12.060280450227562
+18,DK2,x_id_bal_spread,all,demand,2,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,3,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,4,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,5,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,6,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,7,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,8,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,9,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,10,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,11,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,12,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,13,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,14,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,15,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,16,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,17,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,18,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,19,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,20,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,21,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,22,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,23,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,24,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,demand,total,1.3682772181687286,1.514515117874974,1.348882727386703,-1.1535558006052347,3.9729446884902524
+18,DK2,x_id_bal_spread,all,solar,0,-19.84196847257774,3.12053292099244,3.324961723408946,-26.34097765829014,-13.643031998643885
+18,DK2,x_id_bal_spread,all,solar,1,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,2,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,3,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,4,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,5,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,6,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,7,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,8,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,9,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,10,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,11,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,12,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,13,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,14,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,15,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,16,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,17,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,18,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,19,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,20,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,21,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,22,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,23,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,all,solar,24,13.08766660759921,3.13138834766726,3.3687805988923416,6.483387192974159,19.49082208197252
+18,DK2,x_id_bal_spread,all,solar,total,-6.75430186497853,3.618113172642096,3.788662988296128,-14.142662964859332,0.11519846790072681
+18,DK1,x_da_id_spread,demand alone,demand,0,0.14587058216333001,0.1246063044679429,0.14438648471820584,-0.13679864808625297,0.43449756289298136
+18,DK1,x_da_id_spread,demand alone,demand,1,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,2,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,3,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,4,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,5,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,6,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,7,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,8,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,9,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,10,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,11,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,12,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,13,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,14,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,15,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,16,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,17,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,18,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,19,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,20,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,21,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,22,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,23,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,24,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,demand alone,demand,total,0.14587058216333001,0.1246063044679429,0.14438648471820584,-0.13679864808625297,0.43449756289298136
+18,DK1,x_id_bal_spread,demand alone,demand,-1,8.35814962464509,1.5810764927997631,2.4425322346004457,3.9528790065144785,13.066170576033196
+18,DK1,x_id_bal_spread,demand alone,demand,0,-15.78190217091748,2.0438842505178063,3.6417098747833614,-22.224957425642078,-8.9318044420182
+18,DK1,x_id_bal_spread,demand alone,demand,1,8.49516732022791,1.581158749543937,2.145465640775498,4.2256760312017585,12.476588408212775
+18,DK1,x_id_bal_spread,demand alone,demand,2,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,3,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,4,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,5,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,6,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,7,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,8,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,9,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,10,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,11,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,12,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,13,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,14,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,15,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,16,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,17,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,18,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,19,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,20,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,21,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,22,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,23,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,24,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,demand alone,demand,total,1.0714147739555202,1.1179164989863402,1.1368192220363424,-1.1878995201305829,3.1969967171268436
+18,DK2,x_da_id_spread,demand alone,demand,0,0.7350596180404501,0.2190876071534386,0.23944336768001362,0.2606370061951302,1.1829742598205149
+18,DK2,x_da_id_spread,demand alone,demand,1,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,2,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,3,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,4,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,5,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,6,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,7,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,8,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,9,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,10,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,11,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,12,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,13,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,14,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,15,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,16,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,17,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,18,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,19,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,20,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,21,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,22,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,23,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,24,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,demand alone,demand,total,0.7350596180404501,0.2190876071534386,0.23944336768001362,0.2606370061951302,1.1829742598205149
+18,DK2,x_id_bal_spread,demand alone,demand,-1,9.526844637955401,2.1691554169837626,2.71325095448986,4.223741081786085,14.85725613930498
+18,DK2,x_id_bal_spread,demand alone,demand,0,-16.46647249163997,2.801265761473449,3.742536501842779,-23.837245782293135,-8.793671881785393
+18,DK2,x_id_bal_spread,demand alone,demand,1,7.86382363246436,2.169081752412264,2.141729629089739,3.8514955533241144,12.094001162772969
+18,DK2,x_id_bal_spread,demand alone,demand,2,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,3,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,4,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,5,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,6,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,7,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,8,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,9,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,10,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,11,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,12,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,13,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,14,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,15,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,16,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,17,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,18,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,19,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,20,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,21,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,22,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,23,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,24,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,demand alone,demand,total,0.9241957787797919,1.551861387851492,1.3557697476749566,-1.6341290427364035,3.545442765466027
+18,DK1,x_da_id_spread,solar alone,solar,0,0.44925512052182,0.1469592844513354,0.174044936098794,0.08461257146723752,0.77517608919331
+18,DK1,x_da_id_spread,solar alone,solar,1,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,2,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,3,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,4,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,5,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,6,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,7,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,8,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,9,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,10,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,11,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,12,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,13,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,14,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,15,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,16,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,17,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,18,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,19,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,20,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,21,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,22,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,23,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,24,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,solar alone,solar,total,0.44925512052182,0.1469592844513354,0.174044936098794,0.08461257146723752,0.77517608919331
+18,DK1,x_id_bal_spread,solar alone,solar,0,-7.4138426061206895,1.9346983061155951,2.60089446344603,-12.46855884943932,-2.422345383219315
+18,DK1,x_id_bal_spread,solar alone,solar,1,-1.29150491221761,2.754551719063464,2.8183917374294714,-6.793260292962767,3.9648694915908074
+18,DK1,x_id_bal_spread,solar alone,solar,2,6.77466269321467,1.9337229645240763,1.9848232196388613,3.031475340195486,10.68861812129334
+18,DK1,x_id_bal_spread,solar alone,solar,3,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,4,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,5,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,6,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,7,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,8,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,9,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,10,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,11,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,12,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,13,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,14,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,15,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,16,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,17,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,18,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,19,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,20,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,21,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,22,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,23,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,24,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,solar alone,solar,total,-1.9306848251236297,1.1466038984120348,1.2475506817035809,-4.332298416055227,0.2699504975556821
+18,DK2,x_da_id_spread,solar alone,solar,0,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,1,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,2,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,3,-1.6308134154762899,0.4940661449466741,0.6889539150286309,-2.9787724844324197,-0.3758439607652674
+18,DK2,x_da_id_spread,solar alone,solar,4,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,5,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,6,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,7,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,8,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,9,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,10,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,11,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,12,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,13,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,14,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,15,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,16,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,17,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,18,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,19,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,20,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,21,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,22,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,23,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,24,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_da_id_spread,solar alone,solar,total,-1.6308134154762899,0.4940661449466741,0.6889539150286309,-2.9787724844324197,-0.3758439607652674
+18,DK2,x_id_bal_spread,solar alone,solar,0,-21.249410642220738,3.1779293488700664,3.4335060091238656,-27.985924469771653,-15.0504868021172
+18,DK2,x_id_bal_spread,solar alone,solar,1,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,2,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,3,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,4,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,5,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,6,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,7,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,8,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,9,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,10,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,11,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,12,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,13,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,14,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,15,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,16,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,17,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,18,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,19,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,20,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,21,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,22,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,23,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,solar alone,solar,24,12.92496995005612,3.190321678668713,3.4035016123334896,6.200539870693073,19.327778018367447
+18,DK2,x_id_bal_spread,solar alone,solar,total,-8.32444069216462,3.6842613159310154,4.019797768734556,-16.254878211273248,-0.5034891989283089
+18,DK1,x_da_id_spread,wind alone,wind,0,-0.1539284135602,0.0680033250229058,0.0764291407356967,-0.30036971275194535,-0.0018767084648789424
+18,DK1,x_da_id_spread,wind alone,wind,1,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,2,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,3,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,4,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,5,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,6,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,7,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,8,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,9,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,10,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,11,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,12,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,13,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,14,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,15,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,16,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,17,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,18,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,19,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,20,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,21,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,22,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,23,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,24,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_da_id_spread,wind alone,wind,total,-0.1539284135602,0.0680033250229058,0.0764291407356967,-0.30036971275194535,-0.0018767084648789424
+18,DK1,x_id_bal_spread,wind alone,wind,-1,3.98324958244297,0.9569584103033476,1.0111899777987146,1.9164000129270615,5.7422779371794554
+18,DK1,x_id_bal_spread,wind alone,wind,0,-13.48781138892163,1.4009497562085214,1.393876704137063,-16.132775626128847,-10.666394082976693
+18,DK1,x_id_bal_spread,wind alone,wind,1,2.7366004531145403,1.3980509882685144,1.3627223223719664,0.02355211303159277,5.431329431383224
+18,DK1,x_id_bal_spread,wind alone,wind,2,6.28448180772435,0.9544072022738488,1.0867180253564437,4.242020548986113,8.323326695253806
+18,DK1,x_id_bal_spread,wind alone,wind,3,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,4,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,5,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,6,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,7,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,8,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,9,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,10,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,11,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,12,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,13,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,14,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,15,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,16,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,17,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,18,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,19,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,20,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,21,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,22,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,23,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,24,0.0,0.0,0.0,0.0,0.0
+18,DK1,x_id_bal_spread,wind alone,wind,total,-0.48347954563977,0.3997538815919603,0.29590010909452646,-1.036191354963667,0.07429011725965583
+18,DK2,x_da_id_spread,wind alone,wind,0,-0.6813171317370099,0.1513642718260943,0.16338603621715206,-0.9908865849550189,-0.38916463539353024
+18,DK2,x_da_id_spread,wind alone,wind,1,-0.46414517433966973,0.0767837656199864,0.1124749534732489,-0.6620752673023684,-0.2340492004439274
+18,DK2,x_da_id_spread,wind alone,wind,2,-0.31619745464724225,0.0634684894030348,0.09465009165201374,-0.4713208910078257,-0.10770291946366076
+18,DK2,x_da_id_spread,wind alone,wind,3,-0.21540853132349289,0.0639461654865818,0.08248273765547802,-0.3553190534689992,-0.04256246894056832
+18,DK2,x_da_id_spread,wind alone,wind,4,-0.14674639117101734,0.0606604374048217,0.07125083741127217,-0.2855765846625667,-0.017011662523603328
+18,DK2,x_da_id_spread,wind alone,wind,5,-0.09997052200953675,0.0536996197035747,0.060855588246722575,-0.23237766918502617,-0.006644640814539296
+18,DK2,x_da_id_spread,wind alone,wind,6,-0.06810460680571152,0.0452323582133774,0.05158958353084927,-0.19305875596834743,-0.0027066416663763574
+18,DK2,x_da_id_spread,wind alone,wind,7,-0.046396051305184746,0.0367846304992506,0.043566964105491164,-0.16260240631406309,-0.0011025379513958451
+18,DK2,x_da_id_spread,wind alone,wind,8,-0.031607165471995796,0.0291573936140133,0.036746911686837275,-0.13664490431123197,-0.0004379186292235322
+18,DK2,x_da_id_spread,wind alone,wind,9,-0.021532283051477787,0.0226683415566298,0.03101026018971883,-0.11630167666097957,-0.00017393777864739934
+18,DK2,x_da_id_spread,wind alone,wind,10,-0.014668800776195687,0.0173596395257165,0.026211370281016357,-0.09981314634931057,-6.908679419028108e-05
+18,DK2,x_da_id_spread,wind alone,wind,11,-0.009993074849392321,0.0131349686240297,0.022205681049980986,-0.08473510002691455,-2.7440800815742954e-05
+18,DK2,x_da_id_spread,wind alone,wind,12,-0.006807751122205654,0.0098411817221374,0.018862136777599153,-0.07121750541542148,-1.0899313342746774e-05
+18,DK2,x_da_id_spread,wind alone,wind,13,-0.004637759252319682,0.0073133766311009,0.016067422369756095,-0.05967616686476366,-4.3291447583452105e-06
+18,DK2,x_da_id_spread,wind alone,wind,14,-0.00315945904842481,0.0053975474847997,0.01372614609026172,-0.050042435209054534,-1.719513887316389e-06
+18,DK2,x_da_id_spread,wind alone,wind,15,-0.002152371638023382,0.0039602115641,0.01175923267992031,-0.04232030942231387,-6.829829687127108e-07
+18,DK2,x_da_id_spread,wind alone,wind,16,-0.0014662964758087786,0.0028908880937702,0.0101016962900106,-0.03634288716691399,-2.7127805553420924e-07
+18,DK2,x_da_id_spread,wind alone,wind,17,-0.0009989099080229972,0.0021009553271709,0.00870036155915945,-0.030626230251551215,-1.0775068856912088e-07
+18,DK2,x_da_id_spread,wind alone,wind,18,-0.0006805042641844551,0.0015209198344287,0.007511783012412427,-0.0262238026572389,-4.279825300741478e-08
+18,DK2,x_da_id_spread,wind alone,wind,19,-0.0004635914108508025,0.0010972157587669,0.006500450736880111,-0.022791940646912246,-1.6999362056553728e-08
+18,DK2,x_da_id_spread,wind alone,wind,20,-0.0003158202049948991,0.0007891061121337,0.005637291782736527,-0.019328468763676127,-6.752114476534656e-09
+18,DK2,x_da_id_spread,wind alone,wind,21,-0.0002151515311726087,0.0005659438071198,0.004898442116416149,-0.01639131828578517,-2.681930739077995e-09
+18,DK2,x_da_id_spread,wind alone,wind,22,-0.000146571310618539,0.00040487669633,0.004264251636265778,-0.014191692779519139,-1.065260697864456e-09
+18,DK2,x_da_id_spread,wind alone,wind,23,-9.985124892837062e-05,0.0002889912171334,0.0037184832439367014,-0.01209796234483508,-4.2312124573178947e-10
+18,DK2,x_da_id_spread,wind alone,wind,24,-6.802335239058952e-05,0.0002058478727228,0.0032476702278916867,-0.010470965322484552,-1.680638623484609e-10
+18,DK2,x_da_id_spread,wind alone,wind,total,-2.1374446294143463,0.4523496526345718,0.6784199696226526,-3.619199140812166,-1.062202160897719
+18,DK2,x_id_bal_spread,wind alone,wind,-1,8.92952857236981,1.9623530171261236,2.3802452271712795,4.18829381032857,13.511293158323456
+18,DK2,x_id_bal_spread,wind alone,wind,0,-33.25321467366218,2.6193638429978585,3.746716865640035,-40.27293348813938,-25.88038373669057
+18,DK2,x_id_bal_spread,wind alone,wind,1,4.61446540993169,2.617329638549931,5.410938762227154,-5.424953778051649,14.7267257673386
+18,DK2,x_id_bal_spread,wind alone,wind,2,14.199619945141178,1.9605306610931543,5.297982553116029,4.240645537460417,23.709954094960274
+18,DK2,x_id_bal_spread,wind alone,wind,3,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,4,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,5,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,6,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,7,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,8,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,9,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,10,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,11,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,12,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,13,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,14,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,15,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,16,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,17,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,18,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,19,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,20,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,21,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,22,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,23,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,24,0.0,0.0,0.0,0.0,0.0
+18,DK2,x_id_bal_spread,wind alone,wind,total,-5.509600746219501,1.252558316568208,1.3697532904769951,-8.16400662710334,-2.9195783581396415
+19,DK1,x_da_id_spread,all,wind,0,-0.18133102906142,0.068362814480474,0.07344322998572896,-0.3292529090994297,-0.04115704770703733
+19,DK1,x_da_id_spread,all,wind,1,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,2,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,3,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,4,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,5,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,6,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,7,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,8,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,9,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,10,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,11,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,12,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,13,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,14,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,15,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,16,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,17,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,18,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,19,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,20,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,21,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,22,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,23,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,24,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,wind,total,-0.18133102906142,0.068362814480474,0.07344322998572896,-0.3292529090994297,-0.04115704770703733
+19,DK1,x_da_id_spread,all,demand,0,0.1468586267834,0.1246736625664358,0.14959839050360174,-0.1362199066653766,0.42949235807214614
+19,DK1,x_da_id_spread,all,demand,1,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,2,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,3,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,4,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,5,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,6,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,7,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,8,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,9,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,10,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,11,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,12,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,13,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,14,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,15,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,16,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,17,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,18,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,19,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,20,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,21,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,22,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,23,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,24,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,demand,total,0.1468586267834,0.1246736625664358,0.14959839050360174,-0.1362199066653766,0.42949235807214614
+19,DK1,x_da_id_spread,all,solar,0,0.48494084009475,0.1477125099754285,0.17437491361026236,0.13982645703936888,0.8046958551289337
+19,DK1,x_da_id_spread,all,solar,1,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,2,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,3,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,4,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,5,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,6,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,7,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,8,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,9,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,10,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,11,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,12,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,13,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,14,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,15,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,16,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,17,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,18,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,19,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,20,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,21,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,22,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,23,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,24,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_da_id_spread,all,solar,total,0.48494084009475,0.1477125099754285,0.17437491361026236,0.13982645703936888,0.8046958551289337
+19,DK1,x_id_bal_spread,all,wind,-1,3.70310473285344,0.9544292509264144,0.983358843070148,1.7714882475006597,5.580825426417301
+19,DK1,x_id_bal_spread,all,wind,0,-12.93846665249972,1.395842614838266,1.4095637722168417,-15.427568202459506,-10.166307566290396
+19,DK1,x_id_bal_spread,all,wind,1,2.63430679693355,1.391050667340039,1.3335099136479343,-0.012706302233375408,5.097734598798782
+19,DK1,x_id_bal_spread,all,wind,2,6.1235196983074305,0.9514417786090326,1.070107050671729,4.0232767514228,8.24049572203536
+19,DK1,x_id_bal_spread,all,wind,3,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,4,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,5,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,6,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,7,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,8,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,9,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,10,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,11,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,12,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,13,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,14,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,15,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,16,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,17,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,18,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,19,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,20,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,21,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,22,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,23,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,24,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,wind,total,-0.47753542440529956,0.4003153276948747,0.2917425272365867,-1.0695844426255796,0.06832885498690416
+19,DK1,x_id_bal_spread,all,demand,-1,8.153951254974249,1.5652332392844843,2.3337645933044313,3.797361570900073,12.401646054518498
+19,DK1,x_id_bal_spread,all,demand,0,-14.88568713850524,2.027452097545059,3.4399287573400428,-21.344465936023813,-8.420665384963279
+19,DK1,x_id_bal_spread,all,demand,1,8.19393891022337,1.5650746013626895,2.0395464999775386,4.212804307248314,11.890896945342444
+19,DK1,x_id_bal_spread,all,demand,2,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,3,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,4,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,5,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,6,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,7,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,8,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,9,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,10,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,11,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,12,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,13,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,14,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,15,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,16,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,17,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,18,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,19,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,20,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,21,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,22,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,23,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,24,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,demand,total,1.4622030266923782,1.10261776988368,1.1475655553774182,-0.7946556449661732,3.7407091764205456
+19,DK1,x_id_bal_spread,all,solar,0,-3.35776283160579,1.0221802902455173,1.2605036742383533,-5.762351959497473,-0.9145151847135851
+19,DK1,x_id_bal_spread,all,solar,1,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,2,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,3,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,4,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,5,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,6,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,7,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,8,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,9,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,10,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,11,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,12,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,13,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,14,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,15,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,16,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,17,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,18,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,19,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,20,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,21,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,22,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,23,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,24,0.0,0.0,0.0,0.0,0.0
+19,DK1,x_id_bal_spread,all,solar,total,-3.35776283160579,1.0221802902455173,1.2605036742383533,-5.762351959497473,-0.9145151847135851
+19,DK2,x_da_id_spread,all,wind,0,-0.69745887712128,0.1529287845347461,0.15946551476319354,-1.007004683756878,-0.38994538856427596
+19,DK2,x_da_id_spread,all,wind,1,-0.469252966282753,0.07655023712941,0.10664351611219869,-0.6681353644961293,-0.25022189016560936
+19,DK2,x_da_id_spread,all,wind,2,-0.31571516771571984,0.0644791662071273,0.09277325847630573,-0.47349545077755234,-0.12016985583006201
+19,DK2,x_da_id_spread,all,wind,3,-0.2124143570478877,0.0649075800549339,0.08236127717416782,-0.36311212027125866,-0.04768456429168527
+19,DK2,x_da_id_spread,all,wind,4,-0.14291318154436883,0.060901813937604,0.07157230143399824,-0.28800538722054075,-0.01914418302551029
+19,DK2,x_da_id_spread,all,wind,5,-0.09615252821413195,0.0532228899117618,0.061134814943367116,-0.23087097021049893,-0.007889961284136054
+19,DK2,x_da_id_spread,all,wind,6,-0.06469178407520892,0.0442439425819877,0.051695963354526094,-0.1918237264691738,-0.003247613834690417
+19,DK2,x_da_id_spread,all,wind,7,-0.043524876615967795,0.0355111743330048,0.04349864957779428,-0.16038224707944415,-0.0013188889386808503
+19,DK2,x_da_id_spread,all,wind,8,-0.029283701346570132,0.0277832184088515,0.0365430637090912,-0.13090802262447962,-0.0005509463887664591
+19,DK2,x_da_id_spread,all,wind,9,-0.019702184847561706,0.0213220337863599,0.03071859776194611,-0.10972722488826106,-0.00022695392284849
+19,DK2,x_da_id_spread,all,wind,10,-0.013255704365150391,0.0161197409429024,0.02587645884849104,-0.09337975945114818,-9.349053047672239e-05
+19,DK2,x_da_id_spread,all,wind,11,-0.008918487953279609,0.012041538041848,0.02186498036890633,-0.07964930623139244,-3.851227007728911e-05
+19,DK2,x_da_id_spread,all,wind,12,-0.006000392373105788,0.0089075348918245,0.018545048716177664,-0.0682503191254043,-1.5642514872929153e-05
+19,DK2,x_da_id_spread,all,wind,13,-0.004037086647404849,0.0065358665428612,0.015795565408734204,-0.05848077228718737,-6.353377378711131e-06
+19,DK2,x_da_id_spread,all,wind,14,-0.002716167141286243,0.0047628947529602,0.013514155010963551,-0.04925169694485377,-2.580497102794925e-06
+19,DK2,x_da_id_spread,all,wind,15,-0.0018274475094919214,0.0034505946423186,0.01161577309433484,-0.04090717407495678,-1.0481000706999874e-06
+19,DK2,x_da_id_spread,all,wind,16,-0.0012295135852231733,0.0024872396776983,0.010030536142523683,-0.03396213097197362,-4.256991462736904e-07
+19,DK2,x_da_id_spread,all,wind,17,-0.0008272213830473494,0.0017849339200864,0.008701409933302711,-0.028434473199968717,-1.7290337319150256e-07
+19,DK2,x_da_id_spread,all,wind,18,-0.000556557670281098,0.0012759613283996,0.0075820434599758926,-0.024044764679700948,-7.02431043475205e-08
+19,DK2,x_da_id_spread,all,wind,19,-0.0003744541022472496,0.0009089813199622,0.006634859890521794,-0.020332756319609797,-2.8547482661329992e-08
+19,DK2,x_da_id_spread,all,wind,20,-0.0002519341340116209,0.000645557745443,0.005829430429774063,-0.017191672390534613,-1.160215369224494e-08
+19,DK2,x_da_id_spread,all,wind,21,-0.00016950223672079306,0.0004572083097207,0.0051411175505130914,-0.01466651147605045,-4.775378309342258e-09
+19,DK2,x_da_id_spread,all,wind,22,-0.00011404174494285282,0.0003230044280574,0.004549958078628467,-0.01229491970701039,-1.972849710815693e-09
+19,DK2,x_da_id_spread,all,wind,23,-7.67277166438435e-05,0.0002276766724302,0.004039752164679834,-0.010396877526681647,-8.150548540603154e-10
+19,DK2,x_da_id_spread,all,wind,24,-5.162269749842946e-05,0.000160151634177,0.003597325107614702,-0.008789808417185388,-3.3673338940096623e-10
+19,DK2,x_da_id_spread,all,wind,total,-2.1316226362755186,0.4453355009946099,0.662922841442869,-3.5756949680055845,-1.124423621883241
+19,DK2,x_da_id_spread,all,demand,0,0.7518066451238999,0.2182729303625891,0.2271495479063362,0.313498011049687,1.1709627287834519
+19,DK2,x_da_id_spread,all,demand,1,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,2,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,3,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,4,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,5,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,6,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,7,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,8,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,9,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,10,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,11,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,12,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,13,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,14,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,15,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,16,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,17,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,18,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,19,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,20,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,21,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,22,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,23,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,24,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,demand,total,0.7518066451238999,0.2182729303625891,0.2271495479063362,0.313498011049687,1.1709627287834519
+19,DK2,x_da_id_spread,all,solar,0,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,1,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,2,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,3,-1.6050373700377998,0.492005379174119,0.677362092477776,-2.8596096024493334,-0.3045425408630064
+19,DK2,x_da_id_spread,all,solar,4,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,5,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,6,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,7,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,8,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,9,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,10,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,11,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,12,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,13,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,14,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,15,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,16,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,17,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,18,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,19,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,20,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,21,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,22,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,23,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,24,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_da_id_spread,all,solar,total,-1.6050373700377998,0.492005379174119,0.677362092477776,-2.8596096024493334,-0.3045425408630064
+19,DK2,x_id_bal_spread,all,wind,-1,8.77938609157124,1.955945007732324,2.47696418434022,4.198660723383953,13.447804925367208
+19,DK2,x_id_bal_spread,all,wind,0,-32.57118226197234,2.611528347500982,3.881781311938978,-40.36495601135157,-25.271975043109542
+19,DK2,x_id_bal_spread,all,wind,1,4.24670656696551,2.6087834940365835,5.252389695850392,-5.432611512868797,14.278753937613471
+19,DK2,x_id_bal_spread,all,wind,2,14.02967833746348,1.9529992209743,5.240352345003114,4.349375515370071,23.35941034874145
+19,DK2,x_id_bal_spread,all,wind,3,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,4,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,5,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,6,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,7,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,8,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,9,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,10,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,11,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,12,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,13,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,14,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,15,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,16,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,17,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,18,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,19,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,20,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,21,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,22,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,23,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,24,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,wind,total,-5.515411265972114,1.2485173641737934,1.3767527621026772,-8.221344291827508,-2.9377763704800492
+19,DK2,x_id_bal_spread,all,demand,-1,8.20777904060362,2.13305412961181,2.633686369688641,2.9668619919840356,13.18532289919882
+19,DK2,x_id_bal_spread,all,demand,0,-14.46639274501801,2.76191031821617,3.8683361745144604,-21.93152733721846,-6.828695778983877
+19,DK2,x_id_bal_spread,all,demand,1,7.62689092258312,2.1319561665979,2.3538336048135875,3.248653031337574,12.060280450227562
+19,DK2,x_id_bal_spread,all,demand,2,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,3,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,4,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,5,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,6,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,7,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,8,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,9,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,10,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,11,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,12,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,13,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,14,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,15,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,16,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,17,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,18,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,19,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,20,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,21,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,22,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,23,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,24,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,demand,total,1.3682772181687286,1.514515117874974,1.348882727386703,-1.1535558006052347,3.9729446884902524
+19,DK2,x_id_bal_spread,all,solar,0,-19.84196847257774,3.12053292099244,3.324961723408946,-26.34097765829014,-13.643031998643885
+19,DK2,x_id_bal_spread,all,solar,1,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,2,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,3,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,4,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,5,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,6,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,7,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,8,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,9,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,10,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,11,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,12,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,13,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,14,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,15,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,16,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,17,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,18,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,19,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,20,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,21,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,22,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,23,0.0,0.0,0.0,0.0,0.0
+19,DK2,x_id_bal_spread,all,solar,24,13.08766660759921,3.13138834766726,3.3687805988923416,6.483387192974159,19.49082208197252
+19,DK2,x_id_bal_spread,all,solar,total,-6.75430186497853,3.618113172642096,3.788662988296128,-14.142662964859332,0.11519846790072681

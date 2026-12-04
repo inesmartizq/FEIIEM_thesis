@@ -173,6 +173,16 @@ SOURCES = {
             "c_load_forecast_mw", "c_load_actual_mw",
         ]},
     },
+    "energinet_forecasts": {
+        # Energinet's 1-hour-ahead wind forecast (Energi Data Service, Forecasts_Hour; src/imports/
+        # import_energinet_forecasts.py): made about one hour before each hour, for the split of the wind error in the
+        # new model, step 7. Energinet's day-ahead forecast in the same file equals Nord Pool's above (0.3 MW apart).
+        "path": PROCESSED_DIR / "energinet_forecasts" / "wind_forecasts_DK1_DK2_hourly.csv",
+        "time_col": "HourUTC",
+        "area_col": "Area",
+        "rename": {"c_wind_onshore_forecast_1h_energinet_mw": "c_wind_onshore_forecast_1h_mw",
+                   "c_wind_offshore_forecast_1h_energinet_mw": "c_wind_offshore_forecast_1h_mw"},
+    },
     "da_nordpool_prices": {
         "path": PROCESSED_DIR / "day_ahead" / "prices_DK1_DK2_2021_2025_hourly.csv",
         "time_col": "HourUTC",
@@ -348,6 +358,35 @@ for _name, (_forecast, _actual, _what, _over) in FORECAST_ERRORS.items():
                  "fva": "Forecast error (forecast - actual)",
                  "direction": f"Positive = over-forecast: {_over}"},
     }
+
+# --- the wind error split by Energinet's 1-hour-ahead forecast (the new model, step 7): the revision, what the newer
+# forecast already saw, and the rest, what stays a surprise until the hour itself. revision + rest = c_wind_total_err.
+DERIVED_FEATURES.update({
+    "c_wind_total_forecast_1h_mw": {
+        "inputs": ["c_wind_onshore_forecast_1h_mw", "c_wind_offshore_forecast_1h_mw"],
+        "func": _sum("c_wind_onshore_forecast_1h_mw", "c_wind_offshore_forecast_1h_mw"),
+        "meta": {"meaning": "Energinet's 1-hour-ahead forecast of total wind generation (onshore + offshore)",
+                 "transformation": "Sum",
+                 "direction": "Made about one hour before the hour: what the market can know when intraday trading "
+                              "ends"},
+    },
+    "c_wind_total_revision_1h_mw": {
+        "inputs": ["c_wind_total_forecast_mw", "c_wind_total_forecast_1h_mw"],
+        "func": _difference("c_wind_total_forecast_mw", "c_wind_total_forecast_1h_mw"),
+        "meta": {"meaning": "Wind forecast revision: day-ahead forecast - 1-hour-ahead forecast",
+                 "transformation": "Difference (day-ahead - 1 hour ahead)",
+                 "direction": "Positive = the newer forecast expects less wind than the day-ahead one: known before "
+                              "the hour"},
+    },
+    "c_wind_total_err_1h": {
+        "inputs": ["c_wind_total_forecast_1h_mw", "c_wind_total_actual_mw"],
+        "func": _difference("c_wind_total_forecast_1h_mw", "c_wind_total_actual_mw"),
+        "meta": {"meaning": "Wind forecast error left after the 1-hour-ahead forecast: 1-hour forecast - actual",
+                 "transformation": "Forecast error (forecast - actual)",
+                 "direction": "Positive = less wind than even the newest forecast expected: a surprise in the hour "
+                              "itself"},
+    },
+})
 
 # --- price dynamics, cross-market spreads and physical ramps, generated from
 # the three small configs below. op name (column-name suffix) -> definition.

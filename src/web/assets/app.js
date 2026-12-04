@@ -4,11 +4,16 @@
    and, per variable, data/series/<id>.js. Labels enter the page as text, never as HTML. */
 
 const SITE = window.SITE;
-const SECTIONS = ["hypothesis", "data", "var", "trust", "choice", "newmodel", "applied", "results", "questions"];  // part 1, part 2, part 3
-const PART_2 = ["data", "var", "trust", "choice", "newmodel", "applied", "results"];  // results: the first VARX, hidden until shown
+const SECTIONS = ["hypothesis", "data", "var", "trust", "choice", "newmodel", "inputs", "multi", "volchoice", "vol",
+  "results", "questions"];
+// the parts with pages in the top bar: the three models and the variability of the spreads (results: the first VARX,
+// hidden until shown). Part 1 is the hypothesis and the data overview, part 6 the next steps
+const PARTS = { var: ["var", "trust", "results"], tf: ["choice", "newmodel"], mtf: ["inputs", "multi"],
+  vol: ["volchoice", "vol"] };
 // pages that are not shown, and where their links lead now: the stationarity tests are part of step 0; the findings
-// across steps are set aside with steps 1 to 3 (their section stays in index.html)
-const MOVED = { pipeline: ["var", ""], tests: ["var", "stationarity-h"], findings: ["trust", ""] };
+// across steps are set aside with steps 1 to 3 (their section stays in index.html); the new model, applied became The
+// new model, estimated step by step
+const MOVED = { pipeline: ["var", ""], tests: ["var", "stationarity-h"], findings: ["trust", ""], applied: ["newmodel", ""] };
 const ROLES = [["Endogenous", "endogenous"], ["Exogenous", "exogenous"], ["Input", "inputs"]];
 const RANGES = [["All", null], ["Year", 365], ["Quarter", 91], ["Month", 30], ["Week", 7]];  // the time window of the Data overview chart
 const HOUR_MS = 3600000;
@@ -99,7 +104,10 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
   if (state.section === "trust") renderTrust();
   if (state.section === "choice") renderChoice();
   if (state.section === "newmodel") renderNewModel();
-  if (state.section === "applied") renderApplied();
+  if (state.section === "inputs") renderInputs();
+  if (state.section === "multi") renderMulti();
+  if (state.section === "volchoice") renderVolChoice();
+  if (state.section === "vol") renderVol();
   if (state.section === "findings") renderFindings();
   if (state.section === "results") renderResults();
 });
@@ -140,7 +148,7 @@ function route() {
   if (current !== state.section) {
     for (const s of SECTIONS) $("#" + s).hidden = s !== current;
     for (const a of document.querySelectorAll(".tabs a")) {  // a section tab, or the part it belongs to
-      const on = a.dataset.section ? a.dataset.section === current : PART_2.includes(current);
+      const on = a.dataset.section ? a.dataset.section === current : (PARTS[a.dataset.part] || []).includes(current);
       a.setAttribute("aria-current", on ? (a.dataset.section ? "page" : "true") : "false");
     }
     window.scrollTo(0, 0);
@@ -150,13 +158,17 @@ function route() {
     if (current === "trust") renderTrust();
     if (current === "choice") renderChoice();
     if (current === "newmodel") renderNewModel();
-    if (current === "applied") renderApplied();
+    if (current === "inputs") renderInputs();
+    if (current === "multi") renderMulti();
+    if (current === "volchoice") renderVolChoice();
+    if (current === "vol") renderVol();
     if (current === "findings") renderFindings();
     if (current === "results") renderResults();
     if (current === "questions") renderQuestions();
   }
   if (current === "data") openVariable(decodeURIComponent(sub || "") || state.variable);
-  if (["hypothesis", "var", "trust", "choice", "newmodel", "applied", "results", "questions"].includes(current) && sub) {
+  if (["hypothesis", "var", "trust", "choice", "newmodel", "inputs", "multi", "volchoice", "vol", "results",
+    "questions"].includes(current) && sub) {
     const target = document.getElementById(`${current}-${sub}`);
     const fold = target?.closest("details");
     if (fold) fold.open = true;  // a block folded under Details
@@ -2038,6 +2050,9 @@ const VAR = SITE.var || {};
 // flags.py. Add a step here to show it again
 const SHOWN_STEPS = ["Step 0"];
 VAR.steps = (VAR.steps || []).filter(s => SHOWN_STEPS.includes(s.step));
+// the page counts the steps from 1: the key "Step 0" (var_step_0.py, flags.py, site.js) is shown as "Step 1". The
+// steps of the new model (tf_state.step 0, 1, ...) are shown the same way, as step + 1
+const stepLabel = key => key.replace(/\d+/, n => String(Number(n) + 1));
 const varState = { step: null, eq: "x_id_bal_spread", impulse: null, irfP: null, test: null, dumEq: "x_id_bal_spread" };
 
 /* the model variables: one colour each (the colour follows the variable on the whole page), their formula and sign,
@@ -2130,8 +2145,8 @@ function renderVarComparison(endo, steps) {  // the step shown against the step 
     }]));
 
     box.replaceChildren(
-      el("p", { class: "note compare-lead", text: `Every cell reads ${lowerFirst(before)} → ${lowerFirst(now)}. "new" means the `
-        + `result did not exist in ${lowerFirst(before)}. Bold: significant at 5 %.` }),
+      el("p", { class: "note compare-lead", text: `Every cell reads ${lowerFirst(stepLabel(before))} → ${lowerFirst(stepLabel(now))}. "new" means the `
+        + `result did not exist in ${lowerFirst(stepLabel(before))}. Bold: significant at 5 %.` }),
       block("The model and its tests", null, model),
       block("Granger causality: does the forecast error help predict the spread?",
         "Strength is W per tested lag: about 1 by chance alone, higher when the past of the forecast error helps.", granger),
@@ -2188,7 +2203,7 @@ function renderVar() {
   for (const img of document.querySelectorAll("#var img[data-math]")) img.src = versioned(SITE.math[img.dataset.math]);
   const adds = $(`#var-ladder .fb-step[data-step="${step.step}"] b`)?.textContent;  // what the step adds, from the ladder
   const given = [...(dum.length ? ["the hour and month dummies"] : []), ...exo.map(id => lowerFirst(label(id)))];
-  $("#var-adds").textContent = `${step.step}${adds ? `: ${adds}` : ""}. `
+  $("#var-adds").textContent = `${stepLabel(step.step)}${adds ? `: ${adds}` : ""}. `
     + (given.length ? `Explained by the model (endogenous): ${listText(endo.map(id => lowerFirst(label(id))))}. `
       + `Taken as given (exogenous): ${listText(given)}.`
       : `In the model: ${listText(endo.map(id => lowerFirst(label(id))))}.`);
@@ -2202,7 +2217,7 @@ function renderVar() {
   const facts = { p: inZones(z => String(chosen(z)?.p ?? "p")), hours: inZones(z => n(chosen(z) && chosen(z).T + chosen(z).p)),
     "sel-hours": inZones(z => n(chosen(z) && chosen(z).T + chosen(z).p - maxLag)),
     coef: inZones(z => (chosen(z) ? String(1 + endo.length * chosen(z).p + (chosen(z).k_exog ?? exo.length)) : "–")),
-    "step-name": step.step, "step-file": `var_step_${step.step.replace("Step ", "")}.py`,
+    "step-name": stepLabel(step.step), "step-file": `var_step_${step.step.replace("Step ", "")}.py`,
     "var-list": endo.map(id => `"${id}"`).join(", "), "k-word": ["one", "two", "three", "four", "five", "six"][endo.length - 1],
     k: String(endo.length), k2: String(endo.length ** 2), "white-df": String(endo.length ** 2 * 24),
     pairs: String(endo.length * (endo.length - 1)),
@@ -2262,24 +2277,21 @@ function renderVar() {
   renderStationarity();  // the stationarity tests: step 0 as they are, step 2 after the dummies
 }
 
-// the step selector of the step-by-step VAR, with the pages after step 0 (testing the tests, then choosing the
-// model) between step 0 and step 1. A step opens the VAR page at that step; a page opens that page
+// the step selector of the step-by-step VAR: step 0 and the page after it (testing the tests). The later VAR steps
+// are estimated but not offered here (the VAR intro: not shown until the inference has been revised); the new model
+// has its own step selector. A step opens the VAR page at that step; testing the tests opens that page
 const PAUSE = "Testing the tests";
 
 function stepChoice(current) {
-  const steps = (VAR.steps || []).map(s => s.step);
-  const items = steps.flatMap((s, i) => (i === 0
-    ? [[s, s], [PAUSE, PAUSE], [NEXT_PAGE, NEXT_PAGE], [NEW_MODEL, NEW_MODEL], [APPLIED_PAGE, APPLIED_PAGE]] : [[s, s]]));
+  const first = (VAR.steps || [])[0]?.step;
+  const items = [...(first ? [[first, stepLabel(first)]] : []), [PAUSE, PAUSE]];
   const group = seg(items, current, value => {
     if (value === PAUSE) { location.hash = "#trust"; return; }
-    if (value === NEXT_PAGE) { location.hash = "#choice"; return; }
-    if (value === NEW_MODEL) { location.hash = "#newmodel"; return; }
-    if (value === APPLIED_PAGE) { location.hash = "#applied"; return; }
     varState.step = value;
     if (state.section === "var") renderVar();
     else location.hash = "#var/model";
   }, "Step");
-  for (const b of group.children) if ([PAUSE, NEXT_PAGE, NEW_MODEL, APPLIED_PAGE].includes(b.textContent)) b.classList.add("seg-pause");
+  for (const b of group.children) if (b.textContent === PAUSE) b.classList.add("seg-pause");
   return [el("span", { class: "filters-label", text: "Step" }), group];
 }
 
@@ -2384,8 +2396,6 @@ function renderTrust() {
 
 /* ---------- choosing the model: is the loop open? (open_loop step, SITE.loop; Madsen 2008, ch. 5, 6, 8, 9) ---------- */
 const LOOP = SITE.loop || {};
-const NEXT_PAGE = "Choosing the model";
-const NEW_MODEL = "The new model";
 const mainSample = () => (LOOP.filters || [])[0]?.sample;  // the analysis year as far as the data reach
 const LOOP_WIND = "c_wind_total_err", LOOP_SPREADS = ["x_da_id_spread", "x_id_bal_spread"];
 const choiceState = { sample: null, series: LOOP_WIND, pair: null, weekly: "x_id_bal_spread" };
@@ -2402,10 +2412,13 @@ const bandShape = (b, x0, x1, xref = "x", yref = "y") => ({ type: "rect", xref, 
 
 function renderChoice() {
   for (const img of document.querySelectorAll("#choice img[data-math]")) img.src = versioned(SITE.math[img.dataset.math]);
-  $("#choice-steps").replaceChildren(...stepChoice(NEXT_PAGE));
   drawStartScheme();
   drawLoopDiagram();
   drawPrewhitenDiagram();
+  drawTfDiagram();          // sections 5 to 8: the transfer-function model
+  drawResponseShapes();
+  drawTfLanes();
+  drawBoxJenkinsCycle();
   if (!LOOP.loop) {
     for (const id of ["#choice-filter-table", "#choice-loop-table", "#choice-hour-table", "#choice-options-table"]) {
       missing($(id), "open_loop");
@@ -2694,17 +2707,7 @@ function renderChoiceSegments() {
       + "response, each segment with its own calendar means and noise." }));
 }
 
-/* ---------- the new model: the theory of the transfer-function model (Madsen 2008, ch. 6 and 8) ---------- */
-function renderNewModel() {
-  for (const img of document.querySelectorAll("#newmodel img[data-math]")) img.src = versioned(SITE.math[img.dataset.math]);
-  $("#newmodel-steps").replaceChildren(...stepChoice(NEW_MODEL));
-  drawTfDiagram();
-  drawResponseShapes();
-  drawTfLanes();
-  drawBoxJenkinsCycle();
-}
-
-/* the diagrams of the page (inline SVG, colours from the variables' tokens) */
+/* the diagrams of Choosing the model (inline SVG, colours from the variables' tokens) */
 function svgArrow(x1, y1, x2, y2, cls = "", color = null) {  // a straight arrow with its head at (x2, y2)
   const a = Math.atan2(y2 - y1, x2 - x1), L = 9, W = 4.5;
   const bx = x2 - L * Math.cos(a), by = y2 - L * Math.sin(a);
@@ -2761,7 +2764,7 @@ function drawStartScheme() {  // section 0: the question, the model classes of M
     ["Static regression", "chapter 3", "same hour, no dynamics", ["not enough:", "ignores the dynamics"]],
     ["ARMA", "chapter 5", "one series, its own past", ["used for the noise N", "and the filter"]],
     ["Transfer function", "chapter 8", "input → output", ["chosen if the loop", "is open (third check)"], true],
-    ["VAR / VARMA", "chapter 9", "all variables together", ["step 0; needed if the", "loop is closed"]],
+    ["VAR / VARMA", "chapter 9", "all variables together", ["step 1; needed if the", "loop is closed"]],
     ["State space, adaptive", "chapters 10 and 11", "changing parameters", ["extension, for the", "rule changes of 2025"]]];
   const checks = [  // [question, answer, where]
     ["Are the series stationary?", "Yes: no differencing", "section 1"],
@@ -2800,7 +2803,7 @@ function drawStartScheme() {  // section 0: the question, the model classes of M
       clBox(C0 + i * (CW + CG), 350, CW, 74, [[q, "cl-name"], [answer, ""], [where, ""]], { plain: true })]),
     svg("g", { class: "cl-arrow" }, svg("path", { d: `${checks.map((_, i) => `M${cx(i)},424 V440`).join(" ")} M${cx(0)},440 H${cx(3)}` })),
     svgArrow(450, 440, 450, 452),
-    clBox(250, 454, 400, 42, [["Box–Jenkins transfer function model (The new model)", "cl-name"]], { color: accent }));
+    clBox(250, 454, 400, 42, [["Box–Jenkins transfer function model (sections 5 to 12)", "cl-name"]], { color: accent }));
 }
 
 function drawLoopDiagram() {  // section 3: the closed loop (Madsen Figure 9.1) next to the open loop (Figure 8.2)
@@ -2851,7 +2854,7 @@ function drawPrewhitenDiagram() {  // section 2: the same filter pi(B) for the i
 
 function drawTfDiagram() {  // the new model, section 1: the transfer-function model (Madsen Figure 8.3) with our variables
   const wind = varColor(LOOP_WIND), spread = varColor("x_id_bal_spread");
-  svgFigure("#newmodel-tf-diagram", 900, 260, "The transfer-function model: the wind error through the transfer function, plus the noise",
+  svgFigure("#choice-tf-diagram", 900, 260, "The transfer-function model: the wind error through the transfer function, plus the noise",
     clBox(20, 22, 150, 52, [["White noise", "cl-name"], [[["ε", "t"]], "cl-sym"]], { plain: true }),
     svgArrow(170, 48, 268, 48),
     svg("g", { class: "cl-box plain" }, svg("rect", { x: 270, y: 12, width: 130, height: 72, rx: 9 })), clFrac(335, 50, "θ(B)", "φ(B)"),
@@ -2878,7 +2881,7 @@ function drawResponseShapes() {  // the new model, section 2: transfer functions
       [1, 0.7, 0.49, 0.34, 0.24, 0.17, 0.12, 0.08]],
     [[["B² ω", "0"], [" / (1 + δ", "1"], ["B)", ""]], "b = 2, r = 1, s = 0", "starts two hours later", [0, 0, 1, 0.7, 0.49, 0.34, 0.24, 0.17]]];
   const W = 225, base = 150, H = 80, dx = 22;
-  svgFigure("#newmodel-shapes", 900, 230, "Four transfer functions and the impulse responses they produce",
+  svgFigure("#choice-shapes", 900, 230, "Four transfer functions and the impulse responses they produce",
     ...shapes.flatMap(([f, orders, note, h], i) => {
       const x0 = i * W + 22;
       return [svgParts(x0 + 90, 26, f, "cl-sym"),
@@ -2891,31 +2894,42 @@ function drawResponseShapes() {  // the new model, section 2: transfer functions
     }));
 }
 
-function drawTfLanes() {  // the new model, section 3: how one hour of ID-BAL is explained by a transfer function with b = 0, s = 2
+function drawTfLanes() {  // the new model, section 3: how one hour of ID-BAL is explained by a transfer function with
+  // b = 0, s = 2, drawn as the equation itself: Y_t = ω0·X_t + ω1·X_t−1 + ω2·X_t−2 + N_t, each term a box with its
+  // name above it and its hour below it
   const wind = LOOP_WIND, bal = "x_id_bal_spread";
-  const tx = 190, cells = [410, 540, 670], CELL = [104, 34], rowY = [18, 80], mid = r => rowY[r] + CELL[1] / 2;
+  const TOP = 52, H = 40, mid = TOP + H / 2, NAME = 30, HOUR = TOP + H + 22;
+  const yBox = [60, 110], xBoxes = [220, 388, 556], XW = 130, nBox = [724, 110];  // [x, width] and the x of each wind box
+  const centre = (x, w) => x + w / 2, xEnd = xBoxes[2] + XW;
+  const name = (x, text, fill) => svg("text", { class: "ln-name", x, y: NAME, style: `fill:${fill}; text-anchor: middle`, text });
+  const hour = (x, text) => svg("text", { class: "ln-axis", x, y: HOUR, text });
+  const op = (x, text) => svg("text", { class: "ln-extra", x, y: mid + 5, style: "text-anchor: middle; font-size: 18px", text });
   const n = (LOOP.calendar || []).find(r => r.sample === mainSample() && r.series === bal)?.hours;
-  svgFigure("#newmodel-lanes", 900, 190, "ID-BAL in hour t explained by the wind error in hours t, t−1 and t−2, plus the noise",
-    svg("text", { class: "ln-name", x: tx - 14, y: mid(0) + 4, style: `fill:${varInk(wind)}`, text: label(wind) }),
-    svg("text", { class: "ln-name", x: tx - 14, y: mid(1) + 4, style: `fill:${varInk(bal)}`, text: label(bal) }),
-    ...cells.map(x => svg("path", { class: "ln-curve", style: `stroke:${varColor(wind)}`,
-      d: `M${tx + CELL[0] + 40},${mid(1)} C${tx + CELL[0] + 100},${mid(1)} ${x - 60},${mid(0)} ${x},${mid(0)}` })),
-    svg("g", { class: "ln-target on", style: varStyle(bal) }, svg("rect", { x: tx, y: rowY[1], width: CELL[0] - 40, height: CELL[1], rx: 7 }),
-      svgSym(tx + (CELL[0] - 40) / 2, mid(1) + 4, "Y", "t", "ln-sym")),
-    svg("text", { class: "ln-extra", x: tx + CELL[0] - 28, y: mid(1) + 5, text: "=" }),
-    ...cells.map((x, k) => svg("g", { class: "ln-cell", style: `--c:${varColor(wind)}` },
-      svg("title", { text: `ω${k}: the response of ID-BAL to the wind error ${k ? `${k} hour${k > 1 ? "s" : ""} earlier` : "of the same hour"}` }),
-      svg("rect", { x, y: rowY[0], width: CELL[0], height: CELL[1], rx: 7 }),
-      svgParts(x + CELL[0] / 2, mid(0) + 5, [["ω", String(k)], [" · X", k ? `t−${k}` : "t"]], "ln-sym"))),
-    svgParts(800, mid(1) + 5, [["+ N", "t"]], "ln-extra"),
-    svg("text", { class: "ln-axis", x: 820, y: mid(1) + 30, text: "the spread's own memory" }),
-    svg("text", { class: "ln-axis", x: tx + (CELL[0] - 40) / 2, y: 140, text: "t" }),
-    ...cells.map((x, k) => svg("text", { class: "ln-axis", x: x + CELL[0] / 2, y: 140, text: k ? `t−${k}` : "t" })),
-    svg("path", { class: "ln-brace", d: `M${cells[0]},${150} v6 H${cells[2] + CELL[0]} v-6` }),
-    svg("text", { class: "ln-axis", x: tx + (CELL[0] - 40) / 2, y: 174, text: "the hour explained" }),
-    svg("text", { class: "ln-axis", x: (cells[0] + cells[2] + CELL[0]) / 2, y: 174, text: "the wind error in the same hour and the two before" }));
-  $("#newmodel-tiles").replaceChildren(...[
-    ["VAR, step 0", "76", "coefficients in the ID-BAL equation: 1 + 3 × 25 lags"],
+  svgFigure("#choice-lanes", 900, HOUR + 12, "ID-BAL in hour t equals the response to the wind error in hours t, t−1 and t−2, plus the noise",
+    // the hour explained: Y_t
+    name(centre(...yBox), label(bal), varInk(bal)),
+    svg("g", { class: "ln-target on", style: varStyle(bal) }, svg("rect", { x: yBox[0], y: TOP, width: yBox[1], height: H, rx: 8 }),
+      svgSym(centre(...yBox), mid + 4, "Y", "t", "ln-sym")),
+    hour(centre(...yBox), "hour t"),
+    op((yBox[0] + yBox[1] + xBoxes[0]) / 2, "="),
+    // the response to the wind error: one box per hour, with a brace and the name above the three
+    name((xBoxes[0] + xEnd) / 2, label(wind), varInk(wind)),
+    svg("path", { class: "ln-brace", d: `M${xBoxes[0]},${NAME + 14} v-5 H${xEnd} v5` }),
+    ...xBoxes.flatMap((x, k) => [
+      ...(k ? [op(x - (xBoxes[1] - xBoxes[0] - XW) / 2, "+")] : []),
+      svg("g", { class: "ln-cell", style: `--c:${varColor(wind)}` },
+        svg("title", { text: `ω${k}: the response of ID-BAL to the wind error ${k ? `${k} hour${k > 1 ? "s" : ""} earlier` : "of the same hour"}` }),
+        svg("rect", { x, y: TOP, width: XW, height: H, rx: 8 }),
+        svgParts(centre(x, XW), mid + 5, [["ω", String(k)], [" · X", k ? `t−${k}` : "t"]], "ln-sym")),
+      hour(centre(x, XW), ["hour t", "1 hour before", "2 hours before"][k])]),
+    // the noise
+    op((xEnd + nBox[0]) / 2, "+"),
+    name(centre(...nBox), "Noise", token("--text-secondary")),
+    svg("g", { class: "ln-target", style: `--c:${token("--text-secondary")}` },
+      svg("rect", { x: nBox[0], y: TOP, width: nBox[1], height: H, rx: 8 }), svgSym(centre(...nBox), mid + 4, "N", "t", "ln-sym")),
+    hour(centre(...nBox), "the spread's own memory"));
+  $("#choice-tiles").replaceChildren(...[
+    ["VAR, step 1", "76", "coefficients in the ID-BAL equation: 1 + 3 × 25 lags"],
     ["Transfer function, example", "3", "response coefficients ω₀, ω₁, ω₂, plus a few in the noise model"],
     ["Sample", n ? intText(n) : "–", `hours, ${mainSample() || "the analysis year"}`],
   ].map(([name, value, note]) => el("div", { class: "tile" }, el("div", { class: "tile-label", text: name }),
@@ -2925,7 +2939,7 @@ function drawTfLanes() {  // the new model, section 3: how one hour of ID-BAL is
 function drawBoxJenkinsCycle() {  // the new model, section 4: identification, estimation, model checking, and back (Madsen Figure 6.1)
   const fb = token("--series-4"), boxes = [["Identification", "b, r, s and the noise model"], ["Estimation", "prediction error method"],
     ["Model checking", "white residuals? (8.7)"]];
-  svgFigure("#newmodel-cycle", 920, 190, "The model-building cycle: identification, estimation, model checking, and back",
+  svgFigure("#choice-cycle", 920, 190, "The model-building cycle: identification, estimation, model checking, and back",
     ...boxes.flatMap(([name, sub], i) => [clBox(40 + i * 290, 30, 210, 60, [[name, "cl-name"], [sub, ""]], { plain: true }),
       i < 2 ? svgArrow(250 + i * 290, 60, 328 + i * 290, 60) : null]),
     svgArrow(830, 60, 905, 60),
@@ -2949,9 +2963,9 @@ function renderFindings() {
   const bars = (box, legendBox, value, yTitle, limit = null) => {
     legend($(legendBox), [...zones.map(z => [z, zoneColor(z), "bar"]),
       ...(limit ? [["5 % significance limit", token("--text-secondary"), "dashed"]] : [])]);
-    Plotly.react($(box), [...zones.map(z => ({ type: "bar", name: z, x: steps, y: steps.map(s => value(s, z)),
+    Plotly.react($(box), [...zones.map(z => ({ type: "bar", name: z, x: steps.map(stepLabel), y: steps.map(s => value(s, z)),
       marker: { color: zoneColor(z) }, hovertemplate: `${z}, %{x}: %{y:.2f}<extra></extra>` })),
-    ...(limit ? [{ type: "scatter", mode: "lines", x: steps, y: steps.map(limit), line: { color: token("--text-secondary"),
+    ...(limit ? [{ type: "scatter", mode: "lines", x: steps.map(stepLabel), y: steps.map(limit), line: { color: token("--text-secondary"),
       width: 1.5, dash: "dash" }, hovertemplate: "5 % limit: %{y:.2f}<extra></extra>" }] : [])], {
       ...baseLayout(), barmode: "group", bargap: 0.35, hovermode: "closest", margin: { l: 56, r: 12, t: 10, b: 36 },
       xaxis: { ...axisStyle(""), type: "category" }, yaxis: { ...axisStyle(yTitle), rangemode: "tozero" } }, PLOT_CONFIG);
@@ -2993,8 +3007,8 @@ function renderFindings() {
   const cell = (perZone, single, s) => el("td", {}, ...(single ? [el("span", { class: "find-adds", text: single(s) })]
     : zones.map(z => el("div", { class: "find-cell" }, zoneDot(z), perZone(s, z) ?? "–"))));
   $("#find-checks").replaceChildren(el("table", { class: "stats find-table" },
-    el("thead", {}, el("tr", {}, el("th", { class: "left", text: "" }), ...steps.map(s => el("th", { text: s })),
-      ...planned.map(s => el("th", { class: "planned" }, `${s} `, el("span", { class: "planned-tag", text: "planned" }))))),
+    el("thead", {}, el("tr", {}, el("th", { class: "left", text: "" }), ...steps.map(s => el("th", { text: stepLabel(s) })),
+      ...planned.map(s => el("th", { class: "planned" }, `${stepLabel(s)} `, el("span", { class: "planned-tag", text: "planned" }))))),
     el("tbody", {}, ...groups.flatMap(([title, rows]) => [
       el("tr", { class: "find-group" }, el("td", { class: "left", colspan: String(cols + 1), text: title })),
       ...rows.map(([name, perZone, single]) => el("tr", {}, el("td", { class: "left find-name", text: name }),
@@ -3655,259 +3669,1928 @@ function renderVarResponses(endo, checks) {  // every variable's response to a s
   });
 }
 
-/* ---------- the new model, applied: stage 1, the transfer function with the wind error as input (transfer_function
-   step, SITE.applied; Madsen 2008, ch. 6 and 8) ---------- */
-const APPLIED = SITE.applied || {};
-const APPLIED_PAGE = "The new model, applied";  // its button in the step selector
-const appliedState = { pair: null };
+/* ---------- the new model: the transfer function in six stages (tf_step_1 .. tf_step_6, SITE.tf; Madsen 2008, ch. 6
+   and 8), built in steps like the VAR: step 0 the wind error and the two spreads as they are, step 1 after their hour
+   and month means, step 2 with filter candidates up to six days back, step 3 with noise candidates that also take the
+   hour before a whole day (23, 47 hours), step 4 with shapes that may have omega_24, step 5 with the brackets of the
+   standard errors (checkState: "fails · harmless"), step 6 with the check of the open loop (the links, curtailment,
+   the 15-minute data; "fails · limitation"), step 7 with the wind error split by Energinet's 1-hour-ahead forecast.
+   Every row of SITE.tf carries its step; the page shows one step at a time.
+   One example (a zone and a spread) is followed through all the stages ---------- */
+const TF = SITE.tf || {};
+const tfState = { pair: null, step: null };  // the example "zone|spread", and the step shown (0, 1, ...)
 const PER_100 = "EUR/MWh per 100 MW";
-const apPairs = () => SITE.zones.flatMap(z => LOOP_SPREADS.map(s => [z, s]));
-const apSplit = () => appliedState.pair.split("|");
-const apOf = (key, z, s) => (APPLIED[key] || []).filter(r => r.zone === z && r.spread === s);
-const est = (x, d = 2) => (x == null ? "–" : `${x < 0 ? "−" : ""}${Math.abs(x).toFixed(d)}`);
-const AP_PARAM = { omega_0: "ω₀: the same hour", omega_1: "ω₁: one hour later", omega_2: "ω₂: two hours later",
-  omega_3: "ω₃: three hours later", delta_1: "δ₁: the fading" };
-const AP_SEGMENT_SYMBOL = { A: "circle", B: "square", C: "triangle-up" };
+const tfPairs = () => SITE.zones.flatMap(z => LOOP_SPREADS.map(s => [z, s]));
+const tfSteps = () => [...new Set((TF.effects || []).map(r => r.step))].sort((a, b) => a - b);
+const tfMine = key => (TF[key] || []).filter(r => r.step === tfState.step);  // the rows of the step shown
+const tfOf = (key, z, s = null) => tfMine(key).filter(r => r.zone === z && (s == null || r.spread === s));
+const tfHasMeans = () => tfMine("means").length > 0;  // does the step shown take out the hour and month means?
+const tfPair = () => tfState.pair.split("|");
+const num = (x, d = 2) => (x == null ? "–" : `${x < 0 ? "−" : ""}${Math.abs(x).toFixed(d)}`);
+// an AR candidate by its lags: the last p hours, the same hours on the days before (from step 3 on in stage 3 maybe
+// with the hour before each whole day, 23 and 47 hours), and one week back
+const arName = r => `AR(${r.p})${r.days ? ` + ${r.days} day${r.days > 1 ? "s" : ""}` : ""}`
+  + `${r.before ? ` incl. ${r.days > 1 ? "23 and 47 h" : "23 h"}` : ""}${r.week ? " + 1 week" : ""}`;
+const passes = p => p == null || p >= 0.05;
+const checkOk = c => (c.ok != null ? c.ok : passes(c.p));  // a check with a rule of its own (the bracket) sets ok
+// The state of a check among the checks of its zone and spread: "pass"; "harmless", a failed test whose bracket check
+// (its excuse: the band for the filter, the standard errors for the errors) shows that it does not matter; or "fail".
+// The response can be read when no check is in the state "fail".
+// From step 6 on the open-loop failures (3 and 4) have an excuse too, the check "links": if the response does not
+// depend on the links left out, they are "limitation" (the model leaves a small link out, the page says so).
+const EXCUSE_KIND = { band: "harmless", se: "harmless", links: "limitation" };
+const checkState = (c, all) => (checkOk(c) ? "pass"
+  : c.excuse && all.some(x => x.id === c.excuse && checkOk(x)) ? EXCUSE_KIND[c.excuse] : "fail");
+const tfReadable = checks => checks.every(c => checkState(c, checks) !== "fail");
+const STATE_PILL = { pass: ["good", "passes"], harmless: ["warning", "fails · harmless"],
+  limitation: ["warning", "fails · limitation"], fail: ["critical", "fails"] };
+const statePill = state => el("span", { class: `decision ${STATE_PILL[state][0]}`, text: STATE_PILL[state][1] });
+// a candidate shape of stage 4: r, s, from step 4 on maybe the coefficient one day later, and from step 10 on maybe
+// the lead, one hour before the wind error (lead_1 in the code, ω₋₁ on the page)
+// (step 11 on: one or two hours of lead, ω₋₁ and ω₋₂)
+const shapeName = r => `r = ${r.r}, s = ${r.s}${r.day ? " + ω₂₄" : ""}${["", " + ω₋₁", " + ω₋₁, ω₋₂"][r.lead ?? 0]}`;
+// a parameter of stage 4 in short: omega_24 -> ω₂₄, lead_1 -> ω₋₁, lead_2 -> ω₋₂, gamma_lead_8 -> γ₋₈
+const paramShort = p => { const lead = p.match(/^(gamma_)?lead_(\d+)$/);
+  if (lead) return `${lead[1] ? "γ" : "ω"}₋${subText(lead[2])}`;
+  const [kind, k] = p.split("_");
+  return `${{ omega: "ω", delta: "δ", phi: "φ" }[kind] ?? kind}${k ? subText(k) : ""}`; };
+// the hours of lead of the chosen model of a zone and spread, in the step shown (0; 1 from step 10 on; 2 from step 11)
+const tfLeads = (z, s) => tfOf("estimates", z, s).filter(r => r.parameter.startsWith("lead_")).length;
+const tfHasLead = (z, s) => tfLeads(z, s) > 0;
+const tfPill = ok => el("span", { class: `decision ${ok ? "good" : "critical"}`, text: ok ? "passes" : "fails" });
+const SUB = "₀₁₂₃₄₅₆₇₈₉";
+const subText = n => String(n).split("").map(d => SUB[Number(d)]).join("");
+const tfLayout = (extra = {}) => ({ ...baseLayout(), hovermode: "closest", margin: { l: 60, r: 16, t: 10, b: 44 }, ...extra });
+const tfConfig = { ...PLOT_CONFIG, displayModeBar: false };
 
-function renderApplied() {
-  for (const img of document.querySelectorAll("#applied img[data-math]")) img.src = versioned(SITE.math[img.dataset.math]);
-  $("#applied-steps").replaceChildren(...stepChoice(APPLIED_PAGE));
-  if (!APPLIED.effects) { missing($("#applied-ident-chart"), "transfer_function"); return; }
-  if (!appliedState.pair) appliedState.pair = `${SITE.zones[0]}|x_id_bal_spread`;
-  renderAppliedCharts();
-  renderAppliedNoise();
-  renderAppliedCandidates();
-  renderAppliedChecksTable();
-  renderAppliedEstimates();
-  renderAppliedEffects();
-  renderAppliedVariance();
-  renderAppliedRobust();
-  renderAppliedCv();
-}
-
-// the three charts share one choice of zone and spread
-function renderAppliedCharts() {
-  for (const id of ["#applied-ident-pick", "#applied-checks-pick", "#applied-response-pick"]) {
-    $(id).replaceChildren(seg(apPairs().map(([z, s]) => [`${z}|${s}`, `${z} · ${shortName(s)}`]), appliedState.pair,
-      v => { appliedState.pair = v; renderAppliedCharts(); }, "Zone and spread"));
-  }
-  renderAppliedIdent();
-  renderAppliedChecks();
-  renderAppliedResponse();
-}
-
-// section 1: h_k read from the pre-whitened cross-correlation (eq. 8.69), with its band
-function renderAppliedIdent() {
-  const [z, s] = apSplit();
-  const rows = apOf("identification", z, s);
-  if (!rows.length) return;
-  const b = rows[0].band_h;
-  legend($("#applied-ident-legend"), [["h_k from the pre-whitened cross-correlation", varColor(s), "bar"],
-    ["±2/√N, in the units of h_k", token("--grid"), "bar"]]);
-  Plotly.react($("#applied-ident-chart"), [{ type: "bar", x: rows.map(r => r.k), y: rows.map(r => r.h),
-    marker: { color: varColor(s), opacity: rows.map(r => (Math.abs(r.h) > b ? 1 : 0.35)) },
-    hovertemplate: `h<sub>%{x}</sub> = %{y:.2f} ${PER_100}<extra></extra>` }],
-  { ...baseLayout(), shapes: [bandShape(b, -0.5, rows.length - 0.5)],
-    xaxis: { ...axisStyle("k: hours after the wind error"), dtick: 2, range: [-0.6, rows.length - 0.4], zeroline: false },
-    yaxis: { ...axisStyle(`h_k, ${PER_100}`), zeroline: true } }, { ...PLOT_CONFIG, displayModeBar: false });
-}
-
-// section 4: the residual autocorrelation (left) and the cross-correlation with the pre-whitened input (right)
-function renderAppliedChecks() {
-  const [z, s] = apSplit();
-  const rows = apOf("check_series", z, s);
-  const acf = rows.filter(r => r.kind === "acf"), ccf = rows.filter(r => r.kind === "ccf");
-  if (!acf.length) return;
-  const col = varColor(s), muted = token("--text-secondary");
-  legend($("#applied-checks-legend"), [["Correlation", col, "bar"], ["±2/√N (the book)", token("--grid"), "bar"],
-    ["±2 standard errors allowing for the extreme hours", muted, "dotted"]]);
-  const robust = (rs, xa, ya) => [1, -1].map(sign => ({ type: "scatter", mode: "lines", x: rs.map(r => r.k),
-    y: rs.map(r => sign * r.band_robust), line: { color: muted, width: 1.2, dash: "dot", shape: "hvh" }, xaxis: xa,
-    yaxis: ya, hoverinfo: "skip" }));
-  const title = (x, text) => ({ xref: "paper", yref: "paper", x, y: 1.02, xanchor: "left", yanchor: "bottom",
-    showarrow: false, text, font: { size: 12, color: token("--text-secondary") } });
-  const top = Math.max(0.06, ...rows.map(r => Math.max(Math.abs(r.r), r.band_robust))) * 1.15;
-  Plotly.react($("#applied-checks"), [
-    { type: "bar", x: acf.map(r => r.k), y: acf.map(r => r.r), marker: { color: col }, xaxis: "x", yaxis: "y",
-      hovertemplate: "lag %{x}: %{y:.3f}<extra>residual autocorrelation</extra>" },
-    ...robust(acf, "x", "y"),
-    { type: "bar", x: ccf.map(r => r.k), y: ccf.map(r => r.r), marker: { color: col }, xaxis: "x2", yaxis: "y2",
-      hovertemplate: "lag %{x}: %{y:.3f}<extra>residual and input</extra>" },
-    ...robust(ccf, "x2", "y2")],
-  { ...baseLayout(), margin: { ...baseLayout().margin, t: 30 }, bargap: 0.3,
-    shapes: [bandShape(acf[0].band, 0.5, 48.5, "x", "y"), bandShape(ccf[0].band, -48.5, 48.5, "x2", "y2"),
-      { type: "rect", xref: "x2", yref: "paper", x0: -48.5, x1: -0.5, y0: 0, y1: 1, fillcolor: token("--surface-2"),
-        opacity: 0.8, line: { width: 0 }, layer: "below" }],
-    annotations: [title(0, "Residual autocorrelation, lags 1 to 48"),
-      title(0.44, "Residuals and the pre-whitened wind error: left of 0 the residual comes first")],
-    xaxis: { ...axisStyle("Lag (hours)"), domain: [0, 0.38], dtick: 12, range: [0, 49], zeroline: false },
-    yaxis: { ...axisStyle("Correlation"), range: [-top, top], zeroline: true },
-    xaxis2: { ...axisStyle("Lag k (hours): the residual k hours after the wind innovation"), domain: [0.44, 1],
-      anchor: "y2", dtick: 12, range: [-49, 49], zeroline: false },
-    yaxis2: { ...axisStyle(""), anchor: "x2", range: [-top, top], zeroline: true } }, { ...PLOT_CONFIG, displayModeBar: false });
-}
-
-// section 5: h_k (left: pooled with its band, the segments and the Huber estimate) and the response to a wind
-// innovation, as the wind error then persists (right)
-function renderAppliedResponse() {
-  const [z, s] = apSplit();
-  const rows = apOf("response", z, s);
-  const of = m => rows.filter(r => r.model === m);
-  const sMax = apOf("effects", z, s)[0]?.s ?? 2;                     // the chosen s: h_k = 0 after it
-  const pooled = of("pooled").filter(r => r.k <= 4), innov = of("innovation"), huber = of("Huber").filter(r => r.k <= sMax);
-  if (!pooled.length) return;
-  const col = varColor(s), muted = token("--text-muted"), accent = token("--accent");
-  legend($("#applied-response-legend"), [["Pooled estimate, ±1.96 standard errors (one-week blocks)", col, "bar"],
-    ["Segments A, B and C", muted, "dot"], ["Huber estimate", accent, "ring"],
-    ["Response to a wind innovation of 100 MW, with its band", col, "line"]]);
-  const segTraces = ["A", "B", "C"].map((g, i) => {
-    const r = of(g).filter(x => x.k <= sMax);
-    return { type: "scatter", mode: "markers", x: r.map(x => x.k + (i - 1) * 0.22), y: r.map(x => x.h),
-      marker: { color: muted, size: 7, symbol: AP_SEGMENT_SYMBOL[g] }, xaxis: "x", yaxis: "y",
-      hovertemplate: `segment ${g}, k = ${"%{customdata}"}: %{y:.2f}<extra></extra>`, customdata: r.map(x => x.k) };
-  });
-  const lo = innov.map(r => r.h - 1.96 * r.se), hi = innov.map(r => r.h + 1.96 * r.se);
-  const title = (x, text) => ({ xref: "paper", yref: "paper", x, y: 1.02, xanchor: "left", yanchor: "bottom",
-    showarrow: false, text, font: { size: 12, color: token("--text-secondary") } });
-  Plotly.react($("#applied-response-chart"), [
-    { type: "bar", x: pooled.map(r => r.k), y: pooled.map(r => r.h), width: 0.5, marker: { color: col, opacity: 0.85 },
-      error_y: { type: "data", array: pooled.map(r => 1.96 * r.se), color: token("--text-primary"), thickness: 1.2, width: 4 },
-      xaxis: "x", yaxis: "y", hovertemplate: `h<sub>%{x}</sub> = %{y:.2f} ${PER_100}<extra>pooled</extra>` },
-    ...segTraces,
-    { type: "scatter", mode: "markers", x: huber.map(r => r.k), y: huber.map(r => r.h), xaxis: "x", yaxis: "y",
-      marker: { color: accent, size: 11, symbol: "diamond-open", line: { width: 2 } },
-      hovertemplate: `Huber, k = %{x}: %{y:.2f}<extra></extra>` },
-    { type: "scatter", mode: "lines", x: innov.map(r => r.k), y: hi, line: { width: 0 }, xaxis: "x2", yaxis: "y2", hoverinfo: "skip" },
-    { type: "scatter", mode: "lines", x: innov.map(r => r.k), y: lo, line: { width: 0 }, fill: "tonexty",
-      fillcolor: rgba(col.startsWith("#") ? col : "#888888", 0.18), xaxis: "x2", yaxis: "y2", hoverinfo: "skip" },
-    { type: "scatter", mode: "lines+markers", x: innov.map(r => r.k), y: innov.map(r => r.h), line: { color: col, width: 2 },
-      marker: { size: 5, color: col }, xaxis: "x2", yaxis: "y2",
-      customdata: innov.map(r => 100 * r.wind),
-      hovertemplate: `hour %{x}: %{y:.2f} EUR/MWh (wind error %{customdata:.0f} MW)<extra></extra>` }],
-  { ...baseLayout(), margin: { ...baseLayout().margin, t: 30 },
-    annotations: [title(0, "h_k: the response to the wind error of one hour"),
-      title(0.54, "The response to a wind innovation of 100 MW, as the wind error persists")],
-    xaxis: { ...axisStyle("k: hours after the wind error"), domain: [0, 0.46], dtick: 1, range: [-0.6, 4.6], zeroline: false },
-    yaxis: { ...axisStyle(PER_100), zeroline: true },
-    xaxis2: { ...axisStyle("Hours after the innovation"), domain: [0.54, 1], anchor: "y2", dtick: 2, range: [-0.3, 12.3],
-      zeroline: false },
-    yaxis2: { ...axisStyle("EUR/MWh"), anchor: "x2", zeroline: true } }, { ...PLOT_CONFIG, displayModeBar: false });
-}
-
-function apTable(headers, rows, lead = 2) {  // lead: the first columns, which hold text (zone, spread, ...)
+function tfTable(headers, rows, lead = 2) {  // lead: the first columns, which hold text (zone, spread, ...)
   const t = table(headers, rows);
   t.classList.add("num-table", `lead-${lead}`);
   return t;
 }
 
-// section 2: the noise model of each segment
-function renderAppliedNoise() {
-  $("#applied-noise-table").replaceChildren(apTable(["Zone", "Spread", "Segment A", "Segment B", "Segment C"],
-    apPairs().map(([z, s]) => {
-      const r = apOf("noise", z, s);
-      return [z, shortName(s), ...["A", "B", "C"].map(g => r.find(x => x.segment === g)?.noise || "–")];
-    }), 5));
+// the checks of one zone and spread in the step shown, in the order of the stages
+function tfChecks(z, s) {
+  const lowest = rows => (rows.length ? Math.min(...rows.map(r => r.p_value)) : null);
+  const tests = tfOf("checks", z, s), shape = tfOf("shape", z, s)[0];
+  // The brackets of Theorem 9.6 say whether a failed whiteness test matters. A band or a standard error is too small by
+  // the factor √bracket, so a bracket below 1.05 leaves it at most 2.5 % too small; below 1 it is a little too large,
+  // which is on the safe side. The band: the bracket after the filter (stage 2). The standard errors: the largest
+  // bracket of the response coefficients (stage 4, from step 5 on).
+  const BRACKET_OK = 1.05;
+  const bracket = shape?.bracket_after;
+  const seRows = tfOf("estimates", z, s).filter(r => r.bracket != null);
+  const seWorst = seRows.length ? seRows.reduce((a, r) => (r.bracket > a.bracket ? r : a)) : null;
+  // step 15 on (code 14): the cross-correlation tests of stages 2 and 5 with the yardstick of the bootstrap
+  // (tf_bootstrap.py, question 4): the p-value from draws of the chosen model, and the links from the bootstrap band
+  // of each lag, each coefficient's move measured in its bootstrap standard error
+  const cross = tfOf("boot_cross", z, s), bootLinks = tfOf("boot_links", z, s);
+  const crossP = (name, p) => cross.find(r => r.test === name)?.p_bootstrap ?? p;
+  const yardstick = cross.length ? ", p from the bootstrap" : "";
+  // step 6 on: how far the response coefficients move when the links are added (stage 4, sensitivity.csv; from step
+  // 15 on the links outside the bootstrap band, tf_bootstrap links.csv)
+  const linkRows = bootLinks.length ? bootLinks : tfOf("sensitivity", z, s).filter(r => r.version === "links");
+  const moved = linkRows.filter(r => r.change_in_se != null);
+  const movedMost = moved.length ? moved.reduce((a, r) => (Math.abs(r.change_in_se) > Math.abs(a.change_in_se) ? r : a)) : null;
+  // the lags of the links added (gamma_lead_n: k = -n; gamma_n: k = n), for the text of the check
+  const linkLags = linkRows.filter(r => r.change_in_se == null)
+    .map(r => (r.parameter.startsWith("gamma_lead_") ? -Number(r.parameter.slice(11)) : Number(r.parameter.slice(6))))
+    .sort((a, b) => a - b).map(k => (k < 0 ? `−${-k}` : String(k)));
+  // step 13 on: the standard errors of the block wild bootstrap (tf_bootstrap.py), which keep the size of every hour's
+  // error (failure 5); the check is that its draws converged, the result how much larger they are than the model's
+  const boot = tfOf("boot_coefficients", z, s);
+  const bootWorst = boot.length ? boot.reduce((a, r) => (r.ratio > a.ratio ? r : a)) : null;
+  // step 10 on: where the model has the lead (ω₋₁, the response one hour before the wind error), the spread is
+  // allowed to move one hour first; the tests before the wind error then ask about anything earlier than that
+  const lead = tfLeads(z, s);
+  return [
+    { stage: 1, id: "filter", name: "The filter leaves white noise", test: "Ljung–Box test of αₜ, m = 24, 48 and 168",
+      p: lowest(tfOf("whiteness", z)), excuse: "band" },
+    lead === 2 ? { stage: 2, id: "first", name: "The spread does not move first, beyond the lead in the model",
+      test: `Q at the lags k = −24 to −3 (k = −1 and −2 are the lead)${yardstick}`,
+      p: crossP("stage 2, before", shape?.p_negative_beyond_2), excuse: "links" }
+      : lead === 1 ? { stage: 2, id: "first", name: "The spread does not move first, beyond the lead in the model",
+        test: `Q at the lags k = −24 to −2 (k = −1 is the lead)${yardstick}`,
+        p: crossP("stage 2, before", shape?.p_negative_beyond), excuse: "links" }
+        : { stage: 2, id: "first", name: "The spread does not move first", test: `Q at the lags k = −24 to −1${yardstick}`,
+          p: crossP("stage 2, before", shape?.p_negative), excuse: "links" },
+    ...(bracket == null ? [] : [{ stage: 2, id: "band", name: "The band ±2/√N is right",
+      test: "the bracket of Theorem 9.6 after the filter, right if below 1.05", ok: bracket < BRACKET_OK,
+      result: `${num(bracket)} (${num(shape.bracket_before)} before the filter)` }]),
+    { stage: 5, id: "white", name: "The prediction errors are white", test: "Ljung–Box test of εₜ, m = 24, 48 and 168",
+      p: lowest(tests.filter(r => r.test === "whiteness")), excuse: "se" },
+    ...(seWorst == null ? [] : [{ stage: 5, id: "se", name: "The standard errors are right",
+      test: "the bracket of Theorem 9.6 for each response coefficient and εₜ, right if below 1.05",
+      ok: seWorst.bracket < BRACKET_OK, result: `largest ${num(seWorst.bracket)} (${paramShort(seWorst.parameter)})` }]),
+    ...(bootWorst == null ? [] : [{ stage: 5, id: "sizes", name: "The standard errors allow for errors of very different sizes",
+      test: `block wild bootstrap, ${intText(bootWorst.draws)} draws, whole weeks of errors with random signs; right if every draw converged`,
+      ok: bootWorst.failed === 0,
+      result: `the bootstrap standard errors are up to ${num(bootWorst.ratio)} times the model's (${paramShort(bootWorst.parameter)})` }]),
+    { stage: 5, id: "after", name: "The errors are unrelated to the wind error after it", test: `Q₊, k = 0 to 24${yardstick}`,
+      p: crossP("stage 5, after", tests.find(r => r.test === "input, k = 0..24")?.p_value), excuse: "links" },
+    { stage: 5, id: "before", name: "The errors are unrelated to the wind error before it",
+      test: (lead === 2 ? "Q₋, k = −24 to −1, 22 df (ω₋₁ and ω₋₂ are estimated at k = −1 and −2)"
+        : lead ? "Q₋, k = −24 to −1, 23 df (ω₋₁ is estimated at k = −1)" : "Q₋, k = −24 to −1") + yardstick,
+      p: crossP("stage 5, before", tests.find(r => r.test === "input, k = -24..-1")?.p_value), excuse: "links" },
+    // the links check is shown in the block of the open loop while that block is on the page (steps 6 to 9), in the
+    // block of stage 5 after it
+    ...(movedMost == null ? [] : [{ stage: 5, block: TF_ANALYSES.includes(tfState.step) ? "loop" : undefined, id: "links",
+      name: "The response does not depend on the links left out",
+      test: bootLinks.length
+        ? "each response coefficient with the links outside the bootstrap band added, right if it moves by less than "
+          + "one bootstrap standard error"
+        : "each response coefficient with the links added, right if it moves by less than one standard error",
+      ok: Math.abs(movedMost.change_in_se) < 1,
+      result: `links at k = ${linkLags.join(", ") || "none"}: largest ${num(Math.abs(movedMost.change_in_se), 1)} `
+        + `${bootLinks.length ? "bootstrap " : ""}standard errors (${paramShort(movedMost.parameter)})` }]),
+  ];
+}
+// what a check means when it passes, when it fails, and the failure of the conclusion that holds the fix
+const CHECK_TEXT = {
+  filter: ["αₜ has no memory left, so the band of stage 2 can be used.",
+    "αₜ still has some memory. Whether it makes the band of stage 2 too narrow is checked there, with the bracket of "
+      + "Theorem 9.6.", 1],
+  first: ["No sign that the spread moves before the wind error.",
+    "The spread moves before the wind error, against the open loop the model assumes.", 4],
+  band: ["What αₜ still remembers does not widen the band: the lags read in this stage are judged with the right band.",
+    "αₜ and βₜ still remember the same lags, so the band is too narrow: the true band is √bracket times as wide.", 1],
+  white: ["The model has caught the memory of the spread.",
+    "Memory is left in the errors, so the standard errors and the F-test may be too small. From step 6 on, whether "
+      + "they are is checked below, with the bracket of Theorem 9.6.", 2],
+  se: ["The memory left in εₜ does not make the standard errors of the response too small, so they, and the F-test on "
+      + "the same coefficients, can be used.",
+    "The memory left in εₜ makes the standard errors too small: they must be widened by √bracket.", 2],
+  sizes: ["The bootstrap keeps the size of every hour's error, extreme or not, and the extreme weeks together. From this "
+      + "step on, the standard errors, the bands and the p-values of the F-tests are the bootstrap's.",
+    "Some draws of the bootstrap did not converge, so its standard errors are less certain.", 5],
+  links: ["With the links added, the response hardly moves: the model leaves them out without changing what it reads.",
+    "With the links added, the response moves by more than its standard error: what the model reads depends on the "
+      + "links it leaves out.", 4],
+  after: ["The wind error explains nothing more after the hours of the response: the shape is right.",
+    "The wind error still explains part of the errors: the shape of the response misses something.", 3],
+  before: ["The errors do not move before the wind error: the open loop holds.",
+    "The errors move before the wind error: the open loop does not hold.", 4],
+};
+
+function renderNewModel() {
+  for (const img of document.querySelectorAll("#newmodel img[data-math]")) img.src = versioned(SITE.math[img.dataset.math]);
+  drawTfGoal();
+  if (!TF.effects) { missing($("#newmodel-status-table"), "tf_step_1 to tf_step_6"); return; }
+  // the step switch of the model; the latest step first
+  const steps = tfSteps();
+  if (!steps.includes(tfState.step)) tfState.step = steps.at(-1);
+  $("#newmodel-steps").replaceChildren(el("span", { class: "filters-label", text: "Step" }),
+    seg(steps.map(s => [String(s), `Step ${s + 1}`]), String(tfState.step),
+      value => { tfState.step = Number(value); renderNewModel(); }, "Step"));
+  // what belongs to one step only ([data-tf-step]) is shown for that step; the step log marks the step shown
+  // data-tf-step names one step ("1"), several ("2 3"), a step and all after it ("1+"), or a range ("6-9")
+  const shown = value => (value.endsWith("+") ? tfState.step >= Number(value.slice(0, -1))
+    : value.includes("-") ? (([a, b]) => tfState.step >= a && tfState.step <= b)(value.split("-").map(Number))
+      : value.split(" ").map(Number).includes(tfState.step));
+  for (const node of document.querySelectorAll("#newmodel [data-tf-step]")) node.hidden = !shown(node.dataset.tfStep);
+  for (const card of document.querySelectorAll("#newmodel [data-log-step]")) {
+    card.classList.toggle("current", Number(card.dataset.logStep) === tfState.step);
+  }
+  renderTfTree(steps);
+  drawTfRoute();
+  if (!tfState.pair) tfState.pair = `${SITE.zones[0]}|x_id_bal_spread`;
+  setupTfReferences();
+  renderTfStatus();
+  renderTfExample();
+  renderTfMeansTable();
+  renderTfFilterTable();
+  renderTfShapeTable();
+  renderTfNoiseTable();
+  renderTfCandidates();
+  renderTfEstimates();
+  renderTfChecksTable();
+  renderTfLinkTable();
+  renderTfSensitivityTable();
+  renderTfSplitChart();
+  renderTfSplitTable();
+  renderTfQuarterTable();
+  renderTfQuarterResolution();
+  renderTfSegmentTable();
+  renderTfSegmentTests();
+  renderTfSegmentEstimates();
+  renderTfBootSegments();
+  renderTfBootCross();
+  renderTfTypical();
+  renderTfEffects();
+  renderTfCrossval();
 }
 
-// section 3: the candidates b = 0, r, s, compared by BIC summed over the segments
-function renderAppliedCandidates() {
-  const cands = (APPLIED.candidates || []).filter(r => r.zone === SITE.zones[0] && r.spread === LOOP_SPREADS[0]);
-  const rows = cands.map(c => [`r = ${c.r}, s = ${c.s}`, ...apPairs().map(([z, s]) => {
-    const x = (APPLIED.candidates || []).find(r => r.zone === z && r.spread === s && r.r === c.r && r.s === c.s);
-    return x.chosen ? el("b", { text: "0 (chosen)" }) : `+${x.delta_bic.toFixed(1)}`;
+// the steps as a git graph, oldest first: the steps that change the model on the main line, the steps that add an
+// analysis on a branch from the step before them (the model stays as it is), the branch joining the main line again
+// at the next step that changes the model (or at the next fix, planned, if there is none yet). Name and state of each
+// step come from its card in the step log below ([data-log-step]: its title and state pill); a row switches to its
+// step
+const TF_ANALYSES = [6, 7, 8, 9];  // the steps that add an analysis (code numbering); the others change the model
+const TF_NEXT = ["Next", "the model with two inputs, the revision and the rest"];
+
+function renderTfTree(steps) {
+  const H = 34, mid = H / 2, MAIN = 14, BRANCH = 38, lane = { main: "var(--accent)", branch: "var(--series-4)" };
+  const path = (d, color, dash) => svg("path", { d, class: `tree-line${dash ? " dash" : ""}`, style: `stroke:${color}` });
+  const down = (x, y1, y2, color, dash = false) => path(`M${x},${y1} V${y2}`, color, dash);
+  const bend = (x1, y1, x2, y2, color, dash = false) =>
+    path(`M${x1},${y1} C${x1},${(y1 + y2) / 2} ${x2},${(y1 + y2) / 2} ${x2},${y2}`, color, dash);
+  const graph = (...kids) => svg("svg", { viewBox: `0 0 52 ${H}`, "aria-hidden": "true" }, ...kids);
+  const head = s => document.querySelector(`#newmodel [data-log-step="${s}"] .version-head`);
+  const analyses = steps.filter(s => TF_ANALYSES.includes(s));
+  const fork = analyses.length ? Math.max(...steps.filter(s => s < analyses[0])) : null;   // the branch starts here
+  const merge = analyses.length ? steps.find(s => s > analyses.at(-1) && !TF_ANALYSES.includes(s)) : undefined;
+  const rows = steps.map((s, i) => {
+    const onBranch = analyses.includes(s), current = s === tfState.step, color = onBranch ? lane.branch : lane.main;
+    const [name, ...what] = (head(s)?.querySelector("b")?.textContent || `Step ${s + 1}`).split(" · ");
+    return el("li", {}, el("button", { type: "button", class: `tree-row${current ? " current" : ""}`,
+      "aria-pressed": String(current), onclick: () => { tfState.step = s; renderNewModel(); } },
+      graph(down(MAIN, i ? 0 : mid, H, lane.main), onBranch ? down(BRANCH, 0, H, lane.branch) : null,
+        s === fork ? bend(MAIN, mid, BRANCH, H, lane.branch) : null,
+        s === merge ? bend(BRANCH, 0, MAIN, mid, lane.branch) : null,
+        svg("circle", { cx: onBranch ? BRANCH : MAIN, cy: mid, r: current ? 7.5 : 6, class: "tree-dot", style: `fill:${color}` })),
+      el("span", { class: "tree-label" }, el("b", { text: name }), what.length ? ` · ${what.join(" · ")}` : ""),
+      head(s)?.querySelector(".decision")?.cloneNode(true) ?? null));
+  });
+  rows.push(el("li", {}, el("div", { class: "tree-row planned" },
+    graph(down(MAIN, 0, mid, lane.main, true), analyses.length && merge === undefined ? bend(BRANCH, 0, MAIN, mid, lane.branch, true) : null,
+      svg("circle", { cx: MAIN, cy: mid, r: 6, class: "tree-dot planned", style: `stroke:${lane.main}` })),
+    el("span", { class: "tree-label" }, el("b", { text: TF_NEXT[0] }), ` · ${TF_NEXT[1]}`),
+    el("span", { class: "decision neutral", text: "planned" }))));
+  $("#newmodel-tree").replaceChildren(...rows);
+  legend($("#newmodel-tree-legend"), [["Changes the model", lane.main, "dot"],
+    ["Adds an analysis, the model stays", lane.branch, "dot"], ["Planned", lane.main, "ring"]]);
+}
+
+// the goal: the spread = the response to the wind error + everything else
+function drawTfGoal() {
+  const wind = varColor(LOOP_WIND), spread = varColor("x_id_bal_spread"), accent = token("--accent");
+  svgFigure("#newmodel-goal-diagram", 900, 150, "The spread is the response to the wind error plus everything else",
+    clBox(30, 62, 190, 56, [["Wind forecast error", "cl-name"], [[["X", "t"]], "cl-sym"]], { color: wind }),
+    svgArrow(220, 90, 298, 90),
+    clBox(300, 62, 250, 56, [["The response: what we want", "cl-name"], [[["h", "0"], [", h", "1"], [", h", "2"], [", …", ""]], "cl-sym"]],
+      { color: accent }),
+    svgArrow(550, 90, 628, 90),
+    clSum(642, 90),
+    clBox(560, 6, 165, 34, [[[["N", "t"], [": everything else", ""]], "cl-name"]], { plain: true }),
+    svgArrow(642, 40, 642, 75),
+    svgArrow(655, 90, 718, 90),
+    clBox(720, 62, 160, 56, [["Spread", "cl-name"], [[["Y", "t"]], "cl-sym"]], { color: spread }),
+    svg("text", { class: "cl-note mid", x: 425, y: 140, text: "measured step by step on this page" }));
+}
+
+// the route: the six stages, what goes in and comes out, and the way back when a check fails; in a step with the hour
+// and month means, their box comes first
+function drawTfRoute() {
+  const means = tfHasMeans();
+  const steps = [...(means ? [["Calendar means", "in: the series", "out: Xₜ, Yₜ"]] : []),
+    ["1 Pre-whitening", "in: Xₜ", "out: αₜ"], ["2 Identification", "in: αₜ, Yₜ", "out: b, s"],
+    ["3 Noise model", "in: Yₜ, Xₜ, b, s", "out: φ(B)"], ["4 Estimation", "in: b, φ(B)", "out: ω, δ, εₜ"],
+    ["5 Model checking", "in: εₜ, αₜ", "out: pass or fail"], ["6 The response", "in: ω, δ", "out: hₖ, H(1)"]];
+  const o = means ? 1 : 0;  // the position of stage 1
+  const phases = [["Prepare", 0, o], ["Identify", o + 1, o + 2], ["Estimate", o + 3, o + 3], ["Check", o + 4, o + 4],
+    ["Answer", o + 5, o + 5]];
+  // the gap before stage 6 is wider, for the word "passes"
+  const last = steps.length - 1, W = means ? 120 : 126, G = means ? 20 : 22;
+  const x = i => 14 + i * (W + G) + (i === last ? 44 : 0), mid = i => x(i) + W / 2;
+  const fb = token("--series-4");
+  svgFigure("#newmodel-route-diagram", means ? 1040 : 930, 200, "The six stages of the estimation, and the way back when a check fails",
+    ...phases.flatMap(([name, a, b]) => [svg("text", { class: "cl-title", x: (x(a) + x(b) + W) / 2, y: 18,
+      "text-anchor": "middle", text: name }), svg("path", { class: "cl-link", d: `M${x(a)},28 H${x(b) + W}` })]),
+    ...steps.flatMap(([name, input, output], i) => [
+      clBox(x(i), 40, W, 78, [[name, "cl-name"], [input, ""], [output, ""]], i === last ? { color: token("--accent") } : { plain: true }),
+      i < last ? svgArrow(x(i) + W, 79, x(i + 1) - 2, 79) : null]),
+    svg("text", { class: "cl-note mid", x: (x(last - 1) + W + x(last)) / 2, y: 70, text: "passes" }),
+    svgPathArrow([[mid(last - 1), 118], [mid(last - 1), 158], [mid(0), 158], [mid(0), 120]], "feedback", fb),
+    svg("text", { class: "cl-note mid", x: (mid(0) + mid(last - 1)) / 2, y: 178,
+      text: "a check fails: a new step with a fix, through all the stages again" }));
+}
+
+// the status board: every check, for every zone and spread
+function renderTfStatus() {
+  const pairs = tfPairs(), names = tfChecks(...pairs[0]);
+  // step 10 on the check "first" asks, where a model has the lead, about the lags before it (the row says so)
+  const anyLead = pairs.some(([z, s]) => tfHasLead(z, s));
+  const rowName = c => (c.id === "first" && anyLead ? "The spread does not move first (beyond ω₋₁ where the model has it)"
+    : c.name);
+  const rows = names.map((c, i) => [String(c.stage), rowName(c), ...pairs.map(([z, s]) => {
+    const checks = tfChecks(z, s);
+    return statePill(checkState(checks[i], checks));
   })]);
-  $("#applied-candidates").replaceChildren(apTable(["Candidate (b = 0)", ...apPairs().map(([z, s]) => `${z} · ${shortName(s)}`)], rows, 1),
-    el("p", { class: "note", text: "BIC summed over the three segments, minus that of the chosen candidate: a positive "
-      + "number means a worse candidate. Each candidate is estimated by the prediction error method with the noise "
-      + "models of section 2." }));
+  rows.push(["6", "The response can be read", ...pairs.map(([z, s]) => {
+    const all = tfReadable(tfChecks(z, s));
+    return el("span", { class: `decision ${all ? "good" : "critical"}`, text: all ? "yes" : "not yet" });
+  })]);
+  // step 16 on (code 15): does the effect hold on hours not used for estimation (stage 6, section 7)? Yes if the
+  // wind error lowers the prediction errors of the hours left out, pooled over the four groups of days. It is not a
+  // check of the model, so it does not decide whether the response can be read
+  if (tfMine("crossval").length) rows.push(["6", "The effect holds on hours not used for estimation", ...pairs.map(([z, s]) => {
+    const all = tfOf("crossval", z, s).find(r => r.fold === "all"), ok = all != null && all.fall > 0;
+    return el("span", { class: `decision ${ok ? "good" : "critical"}`, text: ok ? "yes" : "no" });
+  })]);
+  $("#newmodel-status-table").replaceChildren(tfTable(["Stage", "Check", ...pairs.map(([z, s]) => `${z} · ${shortName(s)}`)],
+    rows, 2));
 }
 
-// section 4: the tests of the residuals, as the book computes them and allowing for the extreme hours
-function renderAppliedChecksTable() {
-  const both = (r, key) => `${pText(r[`${key}_p`])} / ${pText(r[`${key}_robust_p`])}`;
-  const rows = apPairs().map(([z, s]) => {
-    const r = apOf("checks", z, s).find(x => x.segment === "pooled");
-    const pos = apOf("checks", z, s).find(x => x.segment === "pooled, price above zero");
-    return [z, shortName(s), both(r, "q48"), both(r, "q168"), both(r, "qx_pos"), both(r, "qx_neg"),
-      `${signed3(r.r_minus1)} (${r.se_minus1.toFixed(3)})`, pos ? pText(pos.qx_neg_robust_p) : "–"];
+// the example: the choice above each chart, and everything that follows it
+function renderTfExample() {
+  for (const box of document.querySelectorAll("#newmodel .tf-pick")) {
+    box.replaceChildren(el("span", { class: "filters-label", text: "Example" }),
+      seg(tfPairs().map(([z, s]) => [`${z}|${s}`, `${z} · ${shortName(s)}`]), tfState.pair,
+        v => { tfState.pair = v; renderTfExample(); }, "Example"));
+  }
+  renderTfMeans();
+  renderTfWeek();
+  renderTfFilterAcf();
+  renderTfCcf();
+  renderTfNoiseAcf();
+  renderTfBic();
+  renderTfChecks();
+  renderTfLinkChart();
+  renderTfQuarterChart();
+  renderTfSegmentChart();
+  renderTfResponse();
+  renderTfCheckBlocks();
+}
+
+// the marks on a correlation chart: bars outside the band in red, their count against chance, the two largest labelled
+function bandMarks(rows, band, { unit = " h", count = true } = {}) {
+  const outside = rows.filter(r => Math.abs(r.r) > band);
+  const top = [...outside].sort((a, b) => Math.abs(b.r) - Math.abs(a.r)).slice(0, 2);
+  return {
+    colors: rows.map(r => (Math.abs(r.r) > band ? token("--critical") : token("--text-muted"))),
+    notes: [...(count ? [{ xref: "paper", yref: "paper", x: 1, y: 1, xanchor: "right", yanchor: "top", showarrow: false,
+      text: `${outside.length} of ${rows.length} outside the band · about ${Math.round(0.05 * rows.length)} by chance`,
+      font: { size: 11, color: token("--text-secondary") }, bgcolor: token("--surface-1") }] : []),
+    ...top.map(r => ({ x: r.k, y: r.r, text: `${num(r.k, 0)}${unit}`, showarrow: true, arrowhead: 0, ax: 0, ay: r.r > 0 ? -16 : 16,
+      font: { size: 11, color: token("--critical") }, arrowcolor: token("--critical") }))],
+  };
+}
+
+// the hour and month means (step 1 on): the average wind error at each hour of the day and in each month, for the zone of the example
+function renderTfMeans() {
+  const [z] = tfPair(), rows = tfOf("means", z), wind = varColor(LOOP_WIND);
+  if (!rows.length) return;
+  const hours = rows.filter(r => r.calendar === "fe_hour"), months = rows.filter(r => r.calendar === "fe_month_of_sample");
+  const monthOf = m => MONTHS[Number(m.slice(5, 7)) - 1];   // "2025-03" -> "Mar"
+  const names = months.map(r => `${monthOf(r.month)} ${r.month.slice(0, 4)}`);
+  const y = { ...axisStyle("MW, forecast minus actual"), zeroline: true };
+  const bars = (x, values, hover) => [{ type: "bar", x, y: values, marker: { color: wind }, hovertemplate: hover }];
+  legend($("#newmodel-means-hour-legend"), [[`Average at each hour, ${z}`, wind, "bar"]]);
+  legend($("#newmodel-means-month-legend"), [[`Average in each month, ${z}`, wind, "bar"]]);
+  Plotly.react($("#newmodel-means-hour"), bars(hours.map(r => r.value), hours.map(r => r.mean),
+    `${z}, %{x}:00: %{y:,.0f} MW<extra></extra>`),
+  tfLayout({ showlegend: false, bargap: 0.2, yaxis: y,
+    xaxis: { ...axisStyle("Hour of the day, Copenhagen time"), dtick: 3, range: [-0.6, 23.6], zeroline: false } }), tfConfig);
+  Plotly.react($("#newmodel-means-month"), bars(names, months.map(r => r.mean), `${z}, %{x}: %{y:,.0f} MW<extra></extra>`),
+  tfLayout({ showlegend: false, bargap: 0.2, yaxis: y, margin: { l: 60, r: 16, t: 10, b: 54 },
+    // the year is written under the first month and under January
+    xaxis: { ...axisStyle(""), type: "category", tickvals: names,
+      ticktext: months.map((r, i) => (i === 0 || r.month.endsWith("-01") ? `${monthOf(r.month)}<br>${r.month.slice(0, 4)}`
+        : monthOf(r.month))) } }), tfConfig);
+}
+
+// stage 1: one week of the wind error X_t and of its new part alpha_t, hour by hour; in a step with the hour and
+// month means also the wind error as it is (dotted)
+function renderTfWeek() {
+  const [z] = tfPair(), rows = tfOf("week", z), means = tfHasMeans();
+  if (!rows.length) return;
+  const x = rows.map((_, i) => i), wind = varColor(LOOP_WIND), ink = token("--text-primary");
+  legend($("#newmodel-week-legend"), means
+    ? [[`Wind forecast error as it is, ${z}`, wind, "dashed"], ["After its hour and month means, Xₜ", wind],
+      ["Its new part αₜ, after the filter", ink]]
+    : [[`Wind forecast error Xₜ, ${z}`, wind], ["Its new part αₜ, after the filter", ink]]);
+  Plotly.react($("#newmodel-week"), [
+    ...(means ? [{ type: "scatter", mode: "lines", x, y: rows.map(r => r.raw), line: { color: wind, width: 1.2, dash: "dot" },
+      hovertemplate: "as it is = %{y:,.0f} MW<extra></extra>" }] : []),
+    { type: "scatter", mode: "lines", x, y: rows.map(r => r.wind), line: { color: wind, width: 2 },
+      hovertemplate: "Xₜ = %{y:,.0f} MW<extra></extra>" },
+    { type: "scatter", mode: "lines", x, y: rows.map(r => r.alpha), line: { color: ink, width: 1.4 },
+      hovertemplate: "αₜ = %{y:,.0f} MW<extra></extra>" }],
+  tfLayout({ hovermode: "x unified", showlegend: false,
+    xaxis: { ...axisStyle("6 to 12 October 2025"), tickvals: [0, 24, 48, 72, 96, 120, 144],
+      ticktext: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], range: [0, x.length - 1] },
+    yaxis: { ...axisStyle("MW"), zeroline: true } }), tfConfig);
+}
+
+// stage 1: the autocorrelation of the wind error (line) and of alpha_t (bars), lags 1 to 168, with the band
+function renderTfFilterAcf() {
+  const [z] = tfPair(), rows = tfOf("filter_acf", z);
+  const wind = rows.filter(r => r.series === "wind"), alpha = rows.filter(r => r.series === "alpha");
+  if (!alpha.length) return;
+  const marks = bandMarks(alpha, alpha[0].band);
+  legend($("#newmodel-filter-acf-legend"), [[`Xₜ, the wind error${tfHasMeans() ? " after its means" : ""}`,
+    varColor(LOOP_WIND), "line"],
+    ["αₜ, inside the band", token("--text-muted"), "bar"], ["αₜ, outside the band", token("--critical"), "bar"],
+    ["±2/√N", token("--grid"), "bar"]]);
+  Plotly.react($("#newmodel-filter-acf"), [
+    { type: "bar", x: alpha.map(r => r.k), y: alpha.map(r => r.r), marker: { color: marks.colors },
+      hovertemplate: "lag %{x}: %{y:.3f}<extra>αₜ</extra>" },
+    { type: "scatter", mode: "lines", x: wind.map(r => r.k), y: wind.map(r => r.r), line: { color: varColor(LOOP_WIND), width: 2 },
+      hovertemplate: "lag %{x}: %{y:.3f}<extra>wind error</extra>" }],
+  tfLayout({ showlegend: false, bargap: 0.2, shapes: [bandShape(alpha[0].band, 0.5, 168.5)], annotations: marks.notes,
+    xaxis: { ...axisStyle("Lag (hours)"), dtick: 24, range: [0, 169], zeroline: false },
+    yaxis: { ...axisStyle("Autocorrelation"), zeroline: true } }), tfConfig);
+}
+
+// stage 2: the pre-whitened cross-correlation, k = -48..48; the lags read as the response in the spread's colour, bars
+// before the wind error outside the band in red
+function renderTfCcf() {
+  const [z, s] = tfPair(), rows = tfOf("ccf", z, s), shape = tfOf("shape", z, s)[0];
+  if (!rows.length) return;
+  const band = rows[0].band, col = varColor(s);
+  const read = k => shape && shape.b != null && k >= shape.b && k <= shape.b + shape.s;
+  const colorOf = r => (read(r.k) ? col : Math.abs(r.r) <= band ? token("--axis")
+    : r.k < 0 ? token("--critical") : token("--text-secondary"));
+  const before = rows.filter(r => r.k < 0), outBefore = before.filter(r => Math.abs(r.r) > band).length;
+  legend($("#newmodel-ccf-legend"), [["Read as the response (b to b + s)", col, "bar"],
+    ["Outside the band before the wind error", token("--critical"), "bar"],
+    ["Outside the band after it, not read (after hour 5)", token("--text-secondary"), "bar"],
+    ["Inside the band", token("--axis"), "bar"], ["±2/√N", token("--grid"), "bar"]]);
+  const note = (x, text) => ({ xref: "x", yref: "paper", x, y: 1, yanchor: "top", showarrow: false, text,
+    font: { size: 11, color: token("--text-secondary") } });
+  Plotly.react($("#newmodel-ccf"), [{ type: "bar", x: rows.map(r => r.k), y: rows.map(r => r.r),
+    marker: { color: rows.map(colorOf) }, hovertemplate: "k = %{x}: %{y:.3f}<extra></extra>" }],
+  tfLayout({ showlegend: false, bargap: 0.25,
+    shapes: [bandShape(band, -48.5, 48.5), { type: "rect", xref: "x", yref: "paper", x0: -48.5, x1: -0.5, y0: 0,
+      y1: 1, fillcolor: token("--surface-2"), opacity: 0.8, line: { width: 0 }, layer: "below" }],
+    annotations: [note(-24, `before the wind error: ${outBefore} of ${before.length} outside · about ${Math.round(0.05 * before.length)} by chance`),
+      note(24, shape?.b == null ? "after the wind error: no response read" : `after: read as the response, b = ${shape.b}, s = ${shape.s}`)],
+    xaxis: { ...axisStyle("Lag k (hours): the spread k hours after the new part of the wind error"), dtick: 12,
+      range: [-49, 49], zeroline: false },
+    yaxis: { ...axisStyle("Cross-correlation"), zeroline: true } }), tfConfig);
+}
+
+// stage 3: the autocorrelation of N_t (line) and of what the noise model leaves, eps_t (bars)
+function renderTfNoiseAcf() {
+  const [z, s] = tfPair(), rows = tfOf("noise_acf", z, s);
+  const noise = rows.filter(r => r.series === "noise"), eps = rows.filter(r => r.series === "eps");
+  if (!eps.length) return;
+  const marks = bandMarks(eps, eps[0].band);
+  legend($("#newmodel-noise-legend"), [[`Nₜ: the ${shortName(s)} spread without the wind error`, varColor(s), "line"],
+    ["εₜ, inside the band", token("--text-muted"), "bar"], ["εₜ, outside the band", token("--critical"), "bar"],
+    ["±2/√N", token("--grid"), "bar"]]);
+  Plotly.react($("#newmodel-noise-acf"), [
+    { type: "bar", x: eps.map(r => r.k), y: eps.map(r => r.r), marker: { color: marks.colors },
+      hovertemplate: "lag %{x}: %{y:.3f}<extra>εₜ</extra>" },
+    { type: "scatter", mode: "lines", x: noise.map(r => r.k), y: noise.map(r => r.r), line: { color: varColor(s), width: 2 },
+      hovertemplate: "lag %{x}: %{y:.3f}<extra>Nₜ</extra>" }],
+  tfLayout({ showlegend: false, bargap: 0.2, shapes: [bandShape(eps[0].band, 0.5, 168.5)], annotations: marks.notes,
+    xaxis: { ...axisStyle("Lag (hours)"), dtick: 24, range: [0, 169], zeroline: false },
+    yaxis: { ...axisStyle("Autocorrelation"), zeroline: true } }), tfConfig);
+}
+
+// stage 4: BIC of the eight shapes minus the lowest; the chosen one (0) in the accent colour
+function renderTfBic() {
+  const [z, s] = tfPair(), rows = tfOf("candidates", z, s);
+  if (!rows.length) return;
+  const best = Math.min(...rows.map(r => r.bic)), accent = token("--accent");
+  Plotly.react($("#newmodel-bic"), [{ type: "bar", x: rows.map(shapeName), y: rows.map(r => r.bic - best),
+    marker: { color: rows.map(r => (r.chosen ? accent : token("--axis"))) },
+    text: rows.map(r => (r.chosen ? "chosen" : (r.bic - best).toFixed(1))), textposition: "outside", cliponaxis: false,
+    textfont: { size: 11, color: token("--text-secondary") }, hovertemplate: "%{x}: +%{y:.1f}<extra></extra>" }],
+  tfLayout({ showlegend: false, bargap: 0.35, margin: { l: 60, r: 120, t: 24, b: 44 },
+    shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: 10, y1: 10, line: { color: token("--text-muted"), width: 1, dash: "dot" } }],
+    annotations: [{ xref: "paper", x: 1, y: 10, xanchor: "left", yanchor: "middle", xshift: 6, showarrow: false,
+      text: "10: clearly worse<br>above this line", align: "left", font: { size: 11, color: token("--text-muted") } }],
+    xaxis: { ...axisStyle("The shape: r = 1 if the response fades, s = hours of direct response"), type: "category" },
+    yaxis: { ...axisStyle("BIC minus the lowest"), rangemode: "tozero" } }), tfConfig);
+}
+
+// stage 5: the autocorrelation of the prediction errors (left) and their cross-correlation with alpha_t (right)
+function renderTfChecks() {
+  const [z, s] = tfPair(), acf = tfOf("check_acf", z, s), ccf = tfOf("check_ccf", z, s);
+  if (!acf.length) return;
+  // step 15 on (code 14): the bootstrap band of each lag k = -24..24 (tf_bootstrap.py, question 4) replaces ±2/√N
+  // there, for the colours and the counts as for the links check; beyond ±24 the band stays ±2/√N
+  const bootBand = new Map(tfOf("boot_band", z, s).map(r => [r.k, r.band_bootstrap]));
+  const outside = r => Math.abs(r.r) > (bootBand.get(r.k) ?? r.band);
+  const left = bandMarks(acf, acf[0].band), right = bandMarks(ccf, ccf[0].band, { count: false });
+  if (bootBand.size) {
+    right.colors = ccf.map(r => (outside(r) ? token("--critical") : token("--text-muted")));
+    right.notes = [...ccf.filter(outside)].sort((a, b) => Math.abs(b.r) - Math.abs(a.r)).slice(0, 2)
+      .map(r => ({ x: r.k, y: r.r, text: `${num(r.k, 0)} h`, showarrow: true, arrowhead: 0, ax: 0, ay: r.r > 0 ? -16 : 16,
+        font: { size: 11, color: token("--critical") }, arrowcolor: token("--critical") }));
+  }
+  const outBefore = ccf.filter(r => r.k < 0 && outside(r)).length;
+  const outAfter = ccf.filter(r => r.k >= 0 && outside(r)).length;
+  legend($("#newmodel-checks-legend"), [["Inside the band", token("--text-muted"), "bar"],
+    ["Outside the band", token("--critical"), "bar"], ["±2/√N", token("--grid"), "bar"],
+    ...(bootBand.size ? [["Bootstrap band, k = −24 to 24 (95 % of the draws inside)", token("--text-secondary"), "line"]] : [])]);
+  const bootLine = sign => ({ type: "scatter", mode: "lines", x: [...bootBand.keys()], y: [...bootBand.values()].map(v => sign * v),
+    xaxis: "x2", yaxis: "y2", line: { color: token("--text-secondary"), width: 1.2, dash: "dot", shape: "hvh" },
+    hovertemplate: "k = %{x}: bootstrap band ±%{y:.3f}<extra></extra>" });
+  const title = (x, text) => ({ xref: "paper", yref: "paper", x, y: 1.02, xanchor: "left", yanchor: "bottom",
+    showarrow: false, text, font: { size: 12, color: token("--text-secondary") } });
+  const count = (x, text) => ({ xref: "paper", yref: "paper", x, y: 0.98, xanchor: "right", yanchor: "top", showarrow: false,
+    text, font: { size: 11, color: token("--text-secondary") }, bgcolor: token("--surface-1") });
+  const top = Math.max(0.06, ...acf.map(r => Math.abs(r.r)), ...ccf.map(r => Math.abs(r.r))) * 1.25;
+  Plotly.react($("#newmodel-checks"), [
+    { type: "bar", x: acf.map(r => r.k), y: acf.map(r => r.r), marker: { color: left.colors }, xaxis: "x", yaxis: "y",
+      hovertemplate: "lag %{x}: %{y:.3f}<extra>prediction errors</extra>" },
+    { type: "bar", x: ccf.map(r => r.k), y: ccf.map(r => r.r), marker: { color: right.colors }, xaxis: "x2", yaxis: "y2",
+      hovertemplate: "k = %{x}: %{y:.3f}<extra>errors and αₜ</extra>" },
+    ...(bootBand.size ? [bootLine(1), bootLine(-1)] : [])],
+  tfLayout({ showlegend: false, margin: { l: 60, r: 16, t: 30, b: 44 }, bargap: 0.25,
+    shapes: [bandShape(acf[0].band, 0.5, 168.5, "x", "y"), bandShape(ccf[0].band, -48.5, 48.5, "x2", "y2"),
+      { type: "rect", xref: "x2", yref: "paper", x0: -48.5, x1: -0.5, y0: 0, y1: 1, fillcolor: token("--surface-2"),
+        opacity: 0.8, line: { width: 0 }, layer: "below" }],
+    annotations: [title(0, "Memory of the prediction errors"), title(0.54, "Prediction errors and the new part of the wind error"),
+      count(0.46, `${acf.filter(r => Math.abs(r.r) > acf[0].band).length} of ${acf.length} outside · about ${Math.round(0.05 * acf.length)} by chance`),
+      count(1, `before: ${outBefore} of ${ccf.filter(r => r.k < 0).length} outside · after: ${outAfter} of `
+        + `${ccf.filter(r => r.k >= 0).length} · about 2 each by chance`),
+      ...left.notes.filter(n => n.showarrow).map(n => ({ ...n, xref: "x", yref: "y" })),
+      ...right.notes.map(n => ({ ...n, xref: "x2", yref: "y2" }))],
+    xaxis: { ...axisStyle("Lag (hours)"), domain: [0, 0.46], dtick: 24, range: [0, 169], zeroline: false },
+    yaxis: { ...axisStyle("Correlation"), range: [-top, top], zeroline: true },
+    xaxis2: { ...axisStyle("Lag k: left of 0 the error comes first"), domain: [0.54, 1], anchor: "y2", dtick: 12,
+      range: [-49, 49], zeroline: false },
+    yaxis2: { ...axisStyle(""), anchor: "x2", range: [-top, top], zeroline: true } }), tfConfig);
+}
+
+// stage 6: the impulse response of the example, k = 0..12, per 100 MW, with +-1.96 standard errors; marked as not a
+// result while a check fails
+function renderTfResponse() {
+  const [z, s] = tfPair(), rows = tfOf("response", z, s);
+  if (!rows.length) return;
+  const readable = tfReadable(tfChecks(z, s)), col = varColor(s);
+  const kMax = Math.max(...rows.map(r => r.k));   // 24 since step 4 (the response one day later)
+  const kMin = Math.min(0, ...rows.map(r => r.k));   // -1 where the model has the lead (step 10 on)
+  // step 13 on: the 95 % band of the block wild bootstrap (its k is text: "-1", "0", ..., "total")
+  const boot = tfOf("boot_response", z, s).filter(r => r.k !== "total");
+  const bootAt = k => boot.find(r => Number(r.k) === k);
+  legend($("#newmodel-response-legend"), [[`${z} · ${shortName(s)}`, col, "bar"],
+    [boot.length ? "95 % bootstrap band" : "±1.96 standard errors", token("--text-primary"), "vline"]]);
+  // no error bar where the response is exactly 0 (after b + s when r = 0)
+  const errorBars = boot.length
+    ? { type: "data", symmetric: false, array: rows.map(r => (r.se > 0 && bootAt(r.k) ? bootAt(r.k).high - r.h : NaN)),
+      arrayminus: rows.map(r => (r.se > 0 && bootAt(r.k) ? r.h - bootAt(r.k).low : NaN)) }
+    : { type: "data", array: rows.map(r => (r.se > 0 ? 1.96 * r.se : NaN)) };
+  Plotly.react($("#newmodel-response"), [{ type: "bar", x: rows.map(r => r.k), y: rows.map(r => r.h),
+    marker: { color: col, opacity: readable ? 1 : 0.45 },
+    error_y: { ...errorBars, color: token("--text-primary"), thickness: 1.2, width: 4 },
+    hovertemplate: `k = %{x}: %{y:.2f} ${PER_100}<extra></extra>` }],
+  tfLayout({ showlegend: false, bargap: 0.35,
+    annotations: readable ? [] : [{ xref: "paper", yref: "paper", x: 0.5, y: 0.98, yanchor: "top", showarrow: false,
+      text: "Not a result yet: the model fails its checks", font: { size: 13, color: token("--critical") },
+      bgcolor: token("--surface-1"), bordercolor: token("--critical"), borderpad: 4 }],
+    xaxis: { ...axisStyle(kMin < 0 ? "k: hours after the wind error (−1: one hour before)" : "k: hours after the wind error"),
+      dtick: kMax > 12 ? 2 : 1, range: [kMin - 0.6, kMax + 0.6], zeroline: false },
+    yaxis: { ...axisStyle(PER_100), zeroline: true } }), tfConfig);
+}
+
+// the check of each stage for the example, in the step shown: passes or fails, what it means, and where the fix is
+function renderTfCheckBlocks() {
+  const [z, s] = tfPair(), checks = tfChecks(z, s), example = `Step ${tfState.step + 1} · ${z} · ${shortName(s)}`;
+  const failed = checks.filter(c => checkState(c, checks) === "fail");
+  const excused = checks.filter(c => ["harmless", "limitation"].includes(checkState(c, checks)));
+  // the block a check is shown in: its stage, or its own block (the check of the open loop, step 6 on: "loop")
+  const blockOf = c => c.block ?? String(c.stage);
+  for (const box of document.querySelectorAll("#newmodel .check-block")) {
+    const key = box.dataset.stage, stage = Number(key);
+    let body;
+    if (stage === 3) {  // no formal test in this stage: the count outside the band
+      const eps = tfOf("noise_acf", z, s).filter(r => r.series === "eps");
+      const out = eps.filter(r => Math.abs(r.r) > r.band).length;
+      body = [el("p", { text: `No formal test in this stage. ${out} of ${eps.length} autocorrelations of εₜ lie outside `
+        + `the band, where about ${Math.round(0.05 * eps.length)} would by chance. The formal test is in stage 5.` })];
+    } else if (stage === 4) {
+      const c = tfOf("candidates", z, s).find(r => r.chosen);
+      body = [el("p", { text: `No test in this stage. BIC picks b = ${c.b}, r = ${c.r}, s = ${c.s}`
+        + `${c.day ? ", with ω₂₄" : ""}${["", ", with the lead ω₋₁ (one hour before)",
+          ", with the lead ω₋₁ and ω₋₂ (one and two hours before)"][c.lead ?? 0]}. Whether this model `
+        + "is good enough is checked in stage 5." })];
+    } else if (stage === 6) {
+      body = [el("div", { class: "check-row" }, el("span", { class: `decision ${failed.length ? "critical" : "good"}`,
+        text: failed.length ? "not readable" : "readable" }),
+      el("p", { text: failed.length ? `${failed.length} of ${checks.length} checks fail for ${z} · ${shortName(s)}. The `
+        + "numbers of this stage are not readable."
+        : excused.length ? `Every check passes, or fails in a way shown not to change what the model reads `
+          + `(${excused.length} fails · harmless or limitation): the response can be read.`
+          : "All checks pass: the response can be read." }))];
+    } else {
+      const mine = checks.filter(c => blockOf(c) === key);
+      body = mine.length ? mine.map(c => {
+        const state = checkState(c, checks), [good, bad, fix] = CHECK_TEXT[c.id];
+        const excuse = checks.find(x => x.id === c.excuse);
+        const why = { harmless: `Harmless: "${excuse?.name}" passes, so this failure does not change what the model reads.`,
+          limitation: `Limitation: "${excuse?.name}" passes. The model leaves this link out, and the page says so, but the `
+            + "response does not change when it is added." }[state];
+        return el("div", { class: "check-row" }, statePill(state),
+          el("div", {}, el("b", { text: c.name }), ` · ${c.test}: ${c.result ?? `p ${fmtP(c.p)}`}`,
+            el("p", { class: "check-means", text: state === "pass" ? good : bad }),
+            why ? el("p", { class: "check-means", text: why })
+              : state === "fail" ? el("p", { class: "check-means" }, "Fix: see the ",
+                el("a", { href: "#newmodel/conclusion", text: "Conclusion" }), `, failure ${fix}.`) : null));
+      }) : [el("p", { text: "This check starts in step 7." })];
+    }
+    box.classList.toggle("fails", stage !== 3 && stage !== 4 && (stage === 6 ? failed.length > 0
+      : checks.some(c => blockOf(c) === key && checkState(c, checks) === "fail")));
+    box.replaceChildren(el("div", { class: "check-label", text: `Check · ${example}` }), ...body);
+  }
+}
+
+/* the reference charts: small sketches drawn for illustration, opened from the button next to each real chart */
+function seeded(seed) {  // the same random numbers on every visit
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), a | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const wiggle = (n, seed, sd) => { const r = seeded(seed); return Array.from({ length: n }, () => (r() + r() + r() - 1.5) * 2 * sd); };
+const lags = (n, from = 1) => Array.from({ length: n }, (_, i) => from + i);
+
+// one sketch: bars (or a line) of values at the lags `ks`, the band, an optional shaded negative side
+function sketch(ks, values, { band = null, ymax = null, line = false, ticks = [], shade = false, colorOf = null } = {}) {
+  const W = 280, H = 118, L = 6, R = 6, T = 8, B = 20, n = values.length;
+  const top = ymax ?? (Math.max(...values.map(Math.abs)) * 1.15 || 1);
+  const positive = values.every(v => v >= 0);  // only values above 0: the axis at the bottom, not in the middle
+  const step = (W - L - R) / n, x = i => L + (i + 0.5) * step;
+  const y = v => (positive ? T + (H - T - B) * (1 - v / top) : T + (H - T - B) / 2 * (1 - v / top));
+  const at = k => x(ks.indexOf(k));
+  const base = token("--text-secondary");
+  return svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "ref-sketch", role: "img", "aria-hidden": "true" },
+    shade ? svg("rect", { x: L, y: T, width: at(0) - L - step / 2, height: H - T - B, class: "ref-shade" }) : null,
+    band != null ? svg("rect", { x: L, y: y(band), width: W - L - R, height: y(-band) - y(band), class: "ref-band" }) : null,
+    svg("line", { x1: L, x2: W - R, y1: y(0), y2: y(0), class: "ref-axis" }),
+    line ? svg("path", { class: "ref-line", style: `stroke:${base}`, d: values.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ") })
+      : svg("g", {}, ...values.map((v, i) => svg("line", { x1: x(i), x2: x(i), y1: y(0), y2: y(v),
+        style: `stroke:${colorOf ? colorOf(ks[i], v) : band != null && Math.abs(v) > band ? token("--critical") : base};`
+          + `stroke-width:${Math.max(1, Math.min(12, step * 0.6))}` }))),
+    ...ticks.map(([k, text]) => svg("text", { x: at(k), y: H - 5, class: "ref-tick", text })));
+}
+
+const ACF_BAND = 0.022, ACF_TOP = 0.075;  // the band of about 8,600 hours, and the top of the sketches without memory
+const acfTicks = [[24, "24"], [72, "72"], [120, "120"], [168, "168 h"]];
+const acfSketch = values => () => sketch(lags(168), values, { band: ACF_BAND, ymax: ACF_TOP, ticks: acfTicks });
+const ccfSketch = (values, colorBefore = true) => () => sketch(lags(49, -24), values, { band: ACF_BAND, ymax: ACF_TOP,
+  shade: true, ticks: [[-24, "−24"], [0, "0"], [24, "24"]],
+  colorOf: (k, v) => (Math.abs(v) <= ACF_BAND ? token("--text-secondary") : k < 0 && colorBefore ? token("--critical") : token("--accent")) });
+const white168 = wiggle(168, 11, ACF_BAND / 2), white49 = wiggle(49, 21, ACF_BAND / 3);  // at most 3 sd = the band: no bar outside by chance
+const REF_ITEMS = {
+  acfWhite: { kind: "good", name: "White noise", draw: acfSketch(white168),
+    text: "All bars inside the grey band, without a pattern: each hour says nothing about the next. About 1 bar in 20 "
+      + "falls outside by chance, so a few isolated red bars are normal." },
+  acfMemory: { kind: "bad", name: "Memory left", draw: () => sketch(lags(168), lags(168).map((k, i) => 0.93 ** k + white168[i]),
+    { band: ACF_BAND, ymax: 1, ticks: acfTicks }),
+    text: "Bars start high and fall slowly: the series still remembers its past hours. The filter or the noise model is "
+      + "too short." },
+  acfDaily: { kind: "bad", name: "Daily rhythm left", draw: acfSketch(lags(168).map((k, i) => white168[i]
+    + (k % 24 === 0 ? 0.06 * 0.8 ** (k / 24 - 1) : 0))),
+    text: "Spikes at 24, 48, 72 hours: the same hour of the days before still predicts. The pattern of the hour of the "
+      + "day is not taken out." },
+  acfWeekly: { kind: "bad", name: "Weekly rhythm left", draw: acfSketch(lags(168).map((k, i) => white168[i]
+    + (k === 168 ? 0.055 : k === 167 ? 0.03 : 0))),
+    text: "A spike at 168 hours: the same hour one week before still predicts. Weekdays and weekends differ." },
+  ccfNone: { kind: "info", name: "No link", draw: ccfSketch(white49),
+    text: "All bars inside the band: the spread does not react to the new part of the wind error." },
+  ccfSame: { kind: "info", name: "The same hour only", draw: ccfSketch(lags(49, -24).map((k, i) => white49[i] + (k === 0 ? -0.06 : 0))),
+    text: "One bar at k = 0: the spread reacts in the hour of the wind error and not after. b = 0, s = 0." },
+  ccfFades: { kind: "info", name: "A response that fades", draw: ccfSketch(lags(49, -24).map((k, i) => white49[i]
+    + (k >= 0 ? -0.06 * 0.65 ** k : 0))),
+    text: "Bars from k = 0 that shrink step by step: the response starts at once and fades slowly. r = 1." },
+  ccfBounce: { kind: "info", name: "Down, then up", draw: ccfSketch(lags(49, -24).map((k, i) => white49[i]
+    + (k === 0 ? -0.06 : k === 2 ? 0.04 : 0))),
+    text: "A bar below 0, then one above a few hours later: the spread falls and partly bounces back. b = 0, s = 2." },
+  ccfFirst: { kind: "bad", name: "The spread moves first", draw: ccfSketch(lags(49, -24).map((k, i) => white49[i]
+    + (k === -1 ? 0.045 : k === -2 ? 0.035 : 0))),
+    text: "Bars left of 0 outside the band: the spread moves before the wind error. The open loop does not hold." },
+  seriesWhite: { kind: "good", name: "White noise", draw: () => sketch(lags(168), wiggle(168, 31, 1), { line: true, ymax: 3.2 }),
+    text: "Jumps up and down around 0 at random, without long runs. This is what αₜ should look like." },
+  seriesMemory: { kind: "info", name: "Memory", draw: () => {
+    const e = wiggle(168, 41, 0.35), v = [];
+    e.forEach((x, i) => v.push((i ? v[i - 1] * 0.97 : 0) + x));
+    return sketch(lags(168), v, { line: true });
+  }, text: "Long runs above or below 0: each hour is like the hour before. The wind error looks like this." },
+  respStops: { kind: "info", name: "Stops after s hours (r = 0)", draw: () => sketch(lags(13, 0),
+    [-1, -0.6, -0.3, ...Array(10).fill(0)], { ymax: 1.2, ticks: [[0, "0"], [6, "6"], [12, "12 h"]] }),
+    text: "Bars only in the first s + 1 hours, then nothing: the effect is over after s hours." },
+  respFades: { kind: "info", name: "Fades slowly (r = 1)", draw: () => sketch(lags(13, 0), lags(13, 0).map(k => -0.9 * 0.7 ** k),
+    { ymax: 1.2, ticks: [[0, "0"], [6, "6"], [12, "12 h"]] }),
+    text: "Each bar a fixed share of the one before: the effect fades hour by hour." },
+  respBounce: { kind: "info", name: "Down, then up", draw: () => sketch(lags(13, 0), [-1, 0.15, 0.55, ...Array(10).fill(0)],
+    { ymax: 1.2, ticks: [[0, "0"], [6, "6"], [12, "12 h"]] }),
+    text: "Down in the hour of the wind error, up later: the total over all hours, H(1), is small." },
+  respNone: { kind: "info", name: "No effect", draw: () => sketch(lags(13, 0), wiggle(13, 51, 0.08), { ymax: 1.2,
+    ticks: [[0, "0"], [6, "6"], [12, "12 h"]] }),
+    text: "All bars near 0, inside their error lines: the wind error does not move the spread." },
+  bicClear: { kind: "good", name: "A clear winner", draw: () => sketch(lags(8), [0, 35, 60, 80, 30, 55, 75, 95],
+    { ticks: [[1, "chosen: 0"]], colorOf: (k, v) => (v === 0 ? token("--accent") : token("--text-secondary")) }),
+    text: "One shape at 0, the others more than 10 above: the data choose clearly." },
+  bicClose: { kind: "info", name: "A close call", draw: () => sketch(lags(8), [0, 2.5, 7, 12, 3, 1.5, 9, 15],
+    { ticks: [[1, "chosen: 0"]], colorOf: (k, v) => (v === 0 ? token("--accent") : token("--text-secondary")) }),
+    text: "Several shapes within a few points of 0: the data barely tell them apart. The simpler one is usually kept." },
+  ccfClean: { kind: "good", name: "No link", draw: ccfSketch(white49),
+    text: "All bars inside the band, before and after 0: the errors are unrelated to the wind error. This is what the "
+      + "check wants." },
+  ccfAfter: { kind: "bad", name: "Errors follow the wind error", draw: ccfSketch(lags(49, -24).map((k, i) => white49[i]
+    + (k === 3 ? -0.045 : 0)), false),
+    text: "Bars right of 0 outside the band: the wind error still explains part of the errors after it. The response "
+      + "misses an hour." },
+};
+const REF_CHARTS = {
+  acf: ["Reference: autocorrelation", ["acfWhite", "acfMemory", "acfDaily", "acfWeekly"]],
+  series: ["Reference: a series hour by hour", ["seriesWhite", "seriesMemory"]],
+  ccf: ["Reference: cross-correlation", ["ccfNone", "ccfSame", "ccfFades", "ccfBounce", "ccfFirst"]],
+  bic: ["Reference: BIC of the candidate shapes", ["bicClear", "bicClose"]],
+  checks: ["Reference: the checks of the prediction errors", ["acfWhite", "acfMemory", "acfDaily", "ccfClean", "ccfAfter", "ccfFirst"]],
+  response: ["Reference: the response", ["respStops", "respFades", "respBounce", "respNone"]],
+};
+const REF_KIND = { good: ["good", "what we want"], bad: ["critical", "a problem"], info: ["neutral", "a pattern"] };
+
+function setupTfReferences() {
+  const dialog = $("#newmodel-ref");
+  if (!dialog || dialog.dataset.ready) return;
+  dialog.dataset.ready = "1";
+  for (const button of document.querySelectorAll("#newmodel .ref-button")) {
+    button.addEventListener("click", () => {
+      const [title, items] = REF_CHARTS[button.dataset.ref];
+      $("#newmodel-ref-title").textContent = title;
+      $("#newmodel-ref-grid").replaceChildren(...items.map(id => {
+        const item = REF_ITEMS[id], [cls, tag] = REF_KIND[item.kind];
+        return el("div", { class: "ref-card" },
+          el("div", { class: "ref-card-head" }, el("span", { class: `decision ${cls}`, text: tag }), el("b", { text: item.name })),
+          item.draw(), el("p", { text: item.text }));
+      }));
+      dialog.showModal();
+    });
+  }
+  dialog.querySelector(".ref-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });  // a click outside the box
+}
+
+// the hour and month means of the step shown (none in step 0), all zones and series: the share they explain, and
+// their range
+function renderTfMeansTable() {
+  const all = [...tfMine("means"), ...tfMine("spread_means")];
+  const rows = SITE.zones.flatMap(z => [LOOP_WIND, ...LOOP_SPREADS].map(s => {
+    const mine = all.filter(r => r.zone === z && r.series === s);
+    if (!mine.length) return null;
+    const unit = s === LOOP_WIND ? "MW" : "EUR/MWh", d = s === LOOP_WIND ? 0 : 1;
+    const range = calendar => {
+      const values = mine.filter(r => r.calendar === calendar).map(r => r.mean);
+      return `${num(Math.min(...values), d)} to ${num(Math.max(...values), d)} ${unit}`;
+    };
+    return [z, label(s), pctText(mine[0].explained), range("fe_hour"), range("fe_month_of_sample")];
+  }).filter(Boolean));
+  $("#newmodel-means-table").replaceChildren(tfTable(["Zone", "Series", "Explained by the means",
+    "Hour means, lowest to highest", "Month means, lowest to highest"], rows, 2));
+}
+
+// stage 1, all zones: the filter chosen by BIC against the best plain AR, and the Ljung–Box test of alpha_t; in a step
+// whose candidates reach 3 to 6 days back (step 2 on), also the best of those
+function renderTfFilterTable() {
+  const best = rows => rows.reduce((a, r) => (r.bic < a.bic ? r : a));
+  const vs = (r, chosen) => (r === chosen ? "chosen" : `+${(r.bic - chosen.bic).toFixed(1)}`);
+  const far = tfMine("filter_candidates").some(r => r.days >= 3);
+  $("#newmodel-filter-table").replaceChildren(tfTable(["Zone", "Filter chosen by BIC", "Parameters", "Best plain AR",
+    "Its parameters", "Its BIC, minus the chosen",
+    ...(far ? ["Best reaching 3 to 6 days back", "Its parameters", "Its BIC, minus the chosen"] : []),
+    "Ljung–Box p, m = 24", "m = 48", "m = 168"],
+  SITE.zones.map(z => {
+    const cands = tfOf("filter_candidates", z), chosen = cands.find(r => r.chosen);
+    const plain = best(cands.filter(r => !r.days && !r.week)), reach = far ? best(cands.filter(r => r.days >= 3)) : null;
+    const lb = m => tfOf("whiteness", z).find(r => r.m === m)?.p_value;
+    return [z, arName(chosen), String(chosen.n_params), arName(plain), String(plain.n_params), vs(plain, chosen),
+      ...(far ? [arName(reach), String(reach.n_params), vs(reach, chosen)] : []),
+      fmtP(lb(24)), fmtP(lb(48)), fmtP(lb(168))];
+  }), 2));
+}
+
+// stage 2, all zones and spreads: the shape read, h_0 .. h_2, the test at the negative lags, and the bracket of
+// Theorem 9.6 before and after the filter
+function renderTfShapeTable() {
+  // step 10 on, where a model has the lead: the test before the wind error also without k = -1 (beyond the lead)
+  const lead = tfPairs().some(([z, s]) => tfHasLead(z, s));
+  const lead2 = tfPairs().some(([z, s]) => tfLeads(z, s) === 2);   // step 11 on: beyond a lead of two hours
+  $("#newmodel-shape-table").replaceChildren(tfTable(["Zone", "Spread", "Significant lags, k = 0..24", "b", "s",
+    `h₀, ${PER_100}`, "h₁", "h₂", "Band of hₖ (±)", "Before the wind error: Q (24 df)", "p",
+    ...(lead ? ["Beyond the lead, k = −24 to −2: Q (23 df)", "p"] : []),
+    ...(lead2 ? ["Beyond two hours, k = −24 to −3: Q (22 df)", "p"] : []), "Bracket, before the filter", "after"],
+  tfPairs().map(([z, s]) => {
+    const sh = tfOf("shape", z, s)[0], h = k => tfOf("impulse", z, s).find(r => r.k === k);
+    return [z, shortName(s), sh.significant || "none", sh.b == null ? "–" : String(sh.b), sh.s == null ? "–" : String(sh.s),
+      num(h(0)?.h), num(h(1)?.h), num(h(2)?.h), num(h(0)?.h_band), num(sh.q_negative, 1), fmtP(sh.p_negative),
+      ...(lead ? [num(sh.q_negative_beyond, 1), fmtP(sh.p_negative_beyond)] : []),
+      ...(lead2 ? [num(sh.q_negative_beyond_2, 1), fmtP(sh.p_negative_beyond_2)] : []),
+      num(sh.bracket_before), num(sh.bracket_after, 3)];
+  }), 2));
+}
+
+// stage 3, all zones and spreads: the first fit and the noise model chosen by BIC; in a step whose candidates may take
+// the hour before a whole day (step 3 on), also the best candidate without it and the best with it
+function renderTfNoiseTable() {
+  const best = rows => rows.reduce((a, r) => (r.bic < a.bic ? r : a));
+  const vs = (r, chosen) => (r === chosen ? "chosen" : `+${(r.bic - chosen.bic).toFixed(1)}`);
+  const before = tfMine("noise_candidates").some(r => r.before);
+  $("#newmodel-noise-table").replaceChildren(tfTable(["Zone", "Spread", `First fit w, ${PER_100}`,
+    "Noise model chosen by BIC", "Parameters", "Best plain AR", "Its BIC, minus the chosen",
+    ...(before ? ["Best without 23 h", "Its BIC, minus the chosen", "Best with 23 h", "Its BIC, minus the chosen"] : [])],
+  tfPairs().map(([z, s]) => {
+    const w = tfOf("preliminary", z, s).filter(r => r.parameter.startsWith("w_"));
+    const cands = tfOf("noise_candidates", z, s), chosen = cands.find(r => r.chosen);
+    const plain = best(cands.filter(r => !r.days && !r.week));
+    const pair = before ? [best(cands.filter(r => !r.before)), best(cands.filter(r => r.before))] : [];
+    return [z, shortName(s), w.length ? w.map(r => `w${subText(r.parameter.slice(2))} = ${num(100 * r.estimate, 1)}`).join(", ") : "none",
+      arName(chosen), String(chosen.n_params), arName(plain), vs(plain, chosen),
+      ...pair.flatMap(r => [arName(r), vs(r, chosen)])];
+  }), 2));
+}
+
+// stage 4, all zones and spreads: BIC of the candidate shapes minus the lowest (8, and from step 4 on 16, with ω₂₄);
+// 0, in bold, is the chosen one
+function renderTfCandidates() {
+  const first = tfOf("candidates", SITE.zones[0], LOOP_SPREADS[0]);
+  const rows = first.map(c => [shapeName(c), ...tfPairs().map(([z, s]) => {
+    const group = tfOf("candidates", z, s), best = Math.min(...group.map(r => r.bic));
+    const x = group.find(r => r.r === c.r && r.s === c.s && Boolean(r.day) === Boolean(c.day)
+      && (r.lead ?? 0) === (c.lead ?? 0));
+    if (!x) return "–";
+    const d = (x.bic - best).toFixed(1);
+    return x.chosen ? el("b", { text: d }) : d;
+  })]);
+  $("#newmodel-candidates").replaceChildren(tfTable(["Shape (b from stage 2)",
+    ...tfPairs().map(([z, s]) => `${z} · ${shortName(s)}`)], rows, 1));
+}
+
+// stage 4, all zones and spreads: the estimates of the chosen model, with their standard errors; omega per 100 MW
+function renderTfEstimates() {
+  const name = p => {
+    if (p === "c") return "c: the constant, EUR/MWh";
+    if (p === "lead_1") return `ω₋₁: one hour before, ${PER_100}`;   // the lead, step 10 on
+    if (p === "lead_2") return `ω₋₂: two hours before, ${PER_100}`;  // step 11 on
+    const [kind, k] = p.split("_");
+    if (kind === "omega") return `ω${subText(k)}: ${k === "0" ? "the same hour" : `${k} hour${k === "1" ? "" : "s"} later`}, ${PER_100}`;
+    if (kind === "delta") return `δ${subText(k)}: the fading`;
+    return `φ${subText(k)}: noise, ${k} hour${k === "1" ? "" : "s"} back`;
+  };
+  // from step 5 on: the bracket of each response coefficient, and its standard error with the memory left in eps_t
+  const memory = tfMine("estimates").some(r => r.bracket != null);
+  // step 13 on: the bootstrap standard error of each response coefficient (already per 100 MW for ω)
+  const boot = tfMine("boot_coefficients").length > 0;
+  const rows = tfPairs().flatMap(([z, s]) => tfOf("estimates", z, s).map(r => {
+    const scale = r.parameter.startsWith("omega") || r.parameter.startsWith("lead_") ? 100 : 1, d = scale === 100 ? 2 : 3;
+    const b = tfOf("boot_coefficients", z, s).find(x => x.parameter === r.parameter);
+    return [z, shortName(s), name(r.parameter), num(scale * r.estimate, d), num(scale * r.se, d),
+      ...(memory ? [r.bracket == null ? "–" : num(r.bracket, 3), r.se_memory == null ? "–" : num(scale * r.se_memory, d)] : []),
+      ...(boot ? [b ? num(b.se_bootstrap, d) : "–", b ? num(b.ratio, 2) : "–"] : [])];
+  }));
+  $("#newmodel-estimates").replaceChildren(tfTable(["Zone", "Spread", "Parameter", "Estimate", "Standard error",
+    ...(memory ? ["Bracket", "Standard error with the memory left"] : []),
+    ...(boot ? ["Bootstrap standard error", "Times the one with the memory left"] : [])], rows, 3));
+}
+
+// stage 5, all zones and spreads: the tests, passes (p >= 0.05) or fails, with the largest correlation
+function renderTfChecksTable() {
+  const cell = (z, s, test, m) => {
+    const r = tfOf("checks", z, s).find(x => x.test === test && (m == null || x.m === m));
+    return r ? el("span", { class: "check-cell" }, tfPill(passes(r.p_value)), ` ${fmtP(r.p_value)}`) : "–";
+  };
+  const largest = (z, s, test) => {
+    const r = tfOf("checks", z, s).find(x => x.test === test);
+    return r ? `${num(r.largest_r, 3)} at ${num(r.largest_k, 0)}` : "–";
+  };
+  $("#newmodel-checks-table").replaceChildren(tfTable(["Zone", "Spread", "White, m = 24", "m = 48", "m = 168",
+    "Largest (lag)", "Input after, k = 0..24", "Input before, k = −24..−1", "Largest (lag)"],
+  tfPairs().map(([z, s]) => [z, shortName(s), cell(z, s, "whiteness", 24), cell(z, s, "whiteness", 48),
+    cell(z, s, "whiteness", 168), largest(z, s, "whiteness"), cell(z, s, "input, k = 0..24"),
+    cell(z, s, "input, k = -24..-1"), largest(z, s, "input, k = -24..-1")]), 2));
+}
+
+/* step 6 on, the open loop: where the link one hour before the wind error sits (tf_step_5/link.csv), and whether the
+   response depends on the links left out (tf_step_4/sensitivity.csv) */
+const LINK_GROUPS = [
+  ["all hours", "All hours"],
+  ["day-ahead price at or below 0", "Day-ahead price ≤ 0 (the hour or the hour before)"],
+  ["day-ahead price above 0", "Day-ahead price above 0"],
+  ["imbalance price at or below 0", "Imbalance price ≤ 0 (the hour or the hour before)"],
+  ["imbalance price above 0", "Imbalance price above 0"],
+  ["before 1 October 2025", "Before 1 October 2025 (hourly day-ahead)"],
+  ["from 1 October 2025", "From 1 October 2025 (15-minute day-ahead)"],
+];
+
+// the link r = corr(alpha_t, eps_(t-1)) of the example, one row per group of hours, with the band of that group
+function renderTfLinkChart() {
+  const [z, s] = tfPair(), rows = tfOf("link", z, s);
+  if (!rows.length) return;
+  const at = g => rows.find(r => r.group === g);
+  const groups = LINK_GROUPS.filter(([g]) => at(g)).reverse();   // the first group at the top
+  const y = groups.map(([, label]) => label), band = groups.map(([g]) => at(g).band), r = groups.map(([g]) => at(g).r);
+  legend($("#newmodel-link-legend"), [["Inside the band", token("--text-muted"), "dot"],
+    ["Outside the band", token("--critical"), "dot"], ["±2/√n of the group", token("--grid"), "bar"]]);
+  Plotly.react($("#newmodel-link-chart"), [
+    { type: "bar", orientation: "h", y, x: band.map(b => 2 * b), base: band.map(b => -b), width: 0.5,
+      marker: { color: token("--grid") }, hoverinfo: "skip" },
+    { type: "scatter", mode: "markers", y, x: r, marker: { size: 11, color: r.map((v, i) => (Math.abs(v) > band[i]
+      ? token("--critical") : token("--text-muted"))), line: { color: token("--surface-1"), width: 2 } },
+    customdata: groups.map(([g]) => [at(g).hours, at(g).band]),
+    hovertemplate: "r = %{x:.3f} · %{customdata[0]:,} hours · band ±%{customdata[1]:.3f}<extra></extra>" }],
+  tfLayout({ showlegend: false, margin: { l: 300, r: 16, t: 10, b: 44 }, barmode: "overlay",
+    xaxis: { ...axisStyle("r: the spread in hour t−1 and the new part of the wind error in hour t"), zeroline: true,
+      range: [-0.13, 0.13] },
+    yaxis: { ...axisStyle(""), automargin: true } }), tfConfig);
+}
+
+// all zones and spreads: the link in every group of hours
+function renderTfLinkTable() {
+  const box = $("#newmodel-link-table");
+  if (!box || !tfMine("link").length) return;
+  box.replaceChildren(tfTable(["Group of hours", ...tfPairs().map(([z, s]) => `${z} · ${shortName(s)}`)],
+    LINK_GROUPS.map(([g, label]) => [label, ...tfPairs().map(([z, s]) => {
+      const x = tfOf("link", z, s).find(r => r.group === g);
+      if (!x) return "–";
+      const text = `${num(x.r, 3)} (${intText(x.hours)} h)`;
+      return Math.abs(x.r) > x.band ? el("b", { text }) : text;
+    })]), 1));
+}
+
+// all zones and spreads: the response coefficients of the chosen model, with the links added and without the
+// low-price hours, each change in standard errors of the chosen model; then the links themselves
+function renderTfSensitivityTable() {
+  // the table sits in the block of the open loop (steps 7 to 10) and, from step 11 on, in stage 5 (.tf-sensitivity)
+  const boxes = document.querySelectorAll(".tf-sensitivity");
+  if (!boxes.length || !tfMine("sensitivity").length) return;
+  const per100 = p => (p.startsWith("delta") ? 1 : 100), d = p => (p.startsWith("delta") ? 2 : 2);
+  // a link: gamma_lead_n, the wind error n hours later (step 10 on any n, step 6 only n = 1); gamma_n, n hours before
+  const linkName = p => { const later = p.match(/^gamma_lead_(\d+)$/), before = p.match(/^gamma_(\d+)$/);
+    return later ? `γ₋${subText(later[1])}: the wind error ${later[1] === "1" ? "one hour" : `${later[1]} hours`} later`
+      : before ? `γ${subText(before[1])}: ${before[1]} hours before` : p; };
+  const moved = x => `${num(per100(x.parameter) * x.estimate, d(x.parameter))} (${x.change_in_se > 0 ? "+" : ""}`
+    + `${num(x.change_in_se, 1)} se)`;
+  // step 15 on (code 14): the links are those outside the bootstrap band, each change in the bootstrap standard error
+  // (tf_bootstrap links.csv, the same columns); the hours without low prices keep the model's standard error
+  const boot = tfMine("boot_links").length > 0;
+  const rows = tfPairs().flatMap(([z, s]) => {
+    const mine = tfOf("sensitivity", z, s);
+    const links = boot ? tfOf("boot_links", z, s) : mine.filter(r => r.version === "links");
+    const without = mine.filter(r => r.version === "no_low_prices");
+    const response = links.filter(r => r.change_in_se != null).map(x => {
+      const w = without.find(r => r.parameter === x.parameter);
+      const big = v => (Math.abs(v.change_in_se) >= 1 ? el("b", { text: moved(v) }) : moved(v));
+      return [z, shortName(s), paramShort(x.parameter),
+        `${num(per100(x.parameter) * x.base_estimate, d(x.parameter))} ± ${num(per100(x.parameter) * x.base_se, d(x.parameter))}`,
+        big(x), w ? big(w) : "–"];
+    });
+    const extra = links.filter(r => r.change_in_se == null).map(x => [z, shortName(s), linkName(x.parameter), "–",
+      `${num(100 * x.estimate, 2)} ± ${num(100 * x.se, 2)}`, "–"]);
+    return [...response, ...extra];
   });
-  $("#applied-checks-table").replaceChildren(apTable(["Zone", "Spread", "Residuals, lags 1–48: p", "Lags 1–168: p",
-    "Residuals and input, lags 0–24 (eq. 8.65): p", "Lags −1 to −48: p", "r at lag −1 (s.e.)",
-    "Lags −1 to −48, price above zero: p"], rows),
-  el("p", { class: "note", text: "Each p-value as the book computes it / allowing for the extreme hours. The residuals "
-    + "are those of the pooled model, each segment divided by its standard deviation. Price above zero: the model "
-    + "estimated and checked on the hours with a day-ahead price above zero only." }));
+  for (const box of boxes) box.replaceChildren(tfTable(["Zone", "Spread", "Coefficient",
+    boot ? `Chosen model ± bootstrap se, ${PER_100}` : `Chosen model, ${PER_100}`,
+    boot ? "With the links outside the bootstrap band added (change, bootstrap se)" : "With the links added (change)",
+    boot ? "Without the low-price hours (change, the model's se)" : "Without the low-price hours (change)"], rows, 3));
 }
 
-// section 5: the estimated response with three standard errors, and H(1)
-function renderAppliedEstimates() {
-  const rows = apPairs().flatMap(([z, s]) => {
-    const ps = apOf("estimates", z, s).filter(r => r.model === "pooled");
-    const eff = apOf("effects", z, s)[0];
-    const line = (name, e, sm, sh, sw) => [name, est(e), sm == null ? "–" : sm.toFixed(2), sh == null ? "–" : sh.toFixed(2),
-      sw.toFixed(2), `${est(e - 1.96 * sw)} to ${est(e + 1.96 * sw)}`];
-    return [
-      ...ps.map((r, i) => [i ? "" : z, i ? "" : shortName(s), ...line(AP_PARAM[r.parameter] || r.parameter, r.estimate,
-        r.se_model, r.se_hour, r.se_week)]),
-      ["", "", ...line("H(1): the total effect", eff.H1, null, null, eff.H1_se)]];
+/* step 7 on, the wind error split by Energinet's 1-hour-ahead forecast into the revision (what the newer forecast
+   already saw) and the rest (what stays a surprise until the hour): tf_step_4/sensitivity.csv (versions split and
+   split_links), tf_step_5/split_checks.csv, tf_step_1/whiteness_split.csv */
+const SPLIT_PARTS = [["revision", "Revision: day-ahead − 1-hour forecast"], ["rest", "Rest: 1-hour forecast − actual"]];
+
+// where the link one hour before the wind error sits: r(-1) of each part, all zones and spreads, with the band
+function renderTfSplitChart() {
+  const box = $("#newmodel-split-chart");
+  if (!box || !tfMine("split_checks").length) return;
+  const rows = tfPairs().flatMap(([z, s]) => SPLIT_PARTS.map(([part, label]) => {
+    const x = tfOf("split_checks", z, s).find(r => r.part === part && r.test === "input, k = -24..-1");
+    return x && { y: `${z} · ${shortName(s)} · ${part}`, r: x.r_minus_1, band: x.band, part, label };
+  }).filter(Boolean)).reverse();
+  const colorOf = p => (p === "revision" ? token("--series-4") : token("--series-1"));
+  legend($("#newmodel-split-legend"), [[SPLIT_PARTS[0][1], token("--series-4"), "dot"],
+    [SPLIT_PARTS[1][1], token("--series-1"), "dot"], ["±2/√N", token("--grid"), "bar"]]);
+  Plotly.react(box, [
+    { type: "bar", orientation: "h", y: rows.map(r => r.y), x: rows.map(r => 2 * r.band), base: rows.map(r => -r.band),
+      width: 0.5, marker: { color: token("--grid") }, hoverinfo: "skip" },
+    { type: "scatter", mode: "markers", y: rows.map(r => r.y), x: rows.map(r => r.r),
+      marker: { size: 11, color: rows.map(r => colorOf(r.part)), line: { color: token("--surface-1"), width: 2 } },
+      hovertemplate: "r(−1) = %{x:.3f}<extra>%{y}</extra>" }],
+  tfLayout({ showlegend: false, margin: { l: 210, r: 16, t: 10, b: 44 }, barmode: "overlay",
+    xaxis: { ...axisStyle("r: the spread in hour t−1 and the new part of each part in hour t"), zeroline: true,
+      range: [-0.09, 0.09] },
+    yaxis: { ...axisStyle(""), automargin: true } }), tfConfig);
+}
+
+// all zones and spreads: the response to each part, its tests before and after, and how far it moves with the links
+function renderTfSplitTable() {
+  const box = $("#newmodel-split-table");
+  if (!box || !tfMine("split_checks").length) return;
+  const coef = p => p.split(":")[1];
+  const scale = p => (coef(p).startsWith("delta") ? 1 : 100);
+  const rows = tfPairs().flatMap(([z, s]) => SPLIT_PARTS.map(([part]) => {
+    const sens = tfOf("sensitivity", z, s), checks = tfOf("split_checks", z, s);
+    const split = sens.filter(r => r.version === "split" && r.parameter.startsWith(`${part}:`));
+    const links = sens.filter(r => r.version === "split_links" && r.parameter.startsWith(`${part}:`) && r.change_in_se != null);
+    const share = tfOf("split_white", z).find(r => r.part === part)?.share;
+    const test = name => checks.find(r => r.part === part && r.test === name);
+    const pill = x => (x ? el("span", { class: "check-cell" }, tfPill(passes(x.p_value)), ` ${fmtP(x.p_value)}`) : "–");
+    const most = links.length ? links.reduce((a, r) => (Math.abs(r.change_in_se) > Math.abs(a.change_in_se) ? r : a)) : null;
+    const moved = most ? `${num(Math.abs(most.change_in_se), 1)} se (${paramShort(coef(most.parameter))})` : "–";
+    return [z, shortName(s), part, pctText(share),
+      split.map(r => `${paramShort(coef(r.parameter))} = ${num(scale(r.parameter) * r.estimate, 2)} ± ${num(scale(r.parameter) * r.se, 2)}`)
+        .join(", "),
+      pill(test("input, k = -24..-1")), num(test("input, k = -24..-1")?.r_minus_1, 3), pill(test("input, k = 0..24")),
+      most && Math.abs(most.change_in_se) >= 1 ? el("b", { text: moved }) : moved];
+  }));
+  box.replaceChildren(tfTable(["Zone", "Spread", "Part", "Share of the variance of Xₜ", `Response, ${PER_100}`,
+    "Before it: Q₋, k = −24..−1", "r(−1)", "After it: Q₊, k = 0..24", "Moves with the links by"], rows, 3));
+}
+
+/* step 8 on: the link of ID-BAL with the wind error at quarter-hour resolution, and the same quarters as hours
+   (tf_step_5/quarter_ccf.csv and quarter_tests.csv; measures "errors", as stage 5, and "filtered", as stage 2) */
+
+// the zone of the example: the cross-correlation of the model errors with the new part of the wind error, quarter by
+// quarter from 4 hours before to 4 hours after; outside the band in red before the wind error
+function renderTfQuarterChart() {
+  const box = $("#newmodel-quarter-chart");
+  if (!box || !tfMine("quarter_ccf").length) return;
+  const [z] = tfPair();
+  const rows = tfMine("quarter_ccf").filter(r => r.zone === z && r.resolution === "quarter" && r.measure === "errors"
+    && r.period === QUARTER_MAIN);
+  const band = rows[0].band;
+  const color = r => (Math.abs(r.r) <= band ? token("--text-muted") : r.k < 0 ? token("--critical") : token("--accent"));
+  legend($("#newmodel-quarter-legend"), [[`${z} · ID-BAL, quarter by quarter`, token("--text-muted"), "bar"],
+    ["Outside the band, before the wind error", token("--critical"), "bar"], ["±2/√N", token("--grid"), "bar"]]);
+  Plotly.react(box, [{ type: "bar", x: rows.map(r => r.minutes), y: rows.map(r => r.r), marker: { color: rows.map(color) },
+    width: 11, hovertemplate: "%{x} min: %{y:.3f}<extra></extra>" }],
+  tfLayout({ showlegend: false, shapes: [bandShape(band, -247, 247),
+    { type: "rect", xref: "x", yref: "paper", x0: -247, x1: -7, y0: 0, y1: 1, fillcolor: token("--surface-2"), opacity: 0.5,
+      line: { width: 0 }, layer: "below" }],
+    xaxis: { ...axisStyle("Minutes after the wind error's quarter (below 0: the spread before it)"), dtick: 60,
+      range: [-250, 250], zeroline: true },
+    yaxis: { ...axisStyle("Cross-correlation"), zeroline: true } }), tfConfig);
+}
+
+// both zones and the three periods: the test before the wind error at the two resolutions, measured on the model
+// errors (as stage 5), with the filtered spread (as stage 2) as the weaker check
+const QUARTER_MAIN = "May 2025 - March 2026";   // the period in which the wind data are quarter-hourly
+function renderTfQuarterTable() {
+  const box = $("#newmodel-quarter-table");
+  if (!box || !tfMine("quarter_tests").length) return;
+  const name = { quarter: "Quarter-hours", hour: "The same quarters as hours" };
+  const periods = [...new Set(tfMine("quarter_tests").map(r => r.period))];
+  const pill = t => el("span", { class: "check-cell" }, tfPill(passes(t.p_value)), ` ${fmtP(t.p_value)}`);
+  const rows = SITE.zones.flatMap(z => periods.flatMap(period => ["hour", "quarter"].map(res => {
+    const find = m => tfMine("quarter_tests").find(r => r.zone === z && r.period === period && r.resolution === res
+      && r.measure === m && r.test === "before");
+    const e = find("errors"), f = find("filtered"), step = res === "quarter" ? 15 : 60;
+    return [z, period, name[res], pill(e), `${e.outside} of ${e.lags}`, `${num(e.r_minus_1, 3)} (${step} min)`,
+      `${num(e.largest_r, 3)} at ${e.largest_k * step} min`, pill(f)];
+  })));
+  box.replaceChildren(tfTable(["Zone", "Period", "Resolution", "Model errors: test before", "Outside the band",
+    "r one step before", "Largest before", "Filtered spread: test before"], rows, 3));
+}
+
+// which series vary within the hour, month by month (DK1; DK2 is the same): the share of hours whose quarters differ
+function renderTfQuarterResolution() {
+  const box = $("#newmodel-quarter-resolution");
+  if (!box || !tfMine("quarter_resolution").length) return;
+  const mine = tfMine("quarter_resolution").filter(r => r.zone === SITE.zones[0]);
+  const series = [...new Set(mine.map(r => r.series))], months = [...new Set(mine.map(r => r.month))];
+  const monthName = m => `${MONTHS[Number(m.slice(5, 7)) - 1]} ${m.slice(0, 4)}`;
+  const rows = series.map(s => [s, ...months.map(m => pctText(mine.find(r => r.series === s && r.month === m)?.share))]);
+  rows.push(["Intraday price", ...months.map(() => "hourly")]);   // only hourly statistics were downloaded
+  box.replaceChildren(tfTable(["Series", ...months.map(monthName)], rows, 1));
+}
+
+/* step 9 on: the segments of the analysis year (tf_step_4/segments.csv and segment_tests.csv; Choosing the model,
+   section 4, option 3) */
+const SEGMENT_INFO = [  // [segment, dates, the rule it starts with, the season]
+  ["A", "19 March – 1 June 2025", "aFRR in the imbalance price; 15-minute intraday market", "spring"],
+  ["B", "2 June – 30 September 2025", "+ mFRR deadband of ±25 MW", "summer"],
+  ["C", "1 October 2025 – 18 March 2026", "+ 15-minute day-ahead market", "autumn and winter"],
+];
+
+// the segments: dates, rules, season, the hours in the fit and the standard deviation of the errors of each spread
+function renderTfSegmentTable() {
+  const box = $("#newmodel-segment-table");
+  if (!box || !tfMine("segments").length) return;
+  const sigma = (z, s, g) => tfMine("segments").find(r => r.zone === z && r.spread === s && r.segment === g
+    && r.version === "chosen")?.sigma;
+  const hours = g => tfMine("segments").find(r => r.zone === SITE.zones[0] && r.segment === g)?.hours;
+  box.replaceChildren(tfTable(["Segment", "Dates", "Starts with", "Season", "Hours in the fit",
+    ...tfPairs().map(([z, s]) => `σ of the errors, ${z} · ${shortName(s)}`)],
+  SEGMENT_INFO.map(([g, dates, rule, season]) => [el("b", { text: g }), dates, rule, season, intText(hours(g)),
+    ...tfPairs().map(([z, s]) => num(sigma(z, s, g), 1))]), 4));
+}
+
+// the F-tests: is the response the same in the segments compared, as chosen and with the link allowed for
+function renderTfSegmentTests() {
+  const box = $("#newmodel-segment-tests");
+  if (!box || !tfMine("segment_tests").length) return;
+  const cell = (z, s, v, c) => {
+    const t = tfMine("segment_tests").find(r => r.zone === z && r.spread === s && r.version === v && r.comparison === c);
+    return t ? el("span", { class: "check-cell" }, tfPill(passes(t.p_value)), ` ${fmtP(t.p_value)}`) : "–";
+  };
+  const rows = tfPairs().flatMap(([z, s]) => ["chosen", "with the link"].map(v => [z, shortName(s),
+    v === "chosen" ? "as chosen" : "with the link one hour before",
+    cell(z, s, v, "A = B = C"), cell(z, s, v, "A = B"), cell(z, s, v, "B = C")]));
+  box.replaceChildren(tfTable(["Zone", "Spread", "Model", "A = B = C", "A = B", "B = C"], rows, 3));
+}
+
+// the example: the same-hour effect omega_0 in each segment, with ±1.96 standard errors, and the pooled one
+function renderTfSegmentChart() {
+  const box = $("#newmodel-segment-chart");
+  if (!box || !tfMine("segments").length) return;
+  const [z, s] = tfPair();
+  const rows = v => tfMine("segments").filter(r => r.zone === z && r.spread === s && r.version === v
+    && r.parameter === "omega_0");
+  const col = varColor(s), segs = ["A", "B", "C"];
+  const trace = (v, symbol, shift, name) => {
+    const rs = segs.map(g => rows(v).find(r => r.segment === g));
+    return { type: "scatter", mode: "markers", name, x: segs.map((g, i) => i + shift), y: rs.map(r => 100 * r.estimate),
+      error_y: { type: "data", array: rs.map(r => 196 * r.se), color: col, thickness: 1.5, width: 5 },
+      // an open marker draws its outline in marker.color; a filled one gets a thin ring of the background
+      marker: { size: 11, symbol, color: col, line: symbol === "circle" ? { color: token("--surface-1"), width: 2 } : { width: 2 } },
+      hovertemplate: `segment %{text}: %{y:.2f} ${PER_100}<extra>${name}</extra>`, text: segs };
+  };
+  const pooled = rows("chosen").find(r => r.segment === "pooled");
+  legend($("#newmodel-segment-legend"), [[`${z} · ${shortName(s)}, as chosen`, col, "dot"],
+    ["With the link one hour before", token("--text-muted"), "dot"], ["Pooled, as chosen", col, "dashed"]]);
+  Plotly.react(box, [trace("chosen", "circle", -0.08, "as chosen"), trace("with the link", "circle-open", 0.08, "with the link")],
+    tfLayout({ showlegend: false, shapes: pooled ? [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: 100 * pooled.estimate,
+      y1: 100 * pooled.estimate, line: { color: col, width: 1.5, dash: "dash" } }] : [],
+    xaxis: { ...axisStyle(""), tickvals: [0, 1, 2], ticktext: SEGMENT_INFO.map(([g, dates]) => `<b>${g}</b><br>${dates}`),
+      range: [-0.5, 2.5], zeroline: false },
+    yaxis: { ...axisStyle(`Same-hour effect ω₀, ${PER_100}`), zeroline: true },
+    margin: { l: 70, r: 16, t: 10, b: 64 } }), tfConfig);
+}
+
+// all zones and spreads: every response coefficient in each segment and pooled, as chosen and with the link
+function renderTfSegmentEstimates() {
+  const box = $("#newmodel-segment-estimates");
+  if (!box || !tfMine("segments").length) return;
+  const scale = p => (p.startsWith("delta") ? 1 : 100);
+  const rows = tfPairs().flatMap(([z, s]) => ["chosen", "with the link"].flatMap(v => {
+    const mine = tfMine("segments").filter(r => r.zone === z && r.spread === s && r.version === v);
+    return [...new Set(mine.map(r => r.parameter))].map(p => [z, shortName(s), v, paramShort(p.replace("gamma_lead_1", "gamma_-1")),
+      ...["A", "B", "C", "pooled"].map(g => {
+        const r = mine.find(x => x.segment === g && x.parameter === p);
+        return r ? `${num(scale(p) * r.estimate, 2)} ± ${num(scale(p) * r.se, 2)}` : "–";
+      })]);
+  }));
+  box.replaceChildren(tfTable(["Zone", "Spread", "Model", "Coefficient", "A", "B", "C", "Pooled"], rows, 4));
+}
+
+// step 13 on, all zones and spreads: the segment F-tests of step 10 again, on the model of step 12, with their p-value
+// from the block wild bootstrap next to the one of the F table (tf_bootstrap/segment_tests.csv)
+// stage 5, step 15 on (code 14): the cross-correlation tests of stages 2 and 5 with the p-value of the chi-square table
+// and of the bootstrap (tf_bootstrap.py, question 4), for every zone and spread
+function renderTfBootCross() {
+  const box = $("#newmodel-boot-cross");
+  if (!box || !tfMine("boot_cross").length) return;
+  const order = ["stage 2, before", "stage 5, before", "stage 5, after"];
+  const lagText = t => t.replaceAll("-", "−").replace("..", " to ");
+  box.replaceChildren(tfTable(["Zone", "Spread", "Test", "Lags k", "Q (df)", "p, chi-square table", "p, bootstrap", "Draws"],
+    tfPairs().flatMap(([z, s]) => order.map(t => tfOf("boot_cross", z, s).find(r => r.test === t)).filter(Boolean)
+      .map(r => [z, shortName(s), r.test.replace("stage", "Stage"), lagText(r.lags), `${num(r.Q, 1)} (${r.df})`, fmtP(r.p_table),
+        r.p_bootstrap < 0.05 ? el("b", { text: fmtP(r.p_bootstrap) }) : fmtP(r.p_bootstrap), intText(r.draws)])), 4));
+}
+
+function renderTfBootSegments() {
+  const box = $("#newmodel-boot-segments");
+  if (!box) return;
+  if (!tfMine("boot_segments").length) { missing(box, "tf_bootstrap"); return; }   // the bootstrap has not run yet
+  const order = ["A = B = C", "A = B", "B = C"];
+  box.replaceChildren(tfTable(["Zone", "Spread", "Comparison", "F (q, N − n)", "p, F table", "p, bootstrap", "Draws"],
+    tfPairs().flatMap(([z, s]) => order.map(c => tfOf("boot_segments", z, s).find(r => r.comparison === c)).filter(Boolean)
+      .map(r => [z, shortName(s), r.comparison, `${num(r.F, 2)} (${r.df1}, ${intText(r.df2)})`, fmtP(r.p_table),
+        r.p_bootstrap < 0.05 ? el("b", { text: fmtP(r.p_bootstrap) }) : fmtP(r.p_bootstrap), intText(r.draws)])), 3));
+}
+
+// step 14 on (code step 13), all zones and spreads: least squares, the Huber estimate (the effect in a typical hour)
+// and the capped spreads (a sensitivity analysis, not a step); each change in standard errors of the chosen model
+// (tf_step_4/typical.csv)
+function renderTfTypical() {
+  const box = $("#newmodel-typical");
+  if (!box || !tfMine("typical").length) return;
+  const label = p => (p === "total" ? "H(1), the total" : paramShort(p));
+  const cell = (r, withChange) => (r ? `${num(r.estimate, r.parameter.startsWith("delta") ? 3 : 2)} ± `
+    + `${num(r.se, r.parameter.startsWith("delta") ? 3 : 2)}${withChange ? ` (${r.change_in_se > 0 ? "+" : ""}${num(r.change_in_se, 1)} se)` : ""}`
+    : "–");
+  const rows = tfPairs().flatMap(([z, s]) => {
+    const mine = tfOf("typical", z, s), of = v => mine.filter(r => r.version === v);
+    const huber = of("huber"), capped = of("capped");
+    return of("least squares").map(ls => [z, shortName(s), label(ls.parameter), cell(ls, false),
+      cell(huber.find(r => r.parameter === ls.parameter), true), cell(capped.find(r => r.parameter === ls.parameter), true)]);
   });
-  $("#applied-estimates").replaceChildren(apTable(["Zone", "Spread", "Parameter", `Estimate, ${PER_100}`,
-    "s.e.: the model's", "s.e.: one-hour blocks", "s.e.: one-week blocks", "95 % interval (one-week blocks)"], rows, 3));
+  box.replaceChildren(tfTable(["Zone", "Spread", "Coefficient", `Least squares, ${PER_100}`,
+    "Huber: a typical hour (change)", "Capped at the 1st and 99th percentiles: sensitivity analysis (change)"], rows, 3));
 }
 
-// section 6: the test of omega = 0, as the book computes it and with the weekly sandwich
-function renderAppliedEffects() {
-  const rows = apPairs().map(([z, s]) => {
-    const e = apOf("effects", z, s)[0];
-    return [z, shortName(s), `${(100 * e.delta).toFixed(2)} %`, `${e.F.toFixed(1)} (${e.F_df1}, ${intText(e.F_df2)})`,
-      pText(e.F_p), `${e.W.toFixed(1)} (${e.W_df})`, e.W_p_boot < 0.001 ? "< 0.001" : e.W_p_boot.toFixed(3)];
+// Cohen's f² of the wind error, (S0 − S1) / S1 = σ²₀ / σ²₁ − 1, and the proposed threshold for a relevant effect
+// (Choosing the model, section 10; a check for the supervisor, flags.py "A threshold for relevance")
+const RELEVANT_F2 = 0.02;
+const fSquared = e => e.sigma2_without / e.sigma2_with - 1;
+
+// stage 6, all zones and spreads: the effect
+function renderTfEffects() {
+  const variance = x => (x >= 1000 ? intText(x) : x.toFixed(1));
+  // step 10 on: h₋₁ (and from step 11 on h₋₂), the hours before, where the model has them
+  const leads = Math.max(0, ...tfPairs().map(([z, s]) => tfLeads(z, s)));
+  const before = [2, 1].filter(k => k <= leads);
+  // step 13 on: the band of H(1) and the p-value of the F-test from the block wild bootstrap
+  const boot = tfMine("boot_ftest").length > 0;
+  // step 16 on (code 15): the fall and f² on hours not used for estimation (stage 6, section 7, pooled over the folds)
+  const held = tfMine("crossval").length > 0;
+  const f2Cell = v => (v >= RELEVANT_F2 ? el("b", { text: num(v, 4) }) : num(v, 4));
+  const pct2 = x => `${num(100 * x, 2)} %`;   // the falls of DA-ID are below 0.1 %
+  $("#newmodel-effects").replaceChildren(tfTable(["Zone", "Spread", "b, r, s", ...before.map(k => `h₋${subText(k)} per 100 MW`),
+    "h₀ per 100 MW", "H(1) per 100 MW", ...(boot ? ["H(1), 95 % bootstrap band"] : []),
+    "F (q, N − n)", boot ? "p, F table" : "p", ...(boot ? ["p, bootstrap"] : []),
+    "σ², without → with", "Fall", "f², relevant from 0.02 (proposed)",
+    ...(held ? ["Fall on hours not used for estimation", "f² on them"] : []), "Usual new error, MW", "Its effect, EUR/MWh"],
+  tfPairs().map(([z, s]) => {
+    const e = tfOf("effects", z, s)[0], h0 = tfOf("response", z, s).find(r => r.k === 0)?.h;
+    const hBefore = k => tfOf("response", z, s).find(r => r.k === -k)?.h;
+    const total = tfOf("boot_response", z, s).find(r => r.k === "total"), f = tfOf("boot_ftest", z, s)[0];
+    const out = tfOf("crossval", z, s).find(r => r.fold === "all");
+    return [z, shortName(s), `${e.b}, ${e.r}, ${e.s}`, ...before.map(k => (hBefore(k) == null ? "–" : num(hBefore(k)))), num(h0),
+      `${num(e.total)} ± ${num(e.total_se)}`, ...(boot ? [total ? `${num(total.low)} to ${num(total.high)}` : "–"] : []),
+      `${num(e.F, 1)} (${e.df1}, ${intText(e.df2)})`, fmtP(e.p_value), ...(boot ? [f ? fmtP(f.p_bootstrap) : "–"] : []),
+      `${variance(e.sigma2_without)} → ${variance(e.sigma2_with)}`, pct2(e.fall), f2Cell(fSquared(e)),
+      ...(held ? (out ? [pct2(out.fall), f2Cell(out.f2)] : ["–", "–"]) : []), intText(e.alpha_sd),
+      num(h0 * e.alpha_sd / 100, 1)];
+  }), 2));
+}
+
+// stage 6, step 16 on (code 15): the check on hours not used for estimation, group by group (stage 6, section 7):
+// both models estimated without the days of the group, their errors read on those days
+function renderTfCrossval() {
+  const box = $("#newmodel-crossval");
+  if (!box || !tfMine("crossval").length) return;
+  const folds = [...new Set(tfMine("crossval").map(r => r.fold))].filter(f => f !== "all");
+  const pct2 = x => (x == null ? "–" : `${num(100 * x, 2)} %`);
+  const rows = tfPairs().map(([z, s]) => {
+    const mine = tfOf("crossval", z, s), all = mine.find(r => r.fold === "all");
+    const totals = mine.filter(r => r.fold !== "all").map(r => r.total);
+    return [z, shortName(s), ...folds.map(f => pct2(mine.find(r => r.fold === f)?.fall)), el("b", { text: pct2(all.fall) }),
+      pct2(all.fall_all_hours), `${num(Math.min(...totals))} to ${num(Math.max(...totals))}`];
   });
-  $("#applied-effects").replaceChildren(apTable(["Zone", "Spread", "Δ: fall in the unexplained variation",
-    "F (degrees of freedom)", "p", "Wald, one-week blocks (df)", "p, block wild bootstrap"], rows),
-  el("p", { class: "note", text: "The pooled model against the same model without the wind error. The 5 % critical value "
-    + "of F is 3.84 with one tested parameter and 2.61 with three. The bootstrap uses 9,999 draws with one random sign "
-    + "per week (53 weeks)." }));
+  box.replaceChildren(tfTable(["Zone", "Spread", ...folds.map(f => `Days ${f.replace("-", "–")} left out`),
+    "All hours, each left out once", "The same hours, estimated on all hours", "H(1) of the four fits, per 100 MW"], rows, 2));
 }
 
-// section 6: Example 8.1, the residual variance without and with the wind error, per segment
-function renderAppliedVariance() {
-  const rows = apPairs().flatMap(([z, s]) => apOf("variance", z, s).map((r, i) => [i ? "" : z, i ? "" : shortName(s),
-    r.segment, intText(r.hours), fmt(r.var_without), fmt(r.var_with), `${(100 * r.fall).toFixed(1)} %`]));
-  $("#applied-variance").replaceChildren(apTable(["Zone", "Spread", "Segment", "Hours", "σ² without the wind error",
-    "σ² with it", "Fall"], rows, 3));
+/* ---------- Part 4, the multiple-input model: Choosing the inputs (#inputs) and Step by step (#multi), from
+   mtf_step_1..6 and mtf_bootstrap (SITE.mtf). The steps go on from the new model (code step k = page step k + 1); the
+   checks are those of the new model, made for every input, with the same rules (checkOk, EXCUSE_KIND) ---------- */
+const MTF = SITE.mtf || {};
+// the colour of each input: the wind and demand errors as everywhere on the page, the solar error slot 5 of the palette
+const INPUT_TOKEN = { wind: "--series-1", demand: "--series-4", solar: "--series-5" };
+const inputColor = name => token(INPUT_TOKEN[name] || "--text-secondary");
+const mtfState = { pair: null, step: null, zone: null, inputPair: null };
+const mtfSteps = () => [...new Set((MTF.effects || []).map(r => r.step))].sort((a, b) => a - b);
+// the rows of the step shown, of one model: "all", the model with every input, or (step 19, MTF_ALONE) "<input> alone";
+// tables without a model column (stages 1 and 2: per input, the same for every model) count as "all"
+const mtfRows = (key, model = "all") => (MTF[key] || []).filter(r => r.step === mtfState.step
+  && (r.model ?? "all") === model);
+const mtfMine = key => mtfRows(key);
+const mtfOf = (key, z, s = null, model = "all") => mtfRows(key, model).filter(r => r.zone === z
+  && (s == null || r.spread === s));
+const mtfInputs = (model = "all") => [...new Set(mtfRows("model", model).map(r => r.input))];   // in the model's order
+const MTF_ALONE = [18];       // the steps (code numbering) that also estimate each input alone: step 19 on the page
+const MTF_SEGMENTS = [19];    // the steps with the segment comparison (mtf_segments.py): step 20 on the page
+const MTF_ANALYSES = [18, 19];   // the steps that add an analysis (a branch in the tree); the others change the model
+const mtfPair = () => mtfState.pair.split("|");
+// a parameter of the model in short, with its input: "demand:lead_1" -> "ω₋₁ demand"; links: "wind:gamma_lead_8" -> γ₋₈
+const mtfParam = p => {
+  const [input, rest] = p.includes(":") ? p.split(":") : ["", p];
+  const link = rest.match(/^gamma_(lead_)?(\d+)$/);
+  const name = link ? `γ${link[1] ? "₋" : ""}${subText(link[2])}` : paramShort(rest);
+  return input ? `${name} ${input}` : name;
+};
+// the state of a check among the checks of its zone and spread, as checkState of the new model; an excuse id carries
+// its input ("band:demand"), its kind is the part before the colon
+const mtfCheckState = (c, all) => (checkOk(c) ? "pass"
+  : c.excuse && all.some(x => x.id === c.excuse && checkOk(x)) ? EXCUSE_KIND[c.excuse.split(":")[0]] : "fail");
+const mtfReadable = checks => checks.every(c => mtfCheckState(c, checks) !== "fail");
+// what a check means, as for the new model, with the input named where the check is about one input
+const mtfCheckText = c => CHECK_TEXT[c.id.split(":")[0]].map(t => (typeof t === "string" && c.input
+  ? t.replace(/([Tt])he wind error/g, `$1he ${c.input} error`) : t));
+
+// the checks of one zone and spread in the step shown: every check of the new model, for every input (of the model
+// with every input, or of one input alone, step 19)
+function mtfChecks(z, s, model = "all") {
+  const BRACKET_OK = 1.05;
+  const inputs = mtfInputs(model), cross = mtfOf("boot_cross", z, s, model), tests = mtfOf("checks", z, s, model);
+  const yardstick = cross.length ? ", p from the bootstrap" : "";
+  const crossP = (input, test, p) => cross.find(r => r.input === input && r.test === test)?.p_bootstrap ?? p;
+  const lowest = rows => (rows.length ? Math.min(...rows.map(r => r.p_value)) : null);
+  const shapes = Object.fromEntries(mtfOf("model", z, s, model).map(r => [r.input, r]));
+  const out = [];
+  for (const j of inputs) {   // stages 1 and 2
+    const shape = mtfOf("shape", z, s).find(r => r.input === j), lead = shapes[j]?.lead ?? 0;
+    out.push({ stage: 1, id: `filter:${j}`, input: j, name: `The filter leaves white noise (${j})`,
+      test: "Ljung–Box test of αₜ, m = 24, 48 and 168", excuse: `band:${j}`,
+      p: lowest((MTF.whiteness || []).filter(r => r.step === mtfState.step && r.zone === z && r.input === j)) });
+    out.push({ stage: 2, id: `first:${j}`, input: j, excuse: "links",
+      name: `The spread does not move before the ${j} error${lead ? ", beyond its lead" : ""}`,
+      test: `Q at the lags k = −24 to −${lead + 1}${yardstick}`,
+      p: crossP(j, "stage 2, before", [shape?.p_negative, shape?.p_negative_beyond, shape?.p_negative_beyond_2][lead]) });
+    out.push({ stage: 2, id: `band:${j}`, input: j, name: `The band ±2/√N is right (${j})`,
+      test: "the bracket of Theorem 9.6 after the filter, right if below 1.05", ok: shape?.bracket_after < BRACKET_OK,
+      result: `${num(shape?.bracket_after)} (${num(shape?.bracket_before)} before the filter)` });
+  }
+  const seRows = mtfOf("estimates", z, s, model).filter(r => r.bracket != null);
+  const seWorst = seRows.length ? seRows.reduce((a, r) => (r.bracket > a.bracket ? r : a)) : null;
+  const boot = mtfOf("boot_coefficients", z, s, model);
+  const bootWorst = boot.length ? boot.reduce((a, r) => (r.ratio > a.ratio ? r : a)) : null;
+  out.push({ stage: 5, id: "white", name: "The prediction errors are white", test: "Ljung–Box test of εₜ, m = 24, 48 and 168",
+    p: lowest(tests.filter(r => r.test === "whiteness")), excuse: "se" });
+  if (seWorst) out.push({ stage: 5, id: "se", name: "The standard errors are right",
+    test: "the bracket of Theorem 9.6 for each response coefficient and εₜ, right if below 1.05",
+    ok: seWorst.bracket < BRACKET_OK, result: `largest ${num(seWorst.bracket)} (${mtfParam(seWorst.parameter)})` });
+  if (bootWorst) out.push({ stage: 5, id: "sizes", name: "The standard errors allow for errors of very different sizes",
+    test: `block wild bootstrap, ${intText(bootWorst.draws)} draws; right if every draw converged`, ok: bootWorst.failed === 0,
+    result: `the bootstrap standard errors are up to ${num(bootWorst.ratio)} times the model's (${mtfParam(bootWorst.parameter)})` });
+  for (const j of inputs) {   // stage 5, for every input
+    const lead = shapes[j]?.lead ?? 0, own = test => tests.find(r => r.input === j && r.test === test);
+    out.push({ stage: 5, id: `after:${j}`, input: j, name: `The errors are unrelated to the ${j} error after it`,
+      test: `Q₊, k = 0 to 24${yardstick}`, p: crossP(j, "stage 5, after", own("after")?.p_value), excuse: "links" });
+    out.push({ stage: 5, id: `before:${j}`, input: j, name: `The errors are unrelated to the ${j} error before it`,
+      test: `Q₋, k = −24 to −1, ${24 - lead} df${yardstick}`, p: crossP(j, "stage 5, before", own("before")?.p_value),
+      excuse: "links" });
+  }
+  const moved = mtfOf("boot_links", z, s, model).filter(r => r.change_in_se != null);
+  if (moved.length) {
+    const most = moved.reduce((a, r) => (Math.abs(r.change_in_se) > Math.abs(a.change_in_se) ? r : a));
+    out.push({ stage: 5, id: "links", name: "The response does not depend on the links left out",
+      test: "every response coefficient with the links outside the bootstrap bands of all inputs added, right if it moves "
+        + "by less than one bootstrap standard error", ok: Math.abs(most.change_in_se) < 1,
+      result: `links at k = ${most.links.replaceAll("-", "−")}: largest ${num(Math.abs(most.change_in_se), 1)} bootstrap `
+        + `standard errors (${mtfParam(most.parameter)})` });
+  }
+  return out.sort((a, b) => a.stage - b.stage);   // stage by stage, the inputs in turn within a stage (a stable sort)
 }
 
-// section 7: the response as least squares, Huber, capped and with the hours of a price above zero only
-function renderAppliedRobust() {
-  const rows = apPairs().flatMap(([z, s]) => {
-    const all = apOf("estimates", z, s);
-    const get = (m, p) => all.find(r => r.model === m && r.parameter === p)?.estimate;
-    const params = all.filter(r => r.model === "pooled").map(r => r.parameter);
-    return params.map((p, i) => [i ? "" : z, i ? "" : shortName(s), AP_PARAM[p] || p, est(get("pooled", p)),
-      est(get("Huber", p)), est(get("capped", p)), est(get("price above zero", p))]);
+function renderInputs() {
+  for (const img of document.querySelectorAll("#inputs img[data-math]")) img.src = versioned(SITE.math[img.dataset.math]);
+  const rows = MTF.inputs || [];
+  if (!rows.length) { missing($("#inputs-correlation"), "mtf_step_1"); return; }
+  const step = Math.max(...rows.map(r => r.step));
+  if (!mtfState.zone) mtfState.zone = SITE.zones[0];
+  // the pairs of inputs of the latest step: wind and demand, wind and solar, demand and solar
+  const pairs = [...new Set(rows.filter(r => r.step === step).map(r => `${r.first}|${r.second}`))];
+  if (!pairs.includes(mtfState.inputPair)) mtfState.inputPair = pairs[0];
+  for (const box of document.querySelectorAll("#inputs .mtf-zone-pick")) {
+    box.replaceChildren(el("span", { class: "filters-label", text: "Zone" }),
+      seg(SITE.zones.map(z => [z, z]), mtfState.zone, v => { mtfState.zone = v; renderInputs(); }, "Zone"),
+      el("span", { class: "filters-label", text: "Inputs" }),
+      seg(pairs.map(p => [p, p.replace("|", " and ")]), mtfState.inputPair,
+        v => { mtfState.inputPair = v; renderInputs(); }, "Inputs"));
+  }
+  const [first, second] = mtfState.inputPair.split("|");
+  const mine = rows.filter(r => r.step === step && r.zone === mtfState.zone && r.first === first && r.second === second);
+  legend($("#inputs-correlation-legend"), [["As they are", token("--text-secondary"), "line"],
+    ["After their filters", inputColor(second), "line"], ["±2/√N", token("--grid"), "bar"]]);
+  Plotly.react($("#inputs-correlation"), [
+    { type: "scatter", mode: "lines+markers", x: mine.map(r => r.k), y: mine.map(r => r.r_inputs), marker: { size: 5 },
+      line: { color: token("--text-secondary"), width: 2 }, hovertemplate: "k = %{x}: %{y:.3f}<extra>as they are</extra>" },
+    { type: "scatter", mode: "lines+markers", x: mine.map(r => r.k), y: mine.map(r => r.r_alpha), marker: { size: 5 },
+      line: { color: inputColor(second), width: 2 }, hovertemplate: "k = %{x}: %{y:.3f}<extra>after the filters</extra>" }],
+  tfLayout({ showlegend: false, shapes: [bandShape(mine[0]?.band ?? 0, -24.5, 24.5)],
+    xaxis: { ...axisStyle(`k: the ${second} error k hours after the ${first} error`), dtick: 6, zeroline: false },
+    yaxis: { ...axisStyle("Correlation"), range: [-0.12, 0.12], zeroline: true } }), tfConfig);
+}
+
+function renderMulti() {
+  for (const img of document.querySelectorAll("#multi img[data-math]")) img.src = versioned(SITE.math[img.dataset.math]);
+  if (!MTF.effects) { missing($("#multi-status-table"), "mtf_step_1 to mtf_step_6"); return; }
+  const steps = mtfSteps();
+  if (!steps.includes(mtfState.step)) mtfState.step = steps.at(-1);
+  $("#multi-steps").replaceChildren(el("span", { class: "filters-label", text: "Step" }),
+    seg(steps.map(s => [String(s), `Step ${s + 1}`]), String(mtfState.step),
+      value => { mtfState.step = Number(value); renderMulti(); }, "Step"));
+  const shown = value => (value.endsWith("+") ? mtfState.step >= Number(value.slice(0, -1))
+    : value.includes("-") ? (([a, b]) => mtfState.step >= a && mtfState.step <= b)(value.split("-").map(Number))
+      : value.split(" ").map(Number).includes(mtfState.step));
+  for (const node of document.querySelectorAll("#multi [data-mtf-step]")) node.hidden = !shown(node.dataset.mtfStep);
+  for (const card of document.querySelectorAll("#multi [data-mlog-step]")) {
+    card.classList.toggle("current", Number(card.dataset.mlogStep) === mtfState.step);
+  }
+  if (!mtfState.pair) mtfState.pair = `${SITE.zones[0]}|x_id_bal_spread`;
+  renderMtfTree(steps);
+  renderMtfStatus();
+  renderMtfExample();
+  renderMtfFilterTable();
+  renderMtfShapeTable();
+  renderMtfNoiseTable();
+  renderMtfEstimates();
+  renderMtfCandidates();
+  renderMtfTests();
+  renderMtfLinks();
+  renderMtfEffects();
+  renderMtfCrossval();
+}
+
+// the steps: the end of the new model (step 16) first, then the steps of this model, then those planned
+const MTF_PLANNED = [["Step 18", "+ the solar forecast error"], ["Step 20", "the market redesign"]];
+const MTF_NEXT = ["Next", "the answers to questions 20 and 21; later, beyond the linear model"];   // always last
+// as the tree of the new model: the steps that change the model on the main line, the analyses (MTF_ANALYSES) on a
+// branch from the step before them, joining the main line again at the next step that changes the model
+function renderMtfTree(steps) {
+  const H = 34, mid = H / 2, MAIN = 14, BRANCH = 38, lane = { main: "var(--accent)", branch: "var(--series-4)" };
+  const path = (d, color, dash) => svg("path", { d, class: `tree-line${dash ? " dash" : ""}`, style: `stroke:${color}` });
+  const down = (x, y1, y2, color, dash = false) => path(`M${x},${y1} V${y2}`, color, dash);
+  const bend = (x1, y1, x2, y2, color, dash = false) =>
+    path(`M${x1},${y1} C${x1},${(y1 + y2) / 2} ${x2},${(y1 + y2) / 2} ${x2},${y2}`, color, dash);
+  const graph = (...kids) => svg("svg", { viewBox: `0 0 52 ${H}`, "aria-hidden": "true" }, ...kids);
+  const dot = (x, r, color, planned = false) => svg("circle", { cx: x, cy: mid, r,
+    class: `tree-dot${planned ? " planned" : ""}`, style: planned ? `stroke:${color}` : `fill:${color}` });
+  const head = s => document.querySelector(`#multi [data-mlog-step="${s}"] .version-head`);
+  const planned = [...MTF_PLANNED.filter(([name]) => Number(name.slice(5)) > steps.at(-1) + 1), MTF_NEXT];
+  const analyses = steps.filter(s => MTF_ANALYSES.includes(s));
+  const fork = analyses.length ? Math.max(...steps.filter(s => s < analyses[0])) : null;
+  const merge = analyses.length ? steps.find(s => s > analyses.at(-1) && !MTF_ANALYSES.includes(s)) : undefined;
+  const rows = [el("li", {}, el("a", { class: "tree-row", href: "#newmodel/log" },
+    graph(down(MAIN, mid, H, lane.main), dot(MAIN, 6, lane.main)),
+    el("span", { class: "tree-label" }, el("b", { text: "Step 16" }), " · the wind forecast error alone (The new model)"),
+    el("span", { class: "decision warning", text: "3 of 4 can be read" })))];
+  for (const s of steps) {
+    const current = s === mtfState.step, onBranch = analyses.includes(s);
+    const [name, ...what] = (head(s)?.querySelector("b")?.textContent || `Step ${s + 1}`).split(" · ");
+    rows.push(el("li", {}, el("button", { type: "button", class: `tree-row${current ? " current" : ""}`,
+      "aria-pressed": String(current), onclick: () => { mtfState.step = s; renderMulti(); } },
+      graph(down(MAIN, 0, H, lane.main), onBranch ? down(BRANCH, 0, H, lane.branch) : null,
+        s === fork ? bend(MAIN, mid, BRANCH, H, lane.branch) : null,
+        s === merge ? bend(BRANCH, 0, MAIN, mid, lane.branch) : null,
+        dot(onBranch ? BRANCH : MAIN, current ? 7.5 : 6, onBranch ? lane.branch : lane.main)),
+      el("span", { class: "tree-label" }, el("b", { text: name }), what.length ? ` · ${what.join(" · ")}` : ""),
+      head(s)?.querySelector(".decision")?.cloneNode(true) ?? null)));
+  }
+  planned.forEach(([name, what], i) => rows.push(el("li", {}, el("div", { class: "tree-row planned" },
+    graph(down(MAIN, 0, i < planned.length - 1 ? H : mid, lane.main, true),
+      i === 0 && analyses.length && merge === undefined ? bend(BRANCH, 0, MAIN, mid, lane.branch, true) : null,
+      dot(MAIN, 6, lane.main, true)),
+    el("span", { class: "tree-label" }, el("b", { text: name }), ` · ${what}`),
+    el("span", { class: "decision neutral", text: "planned" })))));
+  $("#multi-tree").replaceChildren(...rows);
+}
+
+// step 20 (code 19): the market redesign: the wind response in each segment (A, B, C) and pooled, with the demand and
+// solar responses shared (mtf_segments.py); the F-tests of the comparisons with the bootstrap's p-value
+function renderMtfSegments() {
+  const box = $("#multi-segments-table");
+  if (!box || !MTF_SEGMENTS.includes(mtfState.step)) return;
+  const tests = mtfMine("seg_tests"), estimates = mtfMine("seg_estimates");
+  if (!tests.length) { missing(box, "mtf_segments"); return; }
+  const readPill = (z, s) => { const ok = mtfReadable(mtfChecks(z, s));
+    return el("span", { class: `decision ${ok ? "good" : "warning"}`, text: ok ? "yes" : "not read" }); };
+  const order = ["A = B = C", "A = B", "B = C"];
+  box.replaceChildren(tfTable(["Zone", "Spread", "Comparison", "F (q, N − n)", "p, F table", "p, bootstrap", "Draws",
+    "The model can be read"], tfPairs().flatMap(([z, s]) => order.map(c => tests.find(r => r.zone === z && r.spread === s
+    && r.comparison === c)).filter(Boolean).map(r => [z, shortName(s), r.comparison, `${num(r.F, 2)} (${r.df1}, ${intText(r.df2)})`,
+    fmtP(r.p_table), r.p_bootstrap < 0.05 ? el("b", { text: fmtP(r.p_bootstrap) }) : fmtP(r.p_bootstrap), intText(r.draws),
+    readPill(z, s)])), 3));
+  const segments = ["A", "B", "C", "pooled"];
+  $("#multi-segments-estimates").replaceChildren(tfTable(["Zone", "Spread", "Wind coefficient",
+    ...segments.map(g => (g === "pooled" ? "Pooled (one for the year)" : `Segment ${g}`))],
+  tfPairs().flatMap(([z, s]) => [...new Set(estimates.filter(r => r.zone === z && r.spread === s).map(r => r.parameter))]
+    .map(p => [z, shortName(s), mtfParam(p), ...segments.map(g => {
+      const r = estimates.find(x => x.zone === z && x.spread === s && x.parameter === p && x.segment === g);
+      return r ? `${num(r.estimate)} ± ${num(r.se)}` : "–";
+    })])), 3));
+  // the chart: the same-hour wind coefficient (omega_0) in each segment, ±1.96 se, and the pooled one; one panel per
+  // spread, the zones side by side
+  const traces = [], layout = {}, annotations = [], colors = { A: token("--series-1"), B: token("--series-4"),
+    C: token("--series-5") };
+  LOOP_SPREADS.forEach((s, i) => {
+    const ax = i ? "2" : "", x0 = i * 0.54;
+    for (const g of ["A", "B", "C"]) {
+      const rows = SITE.zones.map(z => estimates.find(r => r.zone === z && r.spread === s && r.segment === g
+        && r.parameter === "wind:omega_0"));
+      traces.push({ type: "scatter", mode: "markers", name: `Segment ${g}`, xaxis: `x${ax}`, yaxis: `y${ax}`,
+        x: SITE.zones.map(z => `${z} · ${g}`), y: rows.map(r => r?.estimate), marker: { size: 10, color: colors[g] },
+        error_y: { type: "data", array: rows.map(r => 1.96 * (r?.se ?? 0)), color: colors[g], thickness: 1.5, width: 4 },
+        hovertemplate: `%{x}: %{y:.2f} ${PER_100}<extra></extra>` });
+    }
+    const pooled = SITE.zones.map(z => estimates.find(r => r.zone === z && r.spread === s && r.segment === "pooled"
+      && r.parameter === "wind:omega_0"));
+    traces.push({ type: "scatter", mode: "markers", name: "Pooled", xaxis: `x${ax}`, yaxis: `y${ax}`,
+      x: SITE.zones.map(z => `${z} · pooled`), y: pooled.map(r => r?.estimate),
+      marker: { size: 12, symbol: "line-ew-open", color: token("--text-primary"), line: { width: 2 } },
+      error_y: { type: "data", array: pooled.map(r => 1.96 * (r?.se ?? 0)), color: token("--text-primary"), thickness: 1.5,
+        width: 4 }, hovertemplate: `%{x}: %{y:.2f} ${PER_100}<extra></extra>` });
+    annotations.push({ xref: "paper", yref: "paper", x: x0, y: 1.02, xanchor: "left", yanchor: "bottom", showarrow: false,
+      text: shortName(s), font: { size: 12, color: token("--text-secondary") } });
+    layout[`xaxis${ax}`] = { ...axisStyle(""), domain: [x0, x0 + 0.46], anchor: `y${ax}`, type: "category",
+      categoryorder: "array", categoryarray: SITE.zones.flatMap(z => ["A", "B", "C", "pooled"].map(g => `${z} · ${g}`)) };
+    layout[`yaxis${ax}`] = { ...axisStyle(i ? "" : `Same hour, ${PER_100}`), anchor: `x${ax}`, zeroline: true };
   });
-  const e = apPairs().map(([z, s]) => apOf("effects", z, s)[0]);
-  $("#applied-robust-table").replaceChildren(apTable(["Zone", "Spread", "Parameter", "Least squares", "Huber",
-    "Spreads capped at the 1st and 99th percentiles", "Hours with a price above zero"], rows, 3));
-  $("#applied-segments").replaceChildren(apTable(["Zone", "Spread", "F: one response against one per segment (df)", "p",
-    "Wald, one-hour blocks (df)", "p"], apPairs().map(([z, s], i) => [z, shortName(s),
-    `${e[i].seg_F.toFixed(2)} (${e[i].seg_F_df1}, ${intText(e[i].seg_F_df2)})`, pText(e[i].seg_F_p),
-    `${e[i].seg_W.toFixed(1)} (${e[i].seg_W_df})`, pText(e[i].seg_W_p)])));
+  legend($("#multi-segments-legend"), [["Segment A", colors.A, "dot"], ["Segment B", colors.B, "dot"],
+    ["Segment C", colors.C, "dot"], ["Pooled", token("--text-primary"), "line"], ["± 1.96 standard errors", token("--text-secondary"), "line"]]);
+  Plotly.react($("#multi-segments-chart"), traces, tfLayout({ showlegend: false, margin: { l: 60, r: 16, t: 30, b: 60 },
+    annotations, ...layout }), tfConfig);
 }
 
-// section 8: cross-validation, the one-hour-ahead prediction error in and out of the estimation hours
-function renderAppliedCv() {
-  const rows = apPairs().map(([z, s]) => {
-    const r = apOf("crossval", z, s)[0];
-    const pct2 = x => `${Math.abs(100 * x) < 0.005 ? "0.00" : est(100 * x)} %`;
-    return [z, shortName(s), `${fmt(r.mse_in_without)} → ${fmt(r.mse_in_with)}`, pct2(r.fall_in),
-      `${fmt(r.mse_out_without)} → ${fmt(r.mse_out_with)}`, pct2(r.fall_out), pct2(r.fall_out_mae)];
+// step 19 (code 18): each input alone against the model with every input, for all zones and spreads (the table) and
+// the example (the chart); whether each model with one input can be read, by the same checks
+function renderMtfAlone() {
+  const box = $("#multi-alone-table");
+  if (!box || !MTF_ALONE.includes(mtfState.step)) return;
+  const inputs = mtfInputs(), pct2 = x => (x == null ? "–" : `${num(100 * x, 2)} %`);
+  const band = r => (r ? `${num(r.low)} to ${num(r.high)}` : "–");
+  const readPill = (z, s, model) => { const ok = mtfReadable(mtfChecks(z, s, model));
+    return el("span", { class: `decision ${ok ? "good" : "critical"}`, text: ok ? "yes" : "not yet" }); };
+  const rows = tfPairs().flatMap(([z, s]) => inputs.flatMap(j => [[`${j} alone`, "alone"], ["all", "with the others"]]
+    .map(([model, text]) => {
+      const shape = mtfOf("model", z, s, model).find(r => r.input === j);
+      const first = mtfOf("boot_response", z, s, model).find(r => r.input === j && r.k === String(shape?.b ?? 0));
+      const total = mtfOf("boot_response", z, s, model).find(r => r.input === j && r.k === "total");
+      const e = mtfOf("effects", z, s, model).find(r => r.input === j);
+      const f = mtfOf("boot_ftest", z, s, model).find(r => r.input === j);
+      const out = mtfOf("crossval", z, s, model).find(r => r.input === j && r.fold === "all");
+      return [z, shortName(s), j, text, shape ? `b = ${shape.b}, ${shapeName(shape)}` : "–",
+        first ? `${num(first.h)} (${band(first)})` : "–", total ? `${num(total.h)} (${band(total)})` : "–",
+        f ? fmtP(f.p_bootstrap) : "–", e ? num(e.f2, 4) : "–", pct2(out?.fall), readPill(z, s, model)];
+    })));
+  box.replaceChildren(tfTable(["Zone", "Spread", "Input", "Model", "Shape (BIC)", `At its delay b, ${PER_100} (95 % band)`,
+    `H(1), ${PER_100} (95 % band)`, "F-test, bootstrap p", "f²", "Fall, hours not used", "The model can be read"], rows, 4));
+  // the chart: the response to each input of the example, alone and with the others, k = -2 .. 12, with the bands
+  const [z, s] = mtfPair(), traces = [];
+  const n = inputs.length, gap = 0.06, w = (1 - gap * (n - 1)) / n, layout = {}, annotations = [];
+  inputs.forEach((j, i) => {
+    const ax = i ? String(i + 1) : "", x0 = i * (w + gap);
+    for (const [model, text, opacity] of [[`${j} alone`, "alone", 0.45], ["all", "with the others", 1]]) {
+      const rows = mtfOf("boot_response", z, s, model).filter(r => r.input === j && r.k !== "total"
+        && Number(r.k) <= 12);
+      traces.push({ type: "bar", name: text, x: rows.map(r => Number(r.k)), y: rows.map(r => r.h), xaxis: `x${ax}`,
+        yaxis: `y${ax}`, marker: { color: inputColor(j), opacity },
+        error_y: { type: "data", symmetric: false, array: rows.map(r => r.high - r.h), arrayminus: rows.map(r => r.h - r.low),
+          color: token("--text-primary"), thickness: 1, width: 2 },
+        hovertemplate: `k = %{x}: %{y:.2f} ${PER_100}<extra>${j}, ${text}</extra>` });
+    }
+    annotations.push({ xref: "paper", yref: "paper", x: x0, y: 1.02, xanchor: "left", yanchor: "bottom", showarrow: false,
+      text: `The ${j} error`, font: { size: 12, color: token("--text-secondary") } });
+    layout[`xaxis${ax}`] = { ...axisStyle(i ? "" : "k: hours after the forecast error"), domain: [x0, x0 + w],
+      anchor: `y${ax}`, dtick: 2, range: [-2.6, 12.6], zeroline: false };
+    layout[`yaxis${ax}`] = { ...axisStyle(i ? "" : PER_100), anchor: `x${ax}`, zeroline: true };
   });
-  $("#applied-cv").replaceChildren(apTable(["Zone", "Spread", "Estimation weeks: mean squared error, without → with",
-    "Fall", "Held-out weeks: without → with", "Fall", "Fall in the mean absolute error, held-out weeks"], rows),
-  el("p", { class: "note", text: "The weeks of the analysis year in four groups (week 1, 5, 9, … in the first). The model "
-    + "is estimated four times, each time without one group, and predicts that group one hour ahead. Squared errors in "
-    + "(EUR/MWh)²." }));
+  legend($("#multi-alone-legend"), [["Alone (light)", token("--text-muted"), "bar"], ["With the others", token("--text-secondary"), "bar"],
+    ["95 % bootstrap band", token("--text-primary"), "line"]]);
+  Plotly.react($("#multi-alone-chart"), traces, tfLayout({ showlegend: false, barmode: "group", bargap: 0.2,
+    margin: { l: 60, r: 16, t: 30, b: 44 }, annotations, ...layout }), tfConfig);
+}
+
+function renderMtfStatus() {
+  const pairs = tfPairs(), names = mtfChecks(...pairs[0]);
+  // the test before an input asks about the lags beyond its lead where the model has one (the row says so)
+  const rowName = c => (c.id.startsWith("first:")
+    ? `The spread does not move before the ${c.input} error (beyond its lead where the model has one)` : c.name);
+  const rows = names.map((c, i) => [String(c.stage), rowName(c), ...pairs.map(([z, s]) => {
+    const checks = mtfChecks(z, s);
+    return statePill(mtfCheckState(checks[i], checks));
+  })]);
+  rows.push(["6", "The response can be read", ...pairs.map(([z, s]) => {
+    const all = mtfReadable(mtfChecks(z, s));
+    return el("span", { class: `decision ${all ? "good" : "critical"}`, text: all ? "yes" : "not yet" });
+  })]);
+  for (const j of mtfInputs()) {   // not a check of the model: it does not decide whether the response can be read
+    rows.push(["6", `The effect of the ${j} error holds on hours not used for estimation`, ...pairs.map(([z, s]) => {
+      const all = mtfOf("crossval", z, s).find(r => r.input === j && r.fold === "all"), ok = all != null && all.fall > 0;
+      return el("span", { class: `decision ${ok ? "good" : "critical"}`, text: ok ? "yes" : "no" });
+    })]);
+  }
+  $("#multi-status-table").replaceChildren(tfTable(["Stage", "Check", ...pairs.map(([z, s]) => `${z} · ${shortName(s)}`)],
+    rows, 2));
+}
+
+// the example: the choice above each chart, and everything that follows it
+function renderMtfExample() {
+  for (const box of document.querySelectorAll("#multi .mtf-pick")) {
+    box.replaceChildren(el("span", { class: "filters-label", text: "Example" }),
+      seg(tfPairs().map(([z, s]) => [`${z}|${s}`, `${z} · ${shortName(s)}`]), mtfState.pair,
+        v => { mtfState.pair = v; renderMtfExample(); }, "Example"));
+  }
+  renderMtfCcf();
+  renderMtfChecksChart();
+  renderMtfResponse();
+  renderMtfCheckBlocks();
+  renderMtfAlone();
+  renderMtfSegments();
+}
+
+// stage 2 and stage 5: one panel per input, r(k) at k = -48 .. 48 with the band (stage 5: and the bootstrap band)
+function mtfPanels(box, rowsOf, { title, colorOf, bootBand = null, notes = () => [] }) {
+  const inputs = mtfInputs(), n = inputs.length, gap = 0.08, w = (1 - gap * (n - 1)) / n;
+  const traces = [], shapes = [], annotations = [], layout = {};
+  let top = 0.06;
+  inputs.forEach((j, i) => {
+    const rows = rowsOf(j), ax = i ? String(i + 1) : "", x0 = i * (w + gap);
+    if (!rows.length) return;
+    top = Math.max(top, ...rows.map(r => Math.abs(r.r)));
+    traces.push({ type: "bar", x: rows.map(r => r.k), y: rows.map(r => r.r), xaxis: `x${ax}`, yaxis: `y${ax}`,
+      marker: { color: rows.map(r => colorOf(j, r)) }, hovertemplate: `k = %{x}: %{y:.3f}<extra>${j}</extra>` });
+    const band = bootBand ? bootBand(j) : null;
+    if (band?.length) {
+      for (const sign of [1, -1]) traces.push({ type: "scatter", mode: "lines", x: band.map(r => r.k),
+        y: band.map(r => sign * r.band_bootstrap), xaxis: `x${ax}`, yaxis: `y${ax}`, hoverinfo: "skip",
+        line: { color: token("--text-secondary"), width: 1.2, dash: "dot", shape: "hvh" } });
+    }
+    shapes.push(bandShape(rows[0].band, -48.5, 48.5, `x${ax}`, `y${ax}`),
+      { type: "rect", xref: `x${ax}`, yref: "paper", x0: -48.5, x1: -0.5, y0: 0, y1: 1, fillcolor: token("--surface-2"),
+        opacity: 0.8, line: { width: 0 }, layer: "below" });
+    annotations.push({ xref: "paper", yref: "paper", x: x0, y: 1.02, xanchor: "left", yanchor: "bottom", showarrow: false,
+      text: `${title} ${j} error`, font: { size: 12, color: token("--text-secondary") } }, ...notes(j, ax));
+    layout[`xaxis${ax}`] = { ...axisStyle(i ? "" : "Lag k: left of 0 the spread or the error comes first"),
+      domain: [x0, x0 + w], anchor: `y${ax}`, dtick: 12, range: [-49, 49], zeroline: false };
+    layout[`yaxis${ax}`] = { ...axisStyle(i ? "" : "Correlation"), anchor: `x${ax}`, zeroline: true };
+  });
+  for (const key of Object.keys(layout).filter(k => k.startsWith("yaxis"))) layout[key].range = [-1.25 * top, 1.25 * top];
+  Plotly.react(box, traces, tfLayout({ showlegend: false, bargap: 0.25, margin: { l: 60, r: 16, t: 30, b: 44 }, shapes,
+    annotations, ...layout }), tfConfig);
+}
+
+function renderMtfCcf() {
+  const [z, s] = mtfPair();
+  const shape = j => mtfOf("shape", z, s).find(r => r.input === j);
+  const read = (j, k) => { const sh = shape(j); return sh && sh.b != null && k >= sh.b && k <= sh.b + sh.s; };
+  legend($("#multi-ccf-legend"), [...mtfInputs().map(j => [`Read as the response to the ${j} error`, inputColor(j), "bar"]),
+    ["Outside the band before the input", token("--critical"), "bar"], ["Inside the band", token("--axis"), "bar"],
+    ["±2/√N", token("--grid"), "bar"]]);
+  mtfPanels($("#multi-ccf"), j => mtfOf("ccf", z, s).filter(r => r.input === j), {
+    title: "The spread and the",
+    colorOf: (j, r) => (read(j, r.k) ? inputColor(j) : Math.abs(r.r) <= r.band ? token("--axis")
+      : r.k < 0 ? token("--critical") : token("--text-secondary")) });
+}
+
+function renderMtfChecksChart() {
+  const [z, s] = mtfPair();
+  const band = j => mtfOf("boot_band", z, s).filter(r => r.input === j);
+  const limit = (j, r) => band(j).find(b => b.k === r.k)?.band_bootstrap ?? r.band;
+  legend($("#multi-checks-legend"), [["Inside the band", token("--text-muted"), "bar"],
+    ["Outside the band", token("--critical"), "bar"], ["±2/√N", token("--grid"), "bar"],
+    ["Bootstrap band, k = −24 to 24", token("--text-secondary"), "line"]]);
+  mtfPanels($("#multi-checks"), j => mtfOf("check_ccf", z, s).filter(r => r.input === j), {
+    title: "The errors and the", bootBand: band,
+    colorOf: (j, r) => (Math.abs(r.r) > limit(j, r) ? token("--critical") : token("--text-muted")) });
+}
+
+// stage 6: the response to each input of the example, k = -2 .. 24, per 100 MW, with the 95 % bootstrap bands
+function renderMtfResponse() {
+  const [z, s] = mtfPair(), readable = mtfReadable(mtfChecks(z, s));
+  const boot = k => r => r.k === String(k);
+  const traces = mtfInputs().map(j => {
+    const rows = mtfOf("response", z, s).filter(r => r.input === j);
+    const band = mtfOf("boot_response", z, s).filter(r => r.input === j);
+    const lo = rows.map(r => band.find(boot(r.k))?.low), hi = rows.map(r => band.find(boot(r.k))?.high);
+    return { type: "bar", name: `${j} error`, x: rows.map(r => r.k), y: rows.map(r => r.h),
+      marker: { color: inputColor(j), opacity: readable ? 1 : 0.45 },
+      error_y: { type: "data", symmetric: false, array: rows.map((r, i) => (hi[i] == null ? 0 : hi[i] - r.h)),
+        arrayminus: rows.map((r, i) => (lo[i] == null ? 0 : r.h - lo[i])), color: token("--text-primary"), thickness: 1.2, width: 3 },
+      hovertemplate: `k = %{x}: %{y:.2f} ${PER_100}<extra>${j}</extra>` };
+  });
+  legend($("#multi-response-legend"), [...mtfInputs().map(j => [`The ${j} error`, inputColor(j), "bar"]),
+    ["95 % bootstrap band", token("--text-primary"), "line"]]);
+  Plotly.react($("#multi-response"), traces, tfLayout({ showlegend: false, barmode: "group", bargap: 0.25,
+    annotations: readable ? [] : [{ xref: "paper", yref: "paper", x: 0.5, y: 0.98, yanchor: "top", showarrow: false,
+      text: "Not a result yet: the model fails its checks", font: { size: 13, color: token("--critical") },
+      bgcolor: token("--surface-1"), bordercolor: token("--critical"), borderpad: 4 }],
+    xaxis: { ...axisStyle("k: hours after the forecast error (−1: one hour before)"), dtick: 2, range: [-2.6, 24.6],
+      zeroline: false }, yaxis: { ...axisStyle(PER_100), zeroline: true } }), tfConfig);
+}
+
+function renderMtfCheckBlocks() {
+  const [z, s] = mtfPair(), checks = mtfChecks(z, s), example = `Check · Step ${mtfState.step + 1} · ${z} · ${shortName(s)}`;
+  const failed = checks.filter(c => mtfCheckState(c, checks) === "fail");
+  const excused = checks.filter(c => ["harmless", "limitation"].includes(mtfCheckState(c, checks)));
+  for (const box of document.querySelectorAll("#multi .check-block")) {
+    const stage = Number(box.dataset.mstage);
+    let body;
+    if (stage === 6) {
+      body = [el("div", { class: "check-row" }, el("span", { class: `decision ${failed.length ? "critical" : "good"}`,
+        text: failed.length ? "not readable" : "readable" }),
+      el("p", { text: failed.length ? `${failed.length} of ${checks.length} checks fail for ${z} · ${shortName(s)}. The `
+        + "numbers of this stage are not readable."
+        : excused.length ? "Every check passes, or fails in a way shown not to change what the model reads "
+          + `(${excused.length} fails · harmless or limitation): the response can be read.`
+          : "All checks pass: the response can be read." }))];
+    } else {
+      body = checks.filter(c => c.stage === stage).map(c => {
+        const state = mtfCheckState(c, checks), [good, bad, fix] = mtfCheckText(c);
+        const excuse = checks.find(x => x.id === c.excuse);
+        const why = { harmless: `Harmless: "${excuse?.name}" passes, so this failure does not change what the model reads.`,
+          limitation: `Limitation: "${excuse?.name}" passes. The model leaves this link out, and the page says so, but the `
+            + "response does not change when it is added." }[state];
+        return el("div", { class: "check-row" }, statePill(state),
+          el("div", {}, el("b", { text: c.name }), ` · ${c.test}: ${c.result ?? `p ${fmtP(c.p)}`}`,
+            el("p", { class: "check-means", text: state === "pass" ? good : bad }),
+            why ? el("p", { class: "check-means", text: why })
+              : state === "fail" ? el("p", { class: "check-means" }, "Fix: see the ",
+                el("a", { href: "#multi/conclusion", text: "Conclusion" }), `, failure ${fix}.`) : null));
+      });
+    }
+    box.classList.toggle("fails", stage === 6 ? failed.length > 0
+      : checks.some(c => c.stage === stage && mtfCheckState(c, checks) === "fail"));
+    box.replaceChildren(el("div", { class: "check-label", text: example }), ...body);
+  }
+}
+
+function renderMtfFilterTable() {
+  const rows = SITE.zones.flatMap(z => mtfInputs().map(j => {
+    const f = mtfOf("filter", z).filter(r => r.input === j), first = f[0];
+    const lb = mtfOf("whiteness", z).filter(r => r.input === j);
+    return [z, j, first ? arName(first) : "–", String(f.filter(r => r.lag > 0).length),
+      fmtP(lb.length ? Math.min(...lb.map(r => r.p_value)) : null)];
+  }));
+  $("#multi-filter-table").replaceChildren(tfTable(["Zone", "Input", "Filter (BIC)", "Lags", "Ljung–Box, lowest p"], rows, 2));
+}
+
+function renderMtfShapeTable() {
+  const rows = tfPairs().flatMap(([z, s]) => mtfInputs().map(j => {
+    const r = mtfOf("shape", z, s).find(x => x.input === j);
+    return [z, shortName(s), j, r.significant || "–", r.b == null ? "none read" : `b = ${r.b}, s = ${r.s}`,
+      fmtP(r.p_negative), fmtP(r.p_negative_beyond), num(r.bracket_after, 3)];
+  }));
+  $("#multi-shape-table").replaceChildren(tfTable(["Zone", "Spread", "Input", "Significant lags, 0 to 24", "Shape read",
+    "Before: k −24 to −1, p", "Beyond one hour, p", "Bracket after the filter"], rows, 3));
+}
+
+function renderMtfNoiseTable() {
+  const rows = tfPairs().map(([z, s]) => {
+    const lags = mtfOf("noise", z, s).filter(r => r.lag > 0).map(r => r.lag);
+    const before = (TF.noise || []).filter(r => r.step === 15 && r.zone === z && r.spread === s && r.lag > 0).map(r => r.lag);
+    return [z, shortName(s), lags.join(", "), before.join(", ") || "–"];
+  });
+  $("#multi-noise-table").replaceChildren(tfTable(["Zone", "Spread", "Noise lags chosen", "Step 16 (the wind error alone)"],
+    rows, 2));
+}
+
+function renderMtfEstimates() {
+  const rows = tfPairs().flatMap(([z, s]) => mtfOf("boot_coefficients", z, s).map(r => [z, shortName(s), mtfParam(r.parameter),
+    num(r.estimate), num(r.se_bootstrap), `${num(r.low)} to ${num(r.high)}`, num(r.ratio)]));
+  $("#multi-estimates").replaceChildren(rows.length ? tfTable(["Zone", "Spread", "Coefficient",
+    `Estimate, ${PER_100} (δ as it is)`, "Bootstrap se", "95 % bootstrap band", "Bootstrap se / the model's"], rows, 3)
+    : el("p", { class: "note", text: "No results yet: run the mtf_bootstrap step of main.py." }));
+}
+
+function renderMtfCandidates() {
+  const rows = tfPairs().flatMap(([z, s]) => {
+    const mine = mtfOf("candidates", z, s), best = Math.min(...mine.map(r => r.bic));
+    return [...mine].sort((a, b) => a.bic - b.bic).slice(0, 5).map(r => [z, shortName(s), r.input, shapeName(r),
+      r.chosen ? el("b", { text: "chosen" }) : `+${num(r.bic - best, 1)}`]);
+  });
+  $("#multi-candidates").replaceChildren(tfTable(["Zone", "Spread", "Input added", "Shape", "BIC minus the lowest"], rows, 3));
+}
+
+function renderMtfTests() {
+  const order = ["stage 2, before", "stage 5, before", "stage 5, after"];
+  const rows = tfPairs().flatMap(([z, s]) => mtfInputs().flatMap(j => order.map(t =>
+    mtfOf("boot_cross", z, s).find(r => r.input === j && r.test === t)).filter(Boolean).map(r => [z, shortName(s), j,
+    r.test.replace("stage", "Stage"), r.lags.replaceAll("-", "−").replace("..", " to "), `${num(r.Q, 1)} (${r.df})`,
+    fmtP(r.p_table), r.p_bootstrap < 0.05 ? el("b", { text: fmtP(r.p_bootstrap) }) : fmtP(r.p_bootstrap)])));
+  $("#multi-tests-table").replaceChildren(tfTable(["Zone", "Spread", "Input", "Test", "Lags k", "Q (df)", "p, chi-square table",
+    "p, bootstrap"], rows, 4));
+}
+
+function renderMtfLinks() {
+  const per100 = p => (p.includes(":delta_") ? 1 : 100);
+  const rows = tfPairs().flatMap(([z, s]) => mtfOf("boot_links", z, s).map(r => [z, shortName(s), mtfParam(r.parameter),
+    r.base_estimate == null ? "–" : `${num(per100(r.parameter) * r.base_estimate)} ± ${num(per100(r.parameter) * r.base_se)}`,
+    r.change_in_se == null ? `${num(100 * r.estimate)} ± ${num(100 * r.se)}`
+      : (t => (Math.abs(r.change_in_se) >= 1 ? el("b", { text: t }) : t))(`${num(per100(r.parameter) * r.estimate)} `
+        + `(${r.change_in_se > 0 ? "+" : ""}${num(r.change_in_se, 1)} se)`)]));
+  $("#multi-links-table").replaceChildren(tfTable(["Zone", "Spread", "Coefficient", `Chosen model ± bootstrap se, ${PER_100}`,
+    "With the links added (change, bootstrap se)"], rows, 3));
+}
+
+function renderMtfEffects() {
+  const pct2 = x => `${num(100 * x, 2)} %`, f2Cell = v => (v >= RELEVANT_F2 ? el("b", { text: num(v, 4) }) : num(v, 4));
+  const rows = tfPairs().flatMap(([z, s]) => [...mtfInputs(), "all"].map(j => {
+    const e = mtfOf("effects", z, s).find(r => r.input === j);
+    const h0 = mtfOf("response", z, s).find(r => r.input === j && r.k === 0)?.h;
+    const total = mtfOf("boot_response", z, s).find(r => r.input === j && r.k === "total");
+    const f = mtfOf("boot_ftest", z, s).find(r => r.input === j);
+    return [z, shortName(s), j === "all" ? "every input" : j, j === "all" ? "–" : num(h0),
+      j === "all" ? "–" : `${num(e.total)} ± ${num(e.total_se)}`, total ? `${num(total.low)} to ${num(total.high)}` : "–",
+      `${num(e.F, 1)} (${e.df1}, ${intText(e.df2)})`, fmtP(e.p_value), f ? fmtP(f.p_bootstrap) : "–", pct2(e.fall),
+      f2Cell(e.f2), j === "all" ? "–" : intText(e.alpha_sd), j === "all" ? "–" : num(h0 * e.alpha_sd / 100, 1)];
+  }));
+  $("#multi-effects").replaceChildren(tfTable(["Zone", "Spread", "Input", "h₀ per 100 MW", "H(1) per 100 MW",
+    "H(1), 95 % bootstrap band", "F (q, N − n)", "p, F table", "p, bootstrap", "Fall", "f², relevant from 0.02 (proposed)",
+    "Usual new error, MW", "Its effect, EUR/MWh"], rows, 3));
+}
+
+function renderMtfCrossval() {
+  const pct2 = x => (x == null ? "–" : `${num(100 * x, 2)} %`);
+  const folds = [...new Set(mtfMine("crossval").map(r => r.fold))].filter(f => f !== "all");
+  const rows = tfPairs().flatMap(([z, s]) => mtfInputs().map(j => {
+    const mine = mtfOf("crossval", z, s).filter(r => r.input === j), all = mine.find(r => r.fold === "all");
+    return [z, shortName(s), j, ...folds.map(f => pct2(mine.find(r => r.fold === f)?.fall)), el("b", { text: pct2(all?.fall) }),
+      pct2(all?.fall_all_hours), num(all?.f2, 4)];
+  }));
+  $("#multi-crossval").replaceChildren(tfTable(["Zone", "Spread", "Input", ...folds.map(f => `Days ${f.replace("-", "–")} left out`),
+    "All hours, each left out once", "The same hours, estimated on all hours", "f² on the hours left out"], rows, 3));
+}
+
+/* ---------- Part 5, the variability of the spreads: The measures (#volchoice) and Step by step (#vol), from
+   vol_errors.py (step 21 on the page) and vol_swing.py (step 22); SITE.vol ---------- */
+const VOL = SITE.vol || {};
+const volState = { pair: null };
+const VOL_STEPS = [["Step 21", "the unpredictable part", "#vol/errors"], ["Step 22", "the swing within the hour",
+  "#vol/swing"]];
+const VOL_NEXT = ["Later", "extreme spreads; the demand and solar errors; a model of the changing variance"];
+const VOL_TERMS = ["less wind than forecast", "more wind than forecast"];
+
+function renderVolChoice() {
+  for (const img of document.querySelectorAll("#volchoice img[data-math]")) img.src = versioned(SITE.math[img.dataset.math]);
+}
+
+function renderVol() {
+  for (const img of document.querySelectorAll("#vol img[data-math]")) img.src = versioned(SITE.math[img.dataset.math]);
+  if (!VOL.err_tests) { missing($("#vol-errors-table"), "vol_errors"); return; }
+  if (!volState.pair) volState.pair = `${SITE.zones[1] ?? SITE.zones[0]}|x_id_bal_spread`;
+  renderVolTree();
+  renderVolExample();
+  renderVolErrorsTable();
+  renderVolSwing();
+}
+
+// the steps of Part 5: each one a measure, on the main line, then what comes later; a row opens its block
+function renderVolTree() {
+  const H = 34, mid = H / 2, X = 14, color = "var(--accent)";
+  const line = (y1, y2, dash = false) => svg("path", { d: `M${X},${y1} V${y2}`, class: `tree-line${dash ? " dash" : ""}`,
+    style: `stroke:${color}` });
+  const graph = (...kids) => svg("svg", { viewBox: `0 0 52 ${H}`, "aria-hidden": "true" }, ...kids);
+  const dot = (planned = false) => svg("circle", { cx: X, cy: mid, r: 6, class: `tree-dot${planned ? " planned" : ""}`,
+    style: planned ? `stroke:${color}` : `fill:${color}` });
+  const head = name => [...document.querySelectorAll("#vol .version-card .version-head")]
+    .find(h => h.querySelector("b")?.textContent.startsWith(name));
+  const rows = VOL_STEPS.map(([name, what, href], i) => el("li", {}, el("a", { class: "tree-row", href },
+    graph(line(i ? 0 : mid, H), dot()), el("span", { class: "tree-label" }, el("b", { text: name }), ` · ${what}`),
+    head(name)?.querySelector(".decision")?.cloneNode(true) ?? null)));
+  rows.push(el("li", {}, el("div", { class: "tree-row planned" }, graph(line(0, mid, true), dot(true)),
+    el("span", { class: "tree-label" }, el("b", { text: VOL_NEXT[0] }), ` · ${VOL_NEXT[1]}`),
+    el("span", { class: "decision neutral", text: "planned" }))));
+  $("#vol-tree").replaceChildren(...rows);
+}
+
+function renderVolExample() {
+  for (const box of document.querySelectorAll("#vol .vol-pick")) {
+    box.replaceChildren(el("span", { class: "filters-label", text: "Example" }),
+      seg(tfPairs().map(([z, s]) => [`${z}|${s}`, `${z} · ${shortName(s)}`]), volState.pair,
+        v => { volState.pair = v; renderVolExample(); }, "Example"));
+  }
+  // the ten groups of the wind error: the average size of the prediction error (bars) and its average (dots, which
+  // should stay at zero), for the model with the wind error alone
+  const [z, s] = volState.pair.split("|");
+  const rows = (VOL.err_bins || []).filter(r => r.zone === z && r.spread === s && r.model === "wind alone");
+  const labels = rows.map(r => `${intText(r.x_low)} to ${intText(r.x_high)}`);
+  legend($("#vol-errors-legend"), [["Average size of the prediction error, |εₜ|", varColor(s), "bar"],
+    ["Average prediction error, εₜ (should stay at 0)", token("--text-primary"), "dot"]]);
+  Plotly.react($("#vol-errors-chart"), [
+    { type: "bar", x: labels, y: rows.map(r => r.abs_mean), marker: { color: varColor(s) },
+      hovertemplate: "wind error %{x} MW: |ε| %{y:.1f} EUR/MWh<extra></extra>" },
+    { type: "scatter", mode: "markers+lines", x: labels, y: rows.map(r => r.eps_mean),
+      marker: { size: 8, color: token("--text-primary") }, line: { color: token("--text-primary"), width: 1, dash: "dot" },
+      hovertemplate: "wind error %{x} MW: ε %{y:.2f} EUR/MWh<extra></extra>" }],
+  tfLayout({ showlegend: false, bargap: 0.25, margin: { l: 60, r: 16, t: 10, b: 80 },
+    xaxis: { ...axisStyle("The wind error, ten groups (MW; left: more wind than forecast)"),
+      type: "category", tickangle: -30 },
+    yaxis: { ...axisStyle("EUR/MWh"), zeroline: true } }), tfConfig);
+}
+
+function renderVolErrorsTable() {
+  const tests = VOL.err_tests || [], coefs = VOL.err_coefficients || [];
+  const pBold = p => (p < 0.05 ? el("b", { text: fmtP(p) }) : fmtP(p));
+  const coef = r => (r ? `${num(r.estimate)} (${num(r.low)} to ${num(r.high)}) [${r.relative >= 0 ? "+" : "−"}`
+    + `${Math.abs(100 * r.relative).toFixed(1)} %]` : "–");
+  const rows = tfPairs().flatMap(([z, s]) => ["wind alone", "all"].map(model => {
+    const mine = r => r.zone === z && r.spread === s && r.model === model;
+    const check = tests.find(r => mine(r) && r.test === "mean by group"), size = tests.find(r => mine(r) && r.test === "size");
+    const [plus, minus] = VOL_TERMS.map(t => coefs.find(r => mine(r) && r.term === t));
+    return [z, shortName(s), model === "all" ? "every input (step 18)" : "the wind error alone (step 16)",
+      check ? pBold(check.p_bootstrap) : "–", plus ? num(plus.mean_abs, 1) : "–", coef(plus), coef(minus),
+      size ? pBold(size.p_bootstrap) : "–"];
+  }));
+  $("#vol-errors-table").replaceChildren(tfTable(["Zone", "Spread", "Model", "Check: same average in every group, p",
+    "Average |εₜ|, EUR/MWh", "Less wind than forecast, per 100 MW", "More wind than forecast, per 100 MW",
+    "Size against the wind error, p"], rows, 3));
+}
+
+function renderVolSwing() {
+  const bins = VOL.swing_bins || [], tests = VOL.swing_tests || [], coefs = VOL.swing_coefficients || [];
+  if (!bins.length) { missing($("#vol-swing-table"), "vol_swing"); return; }
+  legend($("#vol-swing-legend"), SITE.zones.map(z => [`${z}: average swing`, zoneColor(z), "line"]));
+  Plotly.react($("#vol-swing-chart"), SITE.zones.map(z => {
+    const rows = bins.filter(r => r.zone === z);
+    return { type: "scatter", mode: "lines+markers", name: z, x: rows.map(r => r.group), y: rows.map(r => r.swing_mean),
+      line: { color: zoneColor(z), width: 2 }, marker: { size: 7 },
+      customdata: rows.map(r => `${intText(r.x_low)} to ${intText(r.x_high)}`),
+      hovertemplate: `${z}, wind error %{customdata} MW: swing %{y:.1f} EUR/MWh<extra></extra>` };
+  }), tfLayout({ showlegend: false, margin: { l: 60, r: 16, t: 10, b: 44 },
+    xaxis: { ...axisStyle("The wind error, ten groups (1: most more wind than forecast, 10: most less)"),
+      dtick: 1 }, yaxis: { ...axisStyle("Swing within the hour, EUR/MWh"), rangemode: "tozero" } }), tfConfig);
+  const pBold = p => (p < 0.05 ? el("b", { text: fmtP(p) }) : fmtP(p));
+  const coef = r => (r ? `${num(r.estimate)} (${num(r.low)} to ${num(r.high)}) [${r.relative >= 0 ? "+" : "−"}`
+    + `${Math.abs(100 * r.relative).toFixed(1)} %]` : "–");
+  $("#vol-swing-table").replaceChildren(tfTable(["Zone", "Hours", "Average swing, EUR/MWh",
+    "Less wind than forecast, per 100 MW", "More wind than forecast, per 100 MW", "Swing against the wind error, p"],
+  SITE.zones.map(z => {
+    const t = tests.find(r => r.zone === z), [plus, minus] = VOL_TERMS.map(term => coefs.find(r => r.zone === z && r.term === term));
+    return [z, t ? intText(t.hours) : "–", plus ? num(plus.mean_swing, 1) : "–", coef(plus), coef(minus),
+      t ? pBold(t.p_bootstrap) : "–"];
+  }), 1));
 }
 
 /* ---------- start ---------- */

@@ -14,7 +14,9 @@ Code layout (src/):
     VAR_tests/   stationarity.py, lag_selection.py, residual_checks.py
     models/      VARX.py (the first VARX: the model, Granger causality, impulse responses),
                  var_step_0.py (the VAR built step by step: one file per step, settings inside the file),
-                 open_loop.py (choosing the model: open or closed loop, the sample, pre-whitening)
+                 open_loop.py (choosing the model: open or closed loop, the sample, pre-whitening),
+                 tf_step_1.py .. tf_step_6.py (the new model, the transfer function, estimated step by step),
+                 mtf_step_1.py .. mtf_step_6.py, mtf_bootstrap.py (the multiple-input model, from step 17 on)
     web/         build.py + assets/ (the dashboard for the supervisors)
     latex_outputs.py  the figures and tables of the LaTeX thesis
     imports/     download scripts for the raw data (not run by main.py)
@@ -37,8 +39,22 @@ For every dataframe, the steps run in this order:
     var_step_2         plots/<name>/var_step_2/           (step 2: step 1 + the hour and month dummies)
     var_step_3         plots/<name>/var_step_3/           (step 3: step 2 + the exogenous controls)
     open_loop          plots/<name>/open_loop/            (choosing the model: is the loop open? Madsen ch. 8)
-    transfer_function  plots/<name>/transfer_function/    (the new model, applied: the transfer function, stage 1)
-    web                web/<name>/index.html              (the dashboard: open it in a browser)
+    transfer_function  plots/<name>/transfer_function/    (the full transfer function, stage 1; off: replaced by tf_step_n)
+    tf_step_1          plots/<name>/tf_step_1/            (the new model, step 1: pre-whitening the wind error)
+    tf_step_2          plots/<name>/tf_step_2/            (step 2: the shape of the response, b, r and s)
+    tf_step_3          plots/<name>/tf_step_3/            (step 3: the noise model)
+    tf_step_4          plots/<name>/tf_step_4/            (step 4: estimation of the candidates)
+    tf_step_5          plots/<name>/tf_step_5/            (step 5: model checking)
+    tf_step_6          plots/<name>/tf_step_6/            (step 6: the effect)
+    tf_bootstrap       plots/<name>/tf_bootstrap/         (the new model, step 13 on the page: the block wild bootstrap
+                                                           of the response and the F-tests; a few minutes)
+    mtf_step_1 .. 6    plots/<name>/mtf_step_n/           (the multiple-input model, from step 17 on the page: the same
+                                                           six stages with more inputs)
+    mtf_bootstrap      plots/<name>/mtf_bootstrap/        (its block wild bootstrap)
+    mtf_segments       plots/<name>/mtf_segments/         (step 20 on the page: the market redesign, the segments)
+    vol_errors         plots/<name>/vol_errors/           (the variability of the spreads, step 21: the prediction errors)
+    vol_swing          plots/<name>/vol_swing/            (step 22: the swing of the imbalance price within the hour)
+    web               web/<name>/index.html              (the dashboard: open it in a browser)
     latex              latex_outputs/<name>/              (the figures and tables used in the LaTeX thesis)
 
 Usage (from the project root):
@@ -66,7 +82,10 @@ from common import PLOTS_DIR  # noqa: E402
 from dataframe import building, correlation, visualisation  # noqa: E402
 from dataframe.documentation import write_documentation  # noqa: E402
 from hypothesis import error_spreads, forecast_errors, shocks_and_breaks  # noqa: E402
-from models import VARX, open_loop, transfer_function, var_step_0, var_step_1, var_step_2, var_step_3  # noqa: E402
+from models import (VARX, open_loop, transfer_function, var_step_0, var_step_1, var_step_2, var_step_3,  # noqa: E402
+                    tf_step_1, tf_step_2, tf_step_3, tf_step_4, tf_step_5, tf_step_6, tf_bootstrap,
+                    mtf_step_1, mtf_step_2, mtf_step_3, mtf_step_4, mtf_step_5, mtf_step_6, mtf_bootstrap,
+                    mtf_segments, vol_errors, vol_swing)
 from VAR_tests import lag_selection, residual_checks, stationarity  # noqa: E402
 from web import build as web  # noqa: E402
 
@@ -118,7 +137,12 @@ DATAFRAMES = {
     # 19 March 2026 (the END_DATE settings in src/imports/*.py). Build it with
     #     python main.py analysis_2025_2026 --only build
     # The dashboard stays on baseline_2025; its open_loop step reads this dataframe (ANALYSES below).
-    "analysis_2025_2026": {"start": "2025-01-01", "end": "2026-03-18", "areas": ["DK1", "DK2"], **BASELINE},
+    # It also holds the wind error split by Energinet's 1-hour-ahead forecast (the new model, step 7: revision + rest
+    # = c_wind_total_err), and the solar forecast error (the multiple-input model, step 18), added only here so that
+    # baseline_2025 and the VAR stay as they are.
+    "analysis_2025_2026": {"start": "2025-01-01", "end": "2026-03-18", "areas": ["DK1", "DK2"], **BASELINE,
+                           "exogenous": [*BASELINE["exogenous"], "c_wind_total_revision_1h_mw", "c_wind_total_err_1h",
+                                         "c_solar_err"]},
 }
 
 # Which steps to run. With "build" off, the existing data/dataframes/<name>.csv is used.
@@ -139,7 +163,24 @@ STEPS = {
     "var_step_2": True,
     "var_step_3": True,
     "open_loop": True,
-    "transfer_function": True,
+    "transfer_function": False,  # its page (The new model, applied) was replaced by The new model, step by step
+    "tf_step_1": True,
+    "tf_step_2": True,
+    "tf_step_3": True,
+    "tf_step_4": True,
+    "tf_step_5": True,
+    "tf_step_6": True,
+    "tf_bootstrap": True,        # the bootstrap of step 13 of the new model (a few minutes, on 6 processes)
+    "mtf_step_1": True,          # the multiple-input model, from step 17 on the page
+    "mtf_step_2": True,
+    "mtf_step_3": True,
+    "mtf_step_4": True,
+    "mtf_step_5": True,
+    "mtf_step_6": True,
+    "mtf_bootstrap": True,       # its bootstrap (a few minutes, on 6 processes)
+    "mtf_segments": True,        # step 20 on the page: the market redesign (the segments; about 20 minutes)
+    "vol_errors": True,          # the variability of the spreads, step 21 on the page: the size of the prediction errors
+    "vol_swing": True,           # step 22 on the page: the swing of the imbalance price within the hour
     "web": True,
     "latex": True,
 }
@@ -201,6 +242,26 @@ ANALYSES = {
     # transfer_function: stage 1 of the plan, the Box–Jenkins transfer function with the wind error as the one input
     # (Madsen 2008, ch. 6 and 8), estimated on the same analysis year as open_loop; settings in the file
     "transfer_function": (transfer_function, {"dataframe": "analysis_2025_2026"}),
+    # tf_step_<n>: the new model, the same transfer function estimated step by step, one file per step
+    # (src/models/tf_step_<n>.py), each reading what the step before saved; the simplest version first: the wind error
+    # and the two spreads as they are, on the analysis year. dataframe: as for open_loop
+    "tf_step_1": (tf_step_1, {"dataframe": "analysis_2025_2026"}),
+    "tf_step_2": (tf_step_2, {"dataframe": "analysis_2025_2026"}),
+    "tf_step_3": (tf_step_3, {"dataframe": "analysis_2025_2026"}),
+    "tf_step_4": (tf_step_4, {"dataframe": "analysis_2025_2026"}),
+    "tf_step_5": (tf_step_5, {"dataframe": "analysis_2025_2026"}),
+    "tf_step_6": (tf_step_6, {"dataframe": "analysis_2025_2026"}),
+    # step 13 of the new model (code step 12): the block wild bootstrap of the chosen model, read from tf_step_4
+    "tf_bootstrap": (tf_bootstrap, {"dataframe": "analysis_2025_2026"}),
+    # the multiple-input model (src/models/mtf_step_<n>.py): the same six stages with more inputs, from step 17 on
+    # the page, starting from the last step of the new model (read from tf_step_4); settings in mtf_step_1.py
+    **{f"mtf_step_{n}": (module, {"dataframe": "analysis_2025_2026"})
+       for n, module in enumerate([mtf_step_1, mtf_step_2, mtf_step_3, mtf_step_4, mtf_step_5, mtf_step_6], start=1)},
+    "mtf_bootstrap": (mtf_bootstrap, {"dataframe": "analysis_2025_2026"}),
+    "mtf_segments": (mtf_segments, {"dataframe": "analysis_2025_2026"}),
+    # the variability of the spreads (Part 5 of the dashboard), from step 21 on the page: one file per step
+    "vol_errors": (vol_errors, {"dataframe": "analysis_2025_2026"}),
+    "vol_swing": (vol_swing, {"dataframe": "analysis_2025_2026"}),
     # overview: the Data overview shows every hour of this dataframe (2025 to March 2026); the other pages keep
     # the sample their results were estimated on
     "web": (web, {"title": "Forecast errors and price spreads in DK1 and DK2", "expected_signs": EXPECTED_SIGNS,

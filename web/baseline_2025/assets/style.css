@@ -17,6 +17,7 @@
   --series-3: #1baf7a;
   --series-4: #eda100;
   --series-4-text: #8a5a00;  /* slot 4 (yellow) is too light for text: its text is this darker amber */
+  --series-5: #e87ba4;       /* slot 5 (magenta): the solar forecast error, Part 4 */
   /* the sign of a forecast-error shock: the diverging pair (red / blue) */
   --over: #e34948; --under: #2a78d6; --mid: #f0efec;
   /* status colours (fixed in both modes; always shown with a text label) */
@@ -34,6 +35,7 @@
     --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, 0.10);
     --accent: #3987e5; --accent-wash: rgba(57, 135, 229, 0.16);
     --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500; --series-4-text: #fac65a;
+    --series-5: #d55181;
     --over: #e66767; --under: #3987e5; --mid: #383835;
     --shadow: none;
   }
@@ -62,8 +64,14 @@ code, .mono { font-family: var(--mono); font-size: 0.88em; }
 .part-num { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-secondary); font-size: 11.5px; font-weight: 700; }
 .tabs a.part[aria-current="page"] .part-num, .tabs a.part[aria-current="true"] .part-num { background: var(--accent); border-color: var(--accent); color: #fff; }
 .tabs a.part[aria-current="true"] { color: var(--accent); }
-.part-group { display: flex; align-items: center; gap: 2px; padding: 3px; margin-left: 6px; border: 1px solid var(--border); border-radius: 11px; }
+/* a model in the top bar: its name on top, its pages below, inside the bar's 60px */
+.part-group { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 2px 3px 3px; margin-left: 6px;
+  border: 1px solid var(--border); border-radius: 11px; }
 .part-group:has(a[aria-current="page"]) { border-color: var(--accent); }
+.tabs .part-group > a.part { padding: 1px 8px 0; font-size: 12.5px; gap: 6px; }
+.part-group > a.part .part-num { width: 16px; height: 16px; font-size: 10px; }
+.part-tabs { display: flex; gap: 2px; }
+.tabs .part-group .part-tabs a { padding: 4px 10px; font-size: 13.5px; }
 .part-label { color: var(--text-muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
 /* flags (flags.py): numbered circles on an element, the text on hover; learning green, question blue,
    limitation yellow; the key sits in the top bar */
@@ -803,6 +811,21 @@ body { font-size: 17px; line-height: 1.6; }
 .fold-card > .prose { margin-top: 4px; }
 /* the top bar is wider than the content column, so that every tab fits on a desktop screen */
 .topbar-inner { max-width: 1520px; }
+/* with three models in the bar (Part 4, the multiple-input model) the pages of each sit a little closer, and the
+   site's title gives up some width on narrower screens; below that the tabs scroll */
+.tabs .part-group .part-tabs a { padding: 4px 7px; font-size: 13px; }
+.tabs .part-group > a.part { font-size: 12px; }
+.part-group { margin-left: 3px; }
+@media (max-width: 1500px) {
+  .has-flags .brand { flex-basis: 190px; }
+  .has-flags .brand-title { font-size: 13px; }
+  .has-flags .tabs a { padding: 8px 5px; font-size: 13.5px; }
+}
+/* with Part 5 (the variability of the spreads) the bar holds four groups: below 1700px the site's title gives its
+   place to the tabs (the page title in the browser tab still names the site) */
+@media (max-width: 1700px) {
+  .has-flags .brand { display: none; }
+}
 /* the options for the large sample (The new model, section 6) and the filter table (Choosing the model, section 3) */
 table.stats.option-list td, table.stats.option-list th { text-align: left; vertical-align: top; white-space: normal; }
 table.stats.option-list td:first-child { white-space: nowrap; }
@@ -822,6 +845,12 @@ table.stats.plan-table td:first-child { white-space: normal; }
 table.stats.plan-table th:nth-child(1) { width: 26%; }
 table.stats.plan-table th:nth-child(2) { width: 24%; }
 table.stats.plan-table th:nth-child(3) { width: 28%; }
+/* Next steps, the research questions: the question, what is answered, what is left open */
+table.stats.rq-table { table-layout: fixed; }
+table.stats.rq-table td:first-child { white-space: normal; }
+table.stats.rq-table th:nth-child(1) { width: 24%; }
+table.stats.rq-table th:nth-child(2) { width: 46%; }
+table.stats.rq-table th:nth-child(3) { width: 30%; }
 
 /* the new model: plain numeric tables (first column text, the others numbers) */
 table.stats.num-table td, table.stats.num-table th { white-space: nowrap; }
@@ -829,6 +858,80 @@ table.stats.num-table td:first-child, table.stats.num-table th:first-child { whi
 /* a symbol with a letter stacked above it, e.g. "a" over "∼" (asymptotically distributed) */
 .stacked { display: inline-grid; justify-items: center; line-height: 0.9; }
 .stacked > span:first-child { font-size: 0.7em; }
-/* the new model, applied: the first n columns of a table hold text and are left-aligned */
+/* the new model: the first n columns of a table hold text and are left-aligned */
 table.stats.lead-1 :is(td, th):nth-child(-n+1), table.stats.lead-2 :is(td, th):nth-child(-n+2),
 table.stats.lead-3 :is(td, th):nth-child(-n+3), table.stats.lead-5 :is(td, th):nth-child(-n+5) { text-align: left; }
+
+/* the new model, step by step: the symbols, what goes in and out of a step, its check, and the reference charts */
+.sym { display: inline-block; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--c);
+  background: color-mix(in srgb, var(--c) 12%, var(--surface-1)); font: italic 14px Georgia, "Times New Roman", serif;
+  white-space: nowrap; }
+table.stats.sym-table td { text-align: left; vertical-align: top; }
+.io-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 14px; }
+.io-chip { padding: 5px 10px; border-radius: 8px; border: 1px solid var(--c);
+  background: color-mix(in srgb, var(--c) 12%, var(--surface-1)); font-size: 13.5px; font-weight: 600; }
+.io-do { padding: 5px 10px; border-radius: 8px; border: 1px dashed var(--axis); font-size: 13.5px; color: var(--text-secondary); }
+.io-arrow { color: var(--text-muted); }
+.io-next { font-size: 12.5px; color: var(--text-muted); margin-left: 4px; }
+.check-block { border: 1px solid var(--border); border-left: 4px solid var(--good); border-radius: 10px;
+  padding: 10px 14px; margin: 14px 0; background: var(--surface-1); }
+.check-block.fails { border-left-color: var(--critical); }
+.check-block:empty { display: none; }
+.check-label { font-size: 12px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.check-block > p { margin: 6px 0 0; }
+.check-row { display: flex; gap: 10px; align-items: flex-start; margin-top: 8px; }
+.check-row > .decision { flex: none; }
+.check-row p { margin: 3px 0 0; }
+.check-means { color: var(--text-secondary); }
+.check-cell { white-space: nowrap; }
+.chart-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.ref-button { flex: none; font: inherit; font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); background: var(--accent-wash); color: var(--accent);
+  cursor: pointer; white-space: nowrap; }
+.ref-button:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+.ref-dialog { width: min(980px, 94vw); max-height: 88vh; overflow: auto; border: 1px solid var(--border); border-radius: 14px;
+  padding: 16px 20px 20px; background: var(--surface-1); color: var(--text-primary); }
+.ref-dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
+.ref-dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.ref-close { font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text-primary); cursor: pointer; }
+.ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; margin-top: 12px; }
+.ref-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--surface-1); }
+.ref-card-head { display: flex; gap: 8px; align-items: center; font-size: 13.5px; }
+.ref-card p { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--text-secondary); }
+.ref-sketch { display: block; width: 100%; height: auto; margin-top: 8px; }
+.ref-band { fill: var(--grid); opacity: 0.9; }
+.ref-shade { fill: var(--surface-2); }
+.ref-axis { stroke: var(--axis); stroke-width: 1; }
+.ref-line { fill: none; stroke-width: 1.4; }
+.ref-tick { font-size: 10px; fill: var(--text-muted); text-anchor: middle; }
+/* the new model: the version log, one card per version (what changed, why, allowed with the data, expected, result) */
+.version-log { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; max-width: 1000px; }
+.version-card { border: 1px solid var(--border); border-left: 4px solid var(--axis); border-radius: 10px; padding: 12px 16px;
+  background: var(--surface-1); }
+.version-card.current { border-left-color: var(--accent); }
+.version-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.version-date { font-size: 13px; color: var(--text-muted); margin-left: auto; }
+.version-rows { display: grid; grid-template-columns: 10.5em minmax(0, 1fr); gap: 8px 14px; margin: 12px 0 0; }
+.version-rows dt { font-weight: 650; color: var(--text-secondary); }
+.version-rows dd { margin: 0; }
+.version-rows dd :is(ul, ol) { margin: 4px 0 0; padding-left: 20px; }
+@media (max-width: 640px) { .version-rows { grid-template-columns: 1fr; gap: 2px; } .version-rows dd { margin-bottom: 8px; } }
+/* the new model: the steps as a git graph above the log (app.js, renderTfTree); a row switches to its step */
+.step-tree { list-style: none; margin: 10px 0 0; padding: 0; max-width: 1000px; }
+.tree-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; column-gap: 8px;
+  width: 100%; height: 34px; padding: 0 10px 0 0; border: 0; border-radius: 8px; background: none;
+  color: var(--text-primary); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.tree-row:hover { background: var(--surface-2); }
+.tree-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tree-row.current { background: var(--accent-wash); }
+.tree-row.current .tree-label b { color: var(--accent); }
+.tree-row.planned { cursor: default; color: var(--text-muted); }
+.tree-row.planned:hover { background: none; }
+.tree-row svg { display: block; width: 52px; height: 34px; overflow: visible; }
+.tree-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tree-label b { font-weight: 650; }
+.tree-line { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.tree-line.dash { stroke-dasharray: 4 4; }
+.tree-dot { stroke: var(--surface-1); stroke-width: 2; }
+.tree-dot.planned { fill: var(--surface-1); stroke-dasharray: 3 2; }

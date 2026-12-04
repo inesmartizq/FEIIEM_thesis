@@ -1,0 +1,57 @@
+step,zone,spread,model,input,b,r,s,day,lead
+16,DK1,x_da_id_spread,all,wind,0,0,0,0,0
+16,DK1,x_da_id_spread,all,demand,0,0,0,0,0
+16,DK1,x_id_bal_spread,all,wind,0,0,2,0,1
+16,DK1,x_id_bal_spread,all,demand,0,0,1,0,1
+16,DK2,x_da_id_spread,all,wind,0,1,0,0,0
+16,DK2,x_da_id_spread,all,demand,0,0,0,0,0
+16,DK2,x_id_bal_spread,all,wind,0,0,2,0,1
+16,DK2,x_id_bal_spread,all,demand,0,0,1,0,1
+17,DK1,x_da_id_spread,all,wind,0,0,0,0,0
+17,DK1,x_da_id_spread,all,demand,0,0,0,0,0
+17,DK1,x_da_id_spread,all,solar,0,0,0,0,0
+17,DK1,x_id_bal_spread,all,wind,0,0,2,0,1
+17,DK1,x_id_bal_spread,all,demand,0,0,1,0,1
+17,DK1,x_id_bal_spread,all,solar,0,0,0,0,0
+17,DK2,x_da_id_spread,all,wind,0,1,0,0,0
+17,DK2,x_da_id_spread,all,demand,0,0,0,0,0
+17,DK2,x_da_id_spread,all,solar,3,0,0,0,0
+17,DK2,x_id_bal_spread,all,wind,0,0,2,0,1
+17,DK2,x_id_bal_spread,all,demand,0,0,1,0,1
+17,DK2,x_id_bal_spread,all,solar,0,0,0,1,0
+18,DK1,x_da_id_spread,all,wind,0,0,0,0,0
+18,DK1,x_da_id_spread,all,demand,0,0,0,0,0
+18,DK1,x_da_id_spread,all,solar,0,0,0,0,0
+18,DK1,x_da_id_spread,wind alone,wind,0,0,0,0,0
+18,DK1,x_da_id_spread,demand alone,demand,0,0,0,0,0
+18,DK1,x_da_id_spread,solar alone,solar,0,0,0,0,0
+18,DK1,x_id_bal_spread,all,wind,0,0,2,0,1
+18,DK1,x_id_bal_spread,all,demand,0,0,1,0,1
+18,DK1,x_id_bal_spread,all,solar,0,0,0,0,0
+18,DK1,x_id_bal_spread,wind alone,wind,0,0,2,0,1
+18,DK1,x_id_bal_spread,demand alone,demand,0,0,1,0,1
+18,DK1,x_id_bal_spread,solar alone,solar,0,0,2,0,0
+18,DK2,x_da_id_spread,all,wind,0,1,0,0,0
+18,DK2,x_da_id_spread,all,demand,0,0,0,0,0
+18,DK2,x_da_id_spread,all,solar,3,0,0,0,0
+18,DK2,x_da_id_spread,wind alone,wind,0,1,0,0,0
+18,DK2,x_da_id_spread,demand alone,demand,0,0,0,0,0
+18,DK2,x_da_id_spread,solar alone,solar,3,0,0,0,0
+18,DK2,x_id_bal_spread,all,wind,0,0,2,0,1
+18,DK2,x_id_bal_spread,all,demand,0,0,1,0,1
+18,DK2,x_id_bal_spread,all,solar,0,0,0,1,0
+18,DK2,x_id_bal_spread,wind alone,wind,0,0,2,0,1
+18,DK2,x_id_bal_spread,demand alone,demand,0,0,1,0,1
+18,DK2,x_id_bal_spread,solar alone,solar,0,0,0,1,0
+19,DK1,x_da_id_spread,all,wind,0,0,0,0,0
+19,DK1,x_da_id_spread,all,demand,0,0,0,0,0
+19,DK1,x_da_id_spread,all,solar,0,0,0,0,0
+19,DK1,x_id_bal_spread,all,wind,0,0,2,0,1
+19,DK1,x_id_bal_spread,all,demand,0,0,1,0,1
+19,DK1,x_id_bal_spread,all,solar,0,0,0,0,0
+19,DK2,x_da_id_spread,all,wind,0,1,0,0,0
+19,DK2,x_da_id_spread,all,demand,0,0,0,0,0
+19,DK2,x_da_id_spread,all,solar,3,0,0,0,0
+19,DK2,x_id_bal_spread,all,wind,0,0,2,0,1
+19,DK2,x_id_bal_spread,all,demand,0,0,1,0,1
+19,DK2,x_id_bal_spread,all,solar,0,0,0,1,0
